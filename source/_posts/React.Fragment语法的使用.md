@@ -4,15 +4,14 @@ top: false
 cover: false
 toc: true
 mathjax: true
-date: 2021-02-25 14:39:03
-password:
-summary: React.Fragment 组件能够在不额外创建 DOM 元素的情况下，让 render() 方法中返回多个元素。一个常见模式是一个组件返回多个元素。Fragments 允许你将子列表分组，而无需向 DOM 添加额外节点。
-
-
+summary: >-
+  React.Fragment 组件能够在不额外创建 DOM 元素的情况下，让 render()
+  方法中返回多个元素。一个常见模式是一个组件返回多个元素。Fragments 允许你将子列表分组，而无需向 DOM 添加额外节点。
 tags: React
 categories: React
-
-
+abbrlink: 26434
+date: 2021-02-25 14:39:03
+password:
 ---
 
 React.Fragment 组件能够在不额外创建 DOM 元素的情况下，让 render() 方法中返回多个元素。一个常见模式是一个组件返回多个元素。Fragments 允许你将子列表分组，而无需向 DOM 添加额外节点。

@@ -4,15 +4,16 @@ top: false
 cover: false
 toc: true
 mathjax: true
+summary: 面向对象编程是用抽象方式创建基于现实世界模型的一种编程模式。
+tags:
+  - javaScript
+  - 面向对象
+categories:
+  - javaScript
+  - 面向对象
+abbrlink: 1011
 date: 2021-02-27 13:33:26
 password:
-summary: 面向对象编程是用抽象方式创建基于现实世界模型的一种编程模式。
-tags: 
-- javaScript
-- 面向对象
-categories:
-- javaScript
-- 面向对象
 ---
 
 面向对象编程是用抽象方式创建基于现实世界模型的一种编程模式。面向对象只是过程式代码的一种高度封装，目的在于提高代码的开发效率和可维护性

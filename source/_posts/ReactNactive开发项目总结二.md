@@ -5,8 +5,10 @@ cover: false
 toc: true
 mathjax: true
 summary: ReactNactive开发项目总结2
-tags:  - ReactNative
-categories:  - ReactNative
+tags:
+  - ReactNative
+categories:
+  - ReactNative
 abbrlink: 64784
 date: 2021-02-26 15:52:09
 password:

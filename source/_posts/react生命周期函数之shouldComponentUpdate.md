@@ -4,11 +4,12 @@ top: false
 cover: false
 toc: true
 mathjax: true
-date: 2021-02-28 15:53:26
-password:
 summary: react生命周期函数之shouldComponentUpdate
 tags: react
 categories: react
+abbrlink: 58033
+date: 2021-02-28 15:53:26
+password:
 ---
 在react开发中，经常需要对数据state状态进行改变，但是这种方式每当setState的时候都会将所有的组件重新渲染一遍，这样就会有重复渲染render的问题。
 
