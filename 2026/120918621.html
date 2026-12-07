@@ -32,8 +32,8 @@
 
 <meta name="generator" content="Hexo 5.2.0">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
-<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"><link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+</head>
 
 
 
@@ -477,12 +477,12 @@
                     
                     <div class="article-tag">
                         
-                            <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
-                                <span class="chip bg-color">前端面试</span>
-                            </a>
-                        
                             <a href="/tags/JavaScript/">
                                 <span class="chip bg-color">JavaScript</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                <span class="chip bg-color">前端面试</span>
                             </a>
                         
                             <a href="/tags/%E5%9F%BA%E7%A1%80%E5%8E%9F%E7%90%86/">
@@ -524,14 +524,14 @@
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    4.1k
+                    6.3k
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    16 分
+                    24 分
                 </div>
                 
 
@@ -556,34 +556,15 @@
 <li>你的对象里有 <code>NaN</code>、<code>Infinity</code>、<code>-0</code>、稀疏数组、共享引用、<code>BigInt</code></li>
 <li>你的对象里有循环引用</li>
 </ul>
-<p>为了不把结论写成口号，我写了一个探针脚本，把 19 种情形逐条跑了一遍。<strong>下面所有输出都来自同一台机器的 Node v18.19.0，没有一条是我凭印象写的</strong>：</p>
-<pre class=" language-bash"><code class="language-bash">ENV <span class="token operator">|</span> node v18.19.0 <span class="token operator">|</span> structuredClone <span class="token keyword">function</span>
-01 Date       <span class="token operator">|</span> typeof<span class="token operator">=</span>string <span class="token operator">|</span> 值<span class="token operator">=</span>2026-12-07T00:00:00.000Z <span class="token operator">|</span> 是 Date 实例<span class="token operator">=</span>false
-02 属性丢失   <span class="token operator">|</span> 原 keys<span class="token operator">=</span>a,u,f,s <span class="token operator">|</span> 拷贝 keys<span class="token operator">=</span>a
-03 数组元素   <span class="token operator">|</span> <span class="token punctuation">[</span>1,null,null,null<span class="token punctuation">]</span>
-04 特殊数字   <span class="token operator">|</span> <span class="token punctuation">{</span><span class="token string">"n"</span>:null,<span class="token string">"i"</span>:null,<span class="token string">"ni"</span>:null<span class="token punctuation">}</span>
-05 负零       <span class="token operator">|</span> 序列化文本<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"z"</span>:0<span class="token punctuation">}</span> <span class="token operator">|</span> Object.is<span class="token punctuation">(</span>-0<span class="token punctuation">)</span><span class="token operator">=</span>false
-06 BigInt     <span class="token operator">|</span> 抛错 TypeError: Do not know how to serialize a BigInt
-07 循环引用   <span class="token operator">|</span> 抛错 TypeError: Converting circular structure to JSON
-08 Map/Set    <span class="token operator">|</span> <span class="token punctuation">{</span><span class="token string">"m"</span>:<span class="token punctuation">{</span><span class="token punctuation">}</span>,<span class="token string">"s"</span>:<span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">}</span> <span class="token operator">|</span> 是 Map<span class="token operator">=</span>false <span class="token operator">|</span> 是 Set<span class="token operator">=</span>false
-09 RegExp     <span class="token operator">|</span> <span class="token punctuation">{</span><span class="token string">"r"</span>:<span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">}</span> <span class="token operator">|</span> 是 RegExp<span class="token operator">=</span>false
-10 类实例     <span class="token operator">|</span> constructor.name<span class="token operator">=</span>Object <span class="token operator">|</span> typeof greet<span class="token operator">=</span>undefined
-11 键丢失     <span class="token operator">|</span> 原 ownKeys<span class="token operator">=</span>3 <span class="token operator">|</span> 拷贝 ownKeys<span class="token operator">=</span>1 <span class="token operator">|</span> 拷贝 keys<span class="token operator">=</span>visible
-12 getter     <span class="token operator">|</span> 拷贝有 getter<span class="token operator">=</span>false <span class="token operator">|</span> 拷贝是普通值<span class="token operator">=</span>true <span class="token operator">|</span> 值<span class="token operator">=</span>computed
-13 稀疏数组   <span class="token operator">|</span> 原 length<span class="token operator">=</span>3 <span class="token operator">|</span> 原 1 in<span class="token operator">=</span>false <span class="token operator">|</span> 拷贝 length<span class="token operator">=</span>3 <span class="token operator">|</span> 拷贝 1 in<span class="token operator">=</span>true <span class="token operator">|</span> 拷贝<span class="token operator">=</span><span class="token punctuation">[</span>1,null,3<span class="token punctuation">]</span>
-14 共享引用   <span class="token operator">|</span> 原 a<span class="token operator">==</span><span class="token operator">=</span>b<span class="token operator">=</span>true <span class="token operator">|</span> 拷贝 a<span class="token operator">==</span><span class="token operator">=</span>b<span class="token operator">=</span>false
-15 toJSON     <span class="token operator">|</span> <span class="token punctuation">{</span><span class="token string">"replaced"</span>:true<span class="token punctuation">}</span>
-16 大整数     <span class="token operator">|</span> 原<span class="token operator">=</span>9007199254740992 <span class="token operator">|</span> 往返<span class="token operator">=</span>9007199254740992 <span class="token operator">|</span> 相等<span class="token operator">=</span>true
-17 耗时       <span class="token operator">|</span> JSON 往返 2 万条<span class="token operator">=</span>11.4ms
-17 耗时       <span class="token operator">|</span> structuredClone 同一份<span class="token operator">=</span>12.8ms
-17 体积       <span class="token operator">|</span> JSON 文本长度<span class="token operator">=</span>807790 字符
-18 sc 类型    <span class="token operator">|</span> Date<span class="token operator">=</span>true <span class="token operator">|</span> Map<span class="token operator">=</span>true <span class="token operator">|</span> Set<span class="token operator">=</span>true <span class="token operator">|</span> RegExp<span class="token operator">=</span>true
-18 sc 循环    <span class="token operator">|</span> 克隆后 self.n<span class="token operator">=</span>1
-18 sc 函数    <span class="token operator">|</span> 抛错 DOMException / DataCloneError
-18 sc Symbol值<span class="token operator">|</span> 抛错 DOMException / DataCloneError
-18 sc 原型    <span class="token operator">|</span> 类实例克隆后 constructor.name<span class="token operator">=</span>Object
-19 纯数据     <span class="token operator">|</span> 改副本后原值<span class="token operator">=</span>1 <span class="token operator">|</span> 副本<span class="token operator">=</span>999 <span class="token operator">|</span> 嵌套已解耦<span class="token operator">=</span>true</code></pre>
-<p>第 02、03、10、11、12 行是最该记住的：<strong>它们一声不响地把你的数据改掉了</strong>。第 19 行则是它唯一真正安全的情形。</p>
+<p>所以这行代码的所有坑，本质上都在回答同一个问题：<strong>JSON 这门语言能不能描述这个东西。</strong></p>
+<p>为了不把结论写成口号，我写了一个探针脚本，把 19 种情形逐条跑了一遍。文中每一个输出都来自同一台机器的 Node <code>v18.19.0</code>，没有一条是我凭印象写的，包括一条我事先想错的。跑出来的关键几行先摆在这里：</p>
+<pre class=" language-bash"><code class="language-bash">02 属性丢失 <span class="token operator">|</span> 原 keys<span class="token operator">=</span>a,u,f,s <span class="token operator">|</span> 拷贝 keys<span class="token operator">=</span>a
+03 数组元素 <span class="token operator">|</span> <span class="token punctuation">[</span>1,null,null,null<span class="token punctuation">]</span>
+10 类实例   <span class="token operator">|</span> constructor.name<span class="token operator">=</span>Object <span class="token operator">|</span> typeof greet<span class="token operator">=</span>undefined
+12 getter   <span class="token operator">|</span> 拷贝有 getter<span class="token operator">=</span>false <span class="token operator">|</span> 拷贝是普通值<span class="token operator">=</span>true <span class="token operator">|</span> 值<span class="token operator">=</span>computed
+16 大整数   <span class="token operator">|</span> 原<span class="token operator">=</span>9007199254740992 <span class="token operator">|</span> 往返<span class="token operator">=</span>9007199254740992 <span class="token operator">|</span> 相等<span class="token operator">=</span>true
+17 体积     <span class="token operator">|</span> JSON 文本长度<span class="token operator">=</span>807790 字符</code></pre>
+<p>最后三行是我最想让你记住的：<strong>getter 被求值一次就变成静态值</strong>（克隆体不再「计算」）；<strong>大整数往返前后相等</strong>——丢精度这件事发生在建模阶段，和 JSON 无关；<strong>中间那份文本有 807790 个字符</strong>，意味着峰值内存里同时存在「原对象 + 完整文本 + 新对象」三份数据。这三条都不会报错。</p>
 <blockquote>
 <p>本文不讨论任何第三方库的 API 细节，只讲这行代码本身的行为边界。理解了边界，选哪个方案是顺带的事。</p>
 </blockquote>
@@ -623,6 +604,66 @@
 <h3 id="2-记住一句口诀"><a href="#2-记住一句口诀" class="headerlink" title="2. 记住一句口诀"></a>2. 记住一句口诀</h3><blockquote>
 <p><strong>JSON 是一份「值」的描述，不是「对象」的描述。</strong><br>它记得住你的数据长什么样，记不住你的数据是什么东西。</p>
 </blockquote>
+<h3 id="3-完整探针输出（19-种情形）"><a href="#3-完整探针输出（19-种情形）" class="headerlink" title="3. 完整探针输出（19 种情形）"></a>3. 完整探针输出（19 种情形）</h3><p>后面每一节都会引用这里的行号：</p>
+<pre class=" language-bash"><code class="language-bash">ENV <span class="token operator">|</span> node v18.19.0 <span class="token operator">|</span> structuredClone <span class="token keyword">function</span>
+01 Date       <span class="token operator">|</span> typeof<span class="token operator">=</span>string <span class="token operator">|</span> 值<span class="token operator">=</span>2026-12-07T00:00:00.000Z <span class="token operator">|</span> 是 Date 实例<span class="token operator">=</span>false
+02 属性丢失   <span class="token operator">|</span> 原 keys<span class="token operator">=</span>a,u,f,s <span class="token operator">|</span> 拷贝 keys<span class="token operator">=</span>a
+03 数组元素   <span class="token operator">|</span> <span class="token punctuation">[</span>1,null,null,null<span class="token punctuation">]</span>
+04 特殊数字   <span class="token operator">|</span> <span class="token punctuation">{</span><span class="token string">"n"</span>:null,<span class="token string">"i"</span>:null,<span class="token string">"ni"</span>:null<span class="token punctuation">}</span>
+05 负零       <span class="token operator">|</span> 序列化文本<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"z"</span>:0<span class="token punctuation">}</span> <span class="token operator">|</span> Object.is<span class="token punctuation">(</span>-0<span class="token punctuation">)</span><span class="token operator">=</span>false
+06 BigInt     <span class="token operator">|</span> 抛错 TypeError: Do not know how to serialize a BigInt
+07 循环引用   <span class="token operator">|</span> 抛错 TypeError: Converting circular structure to JSON
+08 Map/Set    <span class="token operator">|</span> <span class="token punctuation">{</span><span class="token string">"m"</span>:<span class="token punctuation">{</span><span class="token punctuation">}</span>,<span class="token string">"s"</span>:<span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">}</span> <span class="token operator">|</span> 是 Map<span class="token operator">=</span>false <span class="token operator">|</span> 是 Set<span class="token operator">=</span>false
+09 RegExp     <span class="token operator">|</span> <span class="token punctuation">{</span><span class="token string">"r"</span>:<span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">}</span> <span class="token operator">|</span> 是 RegExp<span class="token operator">=</span>false
+10 类实例     <span class="token operator">|</span> constructor.name<span class="token operator">=</span>Object <span class="token operator">|</span> typeof greet<span class="token operator">=</span>undefined
+11 键丢失     <span class="token operator">|</span> 原 ownKeys<span class="token operator">=</span>3 <span class="token operator">|</span> 拷贝 ownKeys<span class="token operator">=</span>1 <span class="token operator">|</span> 拷贝 keys<span class="token operator">=</span>visible
+12 getter     <span class="token operator">|</span> 拷贝有 getter<span class="token operator">=</span>false <span class="token operator">|</span> 拷贝是普通值<span class="token operator">=</span>true <span class="token operator">|</span> 值<span class="token operator">=</span>computed
+13 稀疏数组   <span class="token operator">|</span> 原 length<span class="token operator">=</span>3 <span class="token operator">|</span> 原 1 in<span class="token operator">=</span>false <span class="token operator">|</span> 拷贝 length<span class="token operator">=</span>3 <span class="token operator">|</span> 拷贝 1 in<span class="token operator">=</span>true <span class="token operator">|</span> 拷贝<span class="token operator">=</span><span class="token punctuation">[</span>1,null,3<span class="token punctuation">]</span>
+14 共享引用   <span class="token operator">|</span> 原 a<span class="token operator">==</span><span class="token operator">=</span>b<span class="token operator">=</span>true <span class="token operator">|</span> 拷贝 a<span class="token operator">==</span><span class="token operator">=</span>b<span class="token operator">=</span>false
+15 toJSON     <span class="token operator">|</span> <span class="token punctuation">{</span><span class="token string">"replaced"</span>:true<span class="token punctuation">}</span>
+16 大整数     <span class="token operator">|</span> 原<span class="token operator">=</span>9007199254740992 <span class="token operator">|</span> 往返<span class="token operator">=</span>9007199254740992 <span class="token operator">|</span> 相等<span class="token operator">=</span>true
+17 耗时       <span class="token operator">|</span> JSON 往返 2 万条<span class="token operator">=</span>11.4ms
+17 耗时       <span class="token operator">|</span> structuredClone 同一份<span class="token operator">=</span>12.8ms
+17 体积       <span class="token operator">|</span> JSON 文本长度<span class="token operator">=</span>807790 字符
+18 sc 类型    <span class="token operator">|</span> Date<span class="token operator">=</span>true <span class="token operator">|</span> Map<span class="token operator">=</span>true <span class="token operator">|</span> Set<span class="token operator">=</span>true <span class="token operator">|</span> RegExp<span class="token operator">=</span>true
+18 sc 循环    <span class="token operator">|</span> 克隆后 self.n<span class="token operator">=</span>1
+18 sc 函数    <span class="token operator">|</span> 抛错 DOMException / DataCloneError
+18 sc Symbol值<span class="token operator">|</span> 抛错 DOMException / DataCloneError
+18 sc 原型    <span class="token operator">|</span> 类实例克隆后 constructor.name<span class="token operator">=</span>Object
+19 纯数据     <span class="token operator">|</span> 改副本后原值<span class="token operator">=</span>1 <span class="token operator">|</span> 副本<span class="token operator">=</span>999 <span class="token operator">|</span> 嵌套已解耦<span class="token operator">=</span>true</code></pre>
+<p>第 02、03、10、11、12 行是最该记住的：<strong>它们一声不响地把你的数据改掉了</strong>。第 19 行则是它唯一真正安全的情形。</p>
+<h3 id="4-本节速查"><a href="#4-本节速查" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>这行代码本质是什么</td>
+<td>序列化 + 反序列化，不是拷贝</td>
+</tr>
+<tr>
+<td>JSON 能表达什么</td>
+<td><code>number</code>/<code>string</code>/<code>boolean</code>/<code>null</code>/数组/纯数据对象</td>
+</tr>
+<tr>
+<td>表达不了的东西有几种下场</td>
+<td>三种：静默丢、悄悄改、直接抛</td>
+</tr>
+<tr>
+<td>哪种最危险</td>
+<td>前两种，因为不报错</td>
+</tr>
+<tr>
+<td>核心口诀</td>
+<td>JSON 描述「值」，不描述「对象」</td>
+</tr>
+<tr>
+<td>探针环境</td>
+<td>Node v18.19.0，19 种情形一次跑完</td>
+</tr>
+</tbody></table>
 <h2 id="二、静默丢掉的四类（不报错，最危险）"><a href="#二、静默丢掉的四类（不报错，最危险）" class="headerlink" title="二、静默丢掉的四类（不报错，最危险）"></a>二、静默丢掉的四类（不报错，最危险）</h2><h3 id="1-undefined、函数、Symbol-值"><a href="#1-undefined、函数、Symbol-值" class="headerlink" title="1. undefined、函数、Symbol 值"></a>1. <code>undefined</code>、函数、<code>Symbol</code> 值</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> src <span class="token operator">=</span> <span class="token punctuation">{</span> a<span class="token punctuation">:</span> <span class="token number">1</span><span class="token punctuation">,</span> u<span class="token punctuation">:</span> undefined<span class="token punctuation">,</span> <span class="token function">f</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">,</span> s<span class="token punctuation">:</span> <span class="token function">Symbol</span><span class="token punctuation">(</span><span class="token string">'x'</span><span class="token punctuation">)</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
 <span class="token keyword">const</span> copy <span class="token operator">=</span> JSON<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span>JSON<span class="token punctuation">.</span><span class="token function">stringify</span><span class="token punctuation">(</span>src<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 Object<span class="token punctuation">.</span><span class="token function">keys</span><span class="token punctuation">(</span>src<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// => ['a', 'u', 'f', 's']</span>
@@ -662,6 +703,42 @@ copy<span class="token punctuation">.</span>constructor<span class="token punctu
 Object<span class="token punctuation">.</span><span class="token function">getOwnPropertyDescriptor</span><span class="token punctuation">(</span>copy<span class="token punctuation">,</span> <span class="token string">'now'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token keyword">get</span><span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// => undefined</span>
 Object<span class="token punctuation">.</span><span class="token function">getOwnPropertyDescriptor</span><span class="token punctuation">(</span>copy<span class="token punctuation">,</span> <span class="token string">'now'</span><span class="token punctuation">)</span><span class="token punctuation">.</span>value<span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// => 'computed'</span></code></pre>
 <p>对应输出第 12 行。<code>stringify</code> 会<strong>把 getter 求值一次</strong>，然后把结果当成普通值写进文本。所以克隆体不再「计算」，只保留那一刻的值——对于依赖 <code>get</code> 做惰性计算或缓存失效的模型，这是行为级的改变。</p>
+<h3 id="5-本节速查"><a href="#5-本节速查" class="headerlink" title="5. 本节速查"></a>5. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>undefined</code> 在对象里会怎样</td>
+<td>连键一起消失</td>
+</tr>
+<tr>
+<td><code>undefined</code> 在数组里会怎样</td>
+<td>占位变成 <code>null</code>（规则不一致）</td>
+</tr>
+<tr>
+<td>函数和 <code>Symbol</code> 值呢</td>
+<td>同样丢掉</td>
+</tr>
+<tr>
+<td><code>Symbol</code> 键、不可枚举属性呢</td>
+<td>丢，因为只序列化自有可枚举属性</td>
+</tr>
+<tr>
+<td>类实例呢</td>
+<td>原型和方法全丢，<code>constructor.name</code> 变 <code>Object</code></td>
+</tr>
+<tr>
+<td>getter 呢</td>
+<td>求值一次变成静态值，不再计算</td>
+</tr>
+<tr>
+<td>这四类会报错吗</td>
+<td>都不会</td>
+</tr>
+</tbody></table>
 <h2 id="三、悄悄改写的五类（值还在，但已经不是那个东西了）"><a href="#三、悄悄改写的五类（值还在，但已经不是那个东西了）" class="headerlink" title="三、悄悄改写的五类（值还在，但已经不是那个东西了）"></a>三、悄悄改写的五类（值还在，但已经不是那个东西了）</h2><h3 id="1-Date-变成字符串"><a href="#1-Date-变成字符串" class="headerlink" title="1. Date 变成字符串"></a>1. <code>Date</code> 变成字符串</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> copy <span class="token operator">=</span> JSON<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span>JSON<span class="token punctuation">.</span><span class="token function">stringify</span><span class="token punctuation">(</span><span class="token punctuation">{</span> d<span class="token punctuation">:</span> <span class="token keyword">new</span> <span class="token class-name">Date</span><span class="token punctuation">(</span><span class="token string">'2026-12-07T00:00:00Z'</span><span class="token punctuation">)</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token keyword">typeof</span> copy<span class="token punctuation">.</span>d<span class="token punctuation">;</span>            <span class="token comment" spellcheck="true">// => 'string'</span>
 copy<span class="token punctuation">.</span>d<span class="token punctuation">;</span>                   <span class="token comment" spellcheck="true">// => '2026-12-07T00:00:00.000Z'</span>
@@ -702,6 +779,46 @@ copy<span class="token punctuation">.</span>a <span class="token operator">===</
 <pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> src <span class="token operator">=</span> <span class="token punctuation">{</span> real<span class="token punctuation">:</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token function">toJSON</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> <span class="token punctuation">{</span> replaced<span class="token punctuation">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span><span class="token punctuation">;</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
 JSON<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span>JSON<span class="token punctuation">.</span><span class="token function">stringify</span><span class="token punctuation">(</span>src<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// => { replaced: true }</span></code></pre>
 <p>对应输出第 15 行。只要对象上带了 <code>toJSON</code>（<code>Date</code>、<code>Moment</code> 之类的对象都有），<strong>你拿到的根本不是原对象的结构</strong>，而是 <code>toJSON</code> 返回的那个东西。</p>
+<h3 id="6-本节速查"><a href="#6-本节速查" class="headerlink" title="6. 本节速查"></a>6. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Date</code> 变成什么</td>
+<td>ISO 字符串，<code>instanceof Date</code> 为 false</td>
+</tr>
+<tr>
+<td><code>Map</code> / <code>Set</code> 变成什么</td>
+<td><code>{}</code>（数据没丢，容器丢了）</td>
+</tr>
+<tr>
+<td><code>RegExp</code> 变成什么</td>
+<td><code>{}</code></td>
+</tr>
+<tr>
+<td><code>NaN</code> / <code>Infinity</code> 变成什么</td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td><code>-0</code> 变成什么</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td>稀疏数组空洞变成什么</td>
+<td><code>null</code>，且 <code>1 in copy</code> 变 true</td>
+</tr>
+<tr>
+<td>共享引用会怎样</td>
+<td>被拆成两个独立对象</td>
+</tr>
+<tr>
+<td>带 <code>toJSON</code> 的对象会怎样</td>
+<td>结果被 <code>toJSON</code> 的返回值劫持</td>
+</tr>
+</tbody></table>
 <h2 id="四、直接抛错的两类"><a href="#四、直接抛错的两类" class="headerlink" title="四、直接抛错的两类"></a>四、直接抛错的两类</h2><h3 id="1-循环引用"><a href="#1-循环引用" class="headerlink" title="1. 循环引用"></a>1. 循环引用</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> cyc <span class="token operator">=</span> <span class="token punctuation">{</span> name<span class="token punctuation">:</span> <span class="token string">'root'</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
 cyc<span class="token punctuation">.</span>self <span class="token operator">=</span> cyc<span class="token punctuation">;</span>
 JSON<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span>JSON<span class="token punctuation">.</span><span class="token function">stringify</span><span class="token punctuation">(</span>cyc<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
@@ -721,7 +838,35 @@ JSON<span class="token punctuation">.</span><span class="token function">parse</
 <li>用 <code>BigInt</code> 存大整数 → <code>stringify</code> <strong>直接抛错</strong>（第 06 行）</li>
 <li>想让大整数安全过 JSON → <strong>用字符串存</strong>，回来再转</li>
 </ul>
-<h2 id="五、代价：多出一整份字符串"><a href="#五、代价：多出一整份字符串" class="headerlink" title="五、代价：多出一整份字符串"></a>五、代价：多出一整份字符串</h2><p><code>JSON</code> 往返必须先把整个对象变成文本，再解析回来。对一份 2 万条记录的数组：</p>
+<h3 id="4-本节速查-1"><a href="#4-本节速查-1" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>哪些情况直接抛错</td>
+<td>循环引用、<code>BigInt</code></td>
+</tr>
+<tr>
+<td>抛的是什么错</td>
+<td><code>TypeError</code>（两种都是）</td>
+</tr>
+<tr>
+<td>大整数往返会丢精度吗</td>
+<td>不会，实测往返前后相等</td>
+</tr>
+<tr>
+<td>那精度在哪丢的</td>
+<td>建模阶段，<code>Number</code> 存不下就丢了</td>
+</tr>
+<tr>
+<td>大整数怎么安全过 JSON</td>
+<td>用字符串存，回来再转</td>
+</tr>
+</tbody></table>
+<h2 id="五、代价：多出一整份字符串"><a href="#五、代价：多出一整份字符串" class="headerlink" title="五、代价：多出一整份字符串"></a>五、代价：多出一整份字符串</h2><h3 id="1-实测数据"><a href="#1-实测数据" class="headerlink" title="1. 实测数据"></a>1. 实测数据</h3><p><code>JSON</code> 往返必须先把整个对象变成文本，再解析回来。对一份 2 万条记录的数组：</p>
 <pre class=" language-bash"><code class="language-bash">17 耗时 <span class="token operator">|</span> JSON 往返 2 万条<span class="token operator">=</span>11.4ms
 17 耗时 <span class="token operator">|</span> structuredClone 同一份<span class="token operator">=</span>12.8ms
 17 体积 <span class="token operator">|</span> JSON 文本长度<span class="token operator">=</span>807790 字符</code></pre>
@@ -733,7 +878,35 @@ JSON<span class="token punctuation">.</span><span class="token function">parse</
 <blockquote>
 <p>说明：这一条我只测了文本长度和单次耗时，<strong>没有测堆内存增量</strong>，所以这里不给内存数字。</p>
 </blockquote>
-<h2 id="六、什么时候它其实没问题"><a href="#六、什么时候它其实没问题" class="headerlink" title="六、什么时候它其实没问题"></a>六、什么时候它其实没问题</h2><p>看完上面一堆坑，容易走向另一个极端：「这行代码永远不能用」。也不对。</p>
+<h3 id="2-本节速查"><a href="#2-本节速查" class="headerlink" title="2. 本节速查"></a>2. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>JSON 往返比 <code>structuredClone</code> 慢吗</td>
+<td>不慢，实测 11.4ms vs 12.8ms</td>
+</tr>
+<tr>
+<td>真正的代价是什么</td>
+<td>中间那份完整字符串</td>
+</tr>
+<tr>
+<td>实测文本有多长</td>
+<td>807790 字符（2 万条记录）</td>
+</tr>
+<tr>
+<td>峰值内存里有几份数据</td>
+<td>三份：原对象 + 文本 + 新对象</td>
+</tr>
+<tr>
+<td>内存增量测了吗</td>
+<td>没测，所以不给数字</td>
+</tr>
+</tbody></table>
+<h2 id="六、什么时候它其实没问题"><a href="#六、什么时候它其实没问题" class="headerlink" title="六、什么时候它其实没问题"></a>六、什么时候它其实没问题</h2><h3 id="1-纯数据对象是合格的深拷贝"><a href="#1-纯数据对象是合格的深拷贝" class="headerlink" title="1. 纯数据对象是合格的深拷贝"></a>1. 纯数据对象是合格的深拷贝</h3><p>看完上面一堆坑，容易走向另一个极端：「这行代码永远不能用」。也不对。</p>
 <pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> pure <span class="token operator">=</span> <span class="token punctuation">{</span>
   n<span class="token punctuation">:</span> <span class="token number">1</span><span class="token punctuation">,</span> s<span class="token punctuation">:</span> <span class="token string">'x'</span><span class="token punctuation">,</span> b<span class="token punctuation">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span> nil<span class="token punctuation">:</span> <span class="token keyword">null</span><span class="token punctuation">,</span>
   arr<span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> deep<span class="token punctuation">:</span> <span class="token number">3</span> <span class="token punctuation">}</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
@@ -745,7 +918,7 @@ copy<span class="token punctuation">.</span>obj<span class="token punctuation">.
 pure<span class="token punctuation">.</span>obj<span class="token punctuation">.</span>a<span class="token punctuation">.</span>b<span class="token punctuation">.</span>c<span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// => 1（原对象没变）</span>
 copy<span class="token punctuation">.</span>obj<span class="token punctuation">.</span>a<span class="token punctuation">.</span>b<span class="token punctuation">.</span>c<span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// => 999</span></code></pre>
 <p>对应输出第 19 行：<strong>纯数据对象下，嵌套层级确实被解耦了</strong>，它是一个合格的深拷贝。</p>
-<p>所以判断标准不是「深不深」，而是<strong>你的数据是不是纯 JSON 数据</strong>。上线前对着这份清单过一遍：</p>
+<h3 id="2-上线前对着这份清单过一遍"><a href="#2-上线前对着这份清单过一遍" class="headerlink" title="2. 上线前对着这份清单过一遍"></a>2. 上线前对着这份清单过一遍</h3><p>所以判断标准不是「深不深」，而是<strong>你的数据是不是纯 JSON 数据</strong>：</p>
 <ul>
 <li><input disabled="" type="checkbox"> 有没有 <code>Date</code>？（会变字符串）</li>
 <li><input disabled="" type="checkbox"> 有没有 <code>Map</code> / <code>Set</code> / <code>RegExp</code>？（会变 <code>{}</code>）</li>
@@ -759,7 +932,31 @@ copy<span class="token punctuation">.</span>obj<span class="token punctuation">.
 <li><input disabled="" type="checkbox"> 有没有对象带自定义 <code>toJSON</code>？</li>
 </ul>
 <p><strong>只要有一条命中，这行代码就不是「能用」，而是「能跑但会悄悄错」。</strong></p>
-<h2 id="七、该用什么"><a href="#七、该用什么" class="headerlink" title="七、该用什么"></a>七、该用什么</h2><table>
+<h3 id="3-本节速查"><a href="#3-本节速查" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>这行代码有安全场景吗</td>
+<td>有，纯数据对象</td>
+</tr>
+<tr>
+<td>判断标准是什么</td>
+<td>数据是不是纯 JSON 数据，不是「深不深」</td>
+</tr>
+<tr>
+<td>清单有几条</td>
+<td>10 条，命中任意一条就危险</td>
+</tr>
+<tr>
+<td>命中了会怎样</td>
+<td>不报错，但数据已经错了</td>
+</tr>
+</tbody></table>
+<h2 id="七、该用什么"><a href="#七、该用什么" class="headerlink" title="七、该用什么"></a>七、该用什么</h2><h3 id="1-方案对照"><a href="#1-方案对照" class="headerlink" title="1. 方案对照"></a>1. 方案对照</h3><table>
 <thead>
 <tr>
 <th>数据形态</th>
@@ -793,8 +990,7 @@ copy<span class="token punctuation">.</span>obj<span class="token punctuation">.
 <td>别用深拷贝方案杀鸡用牛刀</td>
 </tr>
 </tbody></table>
-<p><code>structuredClone</code> 的实测边界（第 18 行）：</p>
-<pre class=" language-bash"><code class="language-bash">18 sc 类型    <span class="token operator">|</span> Date<span class="token operator">=</span>true <span class="token operator">|</span> Map<span class="token operator">=</span>true <span class="token operator">|</span> Set<span class="token operator">=</span>true <span class="token operator">|</span> RegExp<span class="token operator">=</span>true
+<h3 id="2-structuredClone-的实测边界"><a href="#2-structuredClone-的实测边界" class="headerlink" title="2. structuredClone 的实测边界"></a>2. <code>structuredClone</code> 的实测边界</h3><pre class=" language-bash"><code class="language-bash">18 sc 类型    <span class="token operator">|</span> Date<span class="token operator">=</span>true <span class="token operator">|</span> Map<span class="token operator">=</span>true <span class="token operator">|</span> Set<span class="token operator">=</span>true <span class="token operator">|</span> RegExp<span class="token operator">=</span>true
 18 sc 循环    <span class="token operator">|</span> 克隆后 self.n<span class="token operator">=</span>1
 18 sc 函数    <span class="token operator">|</span> 抛错 DOMException / DataCloneError
 18 sc Symbol值<span class="token operator">|</span> 抛错 DOMException / DataCloneError
@@ -808,6 +1004,38 @@ copy<span class="token punctuation">.</span>obj<span class="token punctuation">.
 <blockquote>
 <p><code>structuredClone</code> 走的是 HTML 规范里的结构化序列化算法，<strong>不属于 ES 标准</strong>，所以别在面试里把它归到某个 ES 版本上。本文只在 Node v18.19.0 上跑过，浏览器侧行为不在本文结论范围内。</p>
 </blockquote>
+<h3 id="3-本节速查-1"><a href="#3-本节速查-1" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>纯 JSON 数据用什么</td>
+<td>这行代码就行</td>
+</tr>
+<tr>
+<td>要保 <code>Date</code>/<code>Map</code>/<code>Set</code>/循环引用用什么</td>
+<td><code>structuredClone</code></td>
+</tr>
+<tr>
+<td>要保原型和方法用什么</td>
+<td>手写深拷贝或 <code>lodash.cloneDeep</code></td>
+</tr>
+<tr>
+<td><code>structuredClone</code> 丢什么</td>
+<td>原型（类实例变 <code>Object</code>）</td>
+</tr>
+<tr>
+<td><code>structuredClone</code> 遇到函数会怎样</td>
+<td>抛 <code>DataCloneError</code>，不是静默丢</td>
+</tr>
+<tr>
+<td><code>structuredClone</code> 属于 ES 标准吗</td>
+<td>不属于，走 HTML 规范</td>
+</tr>
+</tbody></table>
 <h2 id="八、工程上的三条规矩"><a href="#八、工程上的三条规矩" class="headerlink" title="八、工程上的三条规矩"></a>八、工程上的三条规矩</h2><h3 id="1-别让业务代码里裸写这行"><a href="#1-别让业务代码里裸写这行" class="headerlink" title="1. 别让业务代码里裸写这行"></a>1. 别让业务代码里裸写这行</h3><p>封装一个统一的拷贝工具，团队里只有这一处可以出现 <code>JSON.parse(JSON.stringify())</code>：</p>
 <pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// utils/clone.js</span>
 <span class="token keyword">export</span> <span class="token keyword">function</span> <span class="token function">clone</span><span class="token punctuation">(</span>obj<span class="token punctuation">)</span> <span class="token punctuation">{</span>
@@ -827,16 +1055,110 @@ copy<span class="token punctuation">.</span>obj<span class="token punctuation">.
   <span class="token function">expect</span><span class="token punctuation">(</span>copy<span class="token punctuation">.</span>d<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">toBeInstanceOf</span><span class="token punctuation">(</span>Date<span class="token punctuation">)</span><span class="token punctuation">;</span>
   <span class="token function">expect</span><span class="token punctuation">(</span>copy<span class="token punctuation">.</span>d<span class="token punctuation">.</span><span class="token function">getTime</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">toBe</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
-<h2 id="九、面试怎么答"><a href="#九、面试怎么答" class="headerlink" title="九、面试怎么答"></a>九、面试怎么答</h2><p>如果被问「<code>JSON.parse(JSON.stringify())</code> 有什么问题」，分三层说，比背清单强：</p>
-<p><strong>第一层：它是什么。</strong> 它是序列化 + 反序列化，不是拷贝。JSON 只能表达 <code>number</code> / <code>string</code> / <code>boolean</code> / <code>null</code> / 数组 / 纯数据对象。</p>
-<p><strong>第二层：三类下场。</strong></p>
-<ul>
-<li>静默丢：<code>undefined</code>、函数、<code>Symbol</code> 键和值、不可枚举属性、原型上的方法</li>
-<li>悄悄改：<code>Date</code>→字符串、<code>Map</code>/<code>Set</code>/<code>RegExp</code>→<code>{}</code>、<code>NaN</code>/<code>Infinity</code>→<code>null</code>、<code>-0</code>→<code>0</code>、稀疏数组空洞→<code>null</code>、共享引用被拆开、<code>toJSON</code> 劫持结果</li>
-<li>直接抛：循环引用、<code>BigInt</code></li>
-</ul>
-<p><strong>第三层：为什么这么设计。</strong> 根因只有一句：<strong>JSON 是「值」的描述，不是「对象」的描述</strong>。它记录数据长什么样，不记录数据是什么东西。所以「丢原型」和「<code>Date</code> 变字符串」不是两个 bug，而是同一个设计选择的两面。</p>
-<p>再补一句收口：抛错的那两类反而安全，<strong>真正危险的是静默丢和悄悄改</strong>——数据已经错了，代码还在继续跑。</p>
+<h3 id="4-本节速查-2"><a href="#4-本节速查-2" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>业务代码能裸写这行吗</td>
+<td>不要，统一封装一处</td>
+</tr>
+<tr>
+<td>Code review 问哪三句</td>
+<td>数据从哪来 / 下游怎么用 / 有没有更合适的方案</td>
+</tr>
+<tr>
+<td>最该锁住的类型</td>
+<td><code>Date</code>（最容易漏）</td>
+</tr>
+<tr>
+<td>只拷一层用什么</td>
+<td>展开运算符或 <code>Object.assign</code></td>
+</tr>
+</tbody></table>
+<h2 id="九、高频追问"><a href="#九、高频追问" class="headerlink" title="九、高频追问"></a>九、高频追问</h2><p><strong>Q1：为什么大家都在用这行代码？它到底方便在哪？</strong></p>
+<p>因为它短、零依赖、任何环境都能跑，而且对「后端返回的纯 JSON 数据」确实完全够用。问题是很多人把它当成了「深拷贝的通用解法」，而它其实只是「JSON 数据的往返」。</p>
+<p><strong>Q2：<code>undefined</code> 在对象里被删掉、在数组里却变成 <code>null</code>，为什么不一样？</strong></p>
+<p>因为 JSON 的数组必须保持长度和下标连续，删掉一个元素会让后面全部错位，所以 <code>stringify</code> 只能填 <code>null</code>；而对象的键本来就可以不连续，直接删掉最省事。这两套规则不一致，是很多人踩坑的根源。</p>
+<p><strong>Q3：为什么 <code>Date</code> 是变成字符串，而不是直接报错？</strong></p>
+<p>因为 <code>Date</code> 实现了 <code>toJSON</code>，它主动把自己翻译成了 ISO 字符串。所以 <code>stringify</code> 看到的是一个「可序列化的值」，自然不会报错。<strong>报错只发生在完全没有 JSON 形态的东西上</strong>（循环引用、<code>BigInt</code>）。</p>
+<p><strong>Q4：<code>Map</code> / <code>Set</code> 为什么变成 <code>{}</code> 而不是 <code>[]</code>？</strong></p>
+<p>因为它们的内部数据存在内部槽里，不是自有可枚举属性。<code>stringify</code> 只看自有可枚举属性，看不到内容，于是输出一个空对象。<strong>数据没丢，是容器丢了</strong>——这是最容易被误判的一种。</p>
+<p><strong>Q5：共享引用被拆开算 bug 吗？</strong></p>
+<p>不算，这正是深拷贝的正确语义。但要意识到：拷贝之后「谁和谁是同一个对象」这个信息全部消失。做撤销栈、快照、diff 比较时，如果你依赖这个引用关系，判断会全部失效。</p>
+<p><strong>Q6：<code>toJSON</code> 劫持结果有安全风险吗？</strong></p>
+<p>有。如果对象来自不可信来源，它的 <code>toJSON</code> 可以返回任意结构，包括带 <code>__proto__</code> 这类键名的对象。所以<strong>不要把不可信 JSON 的解析结果直接合并进已有对象</strong>，合并逻辑要显式过滤键名。</p>
+<p><strong>Q7：循环引用一定要抛错吗？该怎么处理？</strong></p>
+<p><code>JSON.stringify</code> 无解，它不会替你解环。要处理只有两条路：换 <code>structuredClone</code>（实测能克隆，输出第 18 行），或者在序列化前自己处理环（用 <code>WeakSet</code> 记录访问过的对象，或用 <code>flatted</code> 这类库）。</p>
+<p><strong>Q8：<code>structuredClone</code> 能完全替代这行代码吗？</strong></p>
+<p>不能。它保住了 <code>Date</code>/<code>Map</code>/<code>Set</code>/<code>RegExp</code> 和循环引用，但<strong>同样丢原型</strong>（实测类实例克隆后 <code>constructor.name</code> 变 <code>Object</code>），而且遇到函数会抛 <code>DataCloneError</code> 而不是静默丢。带方法的领域模型只能手写或用 <code>lodash.cloneDeep</code>。</p>
+<p><strong>Q9：大整数到底会不会丢精度？</strong></p>
+<p>实测<strong>往返本身不丢</strong>（输出第 16 行往返前后相等）。丢精度发生在你用 <code>Number</code> 存超出安全整数范围的值那一刻——也就是建模阶段，和 JSON 无关。想安全过 JSON 就用字符串存，或者用 <code>BigInt</code>（但 <code>BigInt</code> 会让 <code>stringify</code> 直接抛错）。</p>
+<p><strong>Q10：什么时候可以放心用这行代码？</strong></p>
+<p>只有一种情况：<strong>数据是纯 JSON 数据</strong>——后端返回的普通对象、配置项、表单值。判断方法就是第六节那张 10 条清单，全部不命中才用。命中任意一条，它就是「能跑但会悄悄错」。</p>
+<h2 id="十、30-秒速答模板"><a href="#十、30-秒速答模板" class="headerlink" title="十、30 秒速答模板"></a>十、30 秒速答模板</h2><p><strong>「<code>JSON.parse(JSON.stringify())</code> 有什么问题」按这三层答，每层一句：</strong></p>
+<ol>
+<li><strong>它是什么</strong>：它是序列化 + 反序列化，不是拷贝；JSON 只能表达 <code>number</code> / <code>string</code> / <code>boolean</code> / <code>null</code> / 数组 / 纯数据对象。</li>
+<li><strong>三类下场</strong>：静默丢（<code>undefined</code>、函数、<code>Symbol</code> 键和值、不可枚举属性、原型方法）；悄悄改（<code>Date</code>→字符串、<code>Map</code>/<code>Set</code>/<code>RegExp</code>→<code>{}</code>、<code>NaN</code>/<code>Infinity</code>→<code>null</code>、<code>-0</code>→<code>0</code>、稀疏数组空洞→<code>null</code>、共享引用被拆开、<code>toJSON</code> 劫持）；直接抛（循环引用、<code>BigInt</code>）。</li>
+<li><strong>根因与方案</strong>：根因只有一句——<strong>JSON 是「值」的描述，不是「对象」的描述</strong>。所以纯 JSON 数据用它没问题；要保类型用 <code>structuredClone</code>；要保原型只能手写或 <code>lodash</code>。</li>
+</ol>
+<p><strong>如果只能说一句话：</strong> 抛错的那两类反而安全，真正危险的是静默丢和悄悄改——数据已经错了，代码还在继续跑。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>我按你现在处在哪个阶段给建议，别一上来就背 19 种情形。</p>
+<table>
+<thead>
+<tr>
+<th>你的情况</th>
+<th>先做什么</th>
+<th>暂时别管</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>刚接触深拷贝</td>
+<td>先记住「它是翻译不是复印」+ 三类下场</td>
+<td>19 种情形的细节</td>
+</tr>
+<tr>
+<td>在写业务代码</td>
+<td>用第六节那张 10 条清单过一遍数据</td>
+<td><code>structuredClone</code> 边界</td>
+</tr>
+<tr>
+<td>在做 Code review</td>
+<td>看到这行就问「数据从哪来、下游怎么用」</td>
+<td>手写深拷贝</td>
+</tr>
+<tr>
+<td>数据结构复杂（类实例、领域模型）</td>
+<td>直接上手写深拷贝或 <code>lodash.cloneDeep</code></td>
+<td>这行代码</td>
+</tr>
+<tr>
+<td>在准备面试</td>
+<td>三类下场 + 根因 + 大整数那条反直觉结论</td>
+<td>逐条背输出</td>
+</tr>
+</tbody></table>
+<p>两个我认为最值得带走的东西，不是结论，是习惯：</p>
+<table>
+<thead>
+<tr>
+<th>习惯</th>
+<th>这次救了我几次</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>结论先跑一遍再写</td>
+<td>想错一次：以为 JSON 往返会丢大整数精度，实测往返前后相等</td>
+</tr>
+<tr>
+<td>按「能不能发现」给坑排序</td>
+<td>抛错的两类其实最友好，静默丢和悄悄改才要命</td>
+</tr>
+</tbody></table>
+<p>第一条这次特别明显：我原本写的是「JSON 往返会丢大整数精度」，跑完第 16 行才发现——<code>9007199254740993</code> 在写进代码那一刻就已经被 <code>Number</code> 抹成 <code>9007199254740992</code> 了，往返前后完全相等。<strong>一个没跑过的结论，比没有结论更危险</strong>，因为它会让你在排查时直接排除正确方向。</p>
 <h2 id="相关阅读"><a href="#相关阅读" class="headerlink" title="相关阅读"></a>相关阅读</h2><ul>
 <li><a href="/2020/121962661.html">js 浅拷贝与深拷贝理解</a> —— 深浅拷贝的基础概念、手写深拷贝的常见 bug、<code>structuredClone</code> 与 <code>lodash</code> 的对比</li>
 <li><a href="/2020/122132924.html">实现深浅拷贝的几种方式</a> —— 几种实现方式的横向梳理</li>
@@ -909,12 +1231,12 @@ copy<span class="token punctuation">.</span>obj<span class="token punctuation">.
                     
                         <div class="article-tag">
                             
-                                <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
-                                    <span class="chip bg-color">前端面试</span>
-                                </a>
-                            
                                 <a href="/tags/JavaScript/">
                                     <span class="chip bg-color">JavaScript</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                    <span class="chip bg-color">前端面试</span>
                                 </a>
                             
                                 <a href="/tags/%E5%9F%BA%E7%A1%80%E5%8E%9F%E7%90%86/">
@@ -1424,7 +1746,7 @@ copy<span class="token punctuation">.</span>obj<span class="token punctuation">.
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            JS 只有一条主线程在干活，它把「现在就能做的」立刻做完，把「等会儿再做的」放进两条队——微任务队（急事，插队优先）和宏任务队（普通排队）。 每做完一个宏任务，就把微任务队彻底清空（包括执行过程中新加进来的），再去取下一个宏任务；浏览器在这中间多一步渲染，Node 则换成自己的几个阶段。 本文在 Node 和无头浏览器里把同一批排序题各跑一遍，用真实输出讲清差异，包括两条反直觉结论：嵌套超过 5 层后 setTimeout(0) 每层要等 4 毫秒以上，而 100 轮 MessageChannel 只要 1 毫秒。
+                            JS 只有一条主线程在干活，它把「现在就能做的」立刻做完，把「等会儿再做的」丢进两条队——微任务队（急事，插队优先）和宏任务队（普通排队）。 本文在 Node v18.19.0 和无头 Chrome 158 里把同一批排序题各跑一遍，两边对照，所有顺序都来自真实输出。 包括两条我事先想错的结论：nextTick 不是任何时候都能插队；100 轮嵌套 setTimeout(0) 要 500ms，而 100 轮 MessageChannel 只要 1ms。
                         
                     </div>
                     <div class="publish-info">
@@ -1446,12 +1768,12 @@ copy<span class="token punctuation">.</span>obj<span class="token punctuation">.
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
-                        <span class="chip bg-color">前端面试</span>
-                    </a>
-                    
                     <a href="/tags/JavaScript/">
                         <span class="chip bg-color">JavaScript</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
                     </a>
                     
                     <a href="/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8E%9F%E7%90%86/">
@@ -1613,7 +1935,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">535.9k</span>&nbsp;字
+                class="white-color">546k</span>&nbsp;字
             
             
             

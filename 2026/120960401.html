@@ -32,8 +32,8 @@
 
 <meta name="generator" content="Hexo 5.2.0">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
-<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"><link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+</head>
 
 
 
@@ -477,12 +477,12 @@
                     
                     <div class="article-tag">
                         
-                            <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
-                                <span class="chip bg-color">前端面试</span>
-                            </a>
-                        
                             <a href="/tags/JavaScript/">
                                 <span class="chip bg-color">JavaScript</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                <span class="chip bg-color">前端面试</span>
                             </a>
                         
                             <a href="/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8E%9F%E7%90%86/">
@@ -528,14 +528,14 @@
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    3.4k
+                    5.6k
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    12 分
+                    20 分
                 </div>
                 
 
@@ -550,40 +550,64 @@
         <hr class="clearfix">
         <div class="card-content article-card-content">
             <div id="articleContent">
-                <p><strong>一句话结论：JS 只有一条主线程在干活。它把「现在就能做的」立刻做完，把「等会儿再做的」丢进两条队——微任务队（急事，插队优先）和宏任务队（普通排队）。每做完一个宏任务，就把微任务队彻底清空（包括执行过程中新加进来的），再去取下一个宏任务。浏览器在这中间多插一步「渲染」，Node 则换成自己的几个阶段。</strong></p>
-<p>先看三个几乎人人都踩过的现场。</p>
-<p><strong>现场一：以为 <code>setTimeout(fn, 0)</code> 是「立刻」</strong></p>
+                <p><strong>一句话结论：JS 只有一条主线程在干活。它把「现在就能做的」立刻做完，把「等会儿再做的」丢进两条队——微任务队（急事，插队优先）和宏任务队（普通排队）。每做完一个宏任务，就把微任务队彻底清空（包括执行过程中新加进来的），再去取下一个宏任务。浏览器在这中间多插一步渲染，Node 则换成自己的几个阶段。而所有排序题只有一个判据：这个回调是哪一刻进队的。</strong></p>
+<p>先看一道几乎人人都做对、再加一层就做错的题：</p>
 <pre class=" language-js"><code class="language-js"><span class="token function">setTimeout</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'A'</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 Promise<span class="token punctuation">.</span><span class="token function">resolve</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'B'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token comment" spellcheck="true">// 输出：B A</span></code></pre>
-<p><code>0</code> 的意思是「尽快」，不是「马上」。它排进的是宏任务队，得等微任务队清空。</p>
-<p><strong>现场二：加了 <code>await</code> 之后顺序全乱</strong></p>
-<p><code>await</code> 后面的代码不是「下一行」，它被挂到了微任务队里。排序题答错，八成是不知道这一点。</p>
-<p><strong>现场三：页面卡死，但定时器一次都没跑</strong></p>
-<p>在 <code>then</code> 里又 <code>then</code> 自己，写了 20 万次——微任务队永远清不空，宏任务（定时器、点击、渲染）<strong>一次都轮不到</strong>。这不是「慢」，是<strong>饿死</strong>。</p>
-<p>下面所有结论都在本机跑过：Node <code>v18.19.0</code> 和 HeadlessChrome <code>158.0.0.0</code> 各跑同一批排序题，两边对照。</p>
+<p>往上加一行 <code>process.nextTick</code>，很多人就开始乱了：</p>
+<pre class=" language-js"><code class="language-js">process<span class="token punctuation">.</span><span class="token function">nextTick</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'T'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token function">setTimeout</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'A'</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+Promise<span class="token punctuation">.</span><span class="token function">resolve</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'B'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment" spellcheck="true">// 输出：T B A</span></code></pre>
+<p>它错在哪？不是错在「记不住结论」，而是错在<strong>把「微任务优先于宏任务」当成了一条全局顺序</strong>。真实规则是：微任务不是「抢在宏任务前面」，而是<strong>插在两个宏任务之间</strong>——每跑完一个宏任务，就把微任务队列清空一次。</p>
+<p>所以事件循环的所有排序题，本质上都在回答同一个问题：<strong>这个回调是在哪一刻进入队列的。</strong></p>
+<p>为了不把结论写成口号，我在本机起了两套探针：一套 Node <code>v18.19.0</code>，一套无头 Chrome <code>158.0.0.0</code>，把同一批排序题各跑一遍，两边对照。文中每一个顺序都能在输出里找到，包括两条我事先想错的。跑出来的关键几行先摆在这里：</p>
+<pre class=" language-bash"><code class="language-bash">T1  同步先跑完     <span class="token operator">|</span> sync-1 <span class="token operator">></span> sync-2 <span class="token operator">></span> nextTick <span class="token operator">></span> promise-1 <span class="token operator">></span> queueMicrotask <span class="token operator">></span> promise-2 <span class="token operator">></span> <span class="token function">timeout</span>
+T3  清空时机       <span class="token operator">|</span> t1 <span class="token operator">></span> t1-micro <span class="token operator">></span> t2 <span class="token operator">></span> t2-micro
+T10 nextTick 插队  <span class="token operator">|</span> n1 <span class="token operator">></span> n1-<span class="token operator">></span>nextTick <span class="token operator">></span> p1 <span class="token operator">></span> n1-<span class="token operator">></span>promise <span class="token operator">></span> p1-<span class="token operator">></span>promise <span class="token operator">></span> p1-<span class="token operator">></span>nextTick
+C8  调度开销       <span class="token operator">|</span> 100 轮 MessageChannel 1.0ms <span class="token operator">|</span> 100 轮嵌套 setTimeout<span class="token punctuation">(</span>0<span class="token punctuation">)</span> 500.2ms
+C6  微任务饥饿     <span class="token operator">|</span> 定时器触发时已执行的微任务数<span class="token operator">=</span>200000（上限 200000）</code></pre>
+<p>最后三行是我最想让你记住的：<strong><code>nextTick</code> 不是任何时候都能插队</strong>（第 3 行里它排在了两个 promise 后面）；<strong>「0 毫秒」被钳制</strong>，100 轮嵌套 <code>setTimeout</code> 要 500ms，而 <code>MessageChannel</code> 只要 1ms；<strong>微任务会饿死宏任务</strong>，20 万个微任务全部跑完，定时器才轮到。这三条都不会报错，只会让你的顺序判断全错。</p>
 <blockquote>
-<p>说明：本文只讲事件循环机制本身。具体的面试排序题解析（<code>async1/async2</code> 那一类）已经在另一篇里逐行拆过，见文末<a href="#%E7%9B%B8%E5%85%B3%E9%98%85%E8%AF%BB">相关阅读</a>。</p>
+<p>本文只讲事件循环机制本身，不做面试排序题的逐行解析（那篇在文末相关阅读里），也不涉及 Node 各阶段的源码实现。</p>
 </blockquote>
 <a id="more"></a>
 
-<h2 id="一、为什么需要事件循环"><a href="#一、为什么需要事件循环" class="headerlink" title="一、为什么需要事件循环"></a>一、为什么需要事件循环</h2><p>JS 是单线程的——同一时刻只有一条执行栈在跑代码。这带来一个致命问题：<strong>如果一个任务要等 3 秒（比如等网络返回），这 3 秒里页面就没法点击、没法滚动、也没法渲染。</strong></p>
+<h2 id="一、先把「谁在排队」这件事说白"><a href="#一、先把「谁在排队」这件事说白" class="headerlink" title="一、先把「谁在排队」这件事说白"></a>一、先把「谁在排队」这件事说白</h2><h3 id="1-一个窗口、两条队、一个后厨"><a href="#1-一个窗口、两条队、一个后厨" class="headerlink" title="1. 一个窗口、两条队、一个后厨"></a>1. 一个窗口、两条队、一个后厨</h3><p>JS 是单线程的——同一时刻只有一条执行栈在跑代码。这带来一个致命问题：<strong>如果一个任务要等 3 秒（比如等网络返回），这 3 秒里页面就没法点击、没法滚动、也没法渲染。</strong></p>
 <p>解法不是让 JS 变成多线程，而是<strong>把「等」这件事交出去</strong>：</p>
 <ul>
 <li>耗时操作（网络、定时器、文件读写）交给<strong>宿主</strong>（浏览器或 Node）去等</li>
 <li>JS 主线程继续往下跑</li>
 <li>等宿主等完了，再把回调<strong>塞回队列</strong>，等主线程有空时取出来执行</li>
 </ul>
-<p>所以「事件循环」这个循环，循环的其实是：<strong>主线程从队列里取任务 → 执行 → 再取下一个</strong>。</p>
-<p>用一个办事窗口打比方：</p>
-<ul>
-<li><strong>主线程</strong> = 窗口后面那个办事员，一次只能办一件</li>
-<li><strong>宏任务队</strong> = 门口排号的普通队伍</li>
-<li><strong>微任务队</strong> = 办事员手边的「加急件」托盘</li>
-<li><strong>宿主</strong> = 后厨，帮你去跑那些要等的事（网络、定时器、I/O）</li>
-</ul>
+<p>用办事窗口打比方：</p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>是什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主线程</td>
+<td>窗口后面那个办事员，一次只能办一件</td>
+</tr>
+<tr>
+<td>宏任务队</td>
+<td>门口排号的普通队伍</td>
+</tr>
+<tr>
+<td>微任务队</td>
+<td>办事员手边的「加急件」托盘</td>
+</tr>
+<tr>
+<td>宿主</td>
+<td>后厨，帮你去跑那些要等的事（网络、定时器、I/O）</td>
+</tr>
+</tbody></table>
 <p>规矩只有一条：<strong>每办完一个号（宏任务），先把加急件托盘清空，再叫下一个号。</strong></p>
-<h2 id="二、两条队：微任务和宏任务"><a href="#二、两条队：微任务和宏任务" class="headerlink" title="二、两条队：微任务和宏任务"></a>二、两条队：微任务和宏任务</h2><table>
+<h3 id="2-两条队对照"><a href="#2-两条队对照" class="headerlink" title="2. 两条队对照"></a>2. 两条队对照</h3><table>
 <thead>
 <tr>
 <th></th>
@@ -619,7 +643,35 @@ Promise<span class="token punctuation">.</span><span class="token function">reso
 </tbody></table>
 <p>一句话记法：<strong>微任务是「这件事还没完」，宏任务是「下一件事」。</strong></p>
 <p>注意宏任务队不是一条队——定时器、I/O、UI 事件各有各的队列，宿主决定先取哪条。这也是为什么「两个 <code>setTimeout</code> 谁先」有时说不准。</p>
-<h2 id="三、一轮循环长什么样"><a href="#三、一轮循环长什么样" class="headerlink" title="三、一轮循环长什么样"></a>三、一轮循环长什么样</h2><pre><code>取一个宏任务
+<h3 id="3-本节速查"><a href="#3-本节速查" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>JS 为什么需要事件循环</td>
+<td>单线程，耗时操作必须交出去等</td>
+</tr>
+<tr>
+<td>谁负责排队</td>
+<td>宿主（浏览器 / Node），不是 JS 引擎</td>
+</tr>
+<tr>
+<td>微任务是什么</td>
+<td>当前宏任务的收尾，一条队，先进先出</td>
+</tr>
+<tr>
+<td>宏任务是什么</td>
+<td>下一件事，多条队，一次只取一个</td>
+</tr>
+<tr>
+<td>唯一的规矩</td>
+<td>每办完一个宏任务，先把微任务队清空</td>
+</tr>
+</tbody></table>
+<h2 id="二、一轮循环到底怎么转"><a href="#二、一轮循环到底怎么转" class="headerlink" title="二、一轮循环到底怎么转"></a>二、一轮循环到底怎么转</h2><h3 id="1-四个动作"><a href="#1-四个动作" class="headerlink" title="1. 四个动作"></a>1. 四个动作</h3><pre><code>取一个宏任务
    ↓
 跑完它的同步代码
    ↓
@@ -628,36 +680,94 @@ Promise<span class="token punctuation">.</span><span class="token function">reso
 浏览器：渲染（rAF / 重排 / 重绘）    Node：进入下一个阶段
    ↓
 取下一个宏任务</code></pre>
-<p>前三条规矩，Node 和浏览器实测<strong>完全一致</strong>：</p>
-<h3 id="1-同步代码先跑完"><a href="#1-同步代码先跑完" class="headerlink" title="1. 同步代码先跑完"></a>1. 同步代码先跑完</h3><pre class=" language-bash"><code class="language-bash">Node     <span class="token operator">|</span> sync-1 <span class="token operator">></span> sync-2 <span class="token operator">></span> nextTick <span class="token operator">></span> promise-1 <span class="token operator">></span> queueMicrotask <span class="token operator">></span> promise-2 <span class="token operator">></span> <span class="token function">timeout</span> <span class="token operator">></span> setImmediate
-浏览器   <span class="token operator">|</span> sync-1 <span class="token operator">></span> sync-2 <span class="token operator">></span> promise-1 <span class="token operator">></span> queueMicrotask <span class="token operator">></span> promise-2 <span class="token operator">></span> rAF <span class="token operator">></span> <span class="token function">timeout</span></code></pre>
-<h3 id="2-微任务队列会被彻底清空，包括执行过程中新加的"><a href="#2-微任务队列会被彻底清空，包括执行过程中新加的" class="headerlink" title="2. 微任务队列会被彻底清空，包括执行过程中新加的"></a>2. 微任务队列会被<strong>彻底</strong>清空，包括执行过程中新加的</h3><pre class=" language-bash"><code class="language-bash">Node     <span class="token operator">|</span> timer-start <span class="token operator">></span> timer-end <span class="token operator">></span> m1 <span class="token operator">></span> m2 <span class="token operator">></span> m1-nested
-浏览器   <span class="token operator">|</span> timer-start <span class="token operator">></span> timer-end <span class="token operator">></span> m1 <span class="token operator">></span> m2 <span class="token operator">></span> m1-nested</code></pre>
-<p><code>m1-nested</code> 是在 <code>m1</code> 执行时才新建的微任务，它<strong>没有被打发到下一轮</strong>，而是在本轮就被执行了。<strong>这就是「清空」二字的分量：清到队列真的空为止。</strong></p>
-<h3 id="3-是「每个宏任务之后」清空，不是「所有定时器跑完」才清空"><a href="#3-是「每个宏任务之后」清空，不是「所有定时器跑完」才清空" class="headerlink" title="3. 是「每个宏任务之后」清空，不是「所有定时器跑完」才清空"></a>3. 是「每个宏任务之后」清空，不是「所有定时器跑完」才清空</h3><pre class=" language-bash"><code class="language-bash">Node     <span class="token operator">|</span> t1 <span class="token operator">></span> t1-micro <span class="token operator">></span> t2 <span class="token operator">></span> t2-micro
-浏览器   <span class="token operator">|</span> t1 <span class="token operator">></span> t1-micro <span class="token operator">></span> t2 <span class="token operator">></span> t2-micro</code></pre>
-<p>两个定时器各自排了一个微任务，结果是 <code>t1 → t1-micro → t2 → t2-micro</code>：<strong>微任务插在了两个宏任务中间。</strong> 这条最容易背错成「先把所有宏任务跑完」。</p>
-<h2 id="四、await-后面到底排在哪"><a href="#四、await-后面到底排在哪" class="headerlink" title="四、await 后面到底排在哪"></a>四、<code>await</code> 后面到底排在哪</h2><p>实测（两边完全一致）：</p>
-<pre class=" language-bash"><code class="language-bash">async-start <span class="token operator">></span> after-await-1 <span class="token operator">></span> then-outside <span class="token operator">></span> after-await-2</code></pre>
+<h3 id="2-三条铁律（Node-与浏览器实测完全一致）"><a href="#2-三条铁律（Node-与浏览器实测完全一致）" class="headerlink" title="2. 三条铁律（Node 与浏览器实测完全一致）"></a>2. 三条铁律（Node 与浏览器实测完全一致）</h3><p><strong>铁律一：同步代码先跑完。</strong></p>
+<pre class=" language-bash"><code class="language-bash">Node   <span class="token operator">|</span> sync-1 <span class="token operator">></span> sync-2 <span class="token operator">></span> nextTick <span class="token operator">></span> promise-1 <span class="token operator">></span> queueMicrotask <span class="token operator">></span> promise-2 <span class="token operator">></span> <span class="token function">timeout</span> <span class="token operator">></span> setImmediate
+浏览器 <span class="token operator">|</span> sync-1 <span class="token operator">></span> sync-2 <span class="token operator">></span> promise-1 <span class="token operator">></span> queueMicrotask <span class="token operator">></span> promise-2 <span class="token operator">></span> rAF <span class="token operator">></span> <span class="token function">timeout</span></code></pre>
+<p><strong>铁律二：微任务队列会被彻底清空，包括执行过程中新加的。</strong></p>
+<pre class=" language-bash"><code class="language-bash">Node   <span class="token operator">|</span> timer-start <span class="token operator">></span> timer-end <span class="token operator">></span> m1 <span class="token operator">></span> m2 <span class="token operator">></span> m1-nested
+浏览器 <span class="token operator">|</span> timer-start <span class="token operator">></span> timer-end <span class="token operator">></span> m1 <span class="token operator">></span> m2 <span class="token operator">></span> m1-nested</code></pre>
+<p><code>m1-nested</code> 是在 <code>m1</code> 执行时才新建的微任务，它<strong>没有被打发到下一轮</strong>，而是在本轮就被执行了。这就是「清空」二字的分量：<strong>清到队列真的空为止。</strong></p>
+<p><strong>铁律三：是「每个宏任务之后」清空，不是「所有定时器跑完」才清空。</strong></p>
+<pre class=" language-bash"><code class="language-bash">Node   <span class="token operator">|</span> t1 <span class="token operator">></span> t1-micro <span class="token operator">></span> t2 <span class="token operator">></span> t2-micro
+浏览器 <span class="token operator">|</span> t1 <span class="token operator">></span> t1-micro <span class="token operator">></span> t2 <span class="token operator">></span> t2-micro</code></pre>
+<p>两个定时器各自排了一个微任务，结果微任务<strong>插在了两个宏任务中间</strong>。这条最容易背错成「先把所有宏任务跑完」。</p>
+<h3 id="3-本节速查-1"><a href="#3-本节速查-1" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一轮循环有几步</td>
+<td>取宏任务 → 跑同步 → 清空微任务 → 渲染/下一阶段</td>
+</tr>
+<tr>
+<td>同步和异步谁先</td>
+<td>同步先跑完，异步回调一律排队</td>
+</tr>
+<tr>
+<td>微任务队列清到什么程度</td>
+<td>清到空，包括执行中新加的</td>
+</tr>
+<tr>
+<td>两个定时器之间的微任务</td>
+<td>立刻执行，插在两个宏任务中间</td>
+</tr>
+<tr>
+<td>「所有宏任务跑完才清微任务」对吗</td>
+<td>错，实测 <code>t1 &gt; t1-micro &gt; t2 &gt; t2-micro</code></td>
+</tr>
+</tbody></table>
+<h2 id="三、await-排在哪：排序题唯一的判据"><a href="#三、await-排在哪：排序题唯一的判据" class="headerlink" title="三、await 排在哪：排序题唯一的判据"></a>三、<code>await</code> 排在哪：排序题唯一的判据</h2><h3 id="1-实测顺序（两边一致）"><a href="#1-实测顺序（两边一致）" class="headerlink" title="1. 实测顺序（两边一致）"></a>1. 实测顺序（两边一致）</h3><pre class=" language-bash"><code class="language-bash">async-start <span class="token operator">></span> after-await-1 <span class="token operator">></span> then-outside <span class="token operator">></span> after-await-2</code></pre>
 <p>对应代码：</p>
 <pre class=" language-js"><code class="language-js"><span class="token punctuation">(</span><span class="token keyword">async</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span>
-  o4<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token string">'async-start'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'async-start'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
   <span class="token keyword">await</span> <span class="token keyword">null</span><span class="token punctuation">;</span>
-  o4<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token string">'after-await-1'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 第一个 await 之后</span>
+  <span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'after-await-1'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 第一个 await 之后</span>
   <span class="token keyword">await</span> <span class="token keyword">null</span><span class="token punctuation">;</span>
-  o4<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token string">'after-await-2'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 第二个 await 之后</span>
+  <span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'after-await-2'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 第二个 await 之后</span>
 <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-Promise<span class="token punctuation">.</span><span class="token function">resolve</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> o4<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token string">'then-outside'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+Promise<span class="token punctuation">.</span><span class="token function">resolve</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'then-outside'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>白话翻译：</p>
 <ol>
 <li><code>async</code> 函数<strong>同步</strong>开始跑，打印 <code>async-start</code></li>
 <li>遇到 <code>await</code>，把「后面的代码」挂到微任务队，回到外面继续跑同步代码</li>
 <li>外面那句 <code>.then</code> 也入队了</li>
 <li>同步跑完，开始清微任务：先 <code>after-await-1</code>，再 <code>then-outside</code></li>
-<li><code>after-await-1</code> 里面又遇到第二个 <code>await</code>，于是 <code>after-await-2</code> <strong>再次入队</strong>——排在最后</li>
+<li><code>after-await-1</code> 里又遇到第二个 <code>await</code>，于是 <code>after-await-2</code> <strong>再次入队</strong>——排在最后</li>
 </ol>
-<p><strong>排序题的关键从来不是「谁先创建」，而是「谁先入队」。</strong> 记住这一句，比背十道题管用。</p>
-<h2 id="五、浏览器多了一步「渲染」"><a href="#五、浏览器多了一步「渲染」" class="headerlink" title="五、浏览器多了一步「渲染」"></a>五、浏览器多了一步「渲染」</h2><pre class=" language-bash"><code class="language-bash">浏览器 <span class="token operator">|</span> <span class="token function">sync</span> <span class="token operator">></span> micro <span class="token operator">></span> rAF <span class="token operator">></span> rAF-<span class="token operator">></span>micro <span class="token operator">></span> <span class="token function">timeout</span></code></pre>
+<h3 id="2-判据是「入队时刻」，不是「创建时刻」"><a href="#2-判据是「入队时刻」，不是「创建时刻」" class="headerlink" title="2. 判据是「入队时刻」，不是「创建时刻」"></a>2. 判据是「入队时刻」，不是「创建时刻」</h3><p><strong>排序题的关键从来不是「谁先创建」，而是「谁先入队」。</strong> 记住这一句，比背十道题管用。</p>
+<p><code>await</code> 后面的代码等价于 <code>.then</code> 的回调，所以它就是一个微任务；它排在第几，取决于它在哪一刻被挂上去。</p>
+<h3 id="3-本节速查-2"><a href="#3-本节速查-2" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>await</code> 后面的代码是什么</td>
+<td>微任务，等价于 <code>.then</code> 回调</td>
+</tr>
+<tr>
+<td><code>async</code> 函数本身同步吗</td>
+<td>同步，直到第一个 <code>await</code></td>
+</tr>
+<tr>
+<td>排序题怎么判断</td>
+<td>看每个回调的<strong>入队时刻</strong>，不看创建时刻</td>
+</tr>
+<tr>
+<td>第二个 <code>await</code> 的恢复回调排在哪</td>
+<td>更晚，因为它入队更晚</td>
+</tr>
+<tr>
+<td><code>new Promise(executor)</code> 同步吗</td>
+<td>同步，只有 <code>.then</code> 的回调才是微任务</td>
+</tr>
+</tbody></table>
+<h2 id="四、浏览器多了一步渲染"><a href="#四、浏览器多了一步渲染" class="headerlink" title="四、浏览器多了一步渲染"></a>四、浏览器多了一步渲染</h2><h3 id="1-rAF-挂在渲染环节上"><a href="#1-rAF-挂在渲染环节上" class="headerlink" title="1. rAF 挂在渲染环节上"></a>1. <code>rAF</code> 挂在渲染环节上</h3><pre class=" language-bash"><code class="language-bash">浏览器 <span class="token operator">|</span> <span class="token function">sync</span> <span class="token operator">></span> micro <span class="token operator">></span> rAF <span class="token operator">></span> rAF-<span class="token operator">></span>micro <span class="token operator">></span> <span class="token function">timeout</span></code></pre>
 <p>三点结论：</p>
 <ol>
 <li><strong><code>requestAnimationFrame</code> 既不是宏任务也不是微任务</strong>，它挂在渲染环节上，位置在微任务清空之后、下一个宏任务之前</li>
@@ -667,9 +777,35 @@ Promise<span class="token punctuation">.</span><span class="token function">reso
 <blockquote>
 <p>注意：<code>rAF</code> 和 <code>setTimeout</code> 谁先，取决于浏览器的调度时机（定时器到期与渲染机会谁先到），<strong>不是规范保证的固定顺序</strong>。本次实测是 rAF 在前，别把它当定律。</p>
 </blockquote>
-<p>顺带一个常见误区：<code>rAF</code> 里的 DOM 改动会赶在<strong>本次</strong>绘制前生效，这是它的价值；想「等 DOM 更新完再读」，用微任务（Vue 的 <code>$nextTick</code> 就是干这个的）。</p>
-<h2 id="六、Node-和浏览器不是同一套循环"><a href="#六、Node-和浏览器不是同一套循环" class="headerlink" title="六、Node 和浏览器不是同一套循环"></a>六、Node 和浏览器不是同一套循环</h2><p>这是最值得单独拎出来的一节。实测对照：</p>
-<table>
+<h3 id="2-本节速查"><a href="#2-本节速查" class="headerlink" title="2. 本节速查"></a>2. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>rAF 是宏任务还是微任务</td>
+<td>都不是，挂在渲染环节</td>
+</tr>
+<tr>
+<td>rAF 的位置</td>
+<td>微任务清空之后、下一个宏任务之前</td>
+</tr>
+<tr>
+<td>rAF 回调里新加的微任务</td>
+<td>在下一个宏任务之前执行</td>
+</tr>
+<tr>
+<td>微任务里改 DOM 赶得上渲染吗</td>
+<td>赶得上本次渲染</td>
+</tr>
+<tr>
+<td>rAF 和 setTimeout 谁先</td>
+<td>不确定，取决于调度时机（实测 rAF 在前）</td>
+</tr>
+</tbody></table>
+<h2 id="五、Node-和浏览器不是同一套循环"><a href="#五、Node-和浏览器不是同一套循环" class="headerlink" title="五、Node 和浏览器不是同一套循环"></a>五、Node 和浏览器不是同一套循环</h2><h3 id="1-实测对照"><a href="#1-实测对照" class="headerlink" title="1. 实测对照"></a>1. 实测对照</h3><table>
 <thead>
 <tr>
 <th></th>
@@ -685,7 +821,7 @@ Promise<span class="token punctuation">.</span><span class="token function">reso
 <tr>
 <td><code>process.nextTick</code></td>
 <td><strong>不存在</strong>（实测 <code>false</code>）</td>
-<td>存在，且<strong>优先于所有 Promise 微任务</strong></td>
+<td>存在，且优先于所有 Promise 微任务</td>
 </tr>
 <tr>
 <td>微任务清空时机</td>
@@ -703,50 +839,256 @@ Promise<span class="token punctuation">.</span><span class="token function">reso
 <td><strong>不确定</strong>（本次实测 <code>main-timeout</code> 先）</td>
 </tr>
 </tbody></table>
-<h3 id="nextTick-的两个实测细节"><a href="#nextTick-的两个实测细节" class="headerlink" title="nextTick 的两个实测细节"></a><code>nextTick</code> 的两个实测细节</h3><p><strong>细节一：同步阶段入队的 <code>nextTick</code> 有绝对优先权</strong></p>
+<h3 id="2-nextTick-的两个实测细节"><a href="#2-nextTick-的两个实测细节" class="headerlink" title="2. nextTick 的两个实测细节"></a>2. <code>nextTick</code> 的两个实测细节</h3><p><strong>细节一：同步阶段入队的 <code>nextTick</code> 有绝对优先权。</strong></p>
 <pre class=" language-bash"><code class="language-bash">T1 <span class="token operator">|</span> sync-1 <span class="token operator">></span> sync-2 <span class="token operator">></span> nextTick <span class="token operator">></span> promise-1 <span class="token operator">></span> queueMicrotask <span class="token operator">></span> promise-2 <span class="token operator">></span> <span class="token punctuation">..</span>.</code></pre>
-<p><code>nextTick</code> 排在所有 Promise 微任务之前——Node 里 <code>nextTick</code> 有自己一条队，排在微任务队前面。</p>
-<p><strong>细节二（反直觉）：<code>nextTick</code> 不是任何时候都能插队</strong></p>
+<p>Node 里 <code>nextTick</code> 有自己一条队，排在微任务队前面。</p>
+<p><strong>细节二（反直觉）：<code>nextTick</code> 不是任何时候都能插队。</strong></p>
 <pre class=" language-bash"><code class="language-bash">T10 <span class="token operator">|</span> n1 <span class="token operator">></span> n1-<span class="token operator">></span>nextTick <span class="token operator">></span> p1 <span class="token operator">></span> n1-<span class="token operator">></span>promise <span class="token operator">></span> p1-<span class="token operator">></span>promise <span class="token operator">></span> p1-<span class="token operator">></span>nextTick</code></pre>
 <p>看最后三个：<code>n1-&gt;promise</code>、<code>p1-&gt;promise</code> 都在微任务队里，而 <code>p1-&gt;nextTick</code> 明明是 nextTick，<strong>却排在它们后面</strong>。</p>
 <p>原因：<code>p1-&gt;nextTick</code> 是在<strong>微任务清空过程中</strong>才入队的。Node 只在「每一轮清空开始之前」给 nextTick 优先权；一旦开始清微任务，新来的 nextTick 就不再插队了。</p>
 <p>白话：<strong>nextTick 的优先权只在「开门前」有效，开门之后进来的加急件也得排队。</strong></p>
-<h3 id="Node-的阶段（简述）"><a href="#Node-的阶段（简述）" class="headerlink" title="Node 的阶段（简述）"></a>Node 的阶段（简述）</h3><p>Node 的循环按阶段推进：<code>timers</code>（定时器）→ <code>pending callbacks</code> → <code>poll</code>（I/O）→ <code>check</code>（<code>setImmediate</code>）→ <code>close callbacks</code>。</p>
+<h3 id="3-Node-的阶段"><a href="#3-Node-的阶段" class="headerlink" title="3. Node 的阶段"></a>3. Node 的阶段</h3><p>Node 的循环按阶段推进：<code>timers</code>（定时器）→ <code>pending callbacks</code> → <code>poll</code>（I/O）→ <code>check</code>（<code>setImmediate</code>）→ <code>close callbacks</code>。</p>
 <p>这解释了实测的 <code>io-callback &gt; io-&gt;immediate &gt; io-&gt;timeout</code>：I/O 回调在 <code>poll</code> 阶段执行，出来立刻进 <code>check</code> 阶段，所以 <code>setImmediate</code> 赢；而 <code>setTimeout</code> 要等下一轮的 <code>timers</code>。</p>
 <blockquote>
 <p>说明：本次只实测了 <code>poll → check</code> 这条路径，<strong>没有逐个阶段验证</strong>，所以这里只给结构，不给每阶段的实测数据。</p>
 </blockquote>
-<h2 id="七、「0-毫秒」不是「立刻」：延迟钳制"><a href="#七、「0-毫秒」不是「立刻」：延迟钳制" class="headerlink" title="七、「0 毫秒」不是「立刻」：延迟钳制"></a>七、「0 毫秒」不是「立刻」：延迟钳制</h2><h3 id="Node-侧"><a href="#Node-侧" class="headerlink" title="Node 侧"></a>Node 侧</h3><pre class=" language-bash"><code class="language-bash">T9 嵌套 10 层 setTimeout<span class="token punctuation">(</span>0<span class="token punctuation">)</span> 累计 <span class="token operator">|</span> 27.76ms</code></pre>
-<p>平均每层约 2.8ms。Node 会把小于 1ms 的 delay 钳制成 1ms（官方文档行为），实测比 1ms 更长，是因为还叠加了调度和回调执行开销。</p>
-<h3 id="浏览器侧（累计耗时，单位-ms）"><a href="#浏览器侧（累计耗时，单位-ms）" class="headerlink" title="浏览器侧（累计耗时，单位 ms）"></a>浏览器侧（累计耗时，单位 ms）</h3><pre class=" language-bash"><code class="language-bash">C7 <span class="token operator">|</span> 16.8, 20.4, 21.1, 21.1, 21.1, 21.1, 26.0, 31.0, 37.0, 42.1, 48.3, 52.5</code></pre>
+<h3 id="4-本节速查"><a href="#4-本节速查" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>浏览器有 <code>setImmediate</code> / <code>nextTick</code> 吗</td>
+<td>都没有（实测 <code>false</code>）</td>
+</tr>
+<tr>
+<td>nextTick 一定最先吗</td>
+<td>不一定，清空过程中入队的会排在 promise 之后</td>
+</tr>
+<tr>
+<td>I/O 回调里谁先</td>
+<td><code>setImmediate</code> 先（check 阶段）</td>
+</tr>
+<tr>
+<td>主模块里谁先</td>
+<td>不确定，本次实测 <code>setTimeout</code> 先</td>
+</tr>
+<tr>
+<td>Node 的阶段顺序</td>
+<td>timers → pending → poll → check → close</td>
+</tr>
+</tbody></table>
+<h2 id="六、「0-毫秒」不是「立刻」：延迟钳制"><a href="#六、「0-毫秒」不是「立刻」：延迟钳制" class="headerlink" title="六、「0 毫秒」不是「立刻」：延迟钳制"></a>六、「0 毫秒」不是「立刻」：延迟钳制</h2><h3 id="1-Node-侧"><a href="#1-Node-侧" class="headerlink" title="1. Node 侧"></a>1. Node 侧</h3><pre class=" language-bash"><code class="language-bash">T8 首个 setTimeout<span class="token punctuation">(</span>0<span class="token punctuation">)</span>      <span class="token operator">|</span> 14.27ms
+T9 嵌套 10 层累计          <span class="token operator">|</span> 27.76ms</code></pre>
+<p>平均每层约 2.8ms。Node 会把小于 1ms 的 delay 钳制成 1ms（官方文档行为），实测比 1ms 更长，是因为还叠加了调度和回调执行开销。第一行那个 14.27ms 还额外包含了进程启动开销，<strong>别拿它当最小延迟</strong>。</p>
+<h3 id="2-浏览器侧（累计耗时，单位-ms）"><a href="#2-浏览器侧（累计耗时，单位-ms）" class="headerlink" title="2. 浏览器侧（累计耗时，单位 ms）"></a>2. 浏览器侧（累计耗时，单位 ms）</h3><pre class=" language-bash"><code class="language-bash">C7 <span class="token operator">|</span> 16.8, 20.4, 21.1, 21.1, 21.1, 21.1, 26.0, 31.0, 37.0, 42.1, 48.3, 52.5</code></pre>
 <p>看相邻两层的间隔：从第 7 层起稳定在 <strong>4.2 ~ 6.2ms</strong>——这正是「嵌套超过 5 层后，最小延迟被钳制到约 4ms」的实证。前几层间隔更短、甚至接近 0，是因为那几个回调被浏览器放在同一批里处理；第一层 16.8ms 还额外包含了页面里另一个测试（20 万微任务）的占用。</p>
-<h3 id="而-MessageChannel-完全绕开这个钳制"><a href="#而-MessageChannel-完全绕开这个钳制" class="headerlink" title="而 MessageChannel 完全绕开这个钳制"></a>而 <code>MessageChannel</code> 完全绕开这个钳制</h3><pre class=" language-bash"><code class="language-bash">C8 <span class="token operator">|</span> 100 轮 MessageChannel        <span class="token operator">|</span> 1.0ms
-C8 <span class="token operator">|</span> 100 轮 嵌套 setTimeout<span class="token punctuation">(</span>0<span class="token punctuation">)</span>     <span class="token operator">|</span> 500.2ms</code></pre>
-<p><strong>相差约 500 倍。</strong> 两者都是宏任务，但 <code>MessageChannel</code> 的消息不受 4ms 钳制。</p>
-<p>这就是那条著名工程经验的确切实证：<strong>分片让出主线程要用 <code>MessageChannel</code>，不要用 <code>setTimeout(0)</code>。</strong></p>
-<h2 id="八、微任务饥饿：为什么页面会「卡死但定时器不跑」"><a href="#八、微任务饥饿：为什么页面会「卡死但定时器不跑」" class="headerlink" title="八、微任务饥饿：为什么页面会「卡死但定时器不跑」"></a>八、微任务饥饿：为什么页面会「卡死但定时器不跑」</h2><p>两边实测结果一致：</p>
-<pre class=" language-bash"><code class="language-bash">Node   <span class="token operator">|</span> 定时器触发时已执行的微任务数 <span class="token operator">=</span> 200000（上限 200000）
+<h3 id="3-而-MessageChannel-完全绕开这个钳制"><a href="#3-而-MessageChannel-完全绕开这个钳制" class="headerlink" title="3. 而 MessageChannel 完全绕开这个钳制"></a>3. 而 <code>MessageChannel</code> 完全绕开这个钳制</h3><pre class=" language-bash"><code class="language-bash">C8 <span class="token operator">|</span> 100 轮 MessageChannel    <span class="token operator">|</span> 1.0ms
+C8 <span class="token operator">|</span> 100 轮 嵌套 setTimeout<span class="token punctuation">(</span>0<span class="token punctuation">)</span> <span class="token operator">|</span> 500.2ms</code></pre>
+<p><strong>相差约 500 倍。</strong> 两者都是宏任务，但 <code>MessageChannel</code> 的消息不受 4ms 钳制。这就是那条著名工程经验的确切实证：<strong>分片让出主线程要用 <code>MessageChannel</code>，不要用 <code>setTimeout(0)</code>。</strong></p>
+<h3 id="4-本节速查-1"><a href="#4-本节速查-1" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Node 的 <code>setTimeout(0)</code> 实际多久</td>
+<td>每层约 2.8ms（实测 10 层 27.76ms）</td>
+</tr>
+<tr>
+<td>浏览器的 <code>setTimeout(0)</code> 实际多久</td>
+<td>嵌套 5 层后每层 4.2~6.2ms</td>
+</tr>
+<tr>
+<td>谁绕开了钳制</td>
+<td><code>MessageChannel</code>（实测快约 500 倍）</td>
+</tr>
+<tr>
+<td>分片让出主线程用什么</td>
+<td><code>MessageChannel</code>，别用 <code>setTimeout(0)</code></td>
+</tr>
+<tr>
+<td>首个定时器耗时能当基准吗</td>
+<td>不能，含启动开销</td>
+</tr>
+</tbody></table>
+<h2 id="七、微任务饥饿：页面卡死但定时器不跑"><a href="#七、微任务饥饿：页面卡死但定时器不跑" class="headerlink" title="七、微任务饥饿：页面卡死但定时器不跑"></a>七、微任务饥饿：页面卡死但定时器不跑</h2><h3 id="1-实测（两边一致）"><a href="#1-实测（两边一致）" class="headerlink" title="1. 实测（两边一致）"></a>1. 实测（两边一致）</h3><pre class=" language-bash"><code class="language-bash">Node   <span class="token operator">|</span> 定时器触发时已执行的微任务数 <span class="token operator">=</span> 200000（上限 200000）
 浏览器 <span class="token operator">|</span> 定时器触发时已执行的微任务数 <span class="token operator">=</span> 200000（上限 200000）</code></pre>
 <p>微任务链自我追加 20 万次，<strong>定时器回调执行时，20 万个微任务已经全部跑完</strong>——定时器一次都没插进来。</p>
 <p>白话：<strong>微任务队是插队队，只要它不断有新任务进来，宏任务就永远轮不到。</strong> 定时器、点击事件、渲染，全部饿死。</p>
-<p>工程后果很直接：<strong>在 <code>then</code> 或 <code>queueMicrotask</code> 里递归自己，页面会假死。</strong> 正确的做法是把递归改成宏任务（<code>setTimeout</code> / <code>MessageChannel</code>），或者干脆改写成循环。</p>
-<h2 id="九、四个最常见的误解"><a href="#九、四个最常见的误解" class="headerlink" title="九、四个最常见的误解"></a>九、四个最常见的误解</h2><ol>
+<h3 id="2-工程后果与改法"><a href="#2-工程后果与改法" class="headerlink" title="2. 工程后果与改法"></a>2. 工程后果与改法</h3><table>
+<thead>
+<tr>
+<th>写法</th>
+<th>后果</th>
+<th>改法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>then</code> 里递归 <code>then</code> 自己</td>
+<td>定时器/渲染/点击全部饿死，页面假死</td>
+<td>改用宏任务递归（<code>MessageChannel</code> / <code>setTimeout</code>）</td>
+</tr>
+<tr>
+<td><code>queueMicrotask</code> 里递归自己</td>
+<td>同上</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>循环里疯狂 <code>await</code></td>
+<td>微任务队列堆积，渲染被推迟</td>
+<td>批量合并，或按帧让出</td>
+</tr>
+</tbody></table>
+<p>正确做法只有两条：<strong>要么把递归改成宏任务，要么干脆改写成循环。</strong></p>
+<h3 id="3-本节速查-3"><a href="#3-本节速查-3" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>什么是微任务饥饿</td>
+<td>微任务队列不清空，宏任务永远轮不到</td>
+</tr>
+<tr>
+<td>实测证据</td>
+<td>20 万微任务全跑完，定时器才触发</td>
+</tr>
+<tr>
+<td>哪些东西会被饿死</td>
+<td>定时器、点击事件、渲染</td>
+</tr>
+<tr>
+<td>怎么改</td>
+<td>递归改宏任务，或改写成循环</td>
+</tr>
+<tr>
+<td>会报错吗</td>
+<td>不会，静默卡死</td>
+</tr>
+</tbody></table>
+<h2 id="八、四个最容易背错的说法"><a href="#八、四个最容易背错的说法" class="headerlink" title="八、四个最容易背错的说法"></a>八、四个最容易背错的说法</h2><ol>
 <li><strong>「微任务优先于宏任务」——不精确。</strong> 准确说法是：每个宏任务跑完后，先把微任务队列清空，再取下一个宏任务。微任务并没有「抢在宏任务前面」，它是<strong>插在两个宏任务之间</strong>。</li>
 <li><strong>「<code>setTimeout(fn, 0)</code> 是立刻执行」——错。</strong> 它是「1ms（Node）/ 嵌套 5 层后约 4ms（浏览器）之后的宏任务」。</li>
 <li><strong>「Promise 是异步的」——错。</strong> <code>new Promise(executor)</code> 的 <code>executor</code> 是<strong>同步</strong>执行的，只有 <code>.then</code> 的回调才是微任务。</li>
-<li><strong>「<code>await</code> 后面是微任务，所以一定最先」——错。</strong> 微任务按<strong>入队顺序</strong>执行，<code>await</code> 的恢复回调可能比别的 <code>.then</code> 入队更晚（第四节实测）。</li>
+<li><strong>「<code>await</code> 后面是微任务，所以一定最先」——错。</strong> 微任务按<strong>入队顺序</strong>执行，<code>await</code> 的恢复回调可能比别的 <code>.then</code> 入队更晚（第三节实测）。</li>
 </ol>
-<h2 id="十、工程建议"><a href="#十、工程建议" class="headerlink" title="十、工程建议"></a>十、工程建议</h2><ol>
-<li><strong>要「本轮结束前、DOM 更新后」就做</strong> → 用微任务（<code>Promise.then</code> / <code>queueMicrotask</code> / Vue 的 <code>$nextTick</code>）</li>
-<li><strong>要让出主线程</strong> → 用 <code>MessageChannel</code>（实测快约 500 倍），别用 <code>setTimeout(0)</code></li>
-<li><strong>不要在微任务里递归自己</strong> → 会饿死定时器、渲染和点击</li>
-<li><strong>长任务切片 + 状态机</strong> → 切片的正确性靠状态机，不要靠计时器判断「跑完了没」</li>
-<li><strong>真要并行</strong> → 用 Worker。事件循环救不了 CPU 密集型任务，它只能帮你「别堵住」</li>
-<li><strong>排查顺序问题</strong> → 先画两条队、标出每个回调的<strong>入队时刻</strong>，比背结论快得多</li>
+<h3 id="本节速查"><a href="#本节速查" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>说法</th>
+<th>对不对</th>
+<th>准确说法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>微任务优先于宏任务</td>
+<td>不精确</td>
+<td>每个宏任务后清空微任务，插在两个宏任务之间</td>
+</tr>
+<tr>
+<td><code>setTimeout(0)</code> 立刻执行</td>
+<td>错</td>
+<td>有最小延迟钳制</td>
+</tr>
+<tr>
+<td>Promise 是异步的</td>
+<td>错</td>
+<td>构造器同步，<code>then</code> 回调才是微任务</td>
+</tr>
+<tr>
+<td><code>await</code> 后一定最先</td>
+<td>错</td>
+<td>按入队顺序，可能更晚</td>
+</tr>
+</tbody></table>
+<h2 id="九、高频追问"><a href="#九、高频追问" class="headerlink" title="九、高频追问"></a>九、高频追问</h2><p><strong>Q1：为什么 JS 要设计成单线程？</strong></p>
+<p>因为它最初就是给页面加交互的脚本语言，多线程意味着 DOM 操作的竞态（两个线程同时改一个节点），而锁的代价远大于收益。所以 JS 选了单线程 + 事件循环：<strong>用排队解决并发，不用锁。</strong></p>
+<p><strong>Q2：微任务队列有几条？宏任务队列有几条？</strong></p>
+<p>微任务<strong>一条</strong>，先进先出。宏任务<strong>多条</strong>——定时器、I/O、UI 事件各排各的，宿主决定先取哪条。这也是「两个 <code>setTimeout</code> 谁先」有时说不准的原因。</p>
+<p><strong>Q3：为什么微任务要设计成「插队」？</strong></p>
+<p>因为微任务本质是「当前这件事的收尾」。比如一次点击里改了三处数据、触发了三个 <code>then</code>，你希望它们在下一个宏任务之前全部做完，而不是被插进来的定时器打散。所以规范要求：每个宏任务之后把微任务清空。</p>
+<p><strong>Q4：<code>requestAnimationFrame</code> 到底算宏任务还是微任务？</strong></p>
+<p>都不算。它挂在渲染环节上，位置在微任务清空之后、下一个宏任务之前。实测 <code>sync &gt; micro &gt; rAF &gt; rAF-&gt;micro &gt; timeout</code>，而且 rAF 回调里新加的微任务会在下一个宏任务之前执行。</p>
+<p><strong>Q5：Node 的 <code>process.nextTick</code> 和 <code>queueMicrotask</code> 有什么区别？</strong></p>
+<p><code>nextTick</code> 有自己一条队，排在微任务队前面，所以同步阶段入队的 <code>nextTick</code> 一定先于 promise。但实测发现：<strong>在微任务清空过程中入队的 <code>nextTick</code> 不会插队</strong>，它排在已入队的 promise 之后（<code>T10</code> 那行）。所以别把「nextTick 一定最先」当结论。</p>
+<p><strong>Q6：为什么 <code>setTimeout(0)</code> 会比 <code>MessageChannel</code> 慢 500 倍？</strong></p>
+<p>因为规范对嵌套定时器有最小延迟钳制（嵌套超过 5 层后约 4ms），而 <code>MessageChannel</code> 的消息任务不受这个钳制。实测 100 轮：1.0ms vs 500.2ms。两者都是宏任务，但调度成本差了一个数量级。</p>
+<p><strong>Q7：微任务里递归自己会怎样？</strong></p>
+<p>微任务队列永远清不空，定时器、点击、渲染全部饿死，页面静默假死，而且不报任何错。实测 20 万个微任务全部跑完，定时器才触发。改法是把递归换成宏任务（<code>MessageChannel</code> / <code>setTimeout</code>），或者直接改写成循环。</p>
+<p><strong>Q8：Node 的 <code>setImmediate</code> 和 <code>setTimeout(0)</code> 到底谁先？</strong></p>
+<p>看你在哪注册：在 I/O 回调里，<code>setImmediate</code> 必然先（实测 <code>io-&gt;immediate &gt; io-&gt;timeout</code>，因为 <code>poll</code> 之后直接进 <code>check</code>）；在主模块里<strong>不确定</strong>，取决于进程启动耗时是否超过 1ms（本次实测 <code>main-timeout</code> 先）。</p>
+<p><strong>Q9：怎么自己验证这套顺序？</strong></p>
+<p>最省事的办法是在 Node 里跑一段：<code>sync</code> 打印 + <code>Promise.then</code> + <code>queueMicrotask</code> + <code>setTimeout(0)</code> + <code>setImmediate</code>，看输出顺序。想在浏览器里验证就再加一个 <code>requestAnimationFrame</code>。<strong>注意别用 <code>srcdoc</code> iframe 之类的花招</strong>，直接开控制台跑最准。</p>
+<p><strong>Q10：事件循环能解决 CPU 密集型任务吗？</strong></p>
+<p>不能。事件循环只解决「别堵住主线程」，不解决「算得快」。长任务要靠切片 + <code>MessageChannel</code> 让出，或者干脆搬到 Worker。真要并行计算，只有 Worker 一条路。</p>
+<h2 id="十、30-秒速答模板"><a href="#十、30-秒速答模板" class="headerlink" title="十、30 秒速答模板"></a>十、30 秒速答模板</h2><p><strong>「说一下事件循环」按这四层答，每层一句：</strong></p>
+<ol>
+<li><strong>一条主线程</strong>：JS 单线程，耗时操作交给宿主（浏览器/Node）去等，回调塞回队列。</li>
+<li><strong>两条队</strong>：微任务（<code>Promise.then</code>、<code>queueMicrotask</code>、Node 的 <code>nextTick</code>）是当前任务的收尾，一条队；宏任务（<code>script</code>、<code>setTimeout</code>、<code>MessageChannel</code>、UI 事件、I/O、<code>setImmediate</code>）是下一件事，多条队。</li>
+<li><strong>一轮循环</strong>：取一个宏任务 → 跑完同步代码 → 把微任务队列清空（包括执行中新加的）→ 浏览器渲染 / Node 进入下一阶段 → 取下一个宏任务。</li>
+<li><strong>差异与实战</strong>：浏览器多一步渲染，<code>rAF</code> 挂在这里；Node 多 <code>nextTick</code>（优先，但清空过程中入队的不插队）和 <code>setImmediate</code>（<code>check</code> 阶段，I/O 回调里必然先于 <code>setTimeout</code>）。再补两句：嵌套 5 层后 <code>setTimeout(0)</code> 被钳到约 4ms，分片用 <code>MessageChannel</code>；微任务递归会饿死宏任务。</li>
 </ol>
-<h2 id="十一、面试怎么答"><a href="#十一、面试怎么答" class="headerlink" title="十一、面试怎么答"></a>十一、面试怎么答</h2><p><strong>第一层：一轮循环。</strong> 取一个宏任务 → 跑完同步代码 → 清空微任务队列（含执行中新加的）→ 浏览器做渲染 → 取下一个宏任务。</p>
-<p><strong>第二层：分类。</strong> 微任务：<code>Promise.then/catch/finally</code>、<code>queueMicrotask</code>、<code>MutationObserver</code>、Node 的 <code>process.nextTick</code>；宏任务：整个 <code>&lt;script&gt;</code>、<code>setTimeout</code>/<code>setInterval</code>、<code>MessageChannel</code>、UI 事件、Node 的 I/O 回调与 <code>setImmediate</code>；<code>rAF</code> 两者都不是，挂在渲染环节。</p>
-<p><strong>第三层：差异与实战。</strong> Node 比浏览器多 <code>nextTick</code>（优先于 Promise 微任务，但只在每轮清空开始前有效）和 <code>setImmediate</code>（<code>check</code> 阶段，I/O 回调里必然先于 <code>setTimeout</code>）；浏览器多一步渲染，<code>rAF</code> 挂在这里。再补两句：嵌套 5 层后 <code>setTimeout(0)</code> 被钳到约 4ms，所以分片用 <code>MessageChannel</code>；微任务递归会饿死宏任务。这两句通常能直接拉开差距。</p>
+<p><strong>如果只能说一句话：</strong> 微任务不是「抢在宏任务前面」，而是插在两个宏任务之间——每跑完一个宏任务，就把微任务队列清空一次；排序题只看你什么时候入队。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>我按你现在处在哪个阶段给建议，别一上来就背阶段划分。</p>
+<table>
+<thead>
+<tr>
+<th>你的情况</th>
+<th>先做什么</th>
+<th>暂时别管</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>刚开始学异步</td>
+<td>先把「同步跑完 → 清微任务 → 取宏任务」这条主线画出来</td>
+<td>Node 阶段、<code>nextTick</code> 细节</td>
+</tr>
+<tr>
+<td>在做业务开发</td>
+<td>记住「要 DOM 更新后读就用微任务，要让出主线程就用 <code>MessageChannel</code>」</td>
+<td><code>setImmediate</code>、阶段顺序</td>
+</tr>
+<tr>
+<td>在排查顺序 bug</td>
+<td>给每个回调标出<strong>入队时刻</strong>，画两条队</td>
+<td>背结论</td>
+</tr>
+<tr>
+<td>在优化长任务</td>
+<td>切片 + <code>MessageChannel</code> + 状态机；CPU 密集搬 Worker</td>
+<td>微任务调优</td>
+</tr>
+<tr>
+<td>在准备面试</td>
+<td>第三节的 <code>await</code> 判据 + 第五节的 Node 差异 + 第六节的两条实测数字</td>
+<td>逐阶段源码</td>
+</tr>
+</tbody></table>
+<p>两个我认为最值得带走的东西，不是结论，是习惯：</p>
+<table>
+<thead>
+<tr>
+<th>习惯</th>
+<th>这次救了我几次</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>顺序结论先跑一遍再写</td>
+<td>想错两次：以为 <code>nextTick</code> 永远最先、以为 <code>setTimeout(0)</code> 就是立刻</td>
+</tr>
+<tr>
+<td>两边都跑，别只信一边</td>
+<td>Node 和浏览器在 <code>nextTick</code> / <code>setImmediate</code> / 渲染上根本不是同一套，只测一边会得出错结论</td>
+</tr>
+</tbody></table>
+<p>第一条这次特别明显：<code>nextTick</code> 那条我原本写的是「永远优先于所有微任务」，跑完 <code>T10</code> 才发现——在微任务清空过程中入队的 <code>nextTick</code> 排在 promise 后面。<strong>一个没跑过的顺序结论，比没有结论更危险</strong>，因为它会让你在排查时直接排除正确方向。</p>
 <h2 id="相关阅读"><a href="#相关阅读" class="headerlink" title="相关阅读"></a>相关阅读</h2><ul>
 <li><a href="/2026/120416877.html">2026 年春-前端面试（一）</a> —— 事件循环的面试向答法，含 <code>async1/async2</code> 排序题逐行解析与「入队时刻」判据</li>
 <li><a href="/2026/120411296.html">网页从请求到渲染：十一个阶段、十一组实测与一份可复现的耗时清单</a> —— 事件循环与渲染管线的关系，<code>MutationObserver</code> 属于微任务</li>
@@ -820,12 +1162,12 @@ C8 <span class="token operator">|</span> 100 轮 嵌套 setTimeout<span class="t
                     
                         <div class="article-tag">
                             
-                                <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
-                                    <span class="chip bg-color">前端面试</span>
-                                </a>
-                            
                                 <a href="/tags/JavaScript/">
                                     <span class="chip bg-color">JavaScript</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                    <span class="chip bg-color">前端面试</span>
                                 </a>
                             
                                 <a href="/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8E%9F%E7%90%86/">
@@ -1279,7 +1621,7 @@ C8 <span class="token operator">|</span> 100 轮 嵌套 setTimeout<span class="t
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            这行代码不是「拷贝」，而是「翻译两遍」：先把对象翻译成字符串，再把字符串翻译回对象。 凡是 JSON 表达不了的东西，它只有三种处理方式——静默丢掉、悄悄改写、或者直接抛错。 本文用本地探针把 19 种情形逐条跑出真实输出，再给出「什么时候它其实没问题」的判断清单和替代方案。
+                            这行代码不是「拷贝」，而是「翻译两遍」：先把对象翻译成字符串，再把字符串翻译回对象。 凡是 JSON 表达不了的东西，它只有三种处理方式——静默丢掉、悄悄改写、或者直接抛错。 本文用本地探针把 19 种情形逐条跑出真实输出，包括一条我事先想错的：大整数往返其实不丢精度，精度在建模阶段就丢了。
                         
                     </div>
                     <div class="publish-info">
@@ -1301,12 +1643,12 @@ C8 <span class="token operator">|</span> 100 轮 嵌套 setTimeout<span class="t
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
-                        <span class="chip bg-color">前端面试</span>
-                    </a>
-                    
                     <a href="/tags/JavaScript/">
                         <span class="chip bg-color">JavaScript</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
                     </a>
                     
                     <a href="/tags/%E5%9F%BA%E7%A1%80%E5%8E%9F%E7%90%86/">
@@ -1335,7 +1677,7 @@ C8 <span class="token operator">|</span> 100 轮 嵌套 setTimeout<span class="t
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            浏览器缓存只有两种：强缓存（不发请求，直接用本地副本）和协商缓存（发一个带条件的请求问服务器「还是那个版本吗」，答 304 就用本地的，答 200 就重新下载）。 走哪条由新鲜度决定（Cache-Control、Expires、启发式），「是不是同一个版本」由验证器决定（ETag、Last-Modified），而缓存是按 URL 存的。 本文用本地服务器加无头浏览器把 11 种头部组合逐条跑出真实请求日志，包括一条反直觉结论——只给 Last-Modified 也能完全不发请求。
+                            浏览器缓存只有两种：强缓存（不发请求，直接用本地副本）和协商缓存（发一个带条件的请求问服务器「还是那个版本吗」，答 304 就用本地的，答 200 就重新下载）。 走哪条由新鲜度决定（Cache-Control、Expires、启发式），「是不是同一个版本」由验证器决定（ETag、Last-Modified），而缓存是按 URL 存的。 本文用本地服务器加无头浏览器把 11 种头部组合逐条跑出真实请求日志，包括两条我事先想错的：只给 Last-Modified 也能完全不发请求；no-cache 其实每次都在存副本。
                         
                     </div>
                     <div class="publish-info">
@@ -1524,7 +1866,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">535.9k</span>&nbsp;字
+                class="white-color">546k</span>&nbsp;字
             
             
             
