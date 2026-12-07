@@ -412,19 +412,19 @@
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2026/120732911.html">
+                    <a href="/2026/120732295.html">
                         <div class="card-image">
                             
-                            <img src="/medias/featureimages/22.jpg" class="responsive-img" alt="BFC 白话拆解：它到底是什么、怎么触发、能解决哪三个问题">
+                            <img src="/medias/featureimages/22.jpg" class="responsive-img" alt="前端线上白屏排查：先分清是哪种白，再决定查什么">
                             
-                            <span class="card-title">BFC 白话拆解：它到底是什么、怎么触发、能解决哪三个问题</span>
+                            <span class="card-title">前端线上白屏排查：先分清是哪种白，再决定查什么</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                                BFC 不是一条 CSS 属性，而是渲染引擎给一块区域画的「独立记账范围」：内部怎么排自己算，外面的浮动和 margin 进不来，里面的也漏不出去。 本文用无头浏览器把 32 种情形逐条跑出真实布局数值，包括一条最容易记错的结论——BFC 拦得住父子 margin 穿透，却拦不住相邻兄弟的 margin 折叠。
+                                白屏不是一个 bug，是一类结果。本文在本机搭了浏览器实测台，用七个页面分别复现启动期异常、chunk 404、CSS 阻塞渲染、可见性白屏和「先渲染后报错」，实测出四种白屏判定方式各自的误报与漏报，以及检测本身的性能成本。 最后给出一套能直接抄进工单的排查顺序和线上兜底代码。
                             
                         </div>
                         <div class="publish-info">
@@ -451,16 +451,12 @@
                             <span class="chip bg-color">前端面试</span>
                         </a>
                         
-                        <a href="/tags/CSS/">
-                            <span class="chip bg-color">CSS</span>
+                        <a href="/tags/%E7%BA%BF%E4%B8%8A%E6%8E%92%E6%9F%A5/">
+                            <span class="chip bg-color">线上排查</span>
                         </a>
                         
-                        <a href="/tags/%E5%B8%83%E5%B1%80/">
-                            <span class="chip bg-color">布局</span>
-                        </a>
-                        
-                        <a href="/tags/%E5%9F%BA%E7%A1%80%E5%8E%9F%E7%90%86/">
-                            <span class="chip bg-color">基础原理</span>
+                        <a href="/tags/%E5%89%8D%E7%AB%AF%E7%9B%91%E6%8E%A7/">
+                            <span class="chip bg-color">前端监控</span>
                         </a>
                         
                     </div>
@@ -470,19 +466,19 @@
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2026/120718621.html">
+                    <a href="/2026/120756500.html">
                         <div class="card-image">
                             
-                            <img src="/medias/featureimages/36.jpg" class="responsive-img" alt="JSON.parse(JSON.stringify(obj)) 深拷贝白话拆解：它丢的、变的、炸的，逐条跑给你看">
+                            <img src="/medias/featureimages/21.jpg" class="responsive-img" alt="Map、Set、WeakMap、WeakSet 和 Object 的区别">
                             
-                            <span class="card-title">JSON.parse(JSON.stringify(obj)) 深拷贝白话拆解：它丢的、变的、炸的，逐条跑给你看</span>
+                            <span class="card-title">Map、Set、WeakMap、WeakSet 和 Object 的区别</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                                这行代码不是「拷贝」，而是「翻译两遍」：先把对象翻译成字符串，再把字符串翻译回对象。 凡是 JSON 表达不了的东西，它只有三种处理方式——静默丢掉、悄悄改写、或者直接抛错。 本文用本地探针把 19 种情形逐条跑出真实输出，再给出「什么时候它其实没问题」的判断清单和替代方案。
+                                这五个容器很多人只会背「Map 的键可以是任意类型、WeakMap 的键是弱引用」。我在本机把读写删遍历、内存、GC 全部跑了一遍，数字有几组跟流传说法相反：Map 的写入和删除确实比 Object 快（删快了 6.6 倍），但 Object 用整数键写入比 Map 快 17 倍；Map 遍历比 Object 的 for...in 快了 52 倍，但 Object 在「只查一个属性」的场景里并不慢。另外 WeakMap 的「弱」只保护键：值如果是被别处强引用着的对象，键照样一个都回收不掉。
                             
                         </div>
                         <div class="publish-info">
@@ -511,10 +507,6 @@
                         
                         <a href="/tags/JavaScript/">
                             <span class="chip bg-color">JavaScript</span>
-                        </a>
-                        
-                        <a href="/tags/%E5%9F%BA%E7%A1%80%E5%8E%9F%E7%90%86/">
-                            <span class="chip bg-color">基础原理</span>
                         </a>
                         
                     </div>

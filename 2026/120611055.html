@@ -1756,18 +1756,18 @@
             <div class="article-badge left-badge text-color">
                 <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
             <div class="card">
-                <a href="/2026/120718621.html">
+                <a href="/2026/120756500.html">
                     <div class="card-image">
                         
-                        <img src="/medias/featureimages/36.jpg" class="responsive-img" alt="JSON.parse(JSON.stringify(obj)) 深拷贝白话拆解：它丢的、变的、炸的，逐条跑给你看">
+                        <img src="/medias/featureimages/21.jpg" class="responsive-img" alt="Map、Set、WeakMap、WeakSet 和 Object 的区别">
                         
-                        <span class="card-title">JSON.parse(JSON.stringify(obj)) 深拷贝白话拆解：它丢的、变的、炸的，逐条跑给你看</span>
+                        <span class="card-title">Map、Set、WeakMap、WeakSet 和 Object 的区别</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            这行代码不是「拷贝」，而是「翻译两遍」：先把对象翻译成字符串，再把字符串翻译回对象。 凡是 JSON 表达不了的东西，它只有三种处理方式——静默丢掉、悄悄改写、或者直接抛错。 本文用本地探针把 19 种情形逐条跑出真实输出，再给出「什么时候它其实没问题」的判断清单和替代方案。
+                            这五个容器很多人只会背「Map 的键可以是任意类型、WeakMap 的键是弱引用」。我在本机把读写删遍历、内存、GC 全部跑了一遍，数字有几组跟流传说法相反：Map 的写入和删除确实比 Object 快（删快了 6.6 倍），但 Object 用整数键写入比 Map 快 17 倍；Map 遍历比 Object 的 for...in 快了 52 倍，但 Object 在「只查一个属性」的场景里并不慢。另外 WeakMap 的「弱」只保护键：值如果是被别处强引用着的对象，键照样一个都回收不掉。
                         
                     </div>
                     <div class="publish-info">
@@ -1795,10 +1795,6 @@
                     
                     <a href="/tags/JavaScript/">
                         <span class="chip bg-color">JavaScript</span>
-                    </a>
-                    
-                    <a href="/tags/%E5%9F%BA%E7%A1%80%E5%8E%9F%E7%90%86/">
-                        <span class="chip bg-color">基础原理</span>
                     </a>
                     
                 </div>
