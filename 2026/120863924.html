@@ -1,0 +1,2498 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="常见网络攻击白话拆解：它们到底在攻什么，前端和后端分别怎么防, HTML,CSS,JavaScript,React,node">
+    <meta name="description" content="专注于Web知识积累，热爱于每一份生活耕耘">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>常见网络攻击白话拆解：它们到底在攻什么，前端和后端分别怎么防 | 灯@塔</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+
+    <script src="/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 5.2.0">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">灯@塔</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/gallery" class="waves-effect waves-light">
+      
+      <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+  <div class="mobile-head bg-color">
+    
+    <img src="/medias/logo.png" class="logo-img circle responsive-img">
+    
+    <div class="logo-name">灯@塔</div>
+    <div class="logo-desc">
+      
+      专注于Web知识积累，热爱于每一份生活耕耘
+      
+    </div>
+  </div>
+
+  
+
+  <ul class="menu-list mobile-menu-list">
+    
+    <li class="m-nav-item">
+      
+      <a href="/" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-home"></i>
+        
+        首页
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/tags" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-tags"></i>
+        
+        标签
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/categories" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-bookmark"></i>
+        
+        分类
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/archives" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-archive"></i>
+        
+        归档
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/about" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-user-circle"></i>
+        
+        关于
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/contact" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-comments"></i>
+        
+        留言板
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/friends" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-address-book"></i>
+        
+        友情链接
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/gallery" class="waves-effect waves-light">
+        
+        <i class="fas fa-fw fa-link"></i>
+        
+        我的相册
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
+        
+        <li><div class=" divider">
+</div>
+</li>
+<li>
+  <a href="https://github.com/liang996" class="waves-effect waves-light" target="_blank">
+    <i class="fab fa-github-square fa-fw"></i>Fork Me
+  </a>
+</li>
+
+</ul>
+</div>
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/liang996" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/39.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">常见网络攻击白话拆解：它们到底在攻什么，前端和后端分别怎么防</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        height: calc(100vh - 250px);
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                <span class="chip bg-color">前端面试</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                <span class="chip bg-color">工程实践</span>
+                            </a>
+                        
+                            <a href="/tags/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/">
+                                <span class="chip bg-color">网络安全</span>
+                            </a>
+                        
+                            <a href="/tags/HTTP/">
+                                <span class="chip bg-color">HTTP</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                前端面试
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-08
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-08
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    5k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    17 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p><strong>一句话结论：网络攻击名词很多，但思路只有五种——骗人点（社会工程）、骗系统信（伪造身份与注入）、塞爆它（拒绝服务）、偷数据（越权与泄露）、拦路劫持（中间人）。防御也对应五种：验证输入、校验身份、限流兜底、最小权限、加密传输。绝大多数事故不是防不住，而是「本来该做的那一步没做」。</strong></p>
+<p>先说一个反直觉的事实：<strong>很多成功的攻击并不需要多高的技术</strong>。它们靠的是「有人把不该信的输入当成了指令」「有个接口忘了校验身份」「有台服务器没有限流」。这也是为什么防御的性价比极高——把基础的几件事做对，就能挡掉大部分攻击。</p>
+<p>所以这篇不讲具体怎么攻击（<strong>不提供任何攻击载荷或利用步骤</strong>），只讲三件事：<strong>它在攻什么、为什么能成功、怎么防</strong>。</p>
+<a id="more"></a>
+
+<h2 id="一、先建一张地图：攻击到底在攻谁"><a href="#一、先建一张地图：攻击到底在攻谁" class="headerlink" title="一、先建一张地图：攻击到底在攻谁"></a>一、先建一张地图：攻击到底在攻谁</h2><table>
+<thead>
+<tr>
+<th>攻击思路</th>
+<th>攻的是</th>
+<th>典型手段</th>
+<th>防御核心</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>骗人点</td>
+<td>人</td>
+<td>钓鱼邮件、伪造登录页、假冒客服</td>
+<td>安全意识 + 双因素 + 不点可疑链接</td>
+</tr>
+<tr>
+<td>骗系统信</td>
+<td>程序</td>
+<td>注入、伪造凭证、越权</td>
+<td>输入校验 + 身份校验 + 最小权限</td>
+</tr>
+<tr>
+<td>塞爆它</td>
+<td>资源</td>
+<td>DoS / DDoS / 刷接口</td>
+<td>限流 + 扩容 + 清洗</td>
+</tr>
+<tr>
+<td>偷数据</td>
+<td>数据</td>
+<td>拖库、越权、泄露、日志泄漏</td>
+<td>最小权限 + 加密 + 脱敏</td>
+</tr>
+<tr>
+<td>拦路劫持</td>
+<td>链路</td>
+<td>中间人、DNS 劫持、ARP 欺骗</td>
+<td>HTTPS + HSTS + 证书校验</td>
+</tr>
+</tbody></table>
+<p><strong>这张表就是全文主干。</strong>遇到一个没见过的攻击名词，先问它属于哪一格，防御方向基本就确定了。</p>
+<h3 id="本节速查"><a href="#本节速查" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>攻击思路有几类</td>
+<td>五类：骗人、骗系统、塞爆、偷数据、劫持</td>
+</tr>
+<tr>
+<td>防御对应几类</td>
+<td>输入校验、身份校验、限流、最小权限、加密传输</td>
+</tr>
+<tr>
+<td>为什么说防御性价比高</td>
+<td>大部分事故源于基础步骤没做</td>
+</tr>
+</tbody></table>
+<h2 id="二、骗人点：社会工程"><a href="#二、骗人点：社会工程" class="headerlink" title="二、骗人点：社会工程"></a>二、骗人点：社会工程</h2><h3 id="1-它攻的是人，不是系统"><a href="#1-它攻的是人，不是系统" class="headerlink" title="1. 它攻的是人，不是系统"></a>1. 它攻的是人，不是系统</h3><p>社会工程的本质是<strong>让受害者主动交出凭证或执行操作</strong>。典型形态：</p>
+<table>
+<thead>
+<tr>
+<th>形态</th>
+<th>做法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>钓鱼邮件/短信</td>
+<td>伪装成银行、快递、公司 IT，诱导点链接或下载附件</td>
+</tr>
+<tr>
+<td>伪造登录页</td>
+<td>域名长得很像，页面一模一样，骗你输账号密码</td>
+</tr>
+<tr>
+<td>假冒客服/同事</td>
+<td>声称账号异常、要求提供验证码或转账</td>
+</tr>
+<tr>
+<td>二维码诱导</td>
+<td>扫一扫领福利，实际是登录授权或支付</td>
+</tr>
+<tr>
+<td>内部人员</td>
+<td>冒充领导要求发数据、改配置</td>
+</tr>
+</tbody></table>
+<h3 id="2-为什么它有效"><a href="#2-为什么它有效" class="headerlink" title="2. 为什么它有效"></a>2. 为什么它有效</h3><p>因为它绕过了所有技术防线——<strong>防火墙管不了「人自己把密码交出去」</strong>。</p>
+<h3 id="3-防御"><a href="#3-防御" class="headerlink" title="3. 防御"></a>3. 防御</h3><table>
+<thead>
+<tr>
+<th>手段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>双因素认证（短信/令牌/通行密钥）</td>
+<td>密码泄露也不够</td>
+</tr>
+<tr>
+<td>不在邮件/IM 里索要凭证</td>
+<td>流程上切断</td>
+</tr>
+<tr>
+<td>域名核对习惯</td>
+<td>看真实域名而不是页面长相</td>
+</tr>
+<tr>
+<td>内部流程规范</td>
+<td>涉及资金、数据、权限变更必须二次确认</td>
+</tr>
+<tr>
+<td>登录告警与异地提醒</td>
+<td>尽早发现</td>
+</tr>
+</tbody></table>
+<h3 id="本节速查-1"><a href="#本节速查-1" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>社会工程攻的是什么</td>
+<td>人</td>
+</tr>
+<tr>
+<td>最有效的单点防御</td>
+<td>双因素认证</td>
+</tr>
+<tr>
+<td>为什么技术手段不够</td>
+<td>密码是人主动交出去的</td>
+</tr>
+</tbody></table>
+<h2 id="三、骗系统信：注入类攻击"><a href="#三、骗系统信：注入类攻击" class="headerlink" title="三、骗系统信：注入类攻击"></a>三、骗系统信：注入类攻击</h2><h3 id="1-共同原理"><a href="#1-共同原理" class="headerlink" title="1. 共同原理"></a>1. 共同原理</h3><p>注入类攻击的共同点是：<strong>程序把「数据」当成了「指令」</strong>。用户输入本来应该只是内容，但因为你把它拼进了指令里，它就变成了指令的一部分。</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>拼进了什么</th>
+<th>后果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SQL 注入</td>
+<td>数据库查询语句</td>
+<td>读取/篡改/删除数据</td>
+</tr>
+<tr>
+<td>命令注入</td>
+<td>系统命令</td>
+<td>执行任意命令</td>
+</tr>
+<tr>
+<td>模板注入</td>
+<td>服务端模板引擎</td>
+<td>执行服务端代码</td>
+</tr>
+<tr>
+<td>XSS</td>
+<td>页面脚本</td>
+<td>在用户浏览器里执行脚本</td>
+</tr>
+<tr>
+<td>SSRF</td>
+<td>服务端发起的请求地址</td>
+<td>借服务器访问内网资源</td>
+</tr>
+</tbody></table>
+<h3 id="2-防御的核心一句话"><a href="#2-防御的核心一句话" class="headerlink" title="2. 防御的核心一句话"></a>2. 防御的核心一句话</h3><p><strong>永远不要用字符串拼接来构造指令。</strong></p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>正确做法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SQL</td>
+<td>参数化查询 / 预编译语句，ORM 也要注意原生查询</td>
+</tr>
+<tr>
+<td>命令</td>
+<td>用参数数组 API，不拼命令行字符串</td>
+</tr>
+<tr>
+<td>模板</td>
+<td>不把用户输入当模板内容渲染</td>
+</tr>
+<tr>
+<td>XSS</td>
+<td>输出转义 + 内容安全策略（CSP）</td>
+</tr>
+<tr>
+<td>SSRF</td>
+<td>校验目标地址，禁止访问内网网段与元数据地址</td>
+</tr>
+</tbody></table>
+<h3 id="3-SSRF-值得单独说"><a href="#3-SSRF-值得单独说" class="headerlink" title="3. SSRF 值得单独说"></a>3. SSRF 值得单独说</h3><p>SSRF 的特殊之处是<strong>它借用了服务端的网络位置</strong>。攻击者让服务器去请求一个地址，而这个地址可能是内网服务或云厂商的元数据接口——<strong>于是外网用户间接拿到了内网权限</strong>。防御要点：目标地址白名单、禁止解析到内网 IP、禁止跟随跳转到内网、出网代理统一收口。</p>
+<h3 id="本节速查-2"><a href="#本节速查-2" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>注入类攻击的共同点</td>
+<td>把数据当成了指令</td>
+</tr>
+<tr>
+<td>通用防御原则</td>
+<td>不拼字符串构造指令</td>
+</tr>
+<tr>
+<td>SSRF 的特殊点</td>
+<td>借用服务端网络位置访问内网</td>
+</tr>
+</tbody></table>
+<h2 id="四、前端最该关心的两种：XSS-与-CSRF"><a href="#四、前端最该关心的两种：XSS-与-CSRF" class="headerlink" title="四、前端最该关心的两种：XSS 与 CSRF"></a>四、前端最该关心的两种：XSS 与 CSRF</h2><h3 id="1-XSS：让脚本在别人的浏览器里跑"><a href="#1-XSS：让脚本在别人的浏览器里跑" class="headerlink" title="1. XSS：让脚本在别人的浏览器里跑"></a>1. XSS：让脚本在别人的浏览器里跑</h3><p><strong>原理</strong>：攻击者把脚本注入到你的页面里，其他用户打开页面时浏览器执行了这段脚本。因为脚本运行在你的源下，它可以读你的登录态、调用你的接口、把你的数据发出去。</p>
+<p>三种常见入口：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>怎么进来</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>存储型</td>
+<td>恶意内容被存进数据库，所有人打开都中招</td>
+</tr>
+<tr>
+<td>反射型</td>
+<td>恶意内容藏在 URL 参数里，点链接触发</td>
+</tr>
+<tr>
+<td>DOM 型</td>
+<td>前端代码把不可信数据写进了 DOM</td>
+</tr>
+</tbody></table>
+<p><strong>防御</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>手段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>输出转义</td>
+<td>插入文本用 <code>textContent</code>，渲染 HTML 用可信的净化库</td>
+</tr>
+<tr>
+<td>内容安全策略（CSP）</td>
+<td>限制脚本来源，即使注入也难执行</td>
+</tr>
+<tr>
+<td>Cookie 设 <code>HttpOnly</code></td>
+<td>脚本读不到会话凭证</td>
+</tr>
+<tr>
+<td>富文本必须净化</td>
+<td>不要直接 <code>innerHTML</code> 用户内容</td>
+</tr>
+</tbody></table>
+<h3 id="2-CSRF：借你的登录态替你发请求"><a href="#2-CSRF：借你的登录态替你发请求" class="headerlink" title="2. CSRF：借你的登录态替你发请求"></a>2. CSRF：借你的登录态替你发请求</h3><p><strong>原理</strong>：你在 A 站已登录，这时打开 B 站，B 站的页面悄悄向 A 站发了一个请求。<strong>浏览器会自动带上 A 站的 Cookie</strong>，所以 A 站认为这是你本人操作。</p>
+<p><strong>防御</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>手段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>SameSite</code> Cookie</td>
+<td>跨站请求不带 Cookie，是最省事的一层</td>
+</tr>
+<tr>
+<td>CSRF Token</td>
+<td>每次请求带一个攻击者拿不到的值</td>
+</tr>
+<tr>
+<td>校验 <code>Origin</code> / <code>Referer</code></td>
+<td>服务端确认请求来源</td>
+</tr>
+<tr>
+<td>写操作不用 GET</td>
+<td>GET 不应该产生副作用</td>
+</tr>
+</tbody></table>
+<h3 id="3-本节速查"><a href="#3-本节速查" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>XSS 和 CSRF 的区别</td>
+<td>XSS 是脚本在你页面跑；CSRF 是借你的登录态发请求</td>
+</tr>
+<tr>
+<td>XSS 最有效的两道防线</td>
+<td>输出转义 + CSP</td>
+</tr>
+<tr>
+<td>CSRF 最省事的防线</td>
+<td><code>SameSite</code> Cookie</td>
+</tr>
+<tr>
+<td>Cookie 该怎么设</td>
+<td>敏感会话设 <code>HttpOnly</code> + <code>Secure</code> + <code>SameSite</code></td>
+</tr>
+</tbody></table>
+<h2 id="五、身份与权限：最容易被低估的一类"><a href="#五、身份与权限：最容易被低估的一类" class="headerlink" title="五、身份与权限：最容易被低估的一类"></a>五、身份与权限：最容易被低估的一类</h2><h3 id="1-常见手段"><a href="#1-常见手段" class="headerlink" title="1. 常见手段"></a>1. 常见手段</h3><table>
+<thead>
+<tr>
+<th>手段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>暴力破解</td>
+<td>枚举密码，靠弱密码撞运气</td>
+</tr>
+<tr>
+<td>撞库</td>
+<td>用别处泄露的账号密码批量尝试登录</td>
+</tr>
+<tr>
+<td>凭证泄露</td>
+<td>代码里硬编码、日志打印、被拖库</td>
+</tr>
+<tr>
+<td>会话劫持</td>
+<td>偷到会话标识后冒充本人</td>
+</tr>
+<tr>
+<td>令牌伪造</td>
+<td>密钥泄漏或校验不严导致令牌可被伪造</td>
+</tr>
+<tr>
+<td>越权访问</td>
+<td>身份对了，但访问了不属于自己的资源</td>
+</tr>
+</tbody></table>
+<h3 id="2-越权是最高频的那一类"><a href="#2-越权是最高频的那一类" class="headerlink" title="2. 越权是最高频的那一类"></a>2. 越权是最高频的那一类</h3><p>越权分两种：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>水平越权</td>
+<td>改一下订单 ID 就能看到别人的订单</td>
+</tr>
+<tr>
+<td>垂直越权</td>
+<td>普通用户访问了管理员接口</td>
+</tr>
+</tbody></table>
+<p><strong>它的特点是：身份校验做对了，但「这个资源是不是你的」没校验。</strong>防御只有一句话：<strong>每个接口都要自己校验「当前用户是否有权访问这条数据」，不能靠前端隐藏按钮。</strong></p>
+<h3 id="3-防御-1"><a href="#3-防御-1" class="headerlink" title="3. 防御"></a>3. 防御</h3><table>
+<thead>
+<tr>
+<th>手段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>强密码 + 双因素</td>
+<td>挡暴力破解与撞库</td>
+</tr>
+<tr>
+<td>登录限流与锁定</td>
+<td>挡枚举</td>
+</tr>
+<tr>
+<td>密钥进环境变量/密钥管理</td>
+<td>避免硬编码</td>
+</tr>
+<tr>
+<td>日志脱敏</td>
+<td>不打印密码、令牌、身份证</td>
+</tr>
+<tr>
+<td>接口逐个鉴权</td>
+<td>挡越权</td>
+</tr>
+<tr>
+<td>会话有效期与吊销</td>
+<td>降低劫持影响</td>
+</tr>
+</tbody></table>
+<h3 id="本节速查-3"><a href="#本节速查-3" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>越权为什么高频</td>
+<td>登录校验做了，资源归属没校验</td>
+</tr>
+<tr>
+<td>水平/垂直越权区别</td>
+<td>别人的数据 / 更高权限的接口</td>
+</tr>
+<tr>
+<td>前端隐藏按钮有用吗</td>
+<td>没用，接口必须自己鉴权</td>
+</tr>
+<tr>
+<td>凭证泄漏的常见来源</td>
+<td>硬编码、日志、配置文件提交进仓库</td>
+</tr>
+</tbody></table>
+<h2 id="六、塞爆它：拒绝服务"><a href="#六、塞爆它：拒绝服务" class="headerlink" title="六、塞爆它：拒绝服务"></a>六、塞爆它：拒绝服务</h2><h3 id="1-原理"><a href="#1-原理" class="headerlink" title="1. 原理"></a>1. 原理</h3><p>让服务处理不过来，正常的用户就用不了。常见形态：</p>
+<table>
+<thead>
+<tr>
+<th>形态</th>
+<th>做法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>流量型 DDoS</td>
+<td>海量流量打满带宽</td>
+</tr>
+<tr>
+<td>连接型</td>
+<td>大量半开连接占满连接池</td>
+</tr>
+<tr>
+<td>慢速攻击</td>
+<td>故意发得很慢，占住连接不放</td>
+</tr>
+<tr>
+<td>放大攻击</td>
+<td>借第三方服务把请求量放大</td>
+</tr>
+<tr>
+<td>应用层（CC）</td>
+<td>专门请求最耗资源的接口</td>
+</tr>
+</tbody></table>
+<h3 id="2-防御"><a href="#2-防御" class="headerlink" title="2. 防御"></a>2. 防御</h3><table>
+<thead>
+<tr>
+<th>层次</th>
+<th>手段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>入口</td>
+<td>CDN + 流量清洗</td>
+</tr>
+<tr>
+<td>应用</td>
+<td>限流、熔断、降级</td>
+</tr>
+<tr>
+<td>接口</td>
+<td>验证码、人机识别、频率限制</td>
+</tr>
+<tr>
+<td>架构</td>
+<td>扩容、读写分离、缓存热点</td>
+</tr>
+<tr>
+<td>兜底</td>
+<td>静态降级页、友好提示</td>
+</tr>
+</tbody></table>
+<p><strong>限流是性价比最高的一层</strong>：它同时防暴力破解、爬虫、刷接口和部分 CC 攻击。</p>
+<h3 id="本节速查-4"><a href="#本节速查-4" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DoS 与 DDoS 的区别</td>
+<td>单源 / 多源分布式</td>
+</tr>
+<tr>
+<td>最有性价比的防御</td>
+<td>限流</td>
+</tr>
+<tr>
+<td>应用层攻击怎么认</td>
+<td>请求量不大但每个请求很贵</td>
+</tr>
+</tbody></table>
+<h2 id="七、拦路劫持：中间人"><a href="#七、拦路劫持：中间人" class="headerlink" title="七、拦路劫持：中间人"></a>七、拦路劫持：中间人</h2><h3 id="1-原理-1"><a href="#1-原理-1" class="headerlink" title="1. 原理"></a>1. 原理</h3><p>数据在网络上经过很多跳，攻击者如果在中间，就能<strong>看</strong>（窃听）或者<strong>改</strong>（篡改）你的内容。</p>
+<table>
+<thead>
+<tr>
+<th>手段</th>
+<th>做什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>公共 WiFi 嗅探</td>
+<td>同网段抓包看明文</td>
+</tr>
+<tr>
+<td>ARP 欺骗</td>
+<td>冒充网关把流量引过来</td>
+</tr>
+<tr>
+<td>DNS 劫持</td>
+<td>域名解析到错误的地址</td>
+</tr>
+<tr>
+<td>证书伪造</td>
+<td>冒充目标站点出示假证书</td>
+</tr>
+<tr>
+<td>SSL 剥离</td>
+<td>把 HTTPS 降级成 HTTP</td>
+</tr>
+</tbody></table>
+<h3 id="2-防御-1"><a href="#2-防御-1" class="headerlink" title="2. 防御"></a>2. 防御</h3><table>
+<thead>
+<tr>
+<th>手段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>全站 HTTPS</td>
+<td>加密 + 身份验证</td>
+</tr>
+<tr>
+<td>HSTS</td>
+<td>强制浏览器只走 HTTPS</td>
+</tr>
+<tr>
+<td>证书校验</td>
+<td>不忽略证书错误</td>
+</tr>
+<tr>
+<td>敏感操作二次验证</td>
+<td>即使被劫持也难以完成</td>
+</tr>
+</tbody></table>
+<p><strong>最关键的一条：不要为了「先跑通」而在客户端忽略证书错误。</strong>那等于把加密唯一的意义取消掉。</p>
+<h3 id="本节速查-5"><a href="#本节速查-5" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>中间人能做什么</td>
+<td>窃听和篡改</td>
+</tr>
+<tr>
+<td>HTTPS 提供的两件事</td>
+<td>加密传输、验证身份</td>
+</tr>
+<tr>
+<td>HSTS 的作用</td>
+<td>强制只走 HTTPS，防降级</td>
+</tr>
+<tr>
+<td>最常见的自废武功</td>
+<td>客户端忽略证书错误</td>
+</tr>
+</tbody></table>
+<h2 id="八、供应链与客户端：现代攻击的新入口"><a href="#八、供应链与客户端：现代攻击的新入口" class="headerlink" title="八、供应链与客户端：现代攻击的新入口"></a>八、供应链与客户端：现代攻击的新入口</h2><h3 id="1-依赖投毒"><a href="#1-依赖投毒" class="headerlink" title="1. 依赖投毒"></a>1. 依赖投毒</h3><p>你装的一个小包，可能被植入恶意代码——因为它被引入了你的构建产物，跟着你的应用一起上线。</p>
+<table>
+<thead>
+<tr>
+<th>形态</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>恶意包</td>
+<td>名字相似或被接管的包</td>
+</tr>
+<tr>
+<td>依赖混淆</td>
+<td>同名包被上传到公共源</td>
+</tr>
+<tr>
+<td>维护者账号被盗</td>
+<td>正常包被发布恶意版本</td>
+</tr>
+<tr>
+<td>构建脚本被篡改</td>
+<td>安装时执行恶意脚本</td>
+</tr>
+</tbody></table>
+<p><strong>防御</strong>：锁定版本与 lock 文件、开启安装脚本审查、定期审计依赖、只从可信源安装、关注安全公告。</p>
+<h3 id="2-客户端侧"><a href="#2-客户端侧" class="headerlink" title="2. 客户端侧"></a>2. 客户端侧</h3><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>恶意浏览器扩展</td>
+<td>能读你所有页面的数据</td>
+</tr>
+<tr>
+<td>盗版软件/破解工具</td>
+<td>常捆绑木马</td>
+</tr>
+<tr>
+<td>公共设备未退出登录</td>
+<td>会话被复用</td>
+</tr>
+</tbody></table>
+<h3 id="本节速查-6"><a href="#本节速查-6" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>依赖投毒怎么防</td>
+<td>锁版本、审安装脚本、审计依赖</td>
+</tr>
+<tr>
+<td>lock 文件为什么必须提交</td>
+<td>保证所有人装到同一份依赖树</td>
+</tr>
+<tr>
+<td>浏览器扩展的风险</td>
+<td>权限过大，可读页面数据</td>
+</tr>
+</tbody></table>
+<h2 id="九、业务层攻击：不谈技术也一样能打"><a href="#九、业务层攻击：不谈技术也一样能打" class="headerlink" title="九、业务层攻击：不谈技术也一样能打"></a>九、业务层攻击：不谈技术也一样能打</h2><table>
+<thead>
+<tr>
+<th>攻击</th>
+<th>做法</th>
+<th>防御</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>恶意爬虫</td>
+<td>批量抓取内容与价格</td>
+<td>限流、人机识别、反爬策略</td>
+</tr>
+<tr>
+<td>薅羊毛/刷单</td>
+<td>批量注册领券下单</td>
+<td>风控、设备指纹、规则引擎</td>
+</tr>
+<tr>
+<td>短信/邮件轰炸</td>
+<td>反复触发发送接口</td>
+<td>频率限制、验证码</td>
+</tr>
+<tr>
+<td>接口滥用</td>
+<td>高频调用付费接口</td>
+<td>配额、鉴权、计费告警</td>
+</tr>
+<tr>
+<td>逻辑漏洞</td>
+<td>改参数绕过业务规则</td>
+<td>服务端校验全部业务规则</td>
+</tr>
+</tbody></table>
+<p><strong>业务层攻击的共同点：每一招都只调用正常接口，但组合起来造成损失。</strong>所以光防「非法请求」不够，业务规则必须在服务端重算一遍。</p>
+<h3 id="本节速查-7"><a href="#本节速查-7" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>业务层攻击的特点</td>
+<td>只调用合法接口，靠组合造成损失</td>
+</tr>
+<tr>
+<td>防御关键</td>
+<td>业务规则在服务端重算，不信前端传来的值</td>
+</tr>
+</tbody></table>
+<h2 id="十、给前端工程师的重点清单"><a href="#十、给前端工程师的重点清单" class="headerlink" title="十、给前端工程师的重点清单"></a>十、给前端工程师的重点清单</h2><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>检查项</th>
+<th>通过标准</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>渲染用户内容时用了什么</td>
+<td><code>textContent</code> 或经过净化，不用裸 <code>innerHTML</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>有没有配 CSP</td>
+<td>有，且不放开 <code>unsafe-inline</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>会话 Cookie 的属性</td>
+<td><code>HttpOnly</code> + <code>Secure</code> + <code>SameSite</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>前端有没有存敏感信息</td>
+<td>不在 <code>localStorage</code> 存长期敏感令牌</td>
+</tr>
+<tr>
+<td>5</td>
+<td>代码里有没有硬编码密钥</td>
+<td>没有，走环境变量或后端下发</td>
+</tr>
+<tr>
+<td>6</td>
+<td>日志打印了什么</td>
+<td>不打印令牌、密码、身份证、手机号</td>
+</tr>
+<tr>
+<td>7</td>
+<td>依赖有没有审计</td>
+<td>有 lock 文件，定期看安全公告</td>
+</tr>
+<tr>
+<td>8</td>
+<td>上传功能校验了什么</td>
+<td>类型、大小在服务端也校验</td>
+</tr>
+<tr>
+<td>9</td>
+<td>接口鉴权靠什么</td>
+<td>服务端逐接口校验，不靠前端隐藏</td>
+</tr>
+<tr>
+<td>10</td>
+<td>证书错误怎么处理</td>
+<td>不忽略，提示用户</td>
+</tr>
+</tbody></table>
+<p>第 4 条要特别说明：**<code>localStorage</code> 里的内容能被页面脚本读到**，一旦发生 XSS，令牌就直接被拿走。所以长期敏感凭证更适合放在 <code>HttpOnly</code> Cookie 里，由服务端管理生命周期。</p>
+<h3 id="本节速查-8"><a href="#本节速查-8" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>为什么令牌不建议放 localStorage</td>
+<td>XSS 时脚本能直接读到</td>
+</tr>
+<tr>
+<td>CSP 的作用</td>
+<td>限制脚本来源，降低注入危害</td>
+</tr>
+<tr>
+<td>上传只在前端校验够吗</td>
+<td>不够，服务端必须再校验</td>
+</tr>
+</tbody></table>
+<h2 id="十一、防御总表"><a href="#十一、防御总表" class="headerlink" title="十一、防御总表"></a>十一、防御总表</h2><table>
+<thead>
+<tr>
+<th>攻击</th>
+<th>原理一句话</th>
+<th>防御一句话</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>钓鱼</td>
+<td>骗人交凭证</td>
+<td>双因素 + 流程规范</td>
+</tr>
+<tr>
+<td>SQL 注入</td>
+<td>数据被当成 SQL</td>
+<td>参数化查询</td>
+</tr>
+<tr>
+<td>命令注入</td>
+<td>数据被当成命令</td>
+<td>参数数组 API</td>
+</tr>
+<tr>
+<td>XSS</td>
+<td>脚本在用户浏览器执行</td>
+<td>转义 + CSP + HttpOnly</td>
+</tr>
+<tr>
+<td>CSRF</td>
+<td>借登录态发请求</td>
+<td>SameSite + Token + 校验来源</td>
+</tr>
+<tr>
+<td>SSRF</td>
+<td>借服务端访问内网</td>
+<td>地址白名单 + 禁内网</td>
+</tr>
+<tr>
+<td>暴力破解/撞库</td>
+<td>枚举密码</td>
+<td>强密码 + 双因素 + 限流</td>
+</tr>
+<tr>
+<td>越权</td>
+<td>身份对但资源不属于他</td>
+<td>逐接口校验归属</td>
+</tr>
+<tr>
+<td>会话劫持</td>
+<td>偷到会话标识</td>
+<td>HTTPS + HttpOnly + 短有效期</td>
+</tr>
+<tr>
+<td>DDoS</td>
+<td>塞爆带宽或连接</td>
+<td>CDN 清洗 + 限流 + 扩容</td>
+</tr>
+<tr>
+<td>中间人</td>
+<td>在链路上看或改</td>
+<td>HTTPS + HSTS + 证书校验</td>
+</tr>
+<tr>
+<td>依赖投毒</td>
+<td>恶意代码随包上线</td>
+<td>锁版本 + 审计 + 审安装脚本</td>
+</tr>
+<tr>
+<td>爬虫/刷单</td>
+<td>合法接口被滥用</td>
+<td>限流 + 风控 + 服务端重算规则</td>
+</tr>
+</tbody></table>
+<h2 id="十二、常见误区"><a href="#十二、常见误区" class="headerlink" title="十二、常见误区"></a>十二、常见误区</h2><table>
+<thead>
+<tr>
+<th>误区</th>
+<th>为什么不对</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>「我只是个前端，安全不归我管」</td>
+<td>XSS、CSRF、依赖、敏感信息泄漏全在前端</td>
+</tr>
+<tr>
+<td>「加了 HTTPS 就安全了」</td>
+<td>HTTPS 只保护传输，不防注入和越权</td>
+</tr>
+<tr>
+<td>「前端隐藏按钮就有权限控制」</td>
+<td>接口可被直接调用</td>
+</tr>
+<tr>
+<td>「参数校验前端做一遍就够」</td>
+<td>前端校验只是体验，服务端必须再校验</td>
+</tr>
+<tr>
+<td>「依赖都是大厂出品没问题」</td>
+<td>供应链攻击恰恰发生在可信源里</td>
+</tr>
+<tr>
+<td>「限流会误伤用户」</td>
+<td>合理阈值 + 分级限流，误伤远小于被刷的损失</td>
+</tr>
+<tr>
+<td>「先跑通，证书错误先忽略」</td>
+<td>等于取消加密的意义</td>
+</tr>
+</tbody></table>
+<h2 id="十三、高频追问"><a href="#十三、高频追问" class="headerlink" title="十三、高频追问"></a>十三、高频追问</h2><p><strong>Q1：常见的网络攻击分几类？</strong></p>
+<p>按思路分五类：骗人（社会工程）、骗系统（注入与伪造身份）、塞爆（拒绝服务）、偷数据（越权与泄露）、劫持（中间人）。防御对应输入校验、身份校验、限流、最小权限、加密传输。</p>
+<p><strong>Q2：XSS 和 CSRF 有什么区别？</strong></p>
+<p>XSS 是恶意脚本在你的页面里执行，能读你的登录态；CSRF 是攻击者借你的登录态发请求，脚本并不在你的页面跑。XSS 靠转义和 CSP 防，CSRF 靠 <code>SameSite</code> 和 Token 防。</p>
+<p><strong>Q3：为什么 SQL 注入能成功？</strong></p>
+<p>因为把用户输入拼进了 SQL 语句，输入被当成了语句的一部分。防御是参数化查询，让输入永远只是参数。</p>
+<p><strong>Q4：越权为什么最高频？</strong></p>
+<p>因为登录校验通常做了，但「这条数据是不是你的」经常被漏掉。水平越权是看别人的数据，垂直越权是访问更高权限的接口。防御必须逐接口校验归属。</p>
+<p><strong>Q5：HTTPS 能防什么、不能防什么？</strong></p>
+<p>能防传输窃听、篡改、站点冒充；不能防注入、越权、XSS、CSRF、暴力破解。HTTPS 是必要的，但不是全部。</p>
+<p><strong>Q6：令牌放 localStorage 有什么风险？</strong></p>
+<p>XSS 时页面脚本可以直接读取它，攻击者拿到后就能冒充用户。长期敏感凭证更适合放 <code>HttpOnly</code> Cookie。</p>
+<p><strong>Q7：怎么防 DDoS？</strong></p>
+<p>分层：入口用 CDN 和流量清洗，应用层做限流、熔断、降级，接口层加验证码和频率限制，架构上扩容与缓存热点。限流是性价比最高的一层。</p>
+<p><strong>Q8：什么是 SSRF？</strong></p>
+<p>攻击者让服务端去请求一个地址，从而借服务器的网络位置访问内网或元数据接口。防御是地址白名单、禁止解析到内网、不跟随跳转到内网。</p>
+<p><strong>Q9：依赖投毒怎么防？</strong></p>
+<p>锁定版本并提交 lock 文件、审查安装脚本、定期审计依赖、只从可信源安装、关注安全公告。</p>
+<p><strong>Q10：前端工程师最容易犯的安全错误有哪些？</strong></p>
+<p>用 <code>innerHTML</code> 渲染用户内容、把敏感令牌放 <code>localStorage</code>、硬编码密钥、日志打印敏感信息、以为前端隐藏按钮就是权限控制、忽略证书错误。</p>
+<h2 id="十四、30-秒速答模板"><a href="#十四、30-秒速答模板" class="headerlink" title="十四、30 秒速答模板"></a>十四、30 秒速答模板</h2><p><strong>「常见的网络攻击有哪些？」</strong></p>
+<blockquote>
+<p>五类思路：骗人（钓鱼与社会工程）、骗系统（SQL 注入、XSS、CSRF、SSRF、越权、暴力破解）、塞爆（DoS/DDoS/刷接口）、偷数据（拖库、越权、凭证与日志泄漏）、劫持（中间人、DNS 劫持、SSL 剥离）。防御也是五件事：输入不拼接指令、逐接口鉴权、限流兜底、最小权限、强制 HTTPS。XSS 靠转义加 CSP，CSRF 靠 SameSite 加 Token，令牌别放 localStorage，依赖要锁版本并审计。</p>
+</blockquote>
+<p><strong>如果只能说一句话：</strong> 大部分事故不是防不住，而是「不该信的输入被当成了指令」和「这个资源是不是你的没校验」这两件事没做。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>按你的角色，建议优先级不一样：</p>
+<table>
+<thead>
+<tr>
+<th>你的情况</th>
+<th>先做什么</th>
+<th>暂时别管</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>前端工程师</td>
+<td>转义用户内容、Cookie 属性、敏感信息不落前端</td>
+<td>渗透测试</td>
+</tr>
+<tr>
+<td>写后端接口</td>
+<td>逐接口鉴权、参数化查询、限流</td>
+<td>复杂风控</td>
+</tr>
+<tr>
+<td>带团队</td>
+<td>把安全检查写进 code review 清单</td>
+<td>一次性大改造</td>
+</tr>
+<tr>
+<td>个人项目</td>
+<td>HTTPS、依赖审计、不硬编码密钥</td>
+<td>全套 WAF</td>
+</tr>
+</tbody></table>
+<p>两个值得带走的习惯：</p>
+<table>
+<thead>
+<tr>
+<th>习惯</th>
+<th>它能挡住什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>永远不把用户输入拼进指令</td>
+<td>一整类注入</td>
+</tr>
+<tr>
+<td>每个接口都问「这条数据是他的吗」</td>
+<td>一整类越权</td>
+</tr>
+</tbody></table>
+<p>最后一句：<strong>安全不是一次性工程，而是几条永远不破的规矩。</strong>把「不拼指令」「逐接口鉴权」「不信前端传来的值」这三条守住，你已经赢了一大半。</p>
+<p>相关：</p>
+<ul>
+<li><a href="/2020/110529936.html">Http 常见状态码解析</a>——接口层的基础语义</li>
+<li><a href="/2026/1204590.html">如何设计权限功能</a>——鉴权与越权的完整设计</li>
+<li><a href="/2021/022546100.html">前端常用缓存方法</a>——Cookie 与本地存储的安全属性</li>
+<li><a href="/2026/120910677.html">前端本地正常、线上就报错</a>——跨域 Cookie 的 SameSite 细节</li>
+<li><a href="/2026/120411296.html">网页从请求到渲染白话拆解</a>——请求链路的基础</li>
+</ul>
+
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">BiLiang</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://liang996.github.io/2026/120863924.html">https://liang996.github.io/2026/120863924.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">BiLiang</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                    <span class="chip bg-color">前端面试</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                    <span class="chip bg-color">工程实践</span>
+                                </a>
+                            
+                                <a href="/tags/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/">
+                                    <span class="chip bg-color">网络安全</span>
+                                </a>
+                            
+                                <a href="/tags/HTTP/">
+                                    <span class="chip bg-color">HTTP</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: #ef5350;
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: #22AB38 !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: #019FE8 !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/zfb.png" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wx.png" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: #4cbf30;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid #42b983;
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: rgba(66, 185, 131, .1);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+    </div>
+</div>
+
+<script src="/libs/valine/av-min.js"></script>
+<script src="https://unpkg.com/valine/dist/Valine.min.js"></script>
+<script>
+    new Valine({
+        el: '#vcomments',
+        appId: 'S5uu9gqhvWl4fg9VoCfbKr8G-gzGzoHsz',
+        appKey: 'atYzx2bcExbhB3c4FFxnoI1Y',
+        notify: 'true' === 'true',
+        verify: 'true' === 'true',
+        visitor: 'true' === 'true',
+        avatar: 'wavatar',
+        pageSize: '10',
+        lang: 'zh-cn',
+        placeholder: '快来评论一下哟～～'
+    });
+</script>
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/120871426.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/40.jpg" class="responsive-img" alt="AI 流式输出白话拆解：一个分片不等于一行、不等于一个字符、也不等于一段完整的 Markdown">
+                        
+                        <span class="card-title">AI 流式输出白话拆解：一个分片不等于一行、不等于一个字符、也不等于一段完整的 Markdown</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            流式输出的难点从来不是「怎么读」，而是三个错位：一个网络分片不等于一行，一个分片不等于一个完整字符， 一个分片更不等于一段完整的 Markdown。本文用可控分块的本地探针把这六个坑逐个跑出真实输出， 再给出带缓冲、流式解码、取消、错误分类和增量渲染的完整实现。
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-08
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/JavaScript/">
+                        <span class="chip bg-color">JavaScript</span>
+                    </a>
+                    
+                    <a href="/tags/AI/">
+                        <span class="chip bg-color">AI</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%BD%91%E7%BB%9C%E8%AF%B7%E6%B1%82/">
+                        <span class="chip bg-color">网络请求</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/120852741.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/38.jpg" class="responsive-img" alt="请求竞态白话拆解：为什么搜索框会显示上一次的结果，Vue 和 React 该怎么治">
+                        
+                        <span class="card-title">请求竞态白话拆解：为什么搜索框会显示上一次的结果，Vue 和 React 该怎么治</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            请求竞态的根因不是「并发」，而是你默认了「到达顺序等于发出顺序」。这篇用一个可控延迟的本地探针把问题复现出来， 再把四种解法——AbortController 取消、版本号令牌、takeLatest 调度、防抖加取消——逐个跑出真实输出， 并补上 React 卸载后 setState、Vue watch 的 onCleanup、并发去重和 Promise.all 一失败全丢这几个变种。
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-08
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/Vue/">
+                        <span class="chip bg-color">Vue</span>
+                    </a>
+                    
+                    <a href="/tags/JavaScript/">
+                        <span class="chip bg-color">JavaScript</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%BD%91%E7%BB%9C%E8%AF%B7%E6%B1%82/">
+                        <span class="chip bg-color">网络请求</span>
+                    </a>
+                    
+                    <a href="/tags/React/">
+                        <span class="chip bg-color">React</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+<!-- 代码块折行 -->
+
+<style type="text/css">
+code[class*="language-"], pre[class*="language-"] { white-space: pre !important; }
+</style>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+    <div class="container row center-align"
+        style="margin-bottom: 0px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            <span id="year">2019</span>
+            <a href="/about" target="_blank">BiLiang</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/liang996" target="_blank">Matery</a>
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">517.6k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/liang996" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:445143561@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=445143561" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 445143561" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
+
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
+
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
+
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+
+</body>
+
+</html>

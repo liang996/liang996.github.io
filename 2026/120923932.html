@@ -1,0 +1,2292 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="覆盖 UI 组件库样式的六种办法：我把权重、layer 和作用域全测了一遍, HTML,CSS,JavaScript,React,node">
+    <meta name="description" content="专注于Web知识积累，热爱于每一份生活耕耘">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>覆盖 UI 组件库样式的六种办法：我把权重、layer 和作用域全测了一遍 | 灯@塔</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+
+    <script src="/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 5.2.0">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">灯@塔</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/gallery" class="waves-effect waves-light">
+      
+      <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+  <div class="mobile-head bg-color">
+    
+    <img src="/medias/logo.png" class="logo-img circle responsive-img">
+    
+    <div class="logo-name">灯@塔</div>
+    <div class="logo-desc">
+      
+      专注于Web知识积累，热爱于每一份生活耕耘
+      
+    </div>
+  </div>
+
+  
+
+  <ul class="menu-list mobile-menu-list">
+    
+    <li class="m-nav-item">
+      
+      <a href="/" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-home"></i>
+        
+        首页
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/tags" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-tags"></i>
+        
+        标签
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/categories" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-bookmark"></i>
+        
+        分类
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/archives" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-archive"></i>
+        
+        归档
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/about" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-user-circle"></i>
+        
+        关于
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/contact" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-comments"></i>
+        
+        留言板
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/friends" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-address-book"></i>
+        
+        友情链接
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/gallery" class="waves-effect waves-light">
+        
+        <i class="fas fa-fw fa-link"></i>
+        
+        我的相册
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
+        
+        <li><div class=" divider">
+</div>
+</li>
+<li>
+  <a href="https://github.com/liang996" class="waves-effect waves-light" target="_blank">
+    <i class="fab fa-github-square fa-fw"></i>Fork Me
+  </a>
+</li>
+
+</ul>
+</div>
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/liang996" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/31.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">覆盖 UI 组件库样式的六种办法：我把权重、layer 和作用域全测了一遍</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        height: calc(100vh - 250px);
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                <span class="chip bg-color">前端面试</span>
+                            </a>
+                        
+                            <a href="/tags/CSS/">
+                                <span class="chip bg-color">CSS</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                                <span class="chip bg-color">工程化</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                前端面试
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-09
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-09
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    8.5k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    34 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p><strong>先给结论</strong>：覆盖组件库样式不是「谁写得狠谁赢」，而是一条有固定顺序的判定链——先比来源与 <code>!important</code>，再比 <code>@layer</code> 的层序，然后才比特异性三元组，最后比文档顺序。所以六种手段其实分三层：<strong>改顺序</strong>（加载顺序、<code>@layer</code>）动的是最上游的判定，<strong>改权重</strong>（堆选择器、<code>!important</code>）动的是中游，<strong>改作用域</strong>（CSS 变量、<code>::part()</code>）动的是「根本不和你在同一个 ring 里比」。真实优先级恰好和直觉相反：<strong>未分层的普通样式高于所有已分层的普通样式，而分层里的 important 又反过来高于未分层的 important</strong>。</p>
+<blockquote>
+<p>面试里最常见的三个答法，挨个说错在哪：<br>一、「加 <code>!important</code> 就完了」——它对组件库自己写了 <code>!important</code> 的那几条毫无优势，只能退化成拼书写顺序，而且把下游所有二次覆盖全堵死。<br>二、「多写几层选择器就行」——如果库自己带 scoped 编译（选择器上挂了属性哈希），你单写一个类名的特异性根本不够，实测 0,2,0 稳赢 0,1,0，此时后加载也没用。<br>三、「写在后面就赢了」——顺序只有在特异性相等时才是决定项，这是被提得最多、也最容易记成「后写必胜」的一条。</p>
+</blockquote>
+<p>说明一下我搭了什么：两个 Node 脚本，<code>css-lab.js</code>（监听 127.0.0.1:5464）做静态台并追加写日志，<code>css-run.js</code> 逐个 spawn headless Chrome 打开页面并把结果回传。取证全靠一个我自己写的 <code>spec.js</code>：<code>calc()</code> 算特异性三元组，<code>dump()</code> 遍历 CSSOM 拿 <code>selectorText</code>，再用 <code>getComputedStyle</code> 反查实际生效值。我手写了一份模拟组件库样式表 <code>lib.css</code>（含后代与子代组合器、属性选择器、伪类与伪元素、<code>:is()</code> 与 <code>:where()</code>、CSS 变量、一条 <code>!important</code>），页面从 p01 到 p12b 共 17 个，各页一个独立变量。运行环境 Node v18.19.0、Chrome 158（页面里回传的 UA 是 <code>HeadlessChrome/158.0.0.0</code>）。</p>
+<pre class=" language-bash"><code class="language-bash">【特异性 P1】.el-button<span class="token operator">=</span>0,1,0 / .el-button.is-active<span class="token operator">=</span>0,2,0 / <span class="token comment" spellcheck="true">#app .el-button--small=1,1,0 / *=0,0,0</span>
+【预测校验 P2】14 组对抗规则，自写层叠预测与实际生效值一致 14/14
+【提高特异性 P3】.k5<span class="token punctuation">(</span>0,1,0<span class="token punctuation">)</span> 输给 .el-button.is-disabled<span class="token punctuation">(</span>0,2,0<span class="token punctuation">)</span>，实测 rgb<span class="token punctuation">(</span>192, 196, 204<span class="token punctuation">)</span>
+【提高特异性 P3】.k2.k2<span class="token punctuation">(</span>0,2,0<span class="token punctuation">)</span> 生效 rgb<span class="token punctuation">(</span>47, 179, 68<span class="token punctuation">)</span>；同为 0,1,0 的 s1 靠顺序取到 rgb<span class="token punctuation">(</span>255, 125, 0<span class="token punctuation">)</span>
+【<span class="token operator">!</span>important P4】<span class="token punctuation">(</span>1,4,0<span class="token punctuation">)</span> 的普通声明输给 <span class="token punctuation">(</span>0,1,0<span class="token punctuation">)</span> 的 important，实测 rgb<span class="token punctuation">(</span>245, 108, 108<span class="token punctuation">)</span>
+【<span class="token operator">!</span>important P4】行内普通输给库的 important；行内加 important 才赢，实测 rgb<span class="token punctuation">(</span>11, 22, 33<span class="token punctuation">)</span>
+【where 降权 P5】:where<span class="token punctuation">(</span>.a1<span class="token punctuation">)</span> 归零成 0,0,0，覆盖失败，实测仍是库的 rgb<span class="token punctuation">(</span>64, 158, 255<span class="token punctuation">)</span>
+【where 降权 P5b】库若用 :where 写，写在它前面的普通业务类照样赢：实测 rgb<span class="token punctuation">(</span>255, 125, 0<span class="token punctuation">)</span>
+【layer 层序 P6】未分层普通<span class="token punctuation">(</span>0,1,0<span class="token punctuation">)</span> 赢 app 层同权重，实测 rgb<span class="token punctuation">(</span>47, 179, 68<span class="token punctuation">)</span>
+【layer 层序 P6】important 层序是反的：comp 层赢 app 层，实测 rgb<span class="token punctuation">(</span>64, 158, 255<span class="token punctuation">)</span>
+【layer 层序 P6】分层 important 赢未分层 important，实测 rgb<span class="token punctuation">(</span>255, 125, 0<span class="token punctuation">)</span>
+【加载顺序 P7】同一份 HTML 只换两个 link：lib→theme 得 rgb<span class="token punctuation">(</span>255, 125, 0<span class="token punctuation">)</span>，theme→lib 得 rgb<span class="token punctuation">(</span>64, 158, 255<span class="token punctuation">)</span>
+【import 位置 P12】写在普通规则之后的 @import 被整条丢弃，z-only.css 一次都没被请求，border-radius 停在 0px
+【Shadow DOM P8】::part<span class="token punctuation">(</span>track<span class="token punctuation">)</span> 改得动内部已声明的 padding（实测 14px 28px），没挂 part 的子元素一点改不动
+【scoped P9】库带 data-v 后变 0,2,0，最后加载的裸类名<span class="token punctuation">(</span>0,1,0<span class="token punctuation">)</span>仍然输，实测 rgb<span class="token punctuation">(</span>245, 108, 108<span class="token punctuation">)</span>
+【CSS 变量 P10】setProperty 改一个 --btn-bg，20 个按钮实际变了 5 个，primary 与 danger 一个都没变</code></pre>
+<p><strong>最反直觉的是</strong> P6 那条层序反转：我按普通样式的直觉以为「<code>@layer</code> 越靠后越权威」，于是把 <code>!important</code> 也照样理解。实测直接打脸——声明顺序是 <code>@layer base, comp, app</code> 的前提下，两条都带 <code>!important</code> 的规则里，<strong>靠前的 comp 层赢了靠后的 app 层</strong>，取到的是 <code>rgb(64, 158, 255)</code> 而不是 <code>rgb(15, 198, 194)</code>。同一页里还有一个更极端的对照：未分层的 <code>!important</code> 反而输给分层后的 <code>!important</code>。也就是说 <code>@layer</code> 对普通声明是「后层为王」，对 important 声明整条链是倒着走的。这条如果不做实验，靠背八股基本都会背反。</p>
+<blockquote>
+<p>本文范围：本地浏览器（headless Chrome 158）下的层叠判定、特异性数值、六种覆盖手段的实际生效结果。<br>组件库是我手写的模拟库，<strong>不是真实 npm 包</strong>。以下项目本文未实测，别当成结论带走：真实 element-ui / antd 包内的类名清单与 CSS 变量清单（本机没有装这些包）、SSR 场景下样式注水与首帧顺序、各构建工具（webpack / vite）的 CSS 提取与 chunk 排序差异、CSS Modules 在不同 <code>localsConvention</code> 下的哈希命名形态、<code>@layer</code> 在不支持它的浏览器上的降级表现、自定义属性在同一元素上行内与父容器同时设值时的取舍，以及 Safari 与 Firefox 的行为差异。<br>文中的 ms 数字来自本机回环地址，只用于说明相对关系，不能当线上参考值。</p>
+</blockquote>
+<a id="more"></a>
+
+<h2 id="一、先把取证台搭出来：不看规范，只看浏览器说了什么"><a href="#一、先把取证台搭出来：不看规范，只看浏览器说了什么" class="headerlink" title="一、先把取证台搭出来：不看规范，只看浏览器说了什么"></a>一、先把取证台搭出来：不看规范，只看浏览器说了什么</h2><p>「覆盖不生效」这件事吵不清，因为口头推理只能给出「应该谁赢」。所以我做的第一件事是搭一个能同时拿到<strong>规则清单</strong>和<strong>实际值</strong>的台子。</p>
+<pre class=" language-css"><code class="language-css"><span class="token comment" spellcheck="true">/* lib.css 节选：模拟一个典型的组件库样式表 */</span>
+<span class="token selector"><span class="token pseudo-class">:root</span> </span><span class="token punctuation">{</span> <span class="token property">--btn-bg</span><span class="token punctuation">:</span> <span class="token hexcode">#409eff</span><span class="token punctuation">;</span> <span class="token property">--btn-radius</span><span class="token punctuation">:</span> <span class="token number">4</span>px<span class="token punctuation">;</span> <span class="token property">--btn-padding</span><span class="token punctuation">:</span> <span class="token number">8</span>px <span class="token number">16</span>px<span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token selector"><span class="token class">.el-button</span> </span><span class="token punctuation">{</span> <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token function">var</span><span class="token punctuation">(</span>--btn-bg<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token function">var</span><span class="token punctuation">(</span>--btn-padding<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token property">border-radius</span><span class="token punctuation">:</span> <span class="token function">var</span><span class="token punctuation">(</span>--btn-radius<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token selector"><span class="token class">.el-button.is-disabled</span> </span><span class="token punctuation">{</span> <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token hexcode">#c0c4cc</span><span class="token punctuation">;</span> <span class="token property">cursor</span><span class="token punctuation">:</span> not-allowed<span class="token punctuation">;</span> <span class="token punctuation">}</span>  <span class="token comment" spellcheck="true">/* 0,2,0 */</span>
+<span class="token selector"><span class="token class">.el-button--danger</span> </span><span class="token punctuation">{</span> <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token hexcode">#f56c6c</span> <span class="token important">!important</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>                <span class="token comment" spellcheck="true">/* 唯一带 important */</span>
+<span class="token selector"><span class="token class">.el-button</span>, <span class="token class">.el-link</span> </span><span class="token punctuation">{</span> <span class="token property">font-family</span><span class="token punctuation">:</span> inherit<span class="token punctuation">;</span> <span class="token punctuation">}</span>                              <span class="token comment" spellcheck="true">/* 逗号会被拆成两条 */</span></code></pre>
+<p>取证函数 <code>spec.js</code> 做三件事：遍历 <code>document.styleSheets</code> 拿到每条规则的 <code>selectorText</code>（<code>@media</code> 和 <code>@layer</code> 会递归进去，并把条件记在 <code>host</code> 字段），用我自己写的算法算出三元组，再和 <code>getComputedStyle</code> 的实际值对撞。</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 命中某个元素的规则里挑「应该赢」的那条；简化版，不含来源与行内样式这两级</span>
+<span class="token keyword">function</span> <span class="token function">winner</span><span class="token punctuation">(</span>hs<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">let</span> best <span class="token operator">=</span> <span class="token keyword">null</span><span class="token punctuation">;</span>
+  <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">const</span> h <span class="token keyword">of</span> hs<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>best<span class="token punctuation">)</span> <span class="token punctuation">{</span> best <span class="token operator">=</span> h<span class="token punctuation">;</span> <span class="token keyword">continue</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>h<span class="token punctuation">.</span>imp <span class="token operator">!==</span> best<span class="token punctuation">.</span>imp<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>h<span class="token punctuation">.</span>imp<span class="token punctuation">)</span> best <span class="token operator">=</span> h<span class="token punctuation">;</span> <span class="token keyword">continue</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>   <span class="token comment" spellcheck="true">// important 优先</span>
+    <span class="token keyword">const</span> c <span class="token operator">=</span> <span class="token function">cmp</span><span class="token punctuation">(</span>h<span class="token punctuation">,</span> best<span class="token punctuation">)</span><span class="token punctuation">;</span>                                       <span class="token comment" spellcheck="true">// 再比特异性</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>c <span class="token operator">></span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> best <span class="token operator">=</span> h<span class="token punctuation">;</span> <span class="token keyword">continue</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>c <span class="token operator">===</span> <span class="token number">0</span> <span class="token operator">&amp;&amp;</span> h<span class="token punctuation">.</span>pos <span class="token operator">></span> best<span class="token punctuation">.</span>pos<span class="token punctuation">)</span> best <span class="token operator">=</span> h<span class="token punctuation">;</span>                    <span class="token comment" spellcheck="true">// 最后比顺序</span>
+  <span class="token punctuation">}</span>
+  <span class="token keyword">return</span> best<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>p01 拿到第一批硬数据：<code>lib.css</code> 去掉注释后有 28 个 <code>{</code>，也就是 28 个规则块；<code>document.styleSheets</code> 是 2 张表；但 CSSOM 里数出来的是 <strong>29 条</strong>选择器——因为 <code>.el-button, .el-link</code> 这种选择器列表被拆成两条独立规则。这个 28 与 29 的差值很实用：以后调样式时别按「我写了几段」数，要按拆完的选择器数。</p>
+<h3 id="本节速查"><a href="#本节速查" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>取证靠什么</td>
+<td>CSSOM 拿规则 + getComputedStyle 拿实际值</td>
+<td>p01 两数对得上</td>
+</tr>
+<tr>
+<td>规则块怎么数</td>
+<td>逗号选择器列表会拆成多条</td>
+<td>28 块 → 29 条</td>
+</tr>
+<tr>
+<td>谁能被遍历</td>
+<td><code>@media</code> / <code>@layer</code> 需递归</td>
+<td>条件记在 host 字段</td>
+</tr>
+</tbody></table>
+<h2 id="二、组件库选择器的权重，实际都落在两档里"><a href="#二、组件库选择器的权重，实际都落在两档里" class="headerlink" title="二、组件库选择器的权重，实际都落在两档里"></a>二、组件库选择器的权重，实际都落在两档里</h2><p>我把 <code>lib.css</code> 和页面内联样式里的 40 条规则全打了一遍三元组，挑有代表性的列出来（<code>#id</code> / 类与属性与伪类 / 类型与伪元素）：</p>
+<table>
+<thead>
+<tr>
+<th>选择器</th>
+<th>三元组</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.el-button</code></td>
+<td>0,1,0</td>
+<td>绝大多数基础类在这一档</td>
+</tr>
+<tr>
+<td><code>.el-button--primary</code></td>
+<td>0,1,0</td>
+<td>BEM 修饰符和基础类等权</td>
+</tr>
+<tr>
+<td><code>.el-button.is-active</code></td>
+<td>0,2,0</td>
+<td>状态类叠加，多一个类</td>
+</tr>
+<tr>
+<td><code>.el-button:not(.is-disabled)</code></td>
+<td>0,2,0</td>
+<td><code>:not</code> 不算，算的是括号里那个</td>
+</tr>
+<tr>
+<td><code>.el-button[disabled]</code></td>
+<td>0,2,0</td>
+<td>属性选择器与类等价</td>
+</tr>
+<tr>
+<td><code>.el-button::before</code></td>
+<td>0,1,1</td>
+<td>伪元素只加第三档</td>
+</tr>
+<tr>
+<td><code>.el-button-group &gt; .el-button:first-child</code></td>
+<td>0,3,0</td>
+<td>组合控件经常堆到三档</td>
+</tr>
+<tr>
+<td><code>#app .el-button--small</code></td>
+<td>1,1,0</td>
+<td>库一般不写 id，这条是我模拟业务祖先</td>
+</tr>
+<tr>
+<td><code>ul.menu &gt; li.item &gt; a.link</code></td>
+<td>0,3,3</td>
+<td>类型选择器堆三层也才 0,3,3</td>
+</tr>
+<tr>
+<td><code>div[data-v-1a2b]</code></td>
+<td>0,1,1</td>
+<td>scoped 属性的真实形态</td>
+</tr>
+<tr>
+<td><code>.el-button :where(span, strong)</code></td>
+<td>0,1,0</td>
+<td><code>:where</code> 括号里全归零</td>
+</tr>
+<tr>
+<td><code>.el-button:is(.size-large, .size-huge)</code></td>
+<td>0,2,0</td>
+<td><code>:is</code> 取括号里最大那条</td>
+</tr>
+<tr>
+<td><code>my-btn::part(track)</code></td>
+<td>0,0,2</td>
+<td>自定义元素名 + <code>::part</code> 各计一档</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>0,0,0</td>
+<td>通配符完全不贡献权重</td>
+</tr>
+</tbody></table>
+<p>三个能直接拿去用的判断：<strong>组件库最常用的就是 0,1,0 和 0,2,0 两档</strong>，所以业务侧写到 0,3,0 就能压过库里大多数普通规则，但别以为这一档封顶了——lib.css 里就有 <code>ul.menu &gt; li.item &gt; a.link</code>（0,3,3）和 <code>#app .el-button.el-button--small</code>（1,2,0）；一个 id 是一票否决级的，1,1,0 能压死任意多个类名堆叠；通配符和 <code>:where()</code> 都是零权重，写全局重置时不会给你添乱。</p>
+<h3 id="本节速查-1"><a href="#本节速查-1" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>库的主战场</td>
+<td>0,1,0 与 0,2,0</td>
+<td><code>.el-button</code> / <code>.el-button.is-disabled</code></td>
+</tr>
+<tr>
+<td>一个 id 顶多少类</td>
+<td>顶掉任意数量</td>
+<td><code>#app .el-button--small</code> = 1,1,0</td>
+</tr>
+<tr>
+<td>第三档怎么涨</td>
+<td>类型选择器与伪元素</td>
+<td><code>ul.menu &gt; li.item &gt; a.link</code> = 0,3,3</td>
+</tr>
+</tbody></table>
+<h2 id="三、先证明我的预测能对上浏览器：14-组对抗全中"><a href="#三、先证明我的预测能对上浏览器：14-组对抗全中" class="headerlink" title="三、先证明我的预测能对上浏览器：14 组对抗全中"></a>三、先证明我的预测能对上浏览器：14 组对抗全中</h2><p>在拿结论之前得先证明尺子是准的。p02 里我准备了 14 个按钮，每个按钮配一组刻意设计的冲突规则，颜色一律写成 <code>rgb(n, n, n)</code> 方便和计算值直接比字符串。然后用第一节的 <code>winner()</code> 预测，再读实际值。</p>
+<p>结果是 <strong>14 组里 14 组一致</strong>。几条有代表性的：</p>
+<table>
+<thead>
+<tr>
+<th>探针</th>
+<th>候选规则</th>
+<th>预测</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>e1</td>
+<td><code>.t1</code> 与后写的 <code>.t1</code> 同权重</td>
+<td>后者</td>
+<td>rgb(2, 2, 2)</td>
+</tr>
+<tr>
+<td>p3</td>
+<td><code>#p3.t3</code>(1,1,0) 对 <code>.t3.t3.t3.t3</code>(0,4,0)</td>
+<td>id 那条</td>
+<td>rgb(5, 5, 5)</td>
+</tr>
+<tr>
+<td>e5</td>
+<td><code>.t5.t5.t5.t5</code>(0,4,0) 对 <code>.t5 !important</code>(0,1,0)</td>
+<td>important 那条</td>
+<td>rgb(10, 10, 10)</td>
+</tr>
+<tr>
+<td>e8</td>
+<td><code>:where(.t8.t8.t8)</code>(0,0,0) 对 <code>.t8</code>(0,1,0)</td>
+<td>普通类</td>
+<td>rgb(16, 16, 16)</td>
+</tr>
+<tr>
+<td>pid9</td>
+<td><code>:is(.t9, #pid9)</code>(1,0,0) 对 <code>.t9.t9</code>(0,2,0)</td>
+<td><code>:is</code> 那条</td>
+<td>rgb(17, 17, 17)</td>
+</tr>
+<tr>
+<td>e10</td>
+<td>属性 <code>[data-k]</code>(0,1,0) 对后写的类 <code>.t10</code>(0,1,0)</td>
+<td><code>.t10</code></td>
+<td>rgb(20, 20, 20)</td>
+</tr>
+<tr>
+<td>e13</td>
+<td><code>div.el-button.el-button--danger</code>(0,2,1) 对库的 important</td>
+<td>库</td>
+<td>rgb(245, 108, 108)</td>
+</tr>
+</tbody></table>
+<p>p3 和 pid9 是我最想贴的两行：前者是一个 id 顶掉四个类名，后者说明 <code>:is()</code> 会把括号里最强的 <code>#pid9</code> 一起带出来，写了 <code>:is</code> 不代表权重就温和。</p>
+<p>还有个意外收获值得记下来。e11 我原本想让 <code>div.t11</code>(0,1,1) 去对抗 <code>.t11</code>(0,1,0)，但日志里 e11 只有 1 条候选——探针是 button 元素，标签名写错导致整条规则压根没匹配上。类型选择器只往第三档加一，本来就越不过前两档的差距；而标签名写错，连比特异性的机会都没有。</p>
+<h3 id="本节速查-2"><a href="#本节速查-2" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>自写层叠预测可信吗</td>
+<td>本环境下可信</td>
+<td>agree 14/14</td>
+</tr>
+<tr>
+<td>判定优先级顺序</td>
+<td>important → 特异性 → 顺序</td>
+<td>e5、e1、e10</td>
+</tr>
+<tr>
+<td>标签名写错会怎样</td>
+<td>规则压根不匹配，不进候选</td>
+<td>e11 只剩 1 条候选</td>
+</tr>
+</tbody></table>
+<h2 id="四、办法一：提高特异性——有效，但有个必须付的代价"><a href="#四、办法一：提高特异性——有效，但有个必须付的代价" class="headerlink" title="四、办法一：提高特异性——有效，但有个必须付的代价"></a>四、办法一：提高特异性——有效，但有个必须付的代价</h2><p>这是最朴素的一招。p03 用六个探针把边界测清楚了：</p>
+<pre class=" language-css"><code class="language-css"><span class="token comment" spellcheck="true">/* 库：.el-button--primary 是 0,1,0，.el-button.is-disabled 是 0,2,0 */</span>
+<span class="token selector"><span class="token class">.k2.k2</span> </span><span class="token punctuation">{</span> <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token function">rgb</span><span class="token punctuation">(</span><span class="token number">47</span>, <span class="token number">179</span>, <span class="token number">68</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>      <span class="token comment" spellcheck="true">/* 0,2,0，赢 */</span>
+<span class="token selector"><span class="token id">#app</span> <span class="token class">.toolbar</span> <span class="token class">.k3</span> </span><span class="token punctuation">{</span> <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token function">rgb</span><span class="token punctuation">(</span><span class="token number">15</span>, <span class="token number">198</span>, <span class="token number">194</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>  <span class="token comment" spellcheck="true">/* 1,2,0，压过库的 0,1,0 */</span>
+<span class="token selector">button<span class="token class">.k4.k4.k4</span> </span><span class="token punctuation">{</span> <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token function">rgb</span><span class="token punctuation">(</span><span class="token number">123</span>, <span class="token number">97</span>, <span class="token number">60</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>     <span class="token comment" spellcheck="true">/* 0,3,1，第三档也参与比较 */</span>
+<span class="token selector"><span class="token class">.k5</span> </span><span class="token punctuation">{</span> <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token function">rgb</span><span class="token punctuation">(</span><span class="token number">255</span>, <span class="token number">77</span>, <span class="token number">79</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>          <span class="token comment" spellcheck="true">/* 0,1,0，输给库的 0,2,0 */</span></code></pre>
+<p>实测 s1 得 <code>rgb(255, 125, 0)</code>：<code>.k1</code> 与库的 <code>.el-button</code> 同为 0,1,0，纯粹靠后写胜出，这就是「写在后面就赢」成立的唯一场景。s2 得 <code>rgb(47, 179, 68)</code>、s3 得 <code>rgb(15, 198, 194)</code>、s4 得 <code>rgb(123, 97, 60)</code>，也都是按预期的覆盖成功。但 <strong>s5 是刻意留的失败样本</strong>：它的类名是 <code>el-button is-disabled k5</code>，我写的 <code>.k5</code> 只有 0,1,0，打不过库的 <code>.el-button.is-disabled</code>(0,2,0)，计算值停在 <code>rgb(192, 196, 204)</code>，padding 也还是库的 <code>8px 16px</code>。</p>
+<p>反过来看 s6 更有工程价值：它只写了一个 <code>.k6</code>(0,1,0)，改 <code>padding</code> 和 <code>border-radius</code> 就成功了——实测 <code>2px 3px</code> 和 <code>20px</code>，同时背景老老实实保持库的 <code>rgb(64, 158, 255)</code>。<strong>同权重靠顺序、不同属性互不干涉</strong>，你只改一个属性时完全不需要抬权重。</p>
+<p>代价在于：你为了覆盖写的 <code>0,3,0</code>、<code>1,2,0</code>，会变成下一层人面前的新「组件库」。堆特异性是一场没有终点的军备竞赛，一旦有人开始写 <code>#app #app .x</code>，整页的样式就只能靠更强的选择器维持。</p>
+<h3 id="本节速查-3"><a href="#本节速查-3" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>什么时候够用</td>
+<td>知道对手档位、往上加一档</td>
+<td>s2 的 0,2,0 赢 0,1,0</td>
+</tr>
+<tr>
+<td>什么时候失效</td>
+<td>库带状态类或属性选择器</td>
+<td>s5 停在 rgb(192, 196, 204)</td>
+</tr>
+<tr>
+<td>副作用</td>
+<td>把覆盖成本转嫁给后人</td>
+<td><code>#app .toolbar</code> 属主工程写法</td>
+</tr>
+</tbody></table>
+<h2 id="五、办法二：-important——它不是最高档，只是换了一条赛道"><a href="#五、办法二：-important——它不是最高档，只是换了一条赛道" class="headerlink" title="五、办法二：!important——它不是最高档，只是换了一条赛道"></a>五、办法二：<code>!important</code>——它不是最高档，只是换了一条赛道</h2><p>p04 专门测这个。结论是：<strong>important 让你越过特异性，但越过之后你依然要拼顺序和来源。</strong></p>
+<table>
+<thead>
+<tr>
+<th>探针</th>
+<th>业务侧写法</th>
+<th>库侧写法</th>
+<th>实测背景色</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>s1</td>
+<td><code>#app .toolbar .i1.i1.i1</code>，即 1,4,0</td>
+<td><code>.el-button--danger !important</code>，即 0,1,0</td>
+<td>rgb(245, 108, 108) 库赢</td>
+</tr>
+<tr>
+<td>s2</td>
+<td><code>.i2</code> 加 important，后写</td>
+<td>同权重同 important</td>
+<td>rgb(47, 179, 68) 业务赢</td>
+</tr>
+<tr>
+<td>s3</td>
+<td><code>.i3.i3</code> 加 important，即 0,2,0</td>
+<td>库侧无 important</td>
+<td>rgb(15, 198, 194) 业务赢</td>
+</tr>
+<tr>
+<td>s4</td>
+<td>行内普通样式 rgb(11, 22, 33)</td>
+<td>库的 important</td>
+<td>rgb(245, 108, 108) 库赢</td>
+</tr>
+<tr>
+<td>s5</td>
+<td>行内 important rgb(11, 22, 33)</td>
+<td>库的 important</td>
+<td>rgb(11, 22, 33) 业务赢</td>
+</tr>
+<tr>
+<td>s6</td>
+<td><code>.i6</code> 加 important</td>
+<td>未参与该属性</td>
+<td>rgb(123, 97, 255) 业务赢</td>
+</tr>
+</tbody></table>
+<p>s1 是最该记住的一条：<strong>特异性 1,4,0 打不过 0,1,0 加 important</strong>。很多人以为「我写到 id 级就稳了」，在库有 important 的属性上完全不成立。s4 更反常识——行内样式（不含 important）输给样式表里的 important 声明，所以「行内最大」这句话只在普通声明之间成立。</p>
+<p>这里必须诚实交代一个我自己的 bug：<code>winner()</code> 只遍历样式表里的规则，<strong>没有考虑行内样式</strong>，所以 s5 那行 <code>ok=false</code>——它是六个探针里唯一一个预测错的。s4 数字对上了，但纯属侥幸：库的 important 本来就该赢，我的预测里并没有「行内普通样式会让位」这一条判断。这也正好说明为什么本文所有结论都以 <code>getComputedStyle</code> 为准——纸面层叠推演很容易漏项，这在 <a href="/2026/120732295.html">前端线上白屏问题排查方法</a> 里也是同一类教训。</p>
+<p>工程上我的取舍是：<strong>业务代码里不写 important，除非是为了对抗库自己写了 important 的那几条</strong>（就像 s2、s5 那样，此时必须让顺序或行内站在你这边）。它唯一的不可替代场景是第三方内联样式，除此之外都是在给未来埋雷。</p>
+<h3 id="本节速查-4"><a href="#本节速查-4" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>important 能赢 id 吗</td>
+<td>能</td>
+<td>1,4,0 输给 0,1,0 加 important</td>
+</tr>
+<tr>
+<td>行内能赢 important 吗</td>
+<td>普通行内不能，行内 important 能</td>
+<td>s4 与 s5 互为对照</td>
+</tr>
+<tr>
+<td>两个 important 相遇</td>
+<td>回到顺序与来源</td>
+<td>s2 得 rgb(47, 179, 68)</td>
+</tr>
+</tbody></table>
+<h2 id="六、办法三：-where-降权——它是用来「别挡路」的，不是用来覆盖的"><a href="#六、办法三：-where-降权——它是用来「别挡路」的，不是用来覆盖的" class="headerlink" title="六、办法三：:where() 降权——它是用来「别挡路」的，不是用来覆盖的"></a>六、办法三：<code>:where()</code> 降权——它是用来「别挡路」的，不是用来覆盖的</h2><p>先给失败案例。p05 里我按网上流传的写法，把覆盖包进 <code>:where()</code>：</p>
+<pre class=" language-css"><code class="language-css"><span class="token selector"><span class="token pseudo-class">:where(.a1, .ghost)</span> </span><span class="token punctuation">{</span> <span class="token property">border-radius</span><span class="token punctuation">:</span> <span class="token number">999</span>px<span class="token punctuation">;</span> <span class="token punctuation">}</span>   <span class="token comment" spellcheck="true">/* 三元组 = 0,0,0 */</span>
+<span class="token selector"><span class="token class">.a2</span> </span><span class="token punctuation">{</span> <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token function">rgb</span><span class="token punctuation">(</span><span class="token number">47</span>, <span class="token number">179</span>, <span class="token number">68</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>     <span class="token comment" spellcheck="true">/* 对照组，0,1,0 */</span></code></pre>
+<p>实测 s1：背景 <code>rgb(64, 158, 255)</code>、圆角 <code>4px</code>——<strong>两个属性都被库赢了</strong>，<code>:where()</code> 归零等于自废武功。对照组 s2 得 <code>rgb(47, 179, 68)</code>，说明问题只出在归零上。</p>
+<p>然后我换了个立场：如果<strong>组件库自己</strong>用 <code>:where()</code> 写会怎样？p05b 里我把一个全 <code>:where</code> 化的库表放在业务样式之后加载：</p>
+<pre class=" language-css"><code class="language-css"><span class="token comment" spellcheck="true">/* lib-where.css：库刻意低权重，方便宿主覆盖 */</span>
+<span class="token selector"><span class="token pseudo-class">:where(.el-button)</span> </span><span class="token punctuation">{</span> <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token function">var</span><span class="token punctuation">(</span>--btn-bg<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token number">8</span>px <span class="token number">16</span>px<span class="token punctuation">;</span> <span class="token punctuation">}</span></code></pre>
+<p>实测 s1：写在<strong>前面</strong>的普通 <code>.b1 { background-color: rgb(255, 125, 0); padding: 4px 8px; }</code> 竟然赢了后加载的库——因为 0,1,0 对 0,0,0，顺序根本没轮到参与判定。而 s2 更精确：当业务侧也用 <code>:where(.b2)</code>、库也用 <code>:where(.el-button)</code> 时，两边都是 0,0,0，<strong>判定直接退化成书写顺序</strong>，库在后所以拿回 <code>rgb(64, 158, 255)</code>。</p>
+<p>所以正确的用法只有两个：一是<strong>写库、写主题、写重置</strong>时把选择器包进 <code>:where()</code>，把覆盖权让给使用者；二是当你要给一组同权重的规则「兜底」，让它可以被随手压过。它不是覆盖手段，是<strong>让位手段</strong>。</p>
+<h3 id="本节速查-5"><a href="#本节速查-5" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>:where</code> 能覆盖库吗</td>
+<td>不能，归零后必输普通类</td>
+<td>s1 得 rgb(64, 158, 255)</td>
+</tr>
+<tr>
+<td>库用 <code>:where</code> 的好处</td>
+<td>宿主普通类直接赢，不看顺序</td>
+<td>p05b s1 得 rgb(255, 125, 0)</td>
+</tr>
+<tr>
+<td>两边都 <code>:where</code></td>
+<td>退化为纯顺序比较</td>
+<td>p05b s2 库赢</td>
+</tr>
+</tbody></table>
+<h2 id="七、办法四：-layer-层序——普通声明和-important-是两套相反的方向"><a href="#七、办法四：-layer-层序——普通声明和-important-是两套相反的方向" class="headerlink" title="七、办法四：@layer 层序——普通声明和 important 是两套相反的方向"></a>七、办法四：<code>@layer</code> 层序——普通声明和 important 是两套相反的方向</h2><p>这是我判断最有区分度的一节，也是我把顺序背反了的一节。页面 p06 声明 <code>@layer base, comp, app;</code>，也就是 app 是「最权威」的层。</p>
+<pre class=" language-css"><code class="language-css"><span class="token atrule"><span class="token rule">@layer</span> base, comp, app<span class="token punctuation">;</span></span>
+<span class="token selector"><span class="token class">.g1</span> </span><span class="token punctuation">{</span> <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token function">rgb</span><span class="token punctuation">(</span><span class="token number">47</span>, <span class="token number">179</span>, <span class="token number">68</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>       <span class="token comment" spellcheck="true">/* 未分层，0,1,0 */</span>
+<span class="token atrule"><span class="token rule">@layer</span> app</span> <span class="token punctuation">{</span> <span class="token selector"><span class="token class">.g1</span> </span><span class="token punctuation">{</span> <span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token function">rgb</span><span class="token punctuation">(</span><span class="token number">255</span>, <span class="token number">125</span>, <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span></code></pre>
+<p>s1 实测：<strong>未分层赢了 app 层</strong>，取到 <code>rgb(47, 179, 68)</code>。s7 再验证一次，未分层的 <code>.g7</code> 赢了 <code>@layer base</code> 的 <code>.g7</code>，得 <code>rgb(255, 125, 0)</code>。结论是<strong>未分层的普通样式高于所有已分层的普通样式</strong>——这条经常被忘掉，导致「我明明放进 layer 了怎么不生效」。</p>
+<p>同层之间看层序（s2）：<code>comp</code> 层的蓝被 <code>app</code> 层的青压过，实测 <code>rgb(15, 198, 194)</code>，符合「后声明的层更权威」。</p>
+<p>然后是反直觉的部分，两个 important 对照：</p>
+<table>
+<thead>
+<tr>
+<th>探针</th>
+<th>冲突双方（同权重 0,1,0，都带 important）</th>
+<th>实测</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>s3</td>
+<td><code>@layer comp</code> 蓝 对 <code>@layer app</code> 青</td>
+<td>rgb(64, 158, 255)</td>
+<td>important 的层序是反的，前层赢</td>
+</tr>
+<tr>
+<td>s4</td>
+<td><code>@layer app</code> 橙 对 未分层 绿</td>
+<td>rgb(255, 125, 0)</td>
+<td>分层 important 赢未分层 important</td>
+</tr>
+<tr>
+<td>s5</td>
+<td><code>@layer app</code> 的 important 对 <code>#app .x .g5.g5.g5</code>(1,4,0) 普通</td>
+<td>rgb(245, 108, 108)</td>
+<td>important 依旧压死特异性</td>
+</tr>
+<tr>
+<td>s6</td>
+<td>同层内 <code>.g6</code>(0,1,0) 对 <code>.g6.g6</code>(0,2,0)</td>
+<td>rgb(255, 77, 79)</td>
+<td>层内特异性照常生效</td>
+</tr>
+</tbody></table>
+<p>把普通和 important 两条链摆在一起才好记：<strong>普通声明是「未分层最高，后层压前层」；important 声明整个倒着走，前层压后层、未分层垫底</strong>。未分层的位置整整翻转了一次，因为它在两条链里都代表「最不可信、最该被约束」的那一类。</p>
+<p><code>@layer</code> 真正的价值在这里：它是<strong>唯一能整体接管顺序</strong>的手段。你不用逐条拼权重，只要把业务层排在库层之后，全站的覆盖关系一次性变清晰。代价是它需要构建链路配合。至于不支持 <code>@layer</code> 的老浏览器会把整块规则丢掉——这属于解析层的已知行为，<strong>我在本机没有做跨浏览器降级实测</strong>，别当成我的数据带走。</p>
+<h3 id="本节速查-6"><a href="#本节速查-6" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>未分层和分层谁高</td>
+<td>普通样式未分层最高</td>
+<td>s1 得 rgb(47, 179, 68)</td>
+</tr>
+<tr>
+<td>important 也一样吗</td>
+<td>完全相反</td>
+<td>s3 前层赢、s4 分层赢</td>
+</tr>
+<tr>
+<td>什么时候选它</td>
+<td>需要整体接管覆盖顺序</td>
+<td>layerRules 10 条、2 张表</td>
+</tr>
+</tbody></table>
+<h2 id="八、办法五：加载顺序——能用，但它是全站最脆弱的那个前提"><a href="#八、办法五：加载顺序——能用，但它是全站最脆弱的那个前提" class="headerlink" title="八、办法五：加载顺序——能用，但它是全站最脆弱的那个前提"></a>八、办法五：加载顺序——能用，但它是全站最脆弱的那个前提</h2><p>p07a 和 p07b 是<strong>同一个文件的两个副本</strong>，唯一区别是把 <code>lib.css</code> 和 <code>theme.css</code> 两个 link 换序，两边都只有一条同权重 0,1,0 的 <code>.el-button</code> 在争夺三个属性：</p>
+<table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>背景色</th>
+<th>padding</th>
+<th>border-radius</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>lib → theme</td>
+<td>rgb(255, 125, 0)</td>
+<td>10px 24px</td>
+<td>999px</td>
+</tr>
+<tr>
+<td>theme → lib</td>
+<td>rgb(64, 158, 255)</td>
+<td>8px 16px</td>
+<td>4px</td>
+</tr>
+</tbody></table>
+<p>三个属性<strong>全部跟着换序翻转</strong>，这就是「后加载赢」最干净的证据，同时也是它最危险的证据：你的样式对不对，取决于一个不在你代码里的排序决定。而打包工具恰恰会重排——异步 chunk 的 CSS 会在运行时才插到 <code>&lt;head&gt;</code> 末尾，把原本「库在前、业务在后」翻过来。这类问题排查起来非常隐蔽，和 <a href="/2026/120756965.html">前端发布新版本后页面不更新与刷新问题</a> 里「你以为的加载次序并不存在」是同一种病。</p>
+<p><code>@import</code> 的部分我做了一组独立探针（p11、p11d1、p11d2、p12a、p12b），实测行为如下：</p>
+<pre class=" language-text"><code class="language-text">dyn/dd1.css = @import over; @import base;   → 实测 rgb(64, 158, 255)，base 赢
+dyn/dd2.css = @import base; @import over;   → 实测 rgb(15, 198, 194)，over 赢</code></pre>
+<p>也就是说<strong>被导入表之间仍然按 import 书写顺序层叠</strong>，把两条换个位置，结果就换一个人赢。另外三条更实用的取证：</p>
+<ol>
+<li>同一张表里，导入的表排在自家规则<strong>之前</strong>。p11 的 b 探针用 <code>own-pb.css</code>（先 <code>@import base</code>，再写 <code>.pb</code>），实测 <code>rgb(47, 179, 68)</code> 的自家绿赢了 base 蓝。</li>
+<li>写在普通规则<strong>之后</strong>的 <code>@import</code> 属于非法位置，Chrome <strong>整条丢弃</strong>。p12a 的 <code>z-late.css</code> 里 <code>topRules</code> 只有 1 条、<code>types</code> 里连 <code>CSSImportRule</code> 都不存在，资源计时里完全没有 <code>z-only.css</code> 这条请求，按钮的 <code>border-radius</code> 停在 <code>0px</code>；换成合法位置的 p12b，<code>topRules</code> 变成 2 条、<code>importedSheets</code> 为 1、<code>z-only.css</code> 被请求，圆角立刻变成 <code>30px</code>。这条能解释很多「我 @import 了个主题怎么一点反应都没有」。</li>
+<li><code>@import</code> 是<strong>串行</strong>的。资源计时：三张父表 start 144ms / end 152ms，被导入的 <code>base.css</code> start 158ms——必须等父表落地才发请求。首屏关键样式用 <code>@import</code> 组织，等于白送一个往返，这在 <a href="/2026/120611055.html">前端性能优化</a> 里已经拆过。</li>
+</ol>
+<p>顺带一个纯结构性的坑：p11 的 <code>document.styleSheets.length</code> 是 4，但 <code>base.css</code> 根本不在里面——被导入的表挂在 <code>CSSImportRule.styleSheet</code> 上。所以「遍历 styleSheets 检查样式有没有加载」这类自检代码，天生看不见 <code>@import</code> 进来的规则。</p>
+<h3 id="本节速查-7"><a href="#本节速查-7" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>换序能覆盖吗</td>
+<td>能，且三个属性全翻</td>
+<td>p07a 对 p07b</td>
+</tr>
+<tr>
+<td><code>@import</code> 放最后行吗</td>
+<td>不行，整条被丢</td>
+<td>p12a 未发起请求</td>
+</tr>
+<tr>
+<td>顺序可靠吗</td>
+<td>不可靠，打包会重排</td>
+<td>优先用 <code>@layer</code> 接管</td>
+</tr>
+</tbody></table>
+<h2 id="九、办法六：Shadow-DOM-与-part-——外部样式默认进不去"><a href="#九、办法六：Shadow-DOM-与-part-——外部样式默认进不去" class="headerlink" title="九、办法六：Shadow DOM 与 ::part()——外部样式默认进不去"></a>九、办法六：Shadow DOM 与 <code>::part()</code>——外部样式默认进不去</h2><p>自定义元素一旦 <code>attachShadow</code>，外面的选择器就再也摸不到里面的节点。p08 里我在 shadow 内部写了 <code>.btn</code>（0,1,0）并给它挂上 <code>part="track"</code>，外面放五条规则，其中一条 <code>.control .btn</code> 是 light DOM 对照组，实测拿到 <code>rgb(47, 179, 68)</code>，说明这批规则本身写得没问题。其余实测结果分成三类：</p>
+<table>
+<thead>
+<tr>
+<th>外部写法</th>
+<th>是否进 CSSOM</th>
+<th>内部实际值</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>my-btn .btn { background-color: rgb(255, 77, 79) }</code></td>
+<td>进了（0,1,1）</td>
+<td>无效果</td>
+<td>跨不过边界</td>
+</tr>
+<tr>
+<td><code>my-btn::part(track) { border-radius: 20px; padding: 14px 28px }</code></td>
+<td>进了（0,0,2）</td>
+<td>20px / 14px 28px</td>
+<td>生效</td>
+</tr>
+<tr>
+<td><code>my-btn::theme(track) { background-color: rgb(15, 198, 194) }</code></td>
+<td>未进（页面写 5 条，日志 keptCount 只有 4）</td>
+<td>无效果</td>
+<td>非标准，整条被丢</td>
+</tr>
+<tr>
+<td><code>my-btn { --btn-bg: rgb(123, 97, 255) }</code></td>
+<td>进了</td>
+<td>内部背景 rgb(123, 97, 255)</td>
+<td>变量能穿透</td>
+</tr>
+<tr>
+<td>内部 <code>.deep</code> 没挂 part</td>
+<td>—</td>
+<td>rgb(245, 108, 108)，圆角 0px</td>
+<td>一点改不动</td>
+</tr>
+</tbody></table>
+<p>两条值得单独说。第一，<code>::part()</code> 的三元组只有 0,0,2，却能压过内部 0,1,0 的 <code>.btn</code>：strict 模式下我在 shadow 内的 <code>.btn</code> 明确写了 <code>padding: 8px 16px</code>，实测却是外部的 <code>14px 28px</code>。原因是跨树比较时不走特异性那套，外层树的声明优先于内层树——所以我把 free 模式（内部故意不写 padding）也测了一遍，<code>strictInner</code> 和 <code>freeInner</code> 的四个属性数值<strong>完全一致</strong>，正好证明内部写没写都不影响结果。第二，<strong>CSS 变量是穿过 shadow 边界的</strong>，宿主上设的 <code>--btn-bg</code> 直接成了内部按钮的背景色，行内设变量时又立刻变成 <code>rgb(15, 198, 194)</code>。</p>
+<p>由此得到 <code>::part()</code> 的真实定位：它是组件库<strong>主动开的洞</strong>。库没标 <code>part</code>，你除了往宿主身上改继承属性或者塞变量之外别无他法。所以选型时该问的是「这个库暴露了多少 <code>part</code> 和多少个 CSS 变量」，而不是「我能不能覆盖」。顺带一提，宿主自己的 <code>getComputedStyle</code> 背景是 <code>rgba(0, 0, 0, 0)</code>——外部规则打到宿主只影响宿主盒子，里面那层是另一个世界。</p>
+<h3 id="本节速查-8"><a href="#本节速查-8" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>外部样式能改 shadow 内部吗</td>
+<td>不能，只有 <code>::part</code> 和变量能</td>
+<td>未挂 part 的保持原值</td>
+</tr>
+<tr>
+<td><code>::part</code> 权重那么低为何能赢</td>
+<td>外层树优先于内层树</td>
+<td>0,0,2 压过内部 0,1,0</td>
+</tr>
+<tr>
+<td><code>::theme()</code> 能用吗</td>
+<td>不能，规则被解析器丢弃</td>
+<td>页面 5 条、keptCount 4</td>
+</tr>
+</tbody></table>
+<h2 id="十、scoped-与-CSS-Modules：哈希为什么让覆盖变难"><a href="#十、scoped-与-CSS-Modules：哈希为什么让覆盖变难" class="headerlink" title="十、scoped 与 CSS Modules：哈希为什么让覆盖变难"></a>十、scoped 与 CSS Modules：哈希为什么让覆盖变难</h2><p>Vue 的 <code>scoped</code> 编译完，每条规则都多挂一个属性选择器。p09 里我直接写了这份「编译产物」（<code>lib-scoped.css</code> 模拟库自身带 scoped，<code>p09.css</code> 模拟业务侧编译产物），实测的关键数字是这些：</p>
+<pre class=" language-text"><code class="language-text">[data-v-abc123]                    → 0,1,0
+.el-button[data-v-abc123]          → 0,2,0
+.el-button__inner[data-v-lib1]     → 0,2,0
+.btn_9f3a1c                        → 0,1,0</code></pre>
+<p>于是出现了本文最反直觉的一条覆盖失败记录：库编译后是 <code>.tag__label[data-v-lib7]</code>（0,2,0，写在 <code>lib-scoped.css</code> 里），我把裸类名 <code>.tag__label</code>（0,1,0）写在页面最后一张样式表里（尾部 inline，排在 <code>lib-scoped.css</code> 与 <code>p09.css</code> 之后）——实测背景仍是库的 <code>rgb(245, 108, 108)</code>，覆盖失败。<strong>「写在后面」在权重差面前完全不起作用</strong>，这就是很多人「明明放在最后一条 import 还是改不动」的真实原因。</p>
+<p>四条可用写法的实测结果：</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>三元组</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.toolbar-a .el-button__inner[data-v-aaa]</code>（scoped 正常编译）</td>
+<td>0,3,0</td>
+<td>rgb(255, 77, 79) 覆盖成功</td>
+</tr>
+<tr>
+<td><code>.toolbar-b[data-v-bbb] .el-button__inner</code>（<code>:deep</code> 编译后）</td>
+<td>0,3,0</td>
+<td>rgb(47, 179, 68) 覆盖成功</td>
+</tr>
+<tr>
+<td><code>.toolbar-e :deep(.el-button__inner)</code>（忘了编译，纯 CSS 直写）</td>
+<td>规则不存在</td>
+<td>rgb(64, 158, 255) 库色保留</td>
+</tr>
+<tr>
+<td><code>.btn_9f3a1c</code>（CSS Modules 哈希类去盖带属性的库规则）</td>
+<td>0,1,0</td>
+<td>rgb(64, 158, 255) 覆盖失败</td>
+</tr>
+</tbody></table>
+<p><code>:deep()</code> / <code>::v-deep</code> 是<strong>构建器的语法糖，不是浏览器特性</strong>，这条实测得很干脆：放进 <code>&lt;link&gt;</code> 的原生 CSS 里，<code>dump()</code> 扫不到任何一条规则，等于整条蒸发，页面上既不报错也不警告。纯 CSS 手写时的替代办法就是手动补属性——把选择器写成 <code>[data-v-xxx]</code> 或用通配补一档：</p>
+<pre class=" language-css"><code class="language-css"><span class="token comment" spellcheck="true">/* 手工补齐被 scoped 拉开的那一档权重 */</span>
+<span class="token selector"><span class="token class">.el-button__inner</span><span class="token attribute">[data-v-abc123]</span> </span><span class="token punctuation">{</span> <span class="token property">border-radius</span><span class="token punctuation">:</span> <span class="token number">20</span>px<span class="token punctuation">;</span> <span class="token punctuation">}</span>  <span class="token comment" spellcheck="true">/* p09 实测 0,2,0，与库同档，再拼顺序 */</span>
+<span class="token selector"><span class="token class">.el-button__inner</span> </span><span class="token punctuation">{</span> <span class="token property">border-radius</span><span class="token punctuation">:</span> <span class="token number">20</span>px<span class="token punctuation">;</span> <span class="token punctuation">}</span>                  <span class="token comment" spellcheck="true">/* p09 实测 0,1,0，天生低一档 */</span></code></pre>
+<p>CSS Modules 另有一层麻烦：它的类名是构建期哈希，<code>.btn_9f3a1c</code> 这种名字在源码里根本不存在，你没法手写选择器去匹配；而且哈希类只有一条类名（0,1,0），天生比库的组合选择器低一档。真要覆盖，可行的只有从库那边传类名进去，或者让库把可定制点做成 CSS 变量——这就顺理成章接到下一节。</p>
+<h3 id="本节速查-9"><a href="#本节速查-9" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>后加载为何会失效</td>
+<td>库带属性后升到 0,2,0</td>
+<td>裸类名得 rgb(245, 108, 108)</td>
+</tr>
+<tr>
+<td><code>:deep</code> 写在纯 CSS 里</td>
+<td>整条被解析器丢弃</td>
+<td>p09 扫不到该规则</td>
+</tr>
+<tr>
+<td>手写怎么补权重</td>
+<td>把 scoped 属性写进选择器</td>
+<td>0,3,0 成功覆盖</td>
+</tr>
+</tbody></table>
+<h2 id="十一、CSS-变量主题化：一次改动能扫多少个元素，取决于库肯不肯用"><a href="#十一、CSS-变量主题化：一次改动能扫多少个元素，取决于库肯不肯用" class="headerlink" title="十一、CSS 变量主题化：一次改动能扫多少个元素，取决于库肯不肯用"></a>十一、CSS 变量主题化：一次改动能扫多少个元素，取决于库肯不肯用</h2><p>p10 造了 20 个按钮（工具栏内 14 个、工具栏外 6 个），把 <code>--btn-bg</code> 分别放在 <code>:root</code>、父容器、行内和 <code>@media</code> 四种作用域，用 <code>getPropertyValue</code> 读回：</p>
+<pre class=" language-css"><code class="language-css"><span class="token selector"><span class="token pseudo-class">:root</span> </span><span class="token punctuation">{</span> <span class="token property">--btn-bg</span><span class="token punctuation">:</span> <span class="token function">rgb</span><span class="token punctuation">(</span><span class="token number">123</span>, <span class="token number">97</span>, <span class="token number">255</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>                 <span class="token comment" spellcheck="true">/* 后写，赢 lib.css 的 :root */</span>
+<span class="token selector"><span class="token class">.toolbar</span> </span><span class="token punctuation">{</span> <span class="token property">--btn-bg</span><span class="token punctuation">:</span> <span class="token function">rgb</span><span class="token punctuation">(</span><span class="token number">47</span>, <span class="token number">179</span>, <span class="token number">68</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>               <span class="token comment" spellcheck="true">/* 局部作用域，赢 :root */</span>
+<span class="token atrule"><span class="token rule">@media</span> <span class="token punctuation">(</span><span class="token property">min-width</span><span class="token punctuation">:</span> 100px<span class="token punctuation">)</span></span> <span class="token punctuation">{</span> <span class="token selector"><span class="token pseudo-class">:root</span> </span><span class="token punctuation">{</span> <span class="token property">--btn-bg</span><span class="token punctuation">:</span> <span class="token function">rgb</span><span class="token punctuation">(</span><span class="token number">255</span>, <span class="token number">125</span>, <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span></code></pre>
+<p>实测顺序很清楚：<strong>就近的父容器赢全局</strong>。工具栏里读到 <code>rgb(47, 179, 68)</code>；<code>@media</code> 那条这次是真命中了——页面回传的 <code>innerWidth</code> 是 764，<code>matchMedia('(min-width: 100px)')</code> 返回 true，改值前从 <code>:root</code> 读回的是 <code>rgb(255, 125, 0)</code>，而工具栏外那个没设行内变量的普通按钮，背景正好也是 <code>rgb(255, 125, 0)</code>；行内设了变量的那一个按钮读到 <code>rgb(15, 198, 194)</code>。所以父容器和行内都能盖过根上的同名变量，比较的不是一套层叠规则，而是<strong>继承链上谁离得近</strong>。</p>
+<p>然后是运行时能力验证——在根上改一个变量，影响面有多大：</p>
+<pre class=" language-js"><code class="language-js">document<span class="token punctuation">.</span>documentElement<span class="token punctuation">.</span>style<span class="token punctuation">.</span><span class="token function">setProperty</span><span class="token punctuation">(</span><span class="token string">'--btn-bg'</span><span class="token punctuation">,</span> <span class="token string">'rgb(11, 122, 200)'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment" spellcheck="true">// 20 个按钮逐个 before / after 采样对比</span></code></pre>
+<p>实测：<strong>20 个里只有 5 个变了</strong>，未变的是下标 0 到 14。原因非常值得写进方案评审：下标 0~13 全在 <code>.toolbar</code> 里，被那条局部作用域的变量钉住，根上怎么改都传不进去；下标 14 是行内变量那个按钮；剩下 5 个工具栏外的按钮才被换成 <code>rgb(11, 122, 200)</code>。</p>
+<p>更尴尬的是两个「变量彻底失效」的样本：<code>.el-button--primary</code> 取到的变量确实是 <code>rgb(47, 179, 68)</code>，但计算出来的背景是 <code>rgb(64, 158, 255)</code>，因为库把这个属性<strong>硬编码</strong>了；<code>.el-button--danger</code> 同理，背景 <code>rgb(245, 108, 108)</code> 还带着 <code>!important</code>。p05 的 s3 也撞上过同一件事：行内变量已经生效，但一条普通 <code>.a3 { background-color: ... }</code> 就把它压掉了，实测 <code>rgb(255, 125, 0)</code>。</p>
+<p>所以变量主题化的适用边界要写清楚：它能一次改一片的前提，是库真的拿 <code>var()</code> 兜底——一个硬编码属性、一条 <code>!important</code> 就能让整套变量形同虚设。反过来看，它是唯一能穿透 Shadow DOM 边界、且不引入任何权重竞争的机制——这两点合起来就是选型建议：改主题值用变量，改布局细节用 layer 或 <code>::part</code>。</p>
+<h3 id="本节速查-10"><a href="#本节速查-10" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>三种作用域谁赢</td>
+<td>父容器和行内都能盖过根上那条</td>
+<td>工具栏内 47,179,68；行内 15,198,194</td>
+</tr>
+<tr>
+<td>改一个变量动多少元素</td>
+<td>20 个里动 5 个</td>
+<td>被局部作用域钉住 15 个</td>
+</tr>
+<tr>
+<td>什么时候完全失效</td>
+<td>库硬编码或用 important</td>
+<td>primary 仍是 rgb(64, 158, 255)</td>
+</tr>
+</tbody></table>
+<h2 id="十二、决策表：什么场景用哪一手"><a href="#十二、决策表：什么场景用哪一手" class="headerlink" title="十二、决策表：什么场景用哪一手"></a>十二、决策表：什么场景用哪一手</h2><p>把上面所有实测数字汇成一张表。「依据」列里的数值全部来自上面的实测，可以直接反查日志：</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>首选</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>只改一两个属性、库是普通单类</td>
+<td>补一档特异性</td>
+<td>p03 s2 的 0,2,0 赢 0,1,0</td>
+</tr>
+<tr>
+<td>库带状态类、<code>:hover</code> 组合到 0,2,0</td>
+<td>直接 0,3,0 或 <code>@layer</code> 接管</td>
+<td>p03 s5 的 0,1,0 失败样本</td>
+</tr>
+<tr>
+<td>库自己写了 <code>!important</code></td>
+<td>行内 important 或后置 important</td>
+<td>p04 s4 输、s5 赢</td>
+</tr>
+<tr>
+<td>整站主题换肤</td>
+<td>CSS 变量</td>
+<td>p10 根上改一次，5 个未被钉住的变 rgb(11, 122, 200)</td>
+</tr>
+<tr>
+<td>需要「库永远压不过业务」</td>
+<td><code>@layer</code></td>
+<td>p06 s1/s7 未分层最高，s3 important 层序反转</td>
+</tr>
+<tr>
+<td>只有单个组件的局部差异</td>
+<td>scoped 属性选择器 / <code>:deep()</code></td>
+<td>p09 a2、a3 均成功</td>
+</tr>
+<tr>
+<td>库暴露了 <code>part</code> 的内部节点</td>
+<td><code>::part()</code></td>
+<td>p08 外部 0,0,2 覆盖内部 0,1,0</td>
+</tr>
+<tr>
+<td>库内部节点没挂 <code>part</code></td>
+<td>改宿主变量或让库补 API</td>
+<td>p08 未挂 part 的保持原值</td>
+</tr>
+<tr>
+<td>依赖加载顺序「碰巧能赢」</td>
+<td>别用，改成显式手段</td>
+<td>p07a 与 p07b 三属性全翻转</td>
+</tr>
+<tr>
+<td>首屏关键样式</td>
+<td><code>link</code>，不用 <code>@import</code></td>
+<td>p11 导入表 start 158ms 晚于父表 end 152ms</td>
+</tr>
+</tbody></table>
+<h3 id="本节速查-11"><a href="#本节速查-11" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>覆盖前先做什么</td>
+<td>先查库那条规则的三元组</td>
+<td>p01、p02 的取证流程</td>
+</tr>
+<tr>
+<td>最稳的长期方案</td>
+<td>变量加 layer，权次之</td>
+<td>p06、p10 两组数据</td>
+</tr>
+<tr>
+<td>最脆弱的写法</td>
+<td>赌加载顺序</td>
+<td>p07 换序即翻盘</td>
+</tr>
+</tbody></table>
+<h2 id="收尾"><a href="#收尾" class="headerlink" title="收尾"></a>收尾</h2><p>把六种手段按「动的是判定链哪一层」重排一遍，逻辑就顺了：</p>
+<ol>
+<li><strong>动顺序</strong>：<code>@layer</code> 和加载顺序。前者是显式接管，后者是隐式赌运气——实测证明换序能让三个属性全部翻转（p07a / p07b），而 <code>@layer</code> 里普通与 important 是两条相反的方向（p06）。</li>
+<li><strong>动权重</strong>：堆选择器和 <code>!important</code>。有效，但都是<strong>一次性军备竞赛</strong>——1,4,0 打不过 0,1,0 加 important（p04 s1），裸类名打不过带属性的 scoped 规则（p09 b4），后加载在权重差面前毫无意义。</li>
+<li><strong>动作用域</strong>：CSS 变量、<code>::part()</code>。前者靠继承链绕开整套层叠，还能穿过 shadow 边界（p10、p08）；后者是库主动开的洞，外部树声明优先于内部树（p08 的 0,0,2 压过 0,1,0）。</li>
+</ol>
+<p>如果只能带走三句话，我会选这三句：<strong>先读三元组再写覆盖</strong>（<code>document.styleSheets</code> 遍历一下，28 块与 29 条的差都在里面）；<strong>未分层普通样式最高、但 important 链整个反过来</strong>（这条背错就白干）；<strong>降权写法是让位用的，不是用来覆盖的</strong>（<code>:where()</code> 归零之后，你连一个普通类都打不过）。</p>
+<p>浏览器里到底哪一步把样式定下来，和解析、渲染是同一件事的上下游，可以把 <a href="/2026/120411296.html">网页从请求到渲染白话拆解</a> 放在一起看；做组件库封装时状态与外观怎么切分，<a href="/2026/120548727.html">复杂表单状态管理组件设计拆解</a> 里从另一个角度讨论过。</p>
+<p>相关：</p>
+<ul>
+<li><a href="/2026/120411296.html">网页从请求到渲染白话拆解</a></li>
+<li><a href="/2026/120611055.html">前端性能优化</a></li>
+<li><a href="/2026/120548727.html">复杂表单状态管理组件设计拆解</a></li>
+<li><a href="/2026/120756965.html">前端发布新版本后页面不更新与刷新问题</a></li>
+</ul>
+
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">BiLiang</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://liang996.github.io/2026/120923932.html">https://liang996.github.io/2026/120923932.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">BiLiang</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                    <span class="chip bg-color">前端面试</span>
+                                </a>
+                            
+                                <a href="/tags/CSS/">
+                                    <span class="chip bg-color">CSS</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                                    <span class="chip bg-color">工程化</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: #ef5350;
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: #22AB38 !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: #019FE8 !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/zfb.png" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wx.png" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: #4cbf30;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid #42b983;
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: rgba(66, 185, 131, .1);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+    </div>
+</div>
+
+<script src="/libs/valine/av-min.js"></script>
+<script src="https://unpkg.com/valine/dist/Valine.min.js"></script>
+<script>
+    new Valine({
+        el: '#vcomments',
+        appId: 'S5uu9gqhvWl4fg9VoCfbKr8G-gzGzoHsz',
+        appKey: 'atYzx2bcExbhB3c4FFxnoI1Y',
+        notify: 'true' === 'true',
+        verify: 'true' === 'true',
+        visitor: 'true' === 'true',
+        avatar: 'wavatar',
+        pageSize: '10',
+        lang: 'zh-cn',
+        placeholder: '快来评论一下哟～～'
+    });
+</script>
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="far fa-dot-circle"></i>&nbsp;本篇
+            </div>
+            <div class="card">
+                <a href="/2026/120923932.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/31.jpg" class="responsive-img" alt="覆盖 UI 组件库样式的六种办法：我把权重、layer 和作用域全测了一遍">
+                        
+                        <span class="card-title">覆盖 UI 组件库样式的六种办法：我把权重、layer 和作用域全测了一遍</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            改不动组件库的样式，多数人只会一味加 !important 或者多写几层选择器。本文在本机搭了一个模拟组件库样式台， 把提高特异性、!important、:where() 降权、@layer 层序、加载顺序、Shadow DOM 的 ::part() 这六种手段逐个跑通， 连同 40 条规则（含库内 29 条选择器）的权重三元组、层叠判定链、CSS 变量的作用域优先级，全部用 getComputedStyle 取成了实际值。
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-09
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/CSS/">
+                        <span class="chip bg-color">CSS</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                        <span class="chip bg-color">工程化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/120910677.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/30.jpg" class="responsive-img" alt="前端本地正常、线上就报错：我按这份顺序查，每一步都有实测证据">
+                        
+                        <span class="card-title">前端本地正常、线上就报错：我按这份顺序查，每一步都有实测证据</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            我在本机搭了个实测台，同一份源码打出四种产物，把压缩抹名、环境变量注入、缓存零字节、跨域 Cookie、时区和大小写这六类「本地正常线上炸」全跑出了真实差异
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-09
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                        <span class="chip bg-color">工程化</span>
+                    </a>
+                    
+                    <a href="/tags/%E8%B0%83%E8%AF%95%E6%8E%92%E6%9F%A5/">
+                        <span class="chip bg-color">调试排查</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+<!-- 代码块折行 -->
+
+<style type="text/css">
+code[class*="language-"], pre[class*="language-"] { white-space: pre !important; }
+</style>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+    <div class="container row center-align"
+        style="margin-bottom: 0px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            <span id="year">2019</span>
+            <a href="/about" target="_blank">BiLiang</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/liang996" target="_blank">Matery</a>
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">517.6k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/liang996" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:445143561@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=445143561" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 445143561" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
+
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
+
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
+
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+
+</body>
+
+</html>

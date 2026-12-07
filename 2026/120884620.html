@@ -1,0 +1,2269 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="打包优化白话拆解：一个包到底大在哪，怎么一层层把它瘦下来, HTML,CSS,JavaScript,React,node">
+    <meta name="description" content="专注于Web知识积累，热爱于每一份生活耕耘">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>打包优化白话拆解：一个包到底大在哪，怎么一层层把它瘦下来 | 灯@塔</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+
+    <script src="/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 5.2.0">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">灯@塔</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/gallery" class="waves-effect waves-light">
+      
+      <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+  <div class="mobile-head bg-color">
+    
+    <img src="/medias/logo.png" class="logo-img circle responsive-img">
+    
+    <div class="logo-name">灯@塔</div>
+    <div class="logo-desc">
+      
+      专注于Web知识积累，热爱于每一份生活耕耘
+      
+    </div>
+  </div>
+
+  
+
+  <ul class="menu-list mobile-menu-list">
+    
+    <li class="m-nav-item">
+      
+      <a href="/" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-home"></i>
+        
+        首页
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/tags" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-tags"></i>
+        
+        标签
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/categories" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-bookmark"></i>
+        
+        分类
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/archives" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-archive"></i>
+        
+        归档
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/about" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-user-circle"></i>
+        
+        关于
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/contact" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-comments"></i>
+        
+        留言板
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/friends" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-address-book"></i>
+        
+        友情链接
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/gallery" class="waves-effect waves-light">
+        
+        <i class="fas fa-fw fa-link"></i>
+        
+        我的相册
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
+        
+        <li><div class=" divider">
+</div>
+</li>
+<li>
+  <a href="https://github.com/liang996" class="waves-effect waves-light" target="_blank">
+    <i class="fab fa-github-square fa-fw"></i>Fork Me
+  </a>
+</li>
+
+</ul>
+</div>
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/liang996" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/35.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">打包优化白话拆解：一个包到底大在哪，怎么一层层把它瘦下来</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        height: calc(100vh - 250px);
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                <span class="chip bg-color">前端面试</span>
+                            </a>
+                        
+                            <a href="/tags/Webpack/">
+                                <span class="chip bg-color">Webpack</span>
+                            </a>
+                        
+                            <a href="/tags/%E6%9E%84%E5%BB%BA%E5%B7%A5%E5%85%B7/">
+                                <span class="chip bg-color">构建工具</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E6%80%A7%E8%83%BD/">
+                                <span class="chip bg-color">前端性能</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                前端面试
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-08
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-08
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    6.6k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    23 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p><strong>一句话结论：缩小打包体积不是「加一个插件」，而是先把体积拆成四块——业务代码、第三方依赖、静态资源、构建产物自身（polyfill、source map、运行时）——然后按「先量、再删、再拆、最后压」的顺序处理。绝大多数人卡住的原因不是不会配，而是不知道包到底大在哪，于是在错的地方使劲。</strong></p>
+<p>最常见的开场是这样的：项目上线前一看产物，<code>dist</code> 好几兆，JS 一个文件就几兆，于是打开搜索引擎，抄一段 <code>optimization.splitChunks</code> 配置贴进去，重新打包——<strong>体积几乎没变</strong>。</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 很多人以为「加了这个就变小了」</span>
+optimization<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+  splitChunks<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+    chunks<span class="token punctuation">:</span> <span class="token string">'all'</span><span class="token punctuation">,</span>
+    minSize<span class="token punctuation">:</span> <span class="token number">20000</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>它错在哪？不是错在配置写错，而是错在<strong>它只决定「怎么切」，不决定「有多少」</strong>。切分不会让字节消失，它只是把同一个大包切成几个小包；首屏要用的东西一点没少，该下载的字节一个不少。真正的体积来自「你到底打包进去了什么」，而这件事必须先量出来。</p>
+<p>所以这篇的顺序是固定的：<strong>先量，再删，再拆，最后压</strong>。顺序反了就会出现「配了一堆、CI 也绿了、用户还是觉得慢」。</p>
+<blockquote>
+<p>说明一下本文的写法：这一篇<strong>不跑实测、不给具体字节数和耗时</strong>，只讲机制、配置、坑和排查顺序。<br>原因很简单：体积数字强依赖你的依赖版本、构建工具版本和业务代码，任何「通用数字」都是误导。<br>你需要数字的时候，正确的做法是自己在项目里跑一次产物分析——第二节讲的就是怎么跑。<br>另外本文以 webpack 为主线（生态最全、概念最通用），Vite / Rollup 的对应做法我会在关键处点一句。</p>
+</blockquote>
+<a id="more"></a>
+
+<h2 id="一、先把「包为什么大」说白"><a href="#一、先把「包为什么大」说白" class="headerlink" title="一、先把「包为什么大」说白"></a>一、先把「包为什么大」说白</h2><h3 id="1-体积来自四个地方，不是一个地方"><a href="#1-体积来自四个地方，不是一个地方" class="headerlink" title="1. 体积来自四个地方，不是一个地方"></a>1. 体积来自四个地方，不是一个地方</h3><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>典型内容</th>
+<th>常见处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>业务代码</td>
+<td>你自己写的页面、组件、工具函数</td>
+<td>懒加载、拆包、去掉重复实现</td>
+</tr>
+<tr>
+<td>第三方依赖</td>
+<td>UI 库、图表库、工具库、polyfill</td>
+<td>按需引入、换轻量替代、externals、版本去重</td>
+</tr>
+<tr>
+<td>静态资源</td>
+<td>图片、字体、音视频</td>
+<td>格式转换、压缩、子集化、CDN</td>
+</tr>
+<tr>
+<td>构建产物自身</td>
+<td>source map、polyfill、webpack runtime、license 注释</td>
+<td>不发布 map、按需 polyfill、剥离注释</td>
+</tr>
+</tbody></table>
+<p><strong>这四块的优化手段完全不同</strong>，混在一起谈就会得出「用 gzip 就够了」这种结论——gzip 压的是传输体积，压不掉你本来就不该打包进去的那几兆依赖。</p>
+<h3 id="2-「体积」其实有三个不同的数"><a href="#2-「体积」其实有三个不同的数" class="headerlink" title="2. 「体积」其实有三个不同的数"></a>2. 「体积」其实有三个不同的数</h3><p>同一个包，你会听到三个不同的体积，报错时先问清楚是哪个：</p>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>含义</th>
+<th>谁关心</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>打包体积（raw）</td>
+<td>构建产物在磁盘上的字节数</td>
+<td>你自己、CI 体积预算</td>
+</tr>
+<tr>
+<td>传输体积</td>
+<td>经过 gzip / brotli 之后网络上跑的字节数</td>
+<td>用户首屏时间</td>
+</tr>
+<tr>
+<td>解析/编译成本</td>
+<td>浏览器要把这些字节变成可执行代码的开销</td>
+<td>中低端机上的卡顿</td>
+</tr>
+</tbody></table>
+<p>第一个和第二个经常被混为一谈：一个包 raw 体积降了，压缩后可能几乎没变（因为压缩率高的往往是重复文本）；反过来，删掉一段高度可压缩的模板字符串，raw 降得多、传输降得更多。<strong>优化前先明确你到底要改善哪个指标。</strong></p>
+<h3 id="3-一个反直觉的事实：切分不等于变快"><a href="#3-一个反直觉的事实：切分不等于变快" class="headerlink" title="3. 一个反直觉的事实：切分不等于变快"></a>3. 一个反直觉的事实：切分不等于变快</h3><p><code>splitChunks</code> 之后你可能会看到「总体积变大了」——这是正常的，因为多出了 runtime chunk、chunk 之间的引用开销，以及可能被打包了两份的模块。<strong>判断切分是否值得，看的是首屏需要下载多少字节，而不是 <code>dist</code> 目录的总大小。</strong></p>
+<h3 id="4-本节速查"><a href="#4-本节速查" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>体积来自哪四块</td>
+<td>业务代码、依赖、静态资源、产物自身</td>
+</tr>
+<tr>
+<td>三个体积指标</td>
+<td>打包体积、传输体积、解析成本</td>
+</tr>
+<tr>
+<td>切分会让总体积变小吗</td>
+<td>不会，通常还会略增；它优化的是首屏字节</td>
+</tr>
+<tr>
+<td>第一步该做什么</td>
+<td>量：产物分析，看大在哪</td>
+</tr>
+</tbody></table>
+<h2 id="二、先量：怎么知道大在哪"><a href="#二、先量：怎么知道大在哪" class="headerlink" title="二、先量：怎么知道大在哪"></a>二、先量：怎么知道大在哪</h2><p>这一步是整篇最重要的，也是最常被跳过的一步。</p>
+<h3 id="1-产物分析器是必需品"><a href="#1-产物分析器是必需品" class="headerlink" title="1. 产物分析器是必需品"></a>1. 产物分析器是必需品</h3><pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># webpack：生成 stats，再可视化</span>
+npx webpack --profile --json <span class="token operator">></span> stats.json
+npx webpack-bundle-analyzer dist/stats.json
+
+<span class="token comment" spellcheck="true"># Vite / Rollup：构建时直接出图</span>
+<span class="token comment" spellcheck="true"># vite.config.js 里加 rollup-plugin-visualizer</span></code></pre>
+<p>分析器会告诉你三件事：<strong>哪个包最大、哪个包被重复打包了、哪个模块是「你以为是 tree-shaken 掉了但其实还在」。</strong>第三件事尤其重要，很多「我明明按需引入了」的困惑都在这里被解开。</p>
+<h3 id="2-看体积的三个视角"><a href="#2-看体积的三个视角" class="headerlink" title="2. 看体积的三个视角"></a>2. 看体积的三个视角</h3><table>
+<thead>
+<tr>
+<th>视角</th>
+<th>怎么查</th>
+<th>抓什么问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>按依赖看</td>
+<td>分析器里的 treemap</td>
+<td>某个库一家独大</td>
+</tr>
+<tr>
+<td>按 chunk 看</td>
+<td>产物文件列表</td>
+<td>首屏 chunk 里混进了非首屏代码</td>
+</tr>
+<tr>
+<td>按重复看</td>
+<td><code>npm ls &lt;包名&gt;</code>、<code>npm dedupe</code></td>
+<td>同一个库被打包了多个版本</td>
+</tr>
+</tbody></table>
+<p>重复依赖是最容易被忽略的一块：两个依赖各自依赖了同一个库的不同小版本，打包后就是两份完整代码，而它们在运行时往往只需要一份。</p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 查某个包为什么被打进来、装了几份</span>
+<span class="token function">npm</span> <span class="token function">ls</span> lodash
+<span class="token comment" spellcheck="true"># 强制统一版本（package.json 里加 resolutions / overrides）</span></code></pre>
+<h3 id="3-建立「体积基线」，不然你无法判断优化是否有效"><a href="#3-建立「体积基线」，不然你无法判断优化是否有效" class="headerlink" title="3. 建立「体积基线」，不然你无法判断优化是否有效"></a>3. 建立「体积基线」，不然你无法判断优化是否有效</h3><p>优化前先记三个数：<strong>产物总字节数、首屏 chunk 字节数、依赖数量</strong>。没有基线，你做完一堆改动后无法回答「到底省了多少」，也无法发现某次提交把体积悄悄搞大了。</p>
+<h3 id="4-本节速查-1"><a href="#4-本节速查-1" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>你想知道的</th>
+<th>用什么看</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>谁最大</td>
+<td>bundle 分析器的 treemap</td>
+</tr>
+<tr>
+<td>首屏带了多少</td>
+<td>产物 chunk 列表 + HTML 里的 script 标签</td>
+</tr>
+<tr>
+<td>有没有重复依赖</td>
+<td><code>npm ls</code>、<code>npm dedupe</code>、resolutions</td>
+</tr>
+<tr>
+<td>优化有没有效果</td>
+<td>先记基线，再对比</td>
+</tr>
+</tbody></table>
+<h2 id="三、删：依赖瘦身是第一优先级"><a href="#三、删：依赖瘦身是第一优先级" class="headerlink" title="三、删：依赖瘦身是第一优先级"></a>三、删：依赖瘦身是第一优先级</h2><h3 id="1-按需引入，而不是整包引入"><a href="#1-按需引入，而不是整包引入" class="headerlink" title="1. 按需引入，而不是整包引入"></a>1. 按需引入，而不是整包引入</h3><p>这是收益最直接的一类。典型反面写法：</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 反面：整个库都进来了</span>
+<span class="token keyword">import</span> _ <span class="token keyword">from</span> <span class="token string">'lodash'</span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> moment <span class="token keyword">from</span> <span class="token string">'moment'</span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token operator">*</span> <span class="token keyword">as</span> echarts <span class="token keyword">from</span> <span class="token string">'echarts'</span><span class="token punctuation">;</span></code></pre>
+<p>常见改法：</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 具名导入，配合 tree-shaking</span>
+<span class="token keyword">import</span> <span class="token punctuation">{</span> debounce<span class="token punctuation">,</span> throttle <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'lodash-es'</span><span class="token punctuation">;</span>
+
+<span class="token comment" spellcheck="true">// 图表库按需注册需要的图表和组件</span>
+<span class="token keyword">import</span> <span class="token operator">*</span> <span class="token keyword">as</span> echarts <span class="token keyword">from</span> <span class="token string">'echarts/core'</span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token punctuation">{</span> LineChart <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'echarts/charts'</span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token punctuation">{</span> GridComponent<span class="token punctuation">,</span> TooltipComponent <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'echarts/components'</span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token punctuation">{</span> CanvasRenderer <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'echarts/renderers'</span><span class="token punctuation">;</span>
+echarts<span class="token punctuation">.</span><span class="token function">use</span><span class="token punctuation">(</span><span class="token punctuation">[</span>LineChart<span class="token punctuation">,</span> GridComponent<span class="token punctuation">,</span> TooltipComponent<span class="token punctuation">,</span> CanvasRenderer<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>两个坑必须说清：</p>
+<ul>
+<li><strong><code>lodash</code> 和 <code>lodash-es</code> 不是同一个包</strong>。前者是 CommonJS，tree-shaking 基本无效；后者是 ESM，才有机会被摇掉；</li>
+<li><strong>「具名导入」不等于「一定被摇掉」</strong>，还要看库的打包产物是不是 ESM、有没有标 <code>sideEffects</code>。这正是下一节的内容。</li>
+</ul>
+<h3 id="2-换掉大块头"><a href="#2-换掉大块头" class="headerlink" title="2. 换掉大块头"></a>2. 换掉大块头</h3><p>有些库天生就大，处理方式有三种，优先级从高到低：</p>
+<table>
+<thead>
+<tr>
+<th>做法</th>
+<th>例子</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>换轻量替代</td>
+<td>日期库换成更小的、图表库换成更轻的</td>
+<td>确认 API 差异和迁移成本</td>
+</tr>
+<tr>
+<td>只用其中一小部分</td>
+<td>只用防抖就自己写，不引整个工具库</td>
+<td>自己写的要测边界</td>
+</tr>
+<tr>
+<td>走 CDN / externals</td>
+<td>体积大且稳定、且有可靠 CDN</td>
+<td>变成运行时依赖，CDN 挂了页面就白屏</td>
+</tr>
+</tbody></table>
+<p><code>externals</code> 值得单独提醒：它把依赖从产物里摘出去，交给 CDN，但<strong>代价是这个包变成运行时外部依赖</strong>。如果 CDN 不可达、版本被缓存住、或者内网环境访问不到，页面就直接崩。所以要用就用带完整性校验（<code>integrity</code>）的固定版本，别用「最新」。</p>
+<h3 id="3-版本去重与锁定"><a href="#3-版本去重与锁定" class="headerlink" title="3. 版本去重与锁定"></a>3. 版本去重与锁定</h3><pre class=" language-jsonc"><code class="language-jsonc">// package.json：强制统一某个传递依赖的版本
+{
+  "resolutions": { "some-lib": "1.2.3" }   // npm 用 overrides，yarn 用 resolutions
+}</code></pre>
+<p>同时<strong>提交 lock 文件</strong>。不锁版本意味着别人装出来的依赖树可能和你不同，你优化掉的重复依赖会在别人那里原样回来。</p>
+<h3 id="4-本节速查-2"><a href="#4-本节速查-2" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>手段</th>
+<th>前提</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>具名导入</td>
+<td>库是 ESM 且标了 sideEffects</td>
+<td>否则摇不掉</td>
+</tr>
+<tr>
+<td>换轻量库</td>
+<td>迁移成本可接受</td>
+<td>API 差异</td>
+</tr>
+<tr>
+<td>externals + CDN</td>
+<td>有可靠 CDN 和固定版本</td>
+<td>CDN 挂了即白屏</td>
+</tr>
+<tr>
+<td>版本去重</td>
+<td>提交 lock 文件</td>
+<td>不同版本行为可能有差异</td>
+</tr>
+</tbody></table>
+<h2 id="四、tree-shaking：它生效是有条件的"><a href="#四、tree-shaking：它生效是有条件的" class="headerlink" title="四、tree-shaking：它生效是有条件的"></a>四、tree-shaking：它生效是有条件的</h2><p>tree-shaking 是「看起来最省事、实际最容易没生效」的优化。它需要同时满足几个条件，缺一个就静默失效。</p>
+<h3 id="1-四个条件"><a href="#1-四个条件" class="headerlink" title="1. 四个条件"></a>1. 四个条件</h3><table>
+<thead>
+<tr>
+<th>条件</th>
+<th>说明</th>
+<th>不满足的后果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>模块是 ESM</td>
+<td><code>import</code> / <code>export</code>，不是 <code>require</code></td>
+<td>摇不动</td>
+</tr>
+<tr>
+<td>打包器在 production 模式</td>
+<td>才会做死代码消除</td>
+<td>产物里留着</td>
+</tr>
+<tr>
+<td><code>package.json</code> 标了 <code>sideEffects</code></td>
+<td>告诉打包器哪些文件有副作用</td>
+<td>保守保留</td>
+</tr>
+<tr>
+<td>转换链没有把 ESM 降级成 CJS</td>
+<td>Babel 的 <code>modules</code> 必须为 <code>false</code></td>
+<td>前功尽弃</td>
+</tr>
+</tbody></table>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// babel.config.js：最常见的一个坑</span>
+module<span class="token punctuation">.</span>exports <span class="token operator">=</span> <span class="token punctuation">{</span>
+  presets<span class="token punctuation">:</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">[</span><span class="token string">'@babel/preset-env'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+      modules<span class="token punctuation">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span>        <span class="token comment" spellcheck="true">// 关键：不要把 ESM 转成 CommonJS</span>
+      useBuiltIns<span class="token punctuation">:</span> <span class="token string">'usage'</span><span class="token punctuation">,</span>  <span class="token comment" spellcheck="true">// polyfill 按需注入</span>
+      corejs<span class="token punctuation">:</span> <span class="token number">3</span>
+    <span class="token punctuation">}</span><span class="token punctuation">]</span>
+  <span class="token punctuation">]</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
+<h3 id="2-为什么有的库怎么都摇不掉"><a href="#2-为什么有的库怎么都摇不掉" class="headerlink" title="2. 为什么有的库怎么都摇不掉"></a>2. 为什么有的库怎么都摇不掉</h3><pre class=" language-jsonc"><code class="language-jsonc">// 库自己的 package.json
+{
+  "main": "lib/index.js",        // CJS 入口 → 摇不动
+  "module": "es/index.js",       // ESM 入口 → 打包器优先用它
+  "sideEffects": false           // 告诉打包器：删掉没被引用的导出是安全的
+}</code></pre>
+<p>如果一个库只提供 CJS 入口、或者把 <code>sideEffects</code> 写成了一堆文件路径、或者在模块顶层做了有副作用的事（注册全局、往 <code>window</code> 上挂东西），那它就摇不掉。<strong>这时候不要再调配置，换导入方式或者换库。</strong></p>
+<h3 id="3-一个必须记住的验证方法"><a href="#3-一个必须记住的验证方法" class="headerlink" title="3. 一个必须记住的验证方法"></a>3. 一个必须记住的验证方法</h3><p>tree-shaking 是否生效，<strong>不能靠读代码判断，要看产物</strong>：</p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 在产物里搜一个你确定没用到的符号名</span>
+<span class="token function">grep</span> -c <span class="token string">"someUnusedFunction"</span> dist/*.js</code></pre>
+<p>搜不到就是摇掉了；搜得到就是没摇掉。这一条比任何配置文档都可靠，也是我判断「网上抄来的优化配置有没有用」的唯一标准。</p>
+<h3 id="4-本节速查-3"><a href="#4-本节速查-3" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>tree-shaking 需要什么</td>
+<td>ESM + production + sideEffects 标注 + 不降级成 CJS</td>
+</tr>
+<tr>
+<td>最常见的失效原因</td>
+<td>Babel 把 ESM 转成了 CJS</td>
+</tr>
+<tr>
+<td>怎么确认真的摇掉了</td>
+<td>在产物里 grep 那个符号</td>
+</tr>
+<tr>
+<td>摇不掉怎么办</td>
+<td>换导入方式、换库，别继续调配置</td>
+</tr>
+</tbody></table>
+<h2 id="五、拆：代码分割与懒加载"><a href="#五、拆：代码分割与懒加载" class="headerlink" title="五、拆：代码分割与懒加载"></a>五、拆：代码分割与懒加载</h2><h3 id="1-路由级懒加载是性价比最高的一刀"><a href="#1-路由级懒加载是性价比最高的一刀" class="headerlink" title="1. 路由级懒加载是性价比最高的一刀"></a>1. 路由级懒加载是性价比最高的一刀</h3><pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 路由表里直接用动态 import</span>
+<span class="token keyword">const</span> routes <span class="token operator">=</span> <span class="token punctuation">[</span>
+  <span class="token punctuation">{</span> path<span class="token punctuation">:</span> <span class="token string">'/home'</span><span class="token punctuation">,</span> component<span class="token punctuation">:</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token keyword">import</span><span class="token punctuation">(</span><span class="token string">'./views/Home.vue'</span><span class="token punctuation">)</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token punctuation">{</span> path<span class="token punctuation">:</span> <span class="token string">'/chart'</span><span class="token punctuation">,</span> component<span class="token punctuation">:</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token keyword">import</span><span class="token punctuation">(</span><span class="token string">'./views/Chart.vue'</span><span class="token punctuation">)</span> <span class="token punctuation">}</span>
+<span class="token punctuation">]</span><span class="token punctuation">;</span></code></pre>
+<p>它的价值不是「总体积变小」，而是<strong>首屏不用下载非首屏的代码</strong>。这是少数能真正改善首屏字节数的手段。</p>
+<h3 id="2-splitChunks-的目标是把「公共的」和「不常变的」分开"><a href="#2-splitChunks-的目标是把「公共的」和「不常变的」分开" class="headerlink" title="2. splitChunks 的目标是把「公共的」和「不常变的」分开"></a>2. splitChunks 的目标是把「公共的」和「不常变的」分开</h3><pre class=" language-js"><code class="language-js">optimization<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+  splitChunks<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+    chunks<span class="token punctuation">:</span> <span class="token string">'all'</span><span class="token punctuation">,</span>
+    cacheGroups<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+      <span class="token comment" spellcheck="true">// 第三方依赖单独成包：版本稳定，缓存命中率高</span>
+      vendor<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+        test<span class="token punctuation">:</span> <span class="token regex">/[\\/]node_modules[\\/]/</span><span class="token punctuation">,</span>
+        name<span class="token punctuation">:</span> <span class="token string">'vendors'</span><span class="token punctuation">,</span>
+        priority<span class="token punctuation">:</span> <span class="token number">10</span>
+      <span class="token punctuation">}</span><span class="token punctuation">,</span>
+      <span class="token comment" spellcheck="true">// 多个入口共用到的业务代码</span>
+      common<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+        minChunks<span class="token punctuation">:</span> <span class="token number">2</span><span class="token punctuation">,</span>
+        priority<span class="token punctuation">:</span> <span class="token number">5</span><span class="token punctuation">,</span>
+        reuseExistingChunk<span class="token punctuation">:</span> <span class="token boolean">true</span>
+      <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p><strong>分包的真正目的不是变小，而是提高缓存命中率</strong>：vendor 包几乎不变，用户只需要重新下载你改动的那部分业务 chunk。这一点的完整背景在 <a href="/2026/120756965.html">前端发布新版本后页面不更新与刷新问题</a>。</p>
+<h3 id="3-预加载：别让懒加载变成「点了才转圈」"><a href="#3-预加载：别让懒加载变成「点了才转圈」" class="headerlink" title="3. 预加载：别让懒加载变成「点了才转圈」"></a>3. 预加载：别让懒加载变成「点了才转圈」</h3><pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// webpack magic comment：空闲时预取</span>
+<span class="token keyword">import</span><span class="token punctuation">(</span><span class="token comment" spellcheck="true">/* webpackPrefetch: true */</span> <span class="token string">'./views/Chart.vue'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment" spellcheck="true">// 当前导航很可能要用：预加载</span>
+<span class="token keyword">import</span><span class="token punctuation">(</span><span class="token comment" spellcheck="true">/* webpackPreload: true */</span> <span class="token string">'./views/Critical.vue'</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p><code>prefetch</code> 是「浏览器空闲时去下载」，<code>preload</code> 是「立刻高优先级下载」。用错方向会互相抢带宽。</p>
+<h3 id="4-一个容易踩的坑：切太碎"><a href="#4-一个容易踩的坑：切太碎" class="headerlink" title="4. 一个容易踩的坑：切太碎"></a>4. 一个容易踩的坑：切太碎</h3><p>每个 chunk 都有请求开销和运行时引用开销。切得太碎，HTTP 请求数和 runtime 体积都会上升，中低端机上反而更慢。<strong>判断标准是首屏字节数，而不是 chunk 数量。</strong></p>
+<h3 id="5-本节速查"><a href="#5-本节速查" class="headerlink" title="5. 本节速查"></a>5. 本节速查</h3><table>
+<thead>
+<tr>
+<th>手段</th>
+<th>解决什么</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>路由懒加载</td>
+<td>首屏不下载非首屏代码</td>
+<td>加载时要有 loading</td>
+</tr>
+<tr>
+<td>splitChunks</td>
+<td>提高缓存命中率</td>
+<td>不减小总体积</td>
+</tr>
+<tr>
+<td>prefetch / preload</td>
+<td>提前拿到懒加载的包</td>
+<td>方向别用反</td>
+</tr>
+<tr>
+<td>切分粒度</td>
+<td>平衡请求数与缓存</td>
+<td>别切太碎</td>
+</tr>
+</tbody></table>
+<h2 id="六、压：压缩与传输"><a href="#六、压：压缩与传输" class="headerlink" title="六、压：压缩与传输"></a>六、压：压缩与传输</h2><h3 id="1-三层压缩，别混为一谈"><a href="#1-三层压缩，别混为一谈" class="headerlink" title="1. 三层压缩，别混为一谈"></a>1. 三层压缩，别混为一谈</h3><table>
+<thead>
+<tr>
+<th>层</th>
+<th>做什么</th>
+<th>谁在做</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>代码压缩</td>
+<td>删空白、改名、去死代码</td>
+<td>terser / esbuild / swc</td>
+</tr>
+<tr>
+<td>传输压缩</td>
+<td>gzip / brotli</td>
+<td>服务器或 CDN</td>
+</tr>
+<tr>
+<td>资源压缩</td>
+<td>图片、字体本身的压缩</td>
+<td>构建期或 CDN</td>
+</tr>
+</tbody></table>
+<p>代码压缩的常见配置：</p>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> TerserPlugin <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">'terser-webpack-plugin'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+optimization<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+  minimize<span class="token punctuation">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+  minimizer<span class="token punctuation">:</span> <span class="token punctuation">[</span>
+    <span class="token keyword">new</span> <span class="token class-name">TerserPlugin</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+      extractComments<span class="token punctuation">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span>   <span class="token comment" spellcheck="true">// 别把 license 注释单独打成一个 .txt</span>
+      terserOptions<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+        compress<span class="token punctuation">:</span> <span class="token punctuation">{</span> drop_debugger<span class="token punctuation">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token comment" spellcheck="true">// 注意：drop_console 会让线上日志凭空消失，慎用</span>
+        format<span class="token punctuation">:</span> <span class="token punctuation">{</span> comments<span class="token punctuation">:</span> <span class="token boolean">false</span> <span class="token punctuation">}</span>
+      <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span>
+  <span class="token punctuation">]</span>
+<span class="token punctuation">}</span></code></pre>
+<p><code>extractComments</code> 这一项很多人不知道：默认行为会把所有 license 注释抽成一个独立的 <code>.LICENSE.txt</code> 文件，白白多一个请求。</p>
+<h3 id="2-传输压缩：gzip-与-brotli"><a href="#2-传输压缩：gzip-与-brotli" class="headerlink" title="2. 传输压缩：gzip 与 brotli"></a>2. 传输压缩：gzip 与 brotli</h3><ul>
+<li>两者都是文本压缩，<strong>brotli 的压缩率通常更好</strong>，但需要 HTTPS 且服务端支持；</li>
+<li>静态资源可以<strong>构建期预压缩</strong>（生成 <code>.gz</code> / <code>.br</code>），让服务器直接发文件，省掉每次请求的实时压缩 CPU；</li>
+<li>图片、字体这类已经压缩过的二进制，<strong>再 gzip 几乎没有收益</strong>，别浪费 CPU。</li>
+</ul>
+<h3 id="3-source-map：生产必须产出，但不要发布"><a href="#3-source-map：生产必须产出，但不要发布" class="headerlink" title="3. source map：生产必须产出，但不要发布"></a>3. source map：生产必须产出，但不要发布</h3><pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 生产：产出 map，但产物里不带 sourceMappingURL 注释</span>
+devtool<span class="token punctuation">:</span> <span class="token string">'hidden-source-map'</span></code></pre>
+<p>map 文件通常比产物本身还大，<strong>发布到公网等于白送源码 + 白占带宽</strong>。正确做法是产出后上传到错误监控平台，产物里不留引用。这一点的完整机制在 <a href="/2026/120861758.html">webpack source-map-loader 到底解决什么问题</a>。</p>
+<h3 id="4-本节速查-4"><a href="#4-本节速查-4" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>层</th>
+<th>关键配置</th>
+<th>坑</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>代码压缩</td>
+<td>terser / esbuild / swc</td>
+<td><code>drop_console</code> 会让日志消失</td>
+</tr>
+<tr>
+<td>license 注释</td>
+<td><code>extractComments: false</code></td>
+<td>默认会多出一个 txt 文件</td>
+</tr>
+<tr>
+<td>传输压缩</td>
+<td>gzip / brotli，可预压缩</td>
+<td>二进制资源再压缩没收益</td>
+</tr>
+<tr>
+<td>source map</td>
+<td><code>hidden-source-map</code></td>
+<td>产物别带引用，map 别发公网</td>
+</tr>
+</tbody></table>
+<h2 id="七、静态资源：图片和字体往往是最大的一块"><a href="#七、静态资源：图片和字体往往是最大的一块" class="headerlink" title="七、静态资源：图片和字体往往是最大的一块"></a>七、静态资源：图片和字体往往是最大的一块</h2><h3 id="1-图片"><a href="#1-图片" class="headerlink" title="1. 图片"></a>1. 图片</h3><table>
+<thead>
+<tr>
+<th>做法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>换格式</td>
+<td>优先现代格式（webp / avif），并保留回退</td>
+</tr>
+<tr>
+<td>按尺寸出图</td>
+<td>用 <code>srcset</code> / <code>sizes</code> 让浏览器按屏幕选图</td>
+</tr>
+<tr>
+<td>构建期压缩</td>
+<td>用图片压缩插件处理一次</td>
+</tr>
+<tr>
+<td>小图内联</td>
+<td>极小的图标走 base64 / data URI，减少请求</td>
+</tr>
+<tr>
+<td>大图走 CDN</td>
+<td>配好缓存头和图片处理参数</td>
+</tr>
+</tbody></table>
+<p>一个常见误区是<strong>把所有图都内联成 base64</strong>：base64 会让体积膨胀，而且<strong>内联的图无法被独立缓存</strong>，只要 JS 变了它就跟着重新下载。图片加载策略的完整讨论在 <a href="/2022/022247417.html">网页图片加载优化方法总结</a>。</p>
+<h3 id="2-字体"><a href="#2-字体" class="headerlink" title="2. 字体"></a>2. 字体</h3><p>字体是最容易被忽略的体积大户：</p>
+<pre class=" language-css"><code class="language-css"><span class="token atrule"><span class="token rule">@font-face</span></span> <span class="token punctuation">{</span>
+  <span class="token property">font-family</span><span class="token punctuation">:</span> <span class="token string">'MyFont'</span><span class="token punctuation">;</span>
+  <span class="token property">src</span><span class="token punctuation">:</span> <span class="token url">url('/fonts/myfont.woff2')</span> <span class="token function">format</span><span class="token punctuation">(</span><span class="token string">'woff2'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token property">font-display</span><span class="token punctuation">:</span> swap<span class="token punctuation">;</span>          <span class="token comment" spellcheck="true">/* 别让文字等字体 */</span>
+  <span class="token property">unicode-range</span><span class="token punctuation">:</span> U+<span class="token number">0000</span>-<span class="token number">00</span>FF<span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">/* 只加载用到的字符区间 */</span>
+<span class="token punctuation">}</span></code></pre>
+<p>三个动作：<strong>用 woff2</strong>、<strong>做子集化</strong>（只保留用到的字符）、<strong>用 <code>unicode-range</code> 分片</strong>。中文字体不做子集化，一个字体文件就能有几兆。</p>
+<h3 id="3-本节速查"><a href="#3-本节速查" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>资源</th>
+<th>关键动作</th>
+<th>坑</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>图片</td>
+<td>现代格式、按尺寸出图、压缩</td>
+<td>别全部内联成 base64</td>
+</tr>
+<tr>
+<td>字体</td>
+<td>woff2、子集化、<code>unicode-range</code></td>
+<td>中文字体不子集化会非常大</td>
+</tr>
+<tr>
+<td><code>font-display</code></td>
+<td>用 <code>swap</code></td>
+<td>不用会让文字长时间不可见</td>
+</tr>
+</tbody></table>
+<h2 id="八、polyfill-与构建目标：别给所有人发全部补丁"><a href="#八、polyfill-与构建目标：别给所有人发全部补丁" class="headerlink" title="八、polyfill 与构建目标：别给所有人发全部补丁"></a>八、polyfill 与构建目标：别给所有人发全部补丁</h2><h3 id="1-让-browserslist-决定一切"><a href="#1-让-browserslist-决定一切" class="headerlink" title="1. 让 browserslist 决定一切"></a>1. 让 browserslist 决定一切</h3><pre class=" language-jsonc"><code class="language-jsonc">// package.json
+{
+  "browserslist": [
+    "> 0.5%",
+    "last 2 versions",
+    "not dead"
+  ]
+}</code></pre>
+<p><code>browserslist</code> 同时决定三件事：语法降级到什么程度、polyfill 注入多少、以及能不能用现代语法。<strong>把目标写窄一点，体积立刻小一截</strong>；写太宽（比如为了兼容一个几乎没人用的老内核），代价是所有用户都为它买单。</p>
+<h3 id="2-polyfill-按需注入"><a href="#2-polyfill-按需注入" class="headerlink" title="2. polyfill 按需注入"></a>2. polyfill 按需注入</h3><pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// babel.config.js</span>
+<span class="token punctuation">[</span><span class="token string">'@babel/preset-env'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> useBuiltIns<span class="token punctuation">:</span> <span class="token string">'usage'</span><span class="token punctuation">,</span> corejs<span class="token punctuation">:</span> <span class="token number">3</span> <span class="token punctuation">}</span><span class="token punctuation">]</span></code></pre>
+<p><code>usage</code> 是「用到才注入」，比 <code>entry</code>（全量引入）小得多。配合 <code>core-js</code> 的版本锁定，避免多个依赖各带一份 polyfill。</p>
+<h3 id="3-一个提醒"><a href="#3-一个提醒" class="headerlink" title="3. 一个提醒"></a>3. 一个提醒</h3><p>polyfill 体积的账要算在「传输体积」上：它们往往是高度可压缩的文本，raw 体积看着大，压缩后不一定。所以<strong>别只看 raw 体积就下结论说 polyfill 是元凶</strong>，先跑分析器。</p>
+<h3 id="4-本节速查-5"><a href="#4-本节速查-5" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>谁决定降级和 polyfill</td>
+<td><code>browserslist</code></td>
+</tr>
+<tr>
+<td>polyfill 怎么最小</td>
+<td><code>useBuiltIns: 'usage'</code> + 锁 <code>core-js</code> 版本</td>
+</tr>
+<tr>
+<td>目标写太宽的代价</td>
+<td>所有用户都为老内核买单</td>
+</tr>
+<tr>
+<td>raw 体积大就一定是元凶吗</td>
+<td>不一定，看传输体积和分析器</td>
+</tr>
+</tbody></table>
+<h2 id="九、缓存：让用户不必每次都重新下载"><a href="#九、缓存：让用户不必每次都重新下载" class="headerlink" title="九、缓存：让用户不必每次都重新下载"></a>九、缓存：让用户不必每次都重新下载</h2><h3 id="1-文件名带内容哈希，HTML-永不缓存"><a href="#1-文件名带内容哈希，HTML-永不缓存" class="headerlink" title="1. 文件名带内容哈希，HTML 永不缓存"></a>1. 文件名带内容哈希，HTML 永不缓存</h3><pre class=" language-text"><code class="language-text">index.html                Cache-Control: no-cache, must-revalidate
+app.3f2a1b.js             Cache-Control: public, max-age=31536000, immutable</code></pre>
+<p>内容变了文件名就变，所以可以永久缓存；HTML 不缓存，保证用户总能拿到最新的入口。这一套是「发布后页面不更新」那类问题的标准答案，机制在 <a href="/2026/120756965.html">前端发布新版本后页面不更新与刷新问题</a> 里讲过。</p>
+<h3 id="2-拆包是为了缓存，不是为了变小"><a href="#2-拆包是为了缓存，不是为了变小" class="headerlink" title="2. 拆包是为了缓存，不是为了变小"></a>2. 拆包是为了缓存，不是为了变小</h3><p>再强调一次：<code>vendors</code> 单独成包的价值是<strong>依赖几乎不变</strong>，用户只需要重新下载你改动的那部分业务代码。判断标准是「这次发布用户要重新下多少字节」，不是 <code>dist</code> 目录大小。</p>
+<h3 id="3-缓存与压缩要配合"><a href="#3-缓存与压缩要配合" class="headerlink" title="3. 缓存与压缩要配合"></a>3. 缓存与压缩要配合</h3><p>预压缩产物（<code>.gz</code> / <code>.br</code>）的文件名也要带哈希，并且**服务器要能正确返回 <code>Content-Encoding</code>**。常见事故是：构建产出了 <code>.br</code>，但服务器没配类型映射，结果用户拿到的是乱码或者直接 404。</p>
+<h3 id="4-本节速查-6"><a href="#4-本节速查-6" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>动作</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>产物文件名带 contenthash</td>
+<td>可以永久缓存</td>
+</tr>
+<tr>
+<td>HTML <code>no-cache</code></td>
+<td>保证拿到最新入口</td>
+</tr>
+<tr>
+<td>vendor 单独成包</td>
+<td>减少每次发布要重新下载的字节</td>
+</tr>
+<tr>
+<td>预压缩产物配好响应头</td>
+<td>避免乱码或 404</td>
+</tr>
+</tbody></table>
+<h2 id="十、防回归：把体积管住，而不是靠人盯"><a href="#十、防回归：把体积管住，而不是靠人盯" class="headerlink" title="十、防回归：把体积管住，而不是靠人盯"></a>十、防回归：把体积管住，而不是靠人盯</h2><h3 id="1-体积预算进-CI"><a href="#1-体积预算进-CI" class="headerlink" title="1. 体积预算进 CI"></a>1. 体积预算进 CI</h3><pre class=" language-jsonc"><code class="language-jsonc">// 用 size-limit / bundlesize 这类工具，在 CI 里卡阈值
+{
+  "size-limit": [
+    { "path": "dist/assets/index-*.js", "limit": "200 kB" },
+    { "path": "dist/assets/vendor-*.js", "limit": "500 kB" }
+  ]
+}</code></pre>
+<p>阈值从你第二节记的基线来定。<strong>关键不是阈值多少，而是「超过就失败」</strong>：体积问题几乎都是一点点涨上去的，没有闸门就一定会在半年后失控。</p>
+<h3 id="2-依赖引入要-review"><a href="#2-依赖引入要-review" class="headerlink" title="2. 依赖引入要 review"></a>2. 依赖引入要 review</h3><p>体积涨得最快的路径是「某个同事顺手 <code>import</code> 了一个大库」。所以在 code review 清单里固定一条：<strong>这次改动有没有新增依赖、有没有把按需引入改成了整包引入。</strong></p>
+<h3 id="3-定期跑一次产物分析"><a href="#3-定期跑一次产物分析" class="headerlink" title="3. 定期跑一次产物分析"></a>3. 定期跑一次产物分析</h3><p>依赖升级、框架升级之后，产物结构会变。<strong>把「升级后跑一次分析器」写进流程</strong>，比出问题再回头查便宜得多。</p>
+<h3 id="4-本节速查-7"><a href="#4-本节速查-7" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>防线</th>
+<th>拦住什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CI 体积预算</td>
+<td>体积悄悄上涨</td>
+</tr>
+<tr>
+<td>review 新增依赖</td>
+<td>一个大库被顺手引入</td>
+</tr>
+<tr>
+<td>升级后跑分析器</td>
+<td>产物结构变化导致的隐性膨胀</td>
+</tr>
+</tbody></table>
+<h2 id="十一、改了配置但包没变小：排查清单"><a href="#十一、改了配置但包没变小：排查清单" class="headerlink" title="十一、改了配置但包没变小：排查清单"></a>十一、改了配置但包没变小：排查清单</h2><p>这张表是本文最实用的一张，按顺序查：</p>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>大概率原因</th>
+<th>怎么确认</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>配了 splitChunks，总体积没变</td>
+<td>切分不减少字节，只改变分布</td>
+<td>看首屏 chunk 字节数，而不是 <code>dist</code> 总大小</td>
+</tr>
+<tr>
+<td>配了 tree-shaking，产物里还有没用到的代码</td>
+<td>库是 CJS / 没标 sideEffects / Babel 转成了 CJS</td>
+<td>在产物里 grep 那个符号</td>
+</tr>
+<tr>
+<td>用了具名导入，体积没变</td>
+<td>库的 ESM 入口没被命中，或有副作用</td>
+<td>分析器里看这个库的模块列表</td>
+</tr>
+<tr>
+<td>懒加载了，首屏还是大</td>
+<td>首屏 chunk 里混进了非首屏代码</td>
+<td>看 HTML 引用的 chunk 包含什么</td>
+</tr>
+<tr>
+<td>polyfill 减了，传输体积没变</td>
+<td>polyfill 文本可压缩，raw 降了传输没降</td>
+<td>对比压缩前后两个数</td>
+</tr>
+<tr>
+<td>依赖去重了，体积没变</td>
+<td>重复的是不同版本且都被实际引用</td>
+<td><code>npm ls &lt;包名&gt;</code> 看有几份</td>
+</tr>
+<tr>
+<td>图片压了，JS 体积没变</td>
+<td>压的是另一块</td>
+<td>分开看资源类型的体积</td>
+</tr>
+<tr>
+<td>压缩率没变化</td>
+<td>服务器没开 gzip / brotli</td>
+<td>看响应头 <code>Content-Encoding</code></td>
+</tr>
+<tr>
+<td>体积反而变大</td>
+<td>多出了 source map、license 文件、runtime chunk</td>
+<td>列一下产物文件清单</td>
+</tr>
+<tr>
+<td>只有个别用户慢</td>
+<td>不是体积问题，是缓存或网络</td>
+<td>看响应头和实际传输字节</td>
+</tr>
+</tbody></table>
+<p><strong>一条通用经验：如果一个优化「应该有效但没效果」，先确认它作用的那块体积到底占多少。</strong>占比很小的部分，再怎么优化也看不出来。</p>
+<h2 id="十二、高频追问"><a href="#十二、高频追问" class="headerlink" title="十二、高频追问"></a>十二、高频追问</h2><p><strong>Q1：打包体积优化，你一般从哪开始？</strong></p>
+<p>先量后改：跑产物分析器，把体积拆成业务代码、依赖、静态资源、产物自身四块，看谁最大。然后按「删（依赖瘦身）→ 拆（懒加载与分割）→ 压（压缩与传输）」的顺序处理，最后用 CI 体积预算防回归。顺序反了就会出现配了一堆但没效果。</p>
+<p><strong>Q2：splitChunks 能减小体积吗？</strong></p>
+<p>不能，它只决定怎么切。总体积通常还会略增，因为多出了 runtime chunk 和 chunk 间引用。它的真正价值是提高缓存命中率，让每次发布用户只需重新下载变化的业务 chunk。判断标准是首屏字节数和「每次发布要重下多少」。</p>
+<p><strong>Q3：tree-shaking 为什么不生效？</strong></p>
+<p>四个条件缺一不可：模块是 ESM、打包器处于 production 模式、库的 <code>package.json</code> 标了 <code>sideEffects</code>、转换链没有把 ESM 降级成 CJS（babel 的 <code>modules</code> 必须为 <code>false</code>）。最常见的是最后一条。验证方法是在产物里 grep 一个你确定没用到的符号。</p>
+<p><strong>Q4：为什么按需引入了还是大？</strong></p>
+<p>三个可能：库的入口是 CJS；<code>sideEffects</code> 标得不对；或者你引入的那个「小工具」其实依赖了一堆东西。用分析器看这个库实际被打进了哪些模块，比读文档可靠。</p>
+<p><strong>Q5：externals + CDN 好不好？</strong></p>
+<p>能让产物变小，但代价是这个包变成运行时外部依赖：CDN 不可达、版本被缓存、内网访问不到，页面就直接崩。要用就用固定版本并带 <code>integrity</code> 校验，且确认你的用户网络能稳定访问。</p>
+<p><strong>Q6：source map 要不要发布？</strong></p>
+<p>必须产出，但不要发布到公网。用 <code>hidden-source-map</code>：产物里不带 <code>sourceMappingURL</code>，map 上传到错误监控平台。发布 map 等于白送源码并占用带宽。</p>
+<p><strong>Q7：gzip 和 brotli 怎么选？</strong></p>
+<p>brotli 压缩率通常更好，但需要 HTTPS 和服务端支持；静态资源可以构建期预压缩。二进制资源（图片、字体）再压缩几乎没收益，别浪费 CPU。</p>
+<p><strong>Q8：怎么防止体积慢慢涨回去？</strong></p>
+<p>CI 里卡体积预算，超过阈值直接失败；code review 固定检查新增依赖和「按需引入被改成整包引入」；依赖或框架升级后固定跑一次产物分析。体积问题都是一点点涨上去的，没有闸门一定会失控。</p>
+<p><strong>Q9：只做体积优化够吗？</strong></p>
+<p>不够。体积只是三个指标之一，另外两个是传输体积和解析/编译成本。中低端机上后者常常才是卡顿的主因。整体的性能手段在 <a href="/2026/120611055.html">前端性能优化</a> 里有完整展开。</p>
+<p><strong>Q10：Vite 项目这套还适用吗？</strong></p>
+<p>概念全部适用：依赖预构建、按需引入、tree-shaking、动态 import、代码分割、压缩、source map、体积预算。只是配置位置不同（<code>build.rollupOptions</code> 代替 <code>optimization</code>），产物分析用 <code>rollup-plugin-visualizer</code>。搞懂 webpack 那套概念，换工具只是看十分钟文档。</p>
+<h2 id="十三、30-秒速答模板"><a href="#十三、30-秒速答模板" class="headerlink" title="十三、30 秒速答模板"></a>十三、30 秒速答模板</h2><p><strong>「打包体积怎么优化？」按这四步答：</strong></p>
+<ol>
+<li><strong>先量</strong>：跑 bundle 分析器，把体积拆成业务代码、依赖、静态资源、产物自身四块，并记下基线。</li>
+<li><strong>再删</strong>：按需引入、换轻量库、去掉重复依赖版本、polyfill 按需注入，必要时 externals（注意 CDN 风险）。</li>
+<li><strong>再拆</strong>：路由级懒加载 + splitChunks 分出 vendor，目标是减少首屏字节、提高缓存命中率，而不是减小总体积。</li>
+<li><strong>最后压</strong>：terser/esbuild 压缩、gzip/brotli 传输、source map 不发布、图片换格式、字体子集化。</li>
+</ol>
+<p><strong>如果只能说一句话：</strong> 先用分析器确认大在哪，再按「删、拆、压」的顺序处理，最后用 CI 体积预算把它管住；切分和压缩都救不了「你本来就不该打包进去的那几兆」。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>按你现在处在哪个阶段，我给的建议不一样：</p>
+<table>
+<thead>
+<tr>
+<th>你的情况</th>
+<th>先做什么</th>
+<th>暂时别管</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>还不知道包大在哪</td>
+<td>先跑一次产物分析，把四块体积和基线记下来</td>
+<td>任何配置改动</td>
+</tr>
+<tr>
+<td>已经知道某个库最大</td>
+<td>按需引入 / 换轻量替代 / 版本去重</td>
+<td>压缩参数</td>
+</tr>
+<tr>
+<td>首屏慢但总体积不大</td>
+<td>路由懒加载 + 看首屏 chunk 里有什么</td>
+<td>继续压总体积</td>
+</tr>
+<tr>
+<td>体积已经优化过一轮</td>
+<td>上 CI 体积预算，锁死阈值</td>
+<td>再找新插件</td>
+</tr>
+<tr>
+<td>要在团队推</td>
+<td>把「新增依赖要 review」写进流程</td>
+<td>追求一次性降到最低</td>
+</tr>
+</tbody></table>
+<p>两个我认为最值得带走的习惯：</p>
+<table>
+<thead>
+<tr>
+<th>习惯</th>
+<th>它救过我什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>结论先量再下</td>
+<td>避免了在占比很小的部分上反复调配置</td>
+</tr>
+<tr>
+<td>产物里 grep 验证</td>
+<td>唯一能确认 tree-shaking、按需引入是否真的生效的方法</td>
+</tr>
+</tbody></table>
+<p>最后一句：<strong>体积优化的敌人不是不会配，而是「不知道大在哪」。</strong>把分析器跑起来，你的一半问题会自己消失。</p>
+<p>相关：</p>
+<ul>
+<li><a href="/2026/120611055.html">前端性能优化</a>——体积之外的完整性能手段</li>
+<li><a href="/2026/120756965.html">前端发布新版本后页面不更新与刷新问题</a>——缓存头与文件名哈希的完整机制</li>
+<li><a href="/2026/120861758.html">webpack source-map-loader 到底解决什么问题</a>——source map 链路的细节</li>
+<li><a href="/2022/022247417.html">网页图片加载优化方法总结</a>——图片这一块怎么压</li>
+<li><a href="/2026/120411296.html">网页从请求到渲染白话拆解</a>——下载、解析、渲染的时序基础</li>
+</ul>
+
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">BiLiang</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://liang996.github.io/2026/120884620.html">https://liang996.github.io/2026/120884620.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">BiLiang</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                    <span class="chip bg-color">前端面试</span>
+                                </a>
+                            
+                                <a href="/tags/Webpack/">
+                                    <span class="chip bg-color">Webpack</span>
+                                </a>
+                            
+                                <a href="/tags/%E6%9E%84%E5%BB%BA%E5%B7%A5%E5%85%B7/">
+                                    <span class="chip bg-color">构建工具</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E6%80%A7%E8%83%BD/">
+                                    <span class="chip bg-color">前端性能</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: #ef5350;
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: #22AB38 !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: #019FE8 !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/zfb.png" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wx.png" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: #4cbf30;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid #42b983;
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: rgba(66, 185, 131, .1);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+    </div>
+</div>
+
+<script src="/libs/valine/av-min.js"></script>
+<script src="https://unpkg.com/valine/dist/Valine.min.js"></script>
+<script>
+    new Valine({
+        el: '#vcomments',
+        appId: 'S5uu9gqhvWl4fg9VoCfbKr8G-gzGzoHsz',
+        appKey: 'atYzx2bcExbhB3c4FFxnoI1Y',
+        notify: 'true' === 'true',
+        verify: 'true' === 'true',
+        visitor: 'true' === 'true',
+        avatar: 'wavatar',
+        pageSize: '10',
+        lang: 'zh-cn',
+        placeholder: '快来评论一下哟～～'
+    });
+</script>
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/120819372.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/26.jpg" class="responsive-img" alt="如何实现微信扫码登录：ticket 状态机、state 校验与轮询策略的实测">
+                        
+                        <span class="card-title">如何实现微信扫码登录：ticket 状态机、state 校验与轮询策略的实测</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            微信扫码登录的难点不在调微信接口，而在「两个设备之间怎么把一次确认传回浏览器」。 本文在本地搭了一套扫码状态机实测台，把 ticket 状态流转、感知延迟、state 校验、code 重放、 轮询频率和长轮询对比全部跑出真实计数，再对照微信开放平台的 qrconnect 官方流程讲清两种实现的边界。
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-08
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%99%BB%E5%BD%95%E9%89%B4%E6%9D%83/">
+                        <span class="chip bg-color">登录鉴权</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%AC%AC%E4%B8%89%E6%96%B9%E7%99%BB%E5%BD%95/">
+                        <span class="chip bg-color">第三方登录</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/120848971.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/25.jpg" class="responsive-img" alt="小程序登录流程拆解：code 一次性、登录单飞与 401 静默续期的实测">
+                        
+                        <span class="card-title">小程序登录流程拆解：code 一次性、登录单飞与 401 静默续期的实测</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            小程序登录不是「拿 code 换个 token」这么简单。本文在本地搭了一套登录链路模拟台，把 code 重放、首屏五个模块并发触发登录、 token 过期后 401 的静默续期、checkSession 命中时该不该重新登录这四件事跑出真实计数， 再补齐微信侧无法本地验证的部分：session_key、手机号解密、UnionID 打通和多端登录态。
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-08
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%99%BB%E5%BD%95%E9%89%B4%E6%9D%83/">
+                        <span class="chip bg-color">登录鉴权</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%B0%8F%E7%A8%8B%E5%BA%8F/">
+                        <span class="chip bg-color">小程序</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+<!-- 代码块折行 -->
+
+<style type="text/css">
+code[class*="language-"], pre[class*="language-"] { white-space: pre !important; }
+</style>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+    <div class="container row center-align"
+        style="margin-bottom: 0px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            <span id="year">2019</span>
+            <a href="/about" target="_blank">BiLiang</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/liang996" target="_blank">Matery</a>
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">517.6k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/liang996" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:445143561@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=445143561" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 445143561" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
+
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
+
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
+
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+
+</body>
+
+</html>

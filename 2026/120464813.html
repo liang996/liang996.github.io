@@ -1,0 +1,1778 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="WeakMap 和 WeakSet, HTML,CSS,JavaScript,React,node">
+    <meta name="description" content="专注于Web知识积累，热爱于每一份生活耕耘">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>WeakMap 和 WeakSet | 灯@塔</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+
+    <script src="/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 5.2.0">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">灯@塔</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/gallery" class="waves-effect waves-light">
+      
+      <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+  <div class="mobile-head bg-color">
+    
+    <img src="/medias/logo.png" class="logo-img circle responsive-img">
+    
+    <div class="logo-name">灯@塔</div>
+    <div class="logo-desc">
+      
+      专注于Web知识积累，热爱于每一份生活耕耘
+      
+    </div>
+  </div>
+
+  
+
+  <ul class="menu-list mobile-menu-list">
+    
+    <li class="m-nav-item">
+      
+      <a href="/" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-home"></i>
+        
+        首页
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/tags" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-tags"></i>
+        
+        标签
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/categories" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-bookmark"></i>
+        
+        分类
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/archives" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-archive"></i>
+        
+        归档
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/about" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-user-circle"></i>
+        
+        关于
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/contact" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-comments"></i>
+        
+        留言板
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/friends" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-address-book"></i>
+        
+        友情链接
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/gallery" class="waves-effect waves-light">
+        
+        <i class="fas fa-fw fa-link"></i>
+        
+        我的相册
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
+        
+        <li><div class=" divider">
+</div>
+</li>
+<li>
+  <a href="https://github.com/liang996" class="waves-effect waves-light" target="_blank">
+    <i class="fab fa-github-square fa-fw"></i>Fork Me
+  </a>
+</li>
+
+</ul>
+</div>
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/liang996" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/4.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">WeakMap 和 WeakSet</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        height: calc(100vh - 250px);
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                <span class="chip bg-color">前端面试</span>
+                            </a>
+                        
+                            <a href="/tags/JavaScript/">
+                                <span class="chip bg-color">JavaScript</span>
+                            </a>
+                        
+                            <a href="/tags/ES6/">
+                                <span class="chip bg-color">ES6</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86/">
+                                <span class="chip bg-color">内存管理</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                前端面试
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-04
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-04
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    4.2k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    15 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p><strong>一句话：<code>WeakMap</code> / <code>WeakSet</code> 是“弱引用”版的 <code>Map</code> / <code>Set</code>——它们持有的对象不会阻止垃圾回收，键（成员）一旦被回收，条目就自动消失。代价是不能遍历、没有 <code>size</code>、没有 <code>clear</code>。</strong></p>
+<p>面试里这道题几乎不会单独问，它总是跟在“内存泄漏怎么排查”“Vue3 响应式为什么用 WeakMap”“怎么给对象写私有属性”后面出现。所以光背四条特点是不够的，真正要能回答的是：<strong>为什么弱引用必然导致不可遍历？</strong>说不清这一点，面试官一句“那如果我要遍历怎么办”就把你问死了。</p>
+<blockquote>
+<p>⚠️ 先纠正一个流传很广的错误说法：<strong>不是“键和值都必须是对象”</strong>。<code>WeakMap</code> 只有<strong>键</strong>必须是对象，<strong>值可以是任意类型</strong>（数字、字符串、函数都行）；<code>WeakSet</code> 的<strong>成员</strong>必须是对象。这本身就是一个高频陷阱。</p>
+</blockquote>
+<a id="more"></a>
+
+<h2 id="一、先看-Map-Set-是怎么把内存吃掉的"><a href="#一、先看-Map-Set-是怎么把内存吃掉的" class="headerlink" title="一、先看 Map / Set 是怎么把内存吃掉的"></a>一、先看 Map / Set 是怎么把内存吃掉的</h2><p><code>Map</code> 和 <code>Set</code> 存对象时，持有的是<strong>强引用</strong>。这意味着：<strong>只要这个 Map 还活着，它里面的 key 和 value 就永远活着</strong>——哪怕那个对象在业务上早就“没用了”。</p>
+<p>最典型的两个场景：</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 场景 1：给 DOM 节点存扩展数据</span>
+<span class="token keyword">const</span> nodeData <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Map</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">bind</span><span class="token punctuation">(</span>node<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  nodeData<span class="token punctuation">.</span><span class="token keyword">set</span><span class="token punctuation">(</span>node<span class="token punctuation">,</span> <span class="token punctuation">{</span> count<span class="token punctuation">:</span> <span class="token number">0</span><span class="token punctuation">,</span> history<span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// Map 强引用了 node</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">function</span> <span class="token function">remove</span><span class="token punctuation">(</span>node<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  node<span class="token punctuation">.</span>parentNode<span class="token punctuation">.</span><span class="token function">removeChild</span><span class="token punctuation">(</span>node<span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// DOM 树上摘掉了</span>
+  <span class="token comment" spellcheck="true">// 但 nodeData 里还有它 → 节点和整棵子树都回收不掉 → 泄漏</span>
+<span class="token punctuation">}</span></code></pre>
+<p>节点从页面上删掉了，用户看不见了，但 <code>Map</code> 这条引用还在，GC 判定它“可达”，于是这个 DOM 节点连同它的属性、事件监听、子树全部留在内存里。列表页反复刷新几十次，内存就是几十 MB 地涨。</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 场景 2：缓存以对象为 key 的计算结果</span>
+<span class="token keyword">const</span> cache <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Map</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">function</span> <span class="token function">compute</span><span class="token punctuation">(</span>configObj<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>cache<span class="token punctuation">.</span><span class="token function">has</span><span class="token punctuation">(</span>configObj<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token keyword">return</span> cache<span class="token punctuation">.</span><span class="token keyword">get</span><span class="token punctuation">(</span>configObj<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> r <span class="token operator">=</span> <span class="token function">expensive</span><span class="token punctuation">(</span>configObj<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  cache<span class="token punctuation">.</span><span class="token keyword">set</span><span class="token punctuation">(</span>configObj<span class="token punctuation">,</span> r<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// configObj 被永久"钉住"了</span>
+  <span class="token keyword">return</span> r<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token comment" spellcheck="true">// 想不泄漏只能自己写淘汰策略：LRU、上限、定时清理……</span></code></pre>
+<p>所以问题的根源是：<strong>我把对象当 key 用了，但对象明明才是“主人”，我这个附属数据反而把它的生命拉长了。</strong> <code>WeakMap</code> 就是专门治这个的。</p>
+<h2 id="二、WeakMap-WeakSet-的-API（很短，必须记牢）"><a href="#二、WeakMap-WeakSet-的-API（很短，必须记牢）" class="headerlink" title="二、WeakMap / WeakSet 的 API（很短，必须记牢）"></a>二、WeakMap / WeakSet 的 API（很短，必须记牢）</h2><pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> wm <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">WeakMap</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> key <span class="token operator">=</span> <span class="token punctuation">{</span> id<span class="token punctuation">:</span> <span class="token number">1</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+wm<span class="token punctuation">.</span><span class="token keyword">set</span><span class="token punctuation">(</span>key<span class="token punctuation">,</span> <span class="token string">'任意值都可以'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// ✅ 值不做限制</span>
+wm<span class="token punctuation">.</span><span class="token keyword">get</span><span class="token punctuation">(</span>key<span class="token punctuation">)</span><span class="token punctuation">;</span>                  <span class="token comment" spellcheck="true">// '任意值都可以'</span>
+wm<span class="token punctuation">.</span><span class="token function">has</span><span class="token punctuation">(</span>key<span class="token punctuation">)</span><span class="token punctuation">;</span>                  <span class="token comment" spellcheck="true">// true</span>
+wm<span class="token punctuation">.</span><span class="token keyword">delete</span><span class="token punctuation">(</span>key<span class="token punctuation">)</span><span class="token punctuation">;</span>               <span class="token comment" spellcheck="true">// true / false</span>
+
+wm<span class="token punctuation">.</span><span class="token keyword">set</span><span class="token punctuation">(</span><span class="token string">'字符串'</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>          <span class="token comment" spellcheck="true">// ❌ TypeError: Invalid value used as weak map key</span>
+wm<span class="token punctuation">.</span><span class="token keyword">set</span><span class="token punctuation">(</span><span class="token function">Symbol</span><span class="token punctuation">(</span><span class="token string">'s'</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>       <span class="token comment" spellcheck="true">// ❌ 同样报错！Symbol 不是对象</span>
+wm<span class="token punctuation">.</span><span class="token keyword">set</span><span class="token punctuation">(</span><span class="token number">42</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                <span class="token comment" spellcheck="true">// ❌ 原始值一律不行</span></code></pre>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> ws <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">WeakSet</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> a <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">,</span> b <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+ws<span class="token punctuation">.</span><span class="token function">add</span><span class="token punctuation">(</span>a<span class="token punctuation">)</span><span class="token punctuation">;</span>
+ws<span class="token punctuation">.</span><span class="token function">has</span><span class="token punctuation">(</span>a<span class="token punctuation">)</span><span class="token punctuation">;</span>        <span class="token comment" spellcheck="true">// true</span>
+ws<span class="token punctuation">.</span><span class="token function">has</span><span class="token punctuation">(</span>b<span class="token punctuation">)</span><span class="token punctuation">;</span>        <span class="token comment" spellcheck="true">// false</span>
+ws<span class="token punctuation">.</span><span class="token keyword">delete</span><span class="token punctuation">(</span>a<span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment" spellcheck="true">// true</span>
+
+ws<span class="token punctuation">.</span><span class="token function">add</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>        <span class="token comment" spellcheck="true">// ❌ TypeError: Invalid value used in weak set</span>
+ws<span class="token punctuation">.</span>size<span class="token punctuation">;</span>          <span class="token comment" spellcheck="true">// ❌ undefined —— 没有 size</span>
+ws<span class="token punctuation">.</span>forEach<span class="token punctuation">;</span>       <span class="token comment" spellcheck="true">// ❌ undefined —— 不能遍历</span>
+ws<span class="token punctuation">.</span><span class="token function">clear</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>       <span class="token comment" spellcheck="true">// ❌ TypeError: ws.clear is not a function</span></code></pre>
+<p>构造函数支持传一个可迭代的“键值对数组 / 对象数组”，但<strong>不会自动把原始值转成对象</strong>：</p>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">new</span> <span class="token class-name">WeakMap</span><span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token punctuation">[</span>obj1<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>obj2<span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// ✅</span>
+<span class="token keyword">new</span> <span class="token class-name">WeakSet</span><span class="token punctuation">(</span><span class="token punctuation">[</span>obj1<span class="token punctuation">,</span> obj2<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>             <span class="token comment" spellcheck="true">// ✅</span>
+<span class="token keyword">new</span> <span class="token class-name">WeakMap</span><span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                 <span class="token comment" spellcheck="true">// ❌ 直接抛错，不像 Map 那样能存</span></code></pre>
+<blockquote>
+<p>记忆口诀：<strong>WeakMap 只有 <code>set/get/has/delete</code> 四个方法，WeakSet 只有 <code>add/has/delete</code> 三个。</strong> 除此之外一律没有。</p>
+</blockquote>
+<h2 id="三、“弱”到底弱在哪：一条边是不是-GC-的根可达路径"><a href="#三、“弱”到底弱在哪：一条边是不是-GC-的根可达路径" class="headerlink" title="三、“弱”到底弱在哪：一条边是不是 GC 的根可达路径"></a>三、“弱”到底弱在哪：一条边是不是 GC 的根可达路径</h2><p>浏览器的 GC 主流是<strong>标记-清除</strong>（mark-sweep）：从一堆“根”（全局对象、当前调用栈、正在使用的变量）出发，沿着引用关系往外走，<strong>走得到的就留着，走不到的就回收</strong>。</p>
+<pre><code>Map 的情况：  wm(可达) ──强引用──&gt; node(可达) ──&gt; 整棵 DOM 子树   ⇒ 全部存活
+WeakMap 情况：wm(可达) ──弱引用──&gt; node(已无其他引用)             ⇒ node 被回收，条目自动消失</code></pre>
+<p>弱引用的意思是：<strong>这条边不参与“可达性”计算</strong>。<code>node</code> 是不是该死，只看它有没有别的<strong>强</strong>引用者，<code>WeakMap</code> 不投票。</p>
+<p>下面这段可以在 Node 里<strong>真的跑起来</strong>（<code>node --expose-gc demo.js</code>），把这件事变成看得见的证据：</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// demo.js —— 用 node --expose-gc demo.js 运行</span>
+<span class="token keyword">function</span> <span class="token function">test</span><span class="token punctuation">(</span>UseWeak<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> store <span class="token operator">=</span> UseWeak <span class="token operator">?</span> <span class="token keyword">new</span> <span class="token class-name">WeakMap</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">:</span> <span class="token keyword">new</span> <span class="token class-name">Map</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token keyword">let</span> key <span class="token operator">=</span> <span class="token punctuation">{</span> name<span class="token punctuation">:</span> <span class="token string">'一个本来该早点死掉的对象'</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+  store<span class="token punctuation">.</span><span class="token keyword">set</span><span class="token punctuation">(</span>key<span class="token punctuation">,</span> <span class="token keyword">new</span> <span class="token class-name">Array</span><span class="token punctuation">(</span><span class="token number">1e6</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>        <span class="token comment" spellcheck="true">// 附了一个百万元素的大对象当值</span>
+
+  <span class="token comment" spellcheck="true">// 拿一个弱引用盯住 key，用来观察它有没有被回收</span>
+  <span class="token keyword">const</span> spy <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">WeakRef</span><span class="token punctuation">(</span>key<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  key <span class="token operator">=</span> <span class="token keyword">null</span><span class="token punctuation">;</span>                            <span class="token comment" spellcheck="true">// 业务侧彻底丢弃</span>
+
+  global<span class="token punctuation">.</span><span class="token function">gc</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                           <span class="token comment" spellcheck="true">// 手动触发一次 GC</span>
+
+  <span class="token keyword">const</span> alive <span class="token operator">=</span> spy<span class="token punctuation">.</span><span class="token function">deref</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>UseWeak <span class="token operator">?</span> <span class="token string">'WeakMap'</span> <span class="token punctuation">:</span> <span class="token string">'Map'</span><span class="token punctuation">,</span> <span class="token string">'→ key 是否还活着:'</span><span class="token punctuation">,</span> alive <span class="token operator">!==</span> undefined<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token function">test</span><span class="token punctuation">(</span><span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// Map     → key 是否还活着: true    （Map 把它钉住了，百万数组一起陪葬）</span>
+<span class="token function">test</span><span class="token punctuation">(</span><span class="token boolean">true</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// WeakMap → key 是否还活着: false   （key 已回收，那个百万数组也被释放了）</span></code></pre>
+<p>同一个脚本、同一个 key，唯一区别是容器强引用还是弱引用——这就是“不阻止垃圾回收”的全部含义。</p>
+<h2 id="四、逐项对照（以及为什么“不可遍历”是必然的）"><a href="#四、逐项对照（以及为什么“不可遍历”是必然的）" class="headerlink" title="四、逐项对照（以及为什么“不可遍历”是必然的）"></a>四、逐项对照（以及为什么“不可遍历”是必然的）</h2><table>
+<thead>
+<tr>
+<th>特性</th>
+<th>Map / Set</th>
+<th>WeakMap / WeakSet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>键 / 成员类型</td>
+<td>任意类型</td>
+<td><strong>仅对象</strong>（<code>WeakMap</code> 的值仍可以是任意类型）</td>
+</tr>
+<tr>
+<td>引用强度</td>
+<td>强引用，参与可达性计算</td>
+<td>弱引用，不参与可达性计算</td>
+</tr>
+<tr>
+<td>对垃圾回收的影响</td>
+<td>阻止 key 被回收</td>
+<td>不阻止，key 死了条目就消失</td>
+</tr>
+<tr>
+<td>可迭代性</td>
+<td><code>forEach</code> / <code>keys()</code> / <code>values()</code> / <code>entries()</code> / <code>for...of</code> / 可展开</td>
+<td><strong>完全不可遍历</strong>，<code>Symbol.iterator</code> 都没有</td>
+</tr>
+<tr>
+<td><code>size</code> 属性</td>
+<td>有</td>
+<td><strong>无</strong>（<code>undefined</code>）</td>
+</tr>
+<tr>
+<td><code>clear()</code></td>
+<td>有</td>
+<td><strong>无</strong>，想清空只能重新 <code>new</code> 一个</td>
+</tr>
+<tr>
+<td><code>delete()</code></td>
+<td>有</td>
+<td>有（这个容易漏，它是有的）</td>
+</tr>
+<tr>
+<td>条目数量可观测</td>
+<td>随时可知</td>
+<td><strong>永远不可知</strong></td>
+</tr>
+<tr>
+<td>能否 polyfill</td>
+<td>可以</td>
+<td><strong>不能</strong>（弱引用语义依赖引擎，JS 层模拟不出来）</td>
+</tr>
+<tr>
+<td>典型用途</td>
+<td>常规业务数据存储</td>
+<td>给对象挂元数据 / 临时关联 / 私有数据 / 缓存</td>
+</tr>
+<tr>
+<td>性能</td>
+<td>需要长期维护强引用与哈希表</td>
+<td>死键在下一轮 GC 被顺手清掉，不需要你维护</td>
+</tr>
+</tbody></table>
+<p>关于“性能”这一行我要打个折扣：<strong>别把“性能更高”当成选型理由。</strong> 弱引用不会让 <code>set/get</code> 变快（底下同样是哈希结构），它省的是<strong>内存的长期占用</strong>和你的<strong>手动清理成本</strong>。面试时如果照着笔记说“WeakMap 性能更高”，被追问一句“高在哪、有测试数据吗”就很被动。正确说法是：<em>“ WeakMap 减少了内存驻留和手动维护的生命周期成本，不是让单次操作更快。”</em></p>
+<h3 id="为什么弱引用一定不能遍历？"><a href="#为什么弱引用一定不能遍历？" class="headerlink" title="为什么弱引用一定不能遍历？"></a>为什么弱引用一定不能遍历？</h3><p>这是本题最出彩的一问，答案不是“官方没实现”，而是<strong>语义上自相矛盾</strong>：</p>
+<ol>
+<li>死键什么时候被清理，取决于 GC 什么时候跑——这在 JS 里是<strong>不可观测、不确定</strong>的时刻。</li>
+<li>如果允许遍历，那么“同一个时刻遍历两次结果不同”“<code>size</code> 从 100 变成 97 而你什么都没做”就成了正常现象。语言不能把一个<strong>实现细节（GC 时机）</strong>暴露成<strong>可观测行为</strong>，否则代码没法写。</li>
+<li>同理，<code>size</code>、<code>clear</code>、<code>forEach</code> 都会间接泄露“某个对象已经被回收了”这个信息，所以一律不给。</li>
+</ol>
+<blockquote>
+<p>所以正确表述是：<strong>不可遍历不是功能缺失，而是弱引用语义的必要代价。</strong>（TC39 当年明确讨论过这点。）</p>
+</blockquote>
+<h2 id="五、实战场景（六个，都能直接落到项目里）"><a href="#五、实战场景（六个，都能直接落到项目里）" class="headerlink" title="五、实战场景（六个，都能直接落到项目里）"></a>五、实战场景（六个，都能直接落到项目里）</h2><h3 id="1-给-DOM-节点-第三方对象挂元数据"><a href="#1-给-DOM-节点-第三方对象挂元数据" class="headerlink" title="1. 给 DOM 节点 / 第三方对象挂元数据"></a>1. 给 DOM 节点 / 第三方对象挂元数据</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> meta <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">WeakMap</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// node -> 统计信息</span>
+
+<span class="token keyword">function</span> <span class="token function">track</span><span class="token punctuation">(</span>node<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>meta<span class="token punctuation">.</span><span class="token function">has</span><span class="token punctuation">(</span>node<span class="token punctuation">)</span><span class="token punctuation">)</span> meta<span class="token punctuation">.</span><span class="token keyword">set</span><span class="token punctuation">(</span>node<span class="token punctuation">,</span> <span class="token punctuation">{</span> views<span class="token punctuation">:</span> <span class="token number">0</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> m <span class="token operator">=</span> meta<span class="token punctuation">.</span><span class="token keyword">get</span><span class="token punctuation">(</span>node<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  m<span class="token punctuation">.</span>views<span class="token operator">++</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token comment" spellcheck="true">// 节点被 removeChild 掉之后，不用写任何清理代码，这条记录自己就没了</span></code></pre>
+<p>这正是老 <code>jQuery.data()</code> 那套全局 cache 对象的历史痛点（jQuery 早期就是靠一个内部对象 + expando id 存数据，节点删了 cache 不清就泄漏）。<strong>只要你想“把数据挂在别人的对象上”，第一反应就应该是 WeakMap。</strong></p>
+<h3 id="2-实现真正的私有属性"><a href="#2-实现真正的私有属性" class="headerlink" title="2. 实现真正的私有属性"></a>2. 实现真正的私有属性</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> _token <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">WeakMap</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">class</span> <span class="token class-name">Account</span> <span class="token punctuation">{</span>
+  <span class="token function">constructor</span><span class="token punctuation">(</span>token<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    _token<span class="token punctuation">.</span><span class="token keyword">set</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">,</span> token<span class="token punctuation">)</span><span class="token punctuation">;</span>       <span class="token comment" spellcheck="true">// 外部拿不到 _token，就读不出 token</span>
+  <span class="token punctuation">}</span>
+  <span class="token function">showMasked</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token string">'****'</span> <span class="token operator">+</span> <span class="token function">String</span><span class="token punctuation">(</span>_token<span class="token punctuation">.</span><span class="token keyword">get</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">slice</span><span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>实例销毁，私有数据跟着销毁（<code>this</code> 是被弱引用的）。ES2022 的 <code>#token</code> 语法已经内置了这个能力，但 WeakMap 版本在两种情况下仍有用：① 需要在<strong>多个模块间共享</strong>这个私有字段；② 要兼容不支持 <code>#</code> 的运行时。</p>
+<h3 id="3-以对象为参数的缓存-记忆化"><a href="#3-以对象为参数的缓存-记忆化" class="headerlink" title="3. 以对象为参数的缓存 / 记忆化"></a>3. 以对象为参数的缓存 / 记忆化</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> parsed <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">WeakMap</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">parseConfig</span><span class="token punctuation">(</span>cfgObj<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>parsed<span class="token punctuation">.</span><span class="token function">has</span><span class="token punctuation">(</span>cfgObj<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token keyword">return</span> parsed<span class="token punctuation">.</span><span class="token keyword">get</span><span class="token punctuation">(</span>cfgObj<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token function">deepNormalize</span><span class="token punctuation">(</span>cfgObj<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 昂贵计算</span>
+  parsed<span class="token punctuation">.</span><span class="token keyword">set</span><span class="token punctuation">(</span>cfgObj<span class="token punctuation">,</span> result<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">return</span> result<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p><code>cfgObj</code> 被业务丢弃后缓存条目自动失效，<strong>缓存不会无限增长</strong>，不用写 LRU。这是 WeakMap 最“教科书”的用法。</p>
+<h3 id="4-事件监听-Observer-注册表，防止忘-off"><a href="#4-事件监听-Observer-注册表，防止忘-off" class="headerlink" title="4. 事件监听 / Observer 注册表，防止忘 off"></a>4. 事件监听 / Observer 注册表，防止忘 <code>off</code></h3><pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> observers <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">WeakMap</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// el -> ResizeObserver</span>
+
+<span class="token keyword">function</span> <span class="token function">autoLayout</span><span class="token punctuation">(</span>el<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>observers<span class="token punctuation">.</span><span class="token function">has</span><span class="token punctuation">(</span>el<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token keyword">return</span><span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// 避免重复注册</span>
+  <span class="token keyword">const</span> ro <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">ResizeObserver</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token function">layout</span><span class="token punctuation">(</span>el<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  ro<span class="token punctuation">.</span><span class="token function">observe</span><span class="token punctuation">(</span>el<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  observers<span class="token punctuation">.</span><span class="token keyword">set</span><span class="token punctuation">(</span>el<span class="token punctuation">,</span> ro<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token comment" spellcheck="true">// 组件卸载后 el 不可达 → 条目消失 → 不会出现"注册表把整个页面留在内存里"</span></code></pre>
+<h3 id="5-WeakSet：标记“这个对象我已经处理过了”"><a href="#5-WeakSet：标记“这个对象我已经处理过了”" class="headerlink" title="5. WeakSet：标记“这个对象我已经处理过了”"></a>5. WeakSet：标记“这个对象我已经处理过了”</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> wired <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">WeakSet</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">initWidget</span><span class="token punctuation">(</span>el<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>wired<span class="token punctuation">.</span><span class="token function">has</span><span class="token punctuation">(</span>el<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token keyword">return</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 幂等：同一个元素反复调用只生效一次</span>
+  wired<span class="token punctuation">.</span><span class="token function">add</span><span class="token punctuation">(</span>el<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  el<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'click'</span><span class="token punctuation">,</span> onClick<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>去重、防循环引用、防止重复注入都属于这一类。注意区分：<strong>遍历过程中临时用的“已访问集合”要用普通 <code>Set</code></strong>（比如手写 <code>JSON.stringify</code> 检测循环引用时，那是祖先栈，遍历期间必须强持有）；<code>WeakSet</code> 适合<strong>跨时间存活</strong>的“这个对象被我标记过了”记录。</p>
+<h3 id="6-框架内部就在用（Vue3-React）"><a href="#6-框架内部就在用（Vue3-React）" class="headerlink" title="6. 框架内部就在用（Vue3 / React）"></a>6. 框架内部就在用（Vue3 / React）</h3><p>这一段是回答“你在项目里用过吗”的最好素材：</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// Vue3 @vue/reactivity 的简化逻辑</span>
+<span class="token keyword">const</span> targetMap <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">WeakMap</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment" spellcheck="true">// target -> key -> Dep（依赖收集表）</span>
+<span class="token keyword">const</span> reactiveMap <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">WeakMap</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// target -> Proxy（同一个对象只包一次）</span>
+
+<span class="token keyword">function</span> <span class="token function">reactive</span><span class="token punctuation">(</span>target<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>reactiveMap<span class="token punctuation">.</span><span class="token function">has</span><span class="token punctuation">(</span>target<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token keyword">return</span> reactiveMap<span class="token punctuation">.</span><span class="token keyword">get</span><span class="token punctuation">(</span>target<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> proxy <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Proxy</span><span class="token punctuation">(</span>target<span class="token punctuation">,</span> handlers<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  reactiveMap<span class="token punctuation">.</span><span class="token keyword">set</span><span class="token punctuation">(</span>target<span class="token punctuation">,</span> proxy<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">return</span> proxy<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p><strong>为什么这里必须是 WeakMap？</strong> 因为 key 是用户的响应式数据对象。组件卸载、数据被丢弃之后，如果依赖收集表还强引用着它，那这棵数据、以及挂在上面的所有 effect/订阅关系都回收不掉，SPA 跑久了必然涨内存。用 <code>WeakMap</code> 就正好：<strong>数据对象没了，它的依赖关系也自动没了。</strong></p>
+<p>React 同理——<code>react-dom</code> 内部用 <code>WeakMap</code> 缓存 <code>DOM 节点 → 内部实例(Fiber)</code> 的映射，节点被卸载后不会因为这层映射而留在内存里。</p>
+<h2 id="六、到底该用哪个（结论清单）"><a href="#六、到底该用哪个（结论清单）" class="headerlink" title="六、到底该用哪个（结论清单）"></a>六、到底该用哪个（结论清单）</h2><p><strong>用 WeakMap / WeakSet，当你：</strong></p>
+<ul>
+<li>想把数据<strong>挂在别人的对象上</strong>（DOM 节点、第三方库返回的对象、组件实例），又不想影响它的生命周期</li>
+<li>需要<strong>自动清理</strong>的缓存：容器只在该对象还活着的时候提供数据</li>
+<li>实现<strong>私有属性 / 私有状态</strong>、需要跨模块但不希望外部读到的数据</li>
+<li>做<strong>幂等标记</strong>：“这个对象处理过了没有”</li>
+<li>不想为“记得 delete”这件事负责——<strong>没有清理成本</strong></li>
+</ul>
+<p><strong>用 Map / Set，当你：</strong></p>
+<ul>
+<li>需要<strong>遍历</strong>集合内容、需要 <code>size</code>、需要“清空”这个语义</li>
+<li>key 是<strong>原始值</strong>（字符串、数字、id）——这时根本用不了 WeakMap</li>
+<li>这份数据<strong>就是要长期存在</strong>，你希望明确控制它的生命周期</li>
+<li>需要按 key 顺序访问（<code>Map</code> 保持插入序），或做集合运算（交集/并集/差集）</li>
+</ul>
+<blockquote>
+<p>我的经验是把它当成一个判断题：<strong>“这份数据的生死，应该跟这个对象绑定，还是独立存在？”</strong> 跟对象绑定 → WeakMap；独立存在（是业务主数据）→ Map。</p>
+</blockquote>
+<h2 id="七、面试高频追问（附答法）"><a href="#七、面试高频追问（附答法）" class="headerlink" title="七、面试高频追问（附答法）"></a>七、面试高频追问（附答法）</h2><p><strong>Q：<code>WeakMap</code> 的键被回收后，<code>get(key)</code> 返回什么？</strong><br>A：拿不到——因为 key 已经没了，你手上不可能还持有一个“活着的引用”去 <code>get</code>。如果你能 <code>get</code>，说明 key 还活着（你手里就有强引用），那它压根不会被回收。这题是逻辑陷阱，回答“返回 undefined”其实是不严谨的。</p>
+<p><strong>Q：<code>value</code> 是强引用还是弱引用？</strong><br>A：<strong><code>WeakMap</code> 只对 key 弱，value 是强引用</strong>——只要 key 还活着，value 就一定活着（哪怕它是个原始值或一个巨大的对象）。<code>WeakSet</code> 里只有成员，全部弱。</p>
+<p><strong>Q：那 WeakMap 也会泄漏？</strong><br>A：会，而且泄漏方式很隐蔽：<strong><code>value</code> 里反过来引用了 <code>key</code></strong>。</p>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> wm <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">WeakMap</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">let</span> node <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">'#big'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+wm<span class="token punctuation">.</span><span class="token keyword">set</span><span class="token punctuation">(</span>node<span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token function">redraw</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> node<span class="token punctuation">.</span>style<span class="token punctuation">.</span>color <span class="token operator">=</span> <span class="token string">'red'</span><span class="token punctuation">;</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// value → node（闭包）</span>
+node <span class="token operator">=</span> <span class="token keyword">null</span><span class="token punctuation">;</span>
+<span class="token comment" spellcheck="true">// 只要 wm 活着（模块级变量就是全局可达），value 活着 → value 里的闭包引用着 node → node 永远回收不掉</span></code></pre>
+<p>解法：在 value 里用 <code>this</code> / 参数传递，或者用 <code>WeakRef</code> 包一层，<strong>不要在 value 里闭包捕获 key</strong>。</p>
+<p><strong>Q：key 什么时候被清掉？能立即生效吗？</strong><br>A：<strong>不能保证。</strong> 弱引用条目只在“某次 GC 之后”才消失，而 GC 时机由引擎决定。所以绝不要靠“<code>wm.has(obj)</code> 变成 false”来触发业务逻辑，也不要拿 <code>WeakMap</code> 当计数器、状态机。需要“对象被回收时做点事”，用 ES2021 的 <code>FinalizationRegistry</code>（但同样不保证一定执行、不保证时机）。</p>
+<p><strong>Q：<code>WeakMap</code> 和 <code>WeakRef</code> 有什么区别？</strong><br>A：<code>WeakMap</code> 是“一堆键 → 值”，通过“键是否可达”间接工作，你能正常 <code>get/set</code>；<code>WeakRef</code> 是“单个对象的弱引用”，必须 <code>.deref()</code> 才能拿到对象（可能拿到 <code>undefined</code>）。要“给对象挂数据、自动清理”用 <code>WeakMap</code>；要“我随时可能不需要它、但别拦着它回收”用 <code>WeakRef</code>（典型是观察者列表、图片缓存）。<code>FinalizationRegistry</code> 则负责“对象被回收后通知我一下”。</p>
+<p><strong>Q：为什么 <code>Symbol</code> 不能当 WeakMap 的键？</strong><br>A：因为 <code>WeakMap</code> 的清理依赖“对象是否可达”，而 <strong>Symbol 是不可见的、无法被强引用住的原始值</strong>——<code>Symbol('x')</code> 每次都是新值，你根本没法确定地把它取回来。若允许做键，等于出现“永远查不到也永远清不掉”的条目。</p>
+<p><strong>Q：<code>WeakMap</code> 能 polyfill 吗？</strong><br>A：不能真正 polyfill。可以用 <code>Map</code> + 给对象打 id 标记来模拟接口，但“不阻止 GC”这条核心语义在 JS 层写不出来，所以模拟版本反而会泄漏。<code>WeakMap</code> 的 polyfill 从来只能叫“能跑的 API 形状”。</p>
+<p><strong>Q：怎么在项目里排查这类泄漏？</strong><br>A：Chrome DevTools → Memory → 拍 Heap Snapshot，按构造函数过滤 <code>WeakMap</code> / <code>Array</code>，看 Retainers 里有没有一个模块级的 Map 把已经不用的 DOM/对象拖住了。更直接的信号是：<strong>切了十几个页面后 Heap 曲线只涨不降</strong>，而 detached nodes 数量在增长。</p>
+<p><strong>Q：<code>Map</code> 也存对象，那我每次用完记得 <code>delete</code> 不就行了？</strong><br>A：可以，但依赖“每个地方都记得删”——现实里是异步回调、组件卸载钩子、第三方库内部对象，很难保证全覆盖。<strong><code>WeakMap</code> 把“记不记得清理”从正确性问题变成了引擎默认行为。</strong></p>
+<h2 id="八、30-秒速答模板"><a href="#八、30-秒速答模板" class="headerlink" title="八、30 秒速答模板"></a>八、30 秒速答模板</h2><p>如果只给你半分钟：</p>
+<blockquote>
+<p><code>WeakMap</code> 和 <code>WeakSet</code> 是 ES6 提供的<strong>弱引用</strong>集合。<code>Map</code>/<code>Set</code> 持有对象时是强引用，会让这些对象一直可达、回收不掉，用它做 DOM 元数据或缓存就得自己写 <code>delete</code>、LRU；<code>WeakMap</code>/<code>WeakSet</code> 的键（成员）只是<strong>弱引用</strong>，不参与 GC 的可达性判断，对象一旦没有别的强引用就被回收、条目自动消失。代价是：<strong>只有 <code>set/get/has/delete</code>（<code>WeakMap</code>）或 <code>add/has/delete</code>（<code>WeakSet</code>），不可遍历、没有 <code>size</code>、没有 <code>clear</code></strong>——因为清理时机取决于 GC，而 GC 时机是不可观测的，一旦允许遍历就等于把实现细节泄露成了可观测行为。注意 <code>WeakMap</code> 只有<strong>键</strong>必须是非原始的对象，<strong>值可以是任意类型</strong>，且值对键的引用仍然是强的（value 里闭包捕获 key 会照样泄漏）。典型用途：给对象挂元数据、私有属性、以对象为 key 的缓存、幂等标记；Vue3 响应式的 <code>targetMap</code>、<code>reactiveMap</code> 就是用它保证“组件卸载后依赖关系能随数据一起回收”。</p>
+</blockquote>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>这道题的分层和虚拟列表很像：</p>
+<ol>
+<li><strong>能背出“弱引用 / 不可遍历 / 无 size / 无 clear”</strong> —— 及格，看过文档。</li>
+<li><strong>能说清 <code>WeakMap</code> 的 value 是强引用、<code>Symbol</code> 不能当键、<code>delete</code> 是有的</strong> —— API 真的用过。</li>
+<li><strong>能解释“为什么弱引用必然不能遍历”（GC 时机不可观测）</strong> —— 理解语义，不是背结论。</li>
+<li><strong>能说出 value 反指 key 导致的泄漏、<code>FinalizationRegistry</code> 的取舍、Vue3 <code>targetMap</code> 为什么是 WeakMap</strong> —— 写过代码、踩过内存问题。</li>
+</ol>
+<p>第三点是绝大多数人答不上来的，也是我认为这题唯一值得记的东西：<strong><code>WeakMap</code> 不是“少功能的 Map”，它是“用功能换掉了清理责任”的另一套抽象。</strong></p>
+
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">BiLiang</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://liang996.github.io/2026/120464813.html">https://liang996.github.io/2026/120464813.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">BiLiang</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                    <span class="chip bg-color">前端面试</span>
+                                </a>
+                            
+                                <a href="/tags/JavaScript/">
+                                    <span class="chip bg-color">JavaScript</span>
+                                </a>
+                            
+                                <a href="/tags/ES6/">
+                                    <span class="chip bg-color">ES6</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86/">
+                                    <span class="chip bg-color">内存管理</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: #ef5350;
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: #22AB38 !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: #019FE8 !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/zfb.png" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wx.png" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: #4cbf30;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid #42b983;
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: rgba(66, 185, 131, .1);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+    </div>
+</div>
+
+<script src="/libs/valine/av-min.js"></script>
+<script src="https://unpkg.com/valine/dist/Valine.min.js"></script>
+<script>
+    new Valine({
+        el: '#vcomments',
+        appId: 'S5uu9gqhvWl4fg9VoCfbKr8G-gzGzoHsz',
+        appKey: 'atYzx2bcExbhB3c4FFxnoI1Y',
+        notify: 'true' === 'true',
+        verify: 'true' === 'true',
+        visitor: 'true' === 'true',
+        avatar: 'wavatar',
+        pageSize: '10',
+        lang: 'zh-cn',
+        placeholder: '快来评论一下哟～～'
+    });
+</script>
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/120437412.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/5.jpg" class="responsive-img" alt="Flex 布局的属性">
+                        
+                        <span class="card-title">Flex 布局的属性</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            Flex 面试完整版：容器 7 个属性 + 项目 6 个属性一次列全，讲清 flex:1 / flex:auto / flex:initial / flex:none 各自展开成什么、为什么 flex:1 是平分而 flex:auto 不平分，附上 flex-shrink 的加权收缩公式、min-width:auto 导致子项撑破容器这个必踩坑，以及 IE11 的兼容处理。
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-04
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/CSS/">
+                        <span class="chip bg-color">CSS</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%B8%83%E5%B1%80/">
+                        <span class="chip bg-color">布局</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/120445140.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/9.jpg" class="responsive-img" alt="虚拟列表">
+                        
+                        <span class="card-title">虚拟列表</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            虚拟列表（Virtual List）原理拆解：四个核心步骤、三个关键公式、定高手写实现（Vue2 完整组件）、不定高的预估+回填+二分查找方案，以及 vue-virtual-scroller / react-window 的用法和面试高频追问。
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-04
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/Vue/">
+                        <span class="chip bg-color">Vue</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/">
+                        <span class="chip bg-color">性能优化</span>
+                    </a>
+                    
+                    <a href="/tags/React/">
+                        <span class="chip bg-color">React</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+<!-- 代码块折行 -->
+
+<style type="text/css">
+code[class*="language-"], pre[class*="language-"] { white-space: pre !important; }
+</style>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+    <div class="container row center-align"
+        style="margin-bottom: 0px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            <span id="year">2019</span>
+            <a href="/about" target="_blank">BiLiang</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/liang996" target="_blank">Matery</a>
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">517.6k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/liang996" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:445143561@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=445143561" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 445143561" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
+
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
+
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
+
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+
+</body>
+
+</html>

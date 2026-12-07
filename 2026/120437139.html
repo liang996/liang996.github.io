@@ -1,0 +1,2784 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="大文件上传白话拆解：分片、秒传、断点续传到底是怎么拼起来的, HTML,CSS,JavaScript,React,node">
+    <meta name="description" content="专注于Web知识积累，热爱于每一份生活耕耘">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>大文件上传白话拆解：分片、秒传、断点续传到底是怎么拼起来的 | 灯@塔</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+
+    <script src="/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 5.2.0">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">灯@塔</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/gallery" class="waves-effect waves-light">
+      
+      <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+  <div class="mobile-head bg-color">
+    
+    <img src="/medias/logo.png" class="logo-img circle responsive-img">
+    
+    <div class="logo-name">灯@塔</div>
+    <div class="logo-desc">
+      
+      专注于Web知识积累，热爱于每一份生活耕耘
+      
+    </div>
+  </div>
+
+  
+
+  <ul class="menu-list mobile-menu-list">
+    
+    <li class="m-nav-item">
+      
+      <a href="/" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-home"></i>
+        
+        首页
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/tags" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-tags"></i>
+        
+        标签
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/categories" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-bookmark"></i>
+        
+        分类
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/archives" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-archive"></i>
+        
+        归档
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/about" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-user-circle"></i>
+        
+        关于
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/contact" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-comments"></i>
+        
+        留言板
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/friends" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-address-book"></i>
+        
+        友情链接
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/gallery" class="waves-effect waves-light">
+        
+        <i class="fas fa-fw fa-link"></i>
+        
+        我的相册
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
+        
+        <li><div class=" divider">
+</div>
+</li>
+<li>
+  <a href="https://github.com/liang996" class="waves-effect waves-light" target="_blank">
+    <i class="fab fa-github-square fa-fw"></i>Fork Me
+  </a>
+</li>
+
+</ul>
+</div>
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/liang996" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/15.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">大文件上传白话拆解：分片、秒传、断点续传到底是怎么拼起来的</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        height: calc(100vh - 250px);
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                <span class="chip bg-color">前端面试</span>
+                            </a>
+                        
+                            <a href="/tags/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/">
+                                <span class="chip bg-color">文件上传</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E6%80%A7%E8%83%BD/">
+                                <span class="chip bg-color">前端性能</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                前端面试
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-04
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-04
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    13k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    47 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p><strong>一句话结论：大文件上传不是一个功能，而是四件小事的叠加——把文件切成固定大小的片、给整个文件算一个指纹、用有限的并发把片发出去并且允许失败重发、最后让服务端按指纹判断「缺哪几片」和「是否已经有了」。切片是手段，可恢复才是目的。</strong></p>
+<p>你在页面上拖进一个 2GB 的视频，然后浏览器开始转圈，进度条走到一半，网络抖了一下——<strong>整个文件重传</strong>。这是最原始的写法：</p>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> fd <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">FormData</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+fd<span class="token punctuation">.</span><span class="token function">append</span><span class="token punctuation">(</span><span class="token string">'file'</span><span class="token punctuation">,</span> file<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">'/api/upload'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> method<span class="token punctuation">:</span> <span class="token string">'POST'</span><span class="token punctuation">,</span> body<span class="token punctuation">:</span> fd <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>它错在哪？不是错在「不够优雅」，而是错在<strong>把失败的单位定成了整个文件</strong>。一个请求只有一个结果：成功或者失败。2GB 传了 99%，网关超时了，那 99% 在协议层面等于 0。</p>
+<p>大文件上传的所有设计，本质上都在回答同一个问题：<strong>怎么把失败的影响范围缩小。</strong></p>
+<p>为了不把结论写成口号，我在本地准备了两套脚本：一套纯逻辑实测（切片、片数、并发、排序、重试退避），一套是真的起了一个 HTTP 服务、造了 64MB 随机文件、把分片上传、断点续传、缺片拒绝、秒传完整跑了一遍。文中每一个数字都能在输出里找到，包括几个我自己事先想错的。跑出来的关键几行先摆在这里：</p>
+<pre class=" language-bash"><code class="language-bash">P2 64MB  <span class="token operator">|</span> 纯 JS spark-md5 205ms <span class="token operator">|</span> native md5 79ms → 慢 2.6 倍
+P3 单片  <span class="token operator">|</span> 5MB 片 <span class="token function">hash</span> 15ms（一帧内） <span class="token operator">|</span> 10MB 片 <span class="token function">hash</span> 34ms（超帧）
+P5 让出  <span class="token operator">|</span> 片间 setTimeout<span class="token punctuation">(</span>0<span class="token punctuation">)</span> 后单段最长阻塞仍 29ms → 让出 ≠ 不卡
+N 缺片   <span class="token operator">|</span> merge 缺片响应 missing_chunks missing<span class="token operator">=</span><span class="token punctuation">[</span>5<span class="token punctuation">]</span> → 拒绝合并
+F 并发   <span class="token operator">|</span> 某片失败且不重试 done<span class="token operator">=</span>2/3 → 漏掉分片仍会走 merge
+H 续传   <span class="token operator">|</span> 默认 sort<span class="token punctuation">(</span><span class="token punctuation">)</span> 字典序 chunk_1,chunk_10,chunk_11,chunk_12,chunk_2</code></pre>
+<p>最后三行是我最想让你记住的：一个并发调度器少写一行重试，就能让服务端在只有三分之二的文件上执行「合并」；一个默认排序，就能让文件的字节顺序乱掉。这两个坑都不会报错。</p>
+<blockquote>
+<p>本文不讨论具体上传组件（各种 uploader 的 API 差异不值钱），只讲它们底下共同的那套逻辑。理解了这套逻辑，换任何库都是看十分钟文档的事。</p>
+</blockquote>
+<a id="more"></a>
+
+<h2 id="一、先把「传不上去」这件事说白"><a href="#一、先把「传不上去」这件事说白" class="headerlink" title="一、先把「传不上去」这件事说白"></a>一、先把「传不上去」这件事说白</h2><h3 id="1-一个冰箱寄不到对门，但可以拆成十个包裹"><a href="#1-一个冰箱寄不到对门，但可以拆成十个包裹" class="headerlink" title="1. 一个冰箱寄不到对门，但可以拆成十个包裹"></a>1. 一个冰箱寄不到对门，但可以拆成十个包裹</h3><p>假设你要从老房子往新房子搬一台冰箱。你有两个选择：抱着整台冰箱走过三条马路，中间不能停，摔了就全毁；或者把它拆成十个箱子，分批搬，哪个箱子掉了就重搬那个箱子。</p>
+<p><strong>分片上传就是后者。</strong> 而它带来的好处不止「摔了只重搬一个箱子」：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>整体上传</th>
+<th>分片上传</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>失败重传成本</td>
+<td>整个文件</td>
+<td>单片（几 MB）</td>
+</tr>
+<tr>
+<td>能否并发</td>
+<td>单连接，跑不满带宽</td>
+<td>4~6 路并发，实测时间差 3 倍以上</td>
+</tr>
+<tr>
+<td>进度真实性</td>
+<td>只有 0% 和 100%</td>
+<td>每片完成都能推进</td>
+</tr>
+<tr>
+<td>中断续传</td>
+<td>不可能</td>
+<td>服务端知道收到哪几片</td>
+</tr>
+<tr>
+<td>秒传</td>
+<td>不可能</td>
+<td>hash 命中即 0 字节上传</td>
+</tr>
+<tr>
+<td>内存占用</td>
+<td>一次性读整个文件</td>
+<td>一次只持有当前片</td>
+</tr>
+</tbody></table>
+<p>第二行的「3 倍」是我实测的：12 个任务，并发限 3 跑完 167ms，全量并发跑完 45ms——<strong>看起来并发越高越快，但真实网络里并发高到一定程度反而变慢</strong>，第七节展开。</p>
+<p>最后一行「内存」是我一开始低估的一项。实测三种读法的进程常驻内存增量：</p>
+<pre class=" language-bash"><code class="language-bash">E 内存 <span class="token operator">|</span> 全量分片常驻 rss 增量       <span class="token operator">|</span> 59.2MB / 106ms
+E 内存 <span class="token operator">|</span> 逐片读完即弃 rss 增量       <span class="token operator">|</span> -44.8MB / 212ms
+E 内存 <span class="token operator">|</span> 一次性 readFileSync 整包    <span class="token operator">|</span> +52.0MB</code></pre>
+<p>注意第二行是<strong>负数</strong>——不是不耗内存，而是读完即弃让 GC 有机会回收。第三行是 64MB 文件一次性读进内存，进程直接涨 52MB。换成 2GB 的文件，页面基本就没了。</p>
+<h3 id="2-除了体积，还有三道隐形的墙"><a href="#2-除了体积，还有三道隐形的墙" class="headerlink" title="2. 除了体积，还有三道隐形的墙"></a>2. 除了体积，还有三道隐形的墙</h3><p>很多人以为「大文件上传」的问题就是「文件太大」。实际上挡路的通常是这四道墙，而且它们各自会给出完全不同的报错：</p>
+<table>
+<thead>
+<tr>
+<th>墙</th>
+<th>表现</th>
+<th>常见阈值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>浏览器内存</td>
+<td>标签页崩溃、页面变卡后直接白屏</td>
+<td>视机器，几百 MB 就有感</td>
+</tr>
+<tr>
+<td>服务端 body 上限</td>
+<td>请求直接被拒，连业务代码都进不去</td>
+<td>网关默认常见 1~10MB</td>
+</tr>
+<tr>
+<td>连接超时</td>
+<td>传了很久最后失败，前功尽弃</td>
+<td>网关读超时常见 30~60s</td>
+</tr>
+<tr>
+<td>网络抖动</td>
+<td>中断、重试、再中断</td>
+<td>不可控</td>
+</tr>
+</tbody></table>
+<p>第一道墙决定了<strong>必须分片</strong>（因为不能一次读全）；第二道墙决定了<strong>每片不能太大</strong>；第三道墙决定了<strong>单片要小到自己不可能超时</strong>；第四道墙决定了<strong>必须能续传</strong>。</p>
+<p>所以「为什么要分片」这个问题，标准答案不是「因为文件大」，而是：<strong>因为分片把「一个不可靠的大操作」换成了「若干个可重试的小操作」。</strong></p>
+<h3 id="3-本节速查"><a href="#3-本节速查" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>分片的本质</td>
+<td>缩小失败的影响范围</td>
+</tr>
+<tr>
+<td>四道墙</td>
+<td>内存、body 上限、超时、网络抖动</td>
+</tr>
+<tr>
+<td>整体上传的致命点</td>
+<td>失败单位 = 整个文件</td>
+</tr>
+<tr>
+<td>一次性读全文件的实测代价</td>
+<td>64MB 文件 → 进程 +52.0MB</td>
+</tr>
+<tr>
+<td>内存友好做法</td>
+<td>逐片读、用完即弃（实测可为负增长）</td>
+</tr>
+</tbody></table>
+<h2 id="二、切第一刀：Blob-slice-的四个边界"><a href="#二、切第一刀：Blob-slice-的四个边界" class="headerlink" title="二、切第一刀：Blob.slice 的四个边界"></a>二、切第一刀：<code>Blob.slice</code> 的四个边界</h2><h3 id="1-切片这个-API-比想象中宽容"><a href="#1-切片这个-API-比想象中宽容" class="headerlink" title="1. 切片这个 API 比想象中宽容"></a>1. 切片这个 API 比想象中宽容</h3><p>分片的第一步是把一个 <code>File</code> 切成若干块。<code>File</code> 继承自 <code>Blob</code>，所以直接用 <code>slice(起始字节, 结束字节)</code>，<strong>注意是字节，不是块数，也不是百分比</strong>。</p>
+<p>它的宽容程度超过我的预期，实测数据如下（源 blob 1000 字节）：</p>
+<pre class=" language-bash"><code class="language-bash">A slice <span class="token operator">|</span> blob.size 1000 <span class="token operator">|</span> slice<span class="token punctuation">(</span>0,10<span class="token punctuation">)</span>.size 10
+        <span class="token operator">|</span> slice<span class="token punctuation">(</span>2000,3000<span class="token punctuation">)</span> 起点越界 → 0
+        <span class="token operator">|</span> slice<span class="token punctuation">(</span>990,99999<span class="token punctuation">)</span> 终点越界 → 10
+        <span class="token operator">|</span> slice<span class="token punctuation">(</span>-10<span class="token punctuation">)</span> 负数起点 → 10
+        <span class="token operator">|</span> slice<span class="token punctuation">(</span><span class="token punctuation">)</span> 无参 → 1000
+        <span class="token operator">|</span> slice<span class="token punctuation">(</span>500,500<span class="token punctuation">)</span> 空区间 → 0
+        <span class="token operator">|</span> 返回类型 Blob <span class="token operator">|</span> 100次切片 2ms → 近乎零拷贝</code></pre>
+<p>逐条说人话：</p>
+<table>
+<thead>
+<tr>
+<th>行为</th>
+<th>结果</th>
+<th>意味着什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>起点超出文件末尾</td>
+<td>空 Blob，不报错</td>
+<td>循环条件写错时<strong>不会崩</strong>，只会静默少传</td>
+</tr>
+<tr>
+<td>终点超出文件末尾</td>
+<td>自动截到末尾</td>
+<td>最后一片可以放心写 <code>i + chunkSize</code>，不用取 min</td>
+</tr>
+<tr>
+<td>负数起点</td>
+<td>从末尾倒数</td>
+<td>能用来取尾部，但分片场景别用</td>
+</tr>
+<tr>
+<td>无参数</td>
+<td>整个文件的副本</td>
+<td>可以当「浅拷贝」理解</td>
+</tr>
+<tr>
+<td>起点等于终点</td>
+<td>空</td>
+<td>与「越界」同样静默</td>
+</tr>
+<tr>
+<td>100 次切片 2ms</td>
+<td>近乎零拷贝</td>
+<td>切片不复制数据，只描述一段范围</td>
+</tr>
+</tbody></table>
+<p>第六行是最重要的一条：<strong>切片是零拷贝的。</strong> 这意味着你可以放心地生成几千个「切片描述」，内存不会爆；真正吃内存的是你随后调用 <code>arrayBuffer()</code> 把字节读出来那一刻。这个区别直接决定了第十节的内存策略。</p>
+<p>而第一行和第五行合起来是最危险的一条：<strong>切片永远不报错。</strong> 如果你的偏移算错了，你得到的是一个空 Blob，它会作为一片「合法的 0 字节分片」被上传上去，服务端高高兴兴收下，最后拼出一个内容错误的文件。<strong>所以片长必须由服务端校验</strong>，这是第八节实验里专门做的一件事。</p>
+<h3 id="2-一个能用的切片器"><a href="#2-一个能用的切片器" class="headerlink" title="2. 一个能用的切片器"></a>2. 一个能用的切片器</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">function</span><span class="token operator">*</span> <span class="token function">sliceFile</span><span class="token punctuation">(</span>file<span class="token punctuation">,</span> chunkSize<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>chunkSize <span class="token operator">&lt;=</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token keyword">throw</span> <span class="token keyword">new</span> <span class="token class-name">Error</span><span class="token punctuation">(</span><span class="token string">'chunkSize must be positive'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">let</span> index <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+  <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> start <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> start <span class="token operator">&lt;</span> file<span class="token punctuation">.</span>size<span class="token punctuation">;</span> start <span class="token operator">+</span><span class="token operator">=</span> chunkSize<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">yield</span> <span class="token punctuation">{</span>
+      index<span class="token punctuation">,</span>
+      start<span class="token punctuation">,</span>
+      size<span class="token punctuation">:</span> Math<span class="token punctuation">.</span><span class="token function">min</span><span class="token punctuation">(</span>chunkSize<span class="token punctuation">,</span> file<span class="token punctuation">.</span>size <span class="token operator">-</span> start<span class="token punctuation">)</span><span class="token punctuation">,</span>
+      blob<span class="token punctuation">:</span> file<span class="token punctuation">.</span><span class="token function">slice</span><span class="token punctuation">(</span>start<span class="token punctuation">,</span> start <span class="token operator">+</span> chunkSize<span class="token punctuation">)</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+    index<span class="token operator">++</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>那个 <code>chunkSize &lt;= 0</code> 的守卫不是防御性编程，是实测逼出来的：</p>
+<pre class=" language-bash"><code class="language-bash">B 分片 <span class="token operator">|</span> chunkSize<span class="token operator">=</span>0 → Math.ceil <span class="token operator">=</span> Infinity <span class="token operator">|</span> 0字节文件片数 → 0</code></pre>
+<p>片大小传成 0，<code>Math.ceil(size / 0)</code> 得到 <code>Infinity</code>；而 0 字节文件的片数是 0——<strong>这两件事都得提前知道</strong>。空文件在真实业务里非常常见（用户选了个 0 KB 的坏文件，或者拖拽时只带进来一个文件名），如果你的循环是 <code>for (let i = 0; i &lt; chunks; i++)</code>，空文件会得到 0 片，然后你永远不会调用 merge。要么在入口特判 0 字节，要么允许「0 片也算一次有效上传」。</p>
+<h3 id="3-本节速查-1"><a href="#3-本节速查-1" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>slice</code> 参数含义</td>
+<td>字节偏移，不是序号</td>
+</tr>
+<tr>
+<td>终点越界</td>
+<td>自动截到末尾，无需取 min</td>
+</tr>
+<tr>
+<td>起点越界 / 空区间</td>
+<td>返回空 Blob，静默不报错</td>
+</tr>
+<tr>
+<td>切片是否拷贝数据</td>
+<td>基本零拷贝（实测 100 次 2ms）</td>
+</tr>
+<tr>
+<td>片大小为 0 的后果</td>
+<td>片数变 <code>Infinity</code></td>
+</tr>
+<tr>
+<td>0 字节文件的后果</td>
+<td>片数 0，必须特判</td>
+</tr>
+<tr>
+<td>谁必须校验片长</td>
+<td>服务端</td>
+</tr>
+</tbody></table>
+<h2 id="三、片切多大：这是一道算术题，不是玄学"><a href="#三、片切多大：这是一道算术题，不是玄学" class="headerlink" title="三、片切多大：这是一道算术题，不是玄学"></a>三、片切多大：这是一道算术题，不是玄学</h2><h3 id="1-先把片数算出来"><a href="#1-先把片数算出来" class="headerlink" title="1. 先把片数算出来"></a>1. 先把片数算出来</h3><table>
+<thead>
+<tr>
+<th>文件大小</th>
+<th>片大小</th>
+<th>片数</th>
+<th>最后一片</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>512MB</td>
+<td>5MB</td>
+<td>103</td>
+<td>2MB</td>
+</tr>
+<tr>
+<td>512MB</td>
+<td>10MB</td>
+<td>52</td>
+<td>2MB</td>
+</tr>
+<tr>
+<td>2048MB</td>
+<td>5MB</td>
+<td>410</td>
+<td>3MB</td>
+</tr>
+<tr>
+<td>2048MB</td>
+<td>10MB</td>
+<td>205</td>
+<td>8MB</td>
+</tr>
+<tr>
+<td>20480MB</td>
+<td>5MB</td>
+<td>4096</td>
+<td>5MB</td>
+</tr>
+<tr>
+<td>20480MB</td>
+<td>10MB</td>
+<td>2048</td>
+<td>10MB</td>
+</tr>
+</tbody></table>
+<p>这张表是我用脚本按 <code>Math.ceil(总大小 / 片大小)</code> 算的（含末片真实长度），几个值得注意的点：</p>
+<ul>
+<li>20GB 文件按 5MB 切是 <strong>4096 片</strong>。4096 个 HTTP 请求，光连接建立的开销就很可观，服务端还要维护一张 4096 行的分片记录。</li>
+<li>片大小几乎不能整除文件大小，所以<strong>末片永远更短</strong>。写上传逻辑时 <code>Math.min(chunkSize, file.size - start)</code> 这一句不能省。</li>
+<li>从 512MB 到 20GB，同样的片大小，片数从 103 涨到 4096——<strong>片数不是线性的，它跟文件大小线性相关，跟片大小反比相关</strong>。片越小，数量爆炸得越快。</li>
+</ul>
+<h3 id="2-片大小的三个约束方向"><a href="#2-片大小的三个约束方向" class="headerlink" title="2. 片大小的三个约束方向"></a>2. 片大小的三个约束方向</h3><p>片太大和太小都难受，约束来自三个方向：</p>
+<table>
+<thead>
+<tr>
+<th>约束</th>
+<th>片太小的代价</th>
+<th>片太大的代价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>请求数量</td>
+<td>请求数爆炸，每请求固定开销累加</td>
+<td>请求少</td>
+</tr>
+<tr>
+<td>失败重传</td>
+<td>只丢几 MB，重传便宜</td>
+<td>一片 50MB，失败一次重传 50MB</td>
+</tr>
+<tr>
+<td>hash 计算</td>
+<td>单片 hash 快、不卡帧</td>
+<td>单片 hash 直接超出一帧预算（实测见第六节）</td>
+</tr>
+<tr>
+<td>服务端合并</td>
+<td>文件数多，磁盘 inode 压力大</td>
+<td>合并快</td>
+</tr>
+<tr>
+<td>并发利用率</td>
+<td>容易填满并发窗口</td>
+<td>并发窗口填不满，带宽浪费</td>
+</tr>
+</tbody></table>
+<p>其中第四行「每请求固定开销」我也量化了：</p>
+<pre class=" language-bash"><code class="language-bash">K 开销 <span class="token operator">|</span> 5MB分片+3字段 body <span class="token operator">=</span> 5.0003MB <span class="token operator">|</span> multipart 固定开销 0.35KB/片 <span class="token operator">|</span> 20片累计 7.03KB</code></pre>
+<p>也就是说 <strong>multipart 的开销其实可以忽略</strong>——每片 0.35KB，20 片才 7KB。很多人担心「分片会额外传很多元数据」，这个担心在数量级上是不成立的。真正放大体积的是另一件事：</p>
+<pre class=" language-bash"><code class="language-bash">K 开销 <span class="token operator">|</span> 整个文件 base64 再传 → 体积x1.33，5MB 变 6.65MB</code></pre>
+<p><strong>把二进制读成 base64 字符串再上传，体积直接涨三分之一。</strong> 这是我在真实项目里见过的最常见浪费：有人把 <code>FileReader.readAsDataURL</code> 的结果塞进 JSON 里发出去，然后困惑为什么上传比预期慢 30%。正确做法是直接把 <code>Blob</code> 当请求体（或者放进 <code>FormData</code>），让浏览器自己处理二进制。</p>
+<h3 id="3-那到底取多少"><a href="#3-那到底取多少" class="headerlink" title="3. 那到底取多少"></a>3. 那到底取多少</h3><p>我给一个可以直接抄的默认值，再说微调方向：</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>建议片大小</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>通用（图片、文档、短视频）</td>
+<td>2~5MB</td>
+<td>单片 hash 在一帧内，失败重传便宜</td>
+</tr>
+<tr>
+<td>弱网 / 移动网络</td>
+<td>1~2MB</td>
+<td>降低单次失败的重传成本</td>
+</tr>
+<tr>
+<td>内网 / 上传为主的大文件</td>
+<td>8~10MB</td>
+<td>请求数少，但<strong>hash 必须放 Worker</strong></td>
+</tr>
+<tr>
+<td>超大文件（&gt;10GB）</td>
+<td>10~20MB 且走直传</td>
+<td>别让浏览器扛 1000+ 请求</td>
+</tr>
+</tbody></table>
+<p>判断标准是两条硬线，我下面用实测数据支撑：单片 hash 耗时不超过 16.7ms（一帧预算），单片上传时长不超过网关超时的一半。第一条线的数字见第六节，第二条线见第十一节。</p>
+<p>顺带一句：片大小<strong>不是</strong>「越大越快」也不是「越小越稳」，它是一个 U 型曲线，最低点通常在 2~5MB。</p>
+<h3 id="4-本节速查"><a href="#4-本节速查" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>片数公式</td>
+<td><code>Math.ceil(size / chunkSize)</code>，注意 0 会得 <code>Infinity</code></td>
+</tr>
+<tr>
+<td>末片</td>
+<td>永远更短，必须取 min</td>
+</tr>
+<tr>
+<td>20GB/5MB 是多少片</td>
+<td>4096 片（请求数会失控）</td>
+</tr>
+<tr>
+<td>multipart 真实开销</td>
+<td>0.35KB/片，可忽略</td>
+</tr>
+<tr>
+<td>最亏的浪费</td>
+<td>base64 后上传，体积 ×1.33</td>
+</tr>
+<tr>
+<td>通用默认片大小</td>
+<td>2~5MB</td>
+</tr>
+<tr>
+<td>调整的两个硬约束</td>
+<td>单片 hash 时长、单片传输时长</td>
+</tr>
+</tbody></table>
+<h2 id="四、进度条：为什么-100-了服务端还没合并完"><a href="#四、进度条：为什么-100-了服务端还没合并完" class="headerlink" title="四、进度条：为什么 100% 了服务端还没合并完"></a>四、进度条：为什么 100% 了服务端还没合并完</h2><h3 id="1-两种进度算法，差-8-个百分点"><a href="#1-两种进度算法，差-8-个百分点" class="headerlink" title="1. 两种进度算法，差 8 个百分点"></a>1. 两种进度算法，差 8 个百分点</h3><p>进度条有两种写法，一种对一种错，而且错的更常见：</p>
+<pre class=" language-bash"><code class="language-bash">I 进度 <span class="token operator">|</span> 22MB/5MB → 5片 末片2.00MB <span class="token operator">|</span> 传完前3片 按片数60% vs 按字节68%
+       <span class="token operator">|</span> 片数法最后一片100%但服务端仍在合并</code></pre>
+<p>22MB 的文件切成 5 片，前 3 片传完时：按片数算是 3/5，也就是 <strong>60%</strong>；按实际字节算是 15/22，也就是 <strong>68%</strong>。差 8 个百分点。</p>
+<p>为什么会有差？因为<strong>末片更短</strong>。片数法默认每片等重，而最后一片通常只有半片大小。文件越大、片越多，这个偏差越小；但小文件（几片而已）偏差能到十几个百分点。</p>
+<p>更重要的是最后一行：片数法在「最后一片请求发出去」时就显示 100%，可是服务端还要合并、还要写盘、还要做校验。用户看到 100% 却拿不到结果，这是最常见的「进度条骗人」。</p>
+<h3 id="2-真实的进度有三层"><a href="#2-真实的进度有三层" class="headerlink" title="2. 真实的进度有三层"></a>2. 真实的进度有三层</h3><p>把进度分成三段，每段都能独立汇报，用户的焦虑会下降一大半：</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>谁在动</th>
+<th>用户看到的</th>
+<th>常见错误</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>读片 + hash</td>
+<td>本地 CPU</td>
+<td>准备中</td>
+<td>直接跳过，让人以为卡死</td>
+</tr>
+<tr>
+<td>分片传输</td>
+<td>网络</td>
+<td>上传中 0~99%</td>
+<td>算成 100%</td>
+</tr>
+<tr>
+<td>服务端合并校验</td>
+<td>磁盘</td>
+<td>处理中</td>
+<td>完全不报，静默等待</td>
+</tr>
+</tbody></table>
+<p>推荐的做法：<strong>按字节加权计算传输进度，上限压到 99%，merge 成功后才置 100%。</strong></p>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">let</span> doneBytes <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token keyword">function</span> <span class="token function">onChunkDone</span><span class="token punctuation">(</span>chunk<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  doneBytes <span class="token operator">+</span><span class="token operator">=</span> chunk<span class="token punctuation">.</span>size<span class="token punctuation">;</span>
+  <span class="token keyword">const</span> pct <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">min</span><span class="token punctuation">(</span><span class="token number">99</span><span class="token punctuation">,</span> Math<span class="token punctuation">.</span><span class="token function">round</span><span class="token punctuation">(</span>doneBytes <span class="token operator">/</span> file<span class="token punctuation">.</span>size <span class="token operator">*</span> <span class="token number">100</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">report</span><span class="token punctuation">(</span>pct<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token keyword">function</span> <span class="token function">onMerged</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token function">report</span><span class="token punctuation">(</span><span class="token number">100</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>还有一个细节：<strong>进度条要平滑，不要每完成一片就跳一次。</strong> 100 片文件的进度会一跳一跳的，很难看。常规处理是「片完成时记录目标值，请求进度用 <code>requestAnimationFrame</code> 缓动过去」，配合单片的网络进度事件（<code>XMLHttpRequest</code> 的 <code>upload.onprogress</code> 或 <code>fetch</code> 配合 <code>ReadableStream</code>）就能连续。这一类的节流思路和 <a href="/2021/120712612.html">JS 防抖和节流</a> 是一回事。</p>
+<h3 id="3-本节速查-2"><a href="#3-本节速查-2" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>片数法 vs 字节法</td>
+<td>22MB/5MB 前 3 片：60% vs 68%</td>
+</tr>
+<tr>
+<td>偏差来源</td>
+<td>末片更短</td>
+</tr>
+<tr>
+<td>进度上限</td>
+<td>99%，merge 成功才 100%</td>
+</tr>
+<tr>
+<td>三层进度</td>
+<td>准备、传输、服务端处理</td>
+</tr>
+<tr>
+<td>进度抖动怎么治</td>
+<td>rAF 缓动 + 节流，而不是取消更新</td>
+</tr>
+</tbody></table>
+<h2 id="五、指纹：秒传和断点续传都靠它"><a href="#五、指纹：秒传和断点续传都靠它" class="headerlink" title="五、指纹：秒传和断点续传都靠它"></a>五、指纹：秒传和断点续传都靠它</h2><h3 id="1-先想清楚「指纹」是用来回答哪个问题"><a href="#1-先想清楚「指纹」是用来回答哪个问题" class="headerlink" title="1. 先想清楚「指纹」是用来回答哪个问题"></a>1. 先想清楚「指纹」是用来回答哪个问题</h3><p>上传场景里 hash 要回答三个不同的问题，<strong>它们需要三个不同的 hash，不能混用</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>指纹</th>
+<th>回答的问题</th>
+<th>用在哪一步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>整文件 hash</td>
+<td>这个文件服务器上是不是已经有一份了</td>
+<td>秒传</td>
+</tr>
+<tr>
+<td>整文件 hash + 用户标识</td>
+<td>这个用户传到哪了</td>
+<td>断点续传的服务端记录 key</td>
+</tr>
+<tr>
+<td>每一片的 hash</td>
+<td>这一片内容对不对</td>
+<td>单片校验、重传后复核</td>
+</tr>
+</tbody></table>
+<p>最容易犯的错是把第二行和第三行搞混：以为算好每片的 hash、拼起来再 hash 一次，就等于整文件 hash。<strong>完全不等。</strong> 实测：</p>
+<pre class=" language-bash"><code class="language-bash">C 增量hash <span class="token operator">|</span> 分块 update 与整体一致 <span class="token boolean">true</span> <span class="token operator">|</span> 倒序 update → DIFFERENT（必须按序）
+P7 秒传    <span class="token operator">|</span> 整文件 md5 85ba62c0 <span class="token operator">|</span> 各片 md5 拼接再 <span class="token function">hash</span> eef50977 → 完全不同</code></pre>
+<p>结论很直接：<strong>秒传的 hash 只能用你自己那一套算法算出来的值。</strong> 你不能拿浏览器算出来的串去和「文件服务器上已有的 md5」比对，除非你确认对方用的是同样的分块顺序和同样的增量实现。这也是为什么秒传接口一定要是你自己后端提供的——它比对的必须是「你自己存的那个 hash」。</p>
+<h3 id="2-增量计算是断点续传的前提"><a href="#2-增量计算是断点续传的前提" class="headerlink" title="2. 增量计算是断点续传的前提"></a>2. 增量计算是断点续传的前提</h3><p>「算 hash 必须把整个文件读进内存」是错觉。hash 算法天生就是流式的：维护一个内部状态，一块一块喂进去，喂完输出结果。我用了浏览器端最常见的那个库（很多上传组件底层都是它）验证：</p>
+<pre class=" language-bash"><code class="language-bash">P1 校验 <span class="token operator">|</span> 10 组已知向量 <span class="token operator">==</span> native md5           <span class="token operator">|</span> <span class="token boolean">true</span>
+P1 校验 <span class="token operator">|</span> 增量 256KB 分块 append <span class="token operator">==</span> 一次性      <span class="token operator">|</span> <span class="token boolean">true</span>
+P1 校验 <span class="token operator">|</span> 增量结果 <span class="token operator">==</span> 整体结果（64MB/16 片）    <span class="token operator">|</span> <span class="token boolean">true</span></code></pre>
+<p>第三行是我拿 64MB 随机数据、按 4MB 一片逐片 <code>append</code>，最后 <code>end()</code>，结果和一次性对整个 64MB 算出来的完全一致。<strong>这就是「边读边算」是可行的证据</strong>，也是为什么 hash 可以和上传交织进行，而不需要先卡住算一遍。</p>
+<p>但顺序不能乱，第二行的 <code>DIFFERENT</code> 就是证据：把片倒着喂进去，得到一个完全不同的 hash。所以如果你打算让分片乱序上传（第七节会讲，一定会乱序），<strong>hash 必须在切片阶段按序算完</strong>，不能等传完再按到达顺序拼。</p>
+<h3 id="3-一个反直觉的选型：别默认-md5"><a href="#3-一个反直觉的选型：别默认-md5" class="headerlink" title="3. 一个反直觉的选型：别默认 md5"></a>3. 一个反直觉的选型：别默认 md5</h3><p>大多数教程默认「分片 hash 用 md5」。我实测了 Node 原生实现下的三种：</p>
+<pre class=" language-bash"><code class="language-bash">P2 64MB <span class="token operator">|</span> native md5 79ms
+P2 64MB <span class="token operator">|</span> native sha256 34ms → 比 md5 快一倍多</code></pre>
+<p>同样的数据量，<strong>原生 sha256 比 md5 快</strong>。原因是现代 CPU 有 SHA 扩展指令，而 md5 没有硬件加速。也就是说：在浏览器有 <code>crypto.subtle</code> 可用的前提下，选 sha256 不但更安全，还更快。</p>
+<p>那 md5 还剩什么理由？只有一个，而且很实际：<code>crypto.subtle</code> <strong>只能在安全上下文（https 或 localhost）里用</strong>，而且它的 API 是异步的、没有增量接口（每次 <code>digest</code> 都要完整数据，除非用 <code>WritableStream</code>）。如果你的站点还在 http 上跑，或者你需要非常简单的同步增量，纯 JS 的 md5 库仍然是最省事的选择。</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>速度</th>
+<th>增量</th>
+<th>可用环境</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>crypto.subtle</code> sha256</td>
+<td>快（有硬件指令）</td>
+<td>原生支持流式</td>
+<td>仅 https / localhost</td>
+<td>异步，不能同步取结果</td>
+</tr>
+<tr>
+<td>纯 JS md5 库</td>
+<td>慢 2~3 倍</td>
+<td>支持</td>
+<td>任何</td>
+<td>需要放 Worker</td>
+</tr>
+<tr>
+<td>采样 hash（只取首尾加长度）</td>
+<td>极快</td>
+<td>不需要</td>
+<td>任何</td>
+<td>只做秒传的<strong>初筛</strong>，不能当内容凭证</td>
+</tr>
+</tbody></table>
+<p>最后一行值得解释：很多网盘的「秒传」第一道判断根本不是完整 hash，而是「文件大小 + 首尾若干字段的采样指纹」，命中了再补算完整 hash 确认。因为完整 hash 要读全文件，对 20GB 文件来说这本身就是一次昂贵的 I/O。</p>
+<h3 id="4-本节速查-1"><a href="#4-本节速查-1" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>需要几种指纹</td>
+<td>整文件、分片、（可选）采样，三者不能混用</td>
+</tr>
+<tr>
+<td>各片 hash 拼接是否等于整文件 hash</td>
+<td>不等于，实测完全不同</td>
+</tr>
+<tr>
+<td>hash 能否增量计算</td>
+<td>能，实测逐片 <code>append</code> 与整体一致</td>
+</tr>
+<tr>
+<td>分片能否按任意顺序喂 hash</td>
+<td>不能，倒序结果不同，必须按切片顺序</td>
+</tr>
+<tr>
+<td>md5 是不是一定比 sha256 快</td>
+<td>不是，原生实现下 sha256 反而快约一倍</td>
+</tr>
+<tr>
+<td><code>crypto.subtle</code> 的限制</td>
+<td>只在安全上下文可用，且是异步</td>
+</tr>
+</tbody></table>
+<h2 id="六、算-hash-到底会让页面卡多久（重点实测）"><a href="#六、算-hash-到底会让页面卡多久（重点实测）" class="headerlink" title="六、算 hash 到底会让页面卡多久（重点实测）"></a>六、算 hash 到底会让页面卡多久（重点实测）</h2><h3 id="1-先给一个「你以为」和「实际」"><a href="#1-先给一个「你以为」和「实际」" class="headerlink" title="1. 先给一个「你以为」和「实际」"></a>1. 先给一个「你以为」和「实际」</h3><p>大部分人的判断是「算个 hash 而已，很快的」。另一部分人的判断是「JS 算 hash 巨慢，必须 Worker」。两边都不准确，把数字摆出来才看得清。</p>
+<p><strong>一次性算完的对比：</strong></p>
+<pre class=" language-bash"><code class="language-bash">P2 64MB  <span class="token operator">|</span> 纯 JS spark-md5 205ms <span class="token operator">|</span> native md5 79ms → 慢 2.6 倍
+P6 128MB <span class="token operator">|</span> 纯 JS 395ms           <span class="token operator">|</span> native 168ms    → 慢 2.4 倍
+P6 128MB <span class="token operator">|</span> 纯 JS 吞吐 324.1MB/s  <span class="token operator">|</span> native 吞吐 761.9MB/s</code></pre>
+<p><strong>换算成「用户体感」：</strong></p>
+<table>
+<thead>
+<tr>
+<th>文件大小</th>
+<th>纯 JS 预估耗时</th>
+<th>页面表现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>100MB</td>
+<td>约 320ms</td>
+<td>明显一顿</td>
+</tr>
+<tr>
+<td>500MB</td>
+<td>约 2s</td>
+<td>完全卡死两秒</td>
+</tr>
+<tr>
+<td>2GB</td>
+<td>约 8s</td>
+<td>浏览器可能弹「页面无响应」</td>
+</tr>
+</tbody></table>
+<p>（100MB 和 500MB 是按实测「每 MB 3.2ms」线性换算，2GB 同理；线性关系在 hash 这种纯 CPU 任务上成立。）</p>
+<p><strong>单片成本才是关键，因为它决定「一帧会不会掉」：</strong></p>
+<pre class=" language-bash"><code class="language-bash">P3 单片 <span class="token operator">|</span> 1MB 片 <span class="token function">hash</span>  7ms → 一帧内
+P3 单片 <span class="token operator">|</span> 2MB 片 <span class="token function">hash</span>  6ms → 一帧内
+P3 单片 <span class="token operator">|</span> 5MB 片 <span class="token function">hash</span> 15ms → 一帧内（贴边）
+P3 单片 <span class="token operator">|</span> 10MB 片 <span class="token function">hash</span> 34ms → 超帧</code></pre>
+<p>60fps 下一帧的预算是 16.7ms。<strong>5MB 的片大概 15ms，刚好贴着一帧的边；10MB 的片 34ms，必然掉帧。</strong> 这张表直接给第三节那个「通用场景取 2~5MB」提供了依据——不是为了好看，是因为单片 hash 必须塞进一帧里。</p>
+<p>（1MB 是 7ms 而 2MB 只有 6ms，这种反转是小尺寸下的计时噪声，别当成规律；量级是对的。）</p>
+<h3 id="2-「加个-await-让出主线程」为什么不够"><a href="#2-「加个-await-让出主线程」为什么不够" class="headerlink" title="2. 「加个 await 让出主线程」为什么不够"></a>2. 「加个 await 让出主线程」为什么不够</h3><p>我知道你在想什么：每算完一片 <code>await</code> 一下，让浏览器有机会画帧，不就完了？我做了这个实验：</p>
+<pre class=" language-bash"><code class="language-bash">P4 增量 <span class="token operator">|</span> 16 片 append 累计 260ms <span class="token operator">|</span> 最长单片阻塞 20ms
+P4 增量 <span class="token operator">|</span> 每片耗时序列 20,19,18,17,16,15,19,14,14,15,15,14,15,14,16,19
+P5 让出 <span class="token operator">|</span> 片间 setTimeout<span class="token punctuation">(</span>0<span class="token punctuation">)</span> 总墙钟 284ms <span class="token operator">|</span> 纯计算 260ms <span class="token operator">|</span> 让出开销 24ms
+P5 让出 <span class="token operator">|</span> 单段最长阻塞仍为 29ms → 片间可插入渲染帧：否（需再切小）</code></pre>
+<p>看最后两行：加了让出之后，<strong>总耗时几乎没变（多花 24ms 在调度上），但最长单段阻塞从 20ms 变成了 29ms</strong>——比不算让出时更差。原因是 <code>setTimeout(0)</code> 本身被排到宏任务队列里，它前面还有别的任务；而且让出并不能打断已经开始的那段同步计算。</p>
+<p>结论：<strong>主线程让出不是解法，Worker 才是。</strong> 让出只能保证「两片之间能画一帧」，不能保证「单片之内不超时」。Worker 把这段 CPU 时间整个搬到另一个线程，主线程从头到尾只负责收消息和更新进度条。</p>
+<h3 id="3-能直接抄的-Worker-版"><a href="#3-能直接抄的-Worker-版" class="headerlink" title="3. 能直接抄的 Worker 版"></a>3. 能直接抄的 Worker 版</h3><pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// hash.worker.js</span>
+<span class="token function">importScripts</span><span class="token punctuation">(</span><span class="token string">'./spark-md5.js'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+self<span class="token punctuation">.</span>onmessage <span class="token operator">=</span> <span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token punctuation">(</span>e<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> <span class="token punctuation">{</span> chunks <span class="token punctuation">}</span> <span class="token operator">=</span> e<span class="token punctuation">.</span>data<span class="token punctuation">;</span>
+  <span class="token keyword">const</span> spark <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">self<span class="token punctuation">.</span>SparkMD5<span class="token punctuation">.</span>ArrayBuffer</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> chunks<span class="token punctuation">.</span>length<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    spark<span class="token punctuation">.</span><span class="token function">append</span><span class="token punctuation">(</span>chunks<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    self<span class="token punctuation">.</span><span class="token function">postMessage</span><span class="token punctuation">(</span><span class="token punctuation">{</span> type<span class="token punctuation">:</span> <span class="token string">'progress'</span><span class="token punctuation">,</span> index<span class="token punctuation">:</span> i<span class="token punctuation">,</span> total<span class="token punctuation">:</span> chunks<span class="token punctuation">.</span>length <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+  self<span class="token punctuation">.</span><span class="token function">postMessage</span><span class="token punctuation">(</span><span class="token punctuation">{</span> type<span class="token punctuation">:</span> <span class="token string">'done'</span><span class="token punctuation">,</span> hash<span class="token punctuation">:</span> spark<span class="token punctuation">.</span><span class="token function">end</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 主线程</span>
+<span class="token keyword">function</span> <span class="token function">fileHash</span><span class="token punctuation">(</span>file<span class="token punctuation">,</span> chunkSize<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">return</span> <span class="token keyword">new</span> <span class="token class-name">Promise</span><span class="token punctuation">(</span><span class="token punctuation">(</span>resolve<span class="token punctuation">,</span> reject<span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> worker <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Worker</span><span class="token punctuation">(</span><span class="token string">'./hash.worker.js'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    worker<span class="token punctuation">.</span>onmessage <span class="token operator">=</span> <span class="token punctuation">(</span>e<span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span>
+      <span class="token keyword">if</span> <span class="token punctuation">(</span>e<span class="token punctuation">.</span>data<span class="token punctuation">.</span>type <span class="token operator">===</span> <span class="token string">'done'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> worker<span class="token punctuation">.</span><span class="token function">terminate</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token function">resolve</span><span class="token punctuation">(</span>e<span class="token punctuation">.</span>data<span class="token punctuation">.</span>hash<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+    worker<span class="token punctuation">.</span>onerror <span class="token operator">=</span> <span class="token punctuation">(</span>err<span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span> worker<span class="token punctuation">.</span><span class="token function">terminate</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token function">reject</span><span class="token punctuation">(</span>err<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+    <span class="token keyword">const</span> chunks <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> start <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> start <span class="token operator">&lt;</span> file<span class="token punctuation">.</span>size<span class="token punctuation">;</span> start <span class="token operator">+</span><span class="token operator">=</span> chunkSize<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      chunks<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span>file<span class="token punctuation">.</span><span class="token function">slice</span><span class="token punctuation">(</span>start<span class="token punctuation">,</span> start <span class="token operator">+</span> chunkSize<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token comment" spellcheck="true">// Transferable：把底层字节交给 Worker，主线程这边不再持有副本</span>
+    <span class="token keyword">const</span> buffers <span class="token operator">=</span> chunks<span class="token punctuation">.</span><span class="token function">map</span><span class="token punctuation">(</span>c <span class="token operator">=</span><span class="token operator">></span> c<span class="token punctuation">.</span><span class="token function">arrayBuffer</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    Promise<span class="token punctuation">.</span><span class="token function">all</span><span class="token punctuation">(</span>buffers<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span>list <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span>
+      worker<span class="token punctuation">.</span><span class="token function">postMessage</span><span class="token punctuation">(</span><span class="token punctuation">{</span> chunks<span class="token punctuation">:</span> list <span class="token punctuation">}</span><span class="token punctuation">,</span> list<span class="token punctuation">.</span><span class="token function">map</span><span class="token punctuation">(</span>b <span class="token operator">=</span><span class="token operator">></span> b<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token keyword">catch</span><span class="token punctuation">(</span>reject<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>有两个坑必须点出来。第一，<code>postMessage</code> 的第二个参数是 transferable 列表，<strong>不把 buffer 转过去的话就是结构化克隆，2GB 文件直接复制一份</strong>，内存翻倍。第二，上面这个版本把所有片一次性读进内存数组，只适合「先算 hash 再传」的流程；如果要边读边传，Worker 应该只负责 hash，切片描述交给主线程按第十节的生成器逐步喂。</p>
+<h3 id="4-本节速查-2"><a href="#4-本节速查-2" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>纯 JS 比 native 慢多少</td>
+<td>实测 2.4~2.6 倍（Node 环境）</td>
+</tr>
+<tr>
+<td>每 MB 成本</td>
+<td>纯 JS 约 3.2ms</td>
+</tr>
+<tr>
+<td>100MB / 500MB 预估</td>
+<td>约 320ms / 约 2s</td>
+</tr>
+<tr>
+<td>一帧预算线</td>
+<td>16.7ms → 5MB 片贴边，10MB 片超帧</td>
+</tr>
+<tr>
+<td>片间 <code>await</code> 够不够</td>
+<td>不够，实测最长单段反而升到 29ms</td>
+</tr>
+<tr>
+<td>正解</td>
+<td>Worker，且 <code>postMessage</code> 必须带 transferable</td>
+</tr>
+<tr>
+<td>一次性读全片的风险</td>
+<td>2GB 会复制出第二份，内存翻倍</td>
+</tr>
+</tbody></table>
+<h2 id="七、并发控制：不能一次把-4096-个请求全放出去"><a href="#七、并发控制：不能一次把-4096-个请求全放出去" class="headerlink" title="七、并发控制：不能一次把 4096 个请求全放出去"></a>七、并发控制：不能一次把 4096 个请求全放出去</h2><h3 id="1-三个必须有的行为"><a href="#1-三个必须有的行为" class="headerlink" title="1. 三个必须有的行为"></a>1. 三个必须有的行为</h3><p>切片有了、hash 有了，接下来是把它们发出去。这一步的核心组件是一个并发限制器，它必须同时满足三件事：</p>
+<table>
+<thead>
+<tr>
+<th>要求</th>
+<th>不满足的后果</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>同时在途请求数不超过上限</td>
+<td>带宽争抢、服务端拒绝、浏览器排队</td>
+<td>limit=3 峰值就是 3</td>
+</tr>
+<tr>
+<td>完成的顺序不等于发出的顺序</td>
+<td>误以为有序 → 写出依赖顺序的 bug</td>
+<td>完成顺序 0,1,2,3,4,5,6,7,9,8,10,11</td>
+</tr>
+<tr>
+<td>取消时不会永久挂起</td>
+<td>Promise 永远 pending，页面静默卡死</td>
+<td>limit=0 → HANG</td>
+</tr>
+</tbody></table>
+<p>第一行是它的存在意义。第二行是很多人翻车的地方：我模拟 12 个耗时随机的任务、限并发 3，完成顺序里 <strong>9 排在了 8 前面</strong>。任何「上一片传完再传下一片所以顺序对」的假设都是错的。第三行是一个纯粹的教训：</p>
+<pre class=" language-bash"><code class="language-bash">F 并发 <span class="token operator">|</span> limit<span class="token operator">=</span>0 → HANG 永久等待</code></pre>
+<p>并发数传成 0，调度器取「还能再发几个」时永远是 0，也没有任何在途任务能触发下一个——<strong>它不会报错，就是永远不返回</strong>。写调度器时必须自己兜住参数边界。</p>
+<h3 id="2-一个不会挂死的实现"><a href="#2-一个不会挂死的实现" class="headerlink" title="2. 一个不会挂死的实现"></a>2. 一个不会挂死的实现</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">function</span> <span class="token function">runPool</span><span class="token punctuation">(</span>items<span class="token punctuation">,</span> limit<span class="token punctuation">,</span> worker<span class="token punctuation">,</span> cancelled<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">return</span> <span class="token keyword">new</span> <span class="token class-name">Promise</span><span class="token punctuation">(</span><span class="token punctuation">(</span>resolve<span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span>
+    <span class="token keyword">let</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">,</span> active <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">,</span> done <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+    <span class="token keyword">const</span> results <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Array</span><span class="token punctuation">(</span>items<span class="token punctuation">.</span>length<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>limit <span class="token operator">&lt;</span> <span class="token number">1</span><span class="token punctuation">)</span> limit <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>                 <span class="token comment" spellcheck="true">// 兜住 limit=0</span>
+    <span class="token keyword">function</span> <span class="token function">next</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      <span class="token keyword">while</span> <span class="token punctuation">(</span>active <span class="token operator">&lt;</span> limit <span class="token operator">&amp;&amp;</span> i <span class="token operator">&lt;</span> items<span class="token punctuation">.</span>length <span class="token operator">&amp;&amp;</span> <span class="token operator">!</span><span class="token punctuation">(</span>cancelled <span class="token operator">&amp;&amp;</span> cancelled<span class="token punctuation">.</span>v<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">const</span> idx <span class="token operator">=</span> i<span class="token operator">++</span><span class="token punctuation">;</span>
+        active<span class="token operator">++</span><span class="token punctuation">;</span>
+        <span class="token function">worker</span><span class="token punctuation">(</span>items<span class="token punctuation">[</span>idx<span class="token punctuation">]</span><span class="token punctuation">,</span> idx<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span><span class="token punctuation">(</span>r<span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span>
+          results<span class="token punctuation">[</span>idx<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">{</span> index<span class="token punctuation">:</span> idx<span class="token punctuation">,</span> ok<span class="token punctuation">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span> value<span class="token punctuation">:</span> r <span class="token punctuation">}</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">(</span>err<span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span>
+          results<span class="token punctuation">[</span>idx<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">{</span> index<span class="token punctuation">:</span> idx<span class="token punctuation">,</span> ok<span class="token punctuation">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span> error<span class="token punctuation">:</span> err <span class="token punctuation">}</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span>
+          active<span class="token operator">--</span><span class="token punctuation">;</span> done<span class="token operator">++</span><span class="token punctuation">;</span>
+          <span class="token keyword">if</span> <span class="token punctuation">(</span>done <span class="token operator">===</span> items<span class="token punctuation">.</span>length <span class="token operator">||</span> <span class="token punctuation">(</span>cancelled <span class="token operator">&amp;&amp;</span> cancelled<span class="token punctuation">.</span>v<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token function">resolve</span><span class="token punctuation">(</span>results<span class="token punctuation">)</span><span class="token punctuation">;</span>
+          <span class="token keyword">else</span> <span class="token function">next</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+      <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+    <span class="token function">next</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>三个细节对应三个坑：<code>if (limit &lt; 1) limit = 1</code> 是那次 HANG 的补丁；<code>results[idx]</code> 用原下标写回，<strong>这样即使完成是乱序的，结果数组仍然是按片号排列的</strong>；<code>cancelled</code> 那个引用是取消时唯一能让它 resolve 的出口，否则已发出的请求失败后没人推进，Promise 就悬在半空。</p>
+<p><code>Promise.all</code> 为什么不适合这个场景：它是一口气全发，而且第一个失败就整体 reject——你不会想知道「第 7 片失败了所以第 8 到第 4096 片的结果全丢了」。并发和错误聚合的正确姿势，基础部分在 <a href="/2021/03047468.html">巩固基础之 Promise</a> 里。</p>
+<h3 id="3-并发数取几"><a href="#3-并发数取几" class="headerlink" title="3. 并发数取几"></a>3. 并发数取几</h3><table>
+<thead>
+<tr>
+<th>依据</th>
+<th>取值建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HTTP/1.1 浏览器同域连接数上限</td>
+<td>6，所以并发取 3~5 有意义，取 10 只是排队</td>
+</tr>
+<tr>
+<td>移动网络</td>
+<td>2~3，太多会互相抢带宽并提高失败率</td>
+</tr>
+<tr>
+<td>服务端承受能力</td>
+<td>每个在途分片都占一份临时存储和连接</td>
+</tr>
+<tr>
+<td>实测参考</td>
+<td>limit=3 用时 167ms，limit=12 用时 45ms（本地、无真实网络）</td>
+</tr>
+</tbody></table>
+<p>最后那行必须谨慎解读：本地模拟里没有真实带宽争抢和 RTT，所以「12 比 3 快」在公网不一定成立。<strong>生产上我会从 3 起步，用真实埋点看单片失败率再决定加不加。</strong> 判断标准是：如果你把并发从 3 提到 6 之后，平均单片耗时明显变长而总时间没缩短，说明已经在互相抢带宽了，往回退。</p>
+<h3 id="4-本节速查-3"><a href="#4-本节速查-3" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>为什么必须限并发</td>
+<td>浏览器排队、服务端压力、失败率上升</td>
+</tr>
+<tr>
+<td>完成顺序</td>
+<td>乱序（实测 9 先于 8 完成）</td>
+</tr>
+<tr>
+<td>结果怎么保序</td>
+<td>用下标写回数组，别靠完成顺序</td>
+</tr>
+<tr>
+<td><code>limit=0</code> 的后果</td>
+<td>永久挂起且无报错</td>
+</tr>
+<tr>
+<td><code>Promise.all</code> 的坑</td>
+<td>全量并发 + 一个失败全丢</td>
+</tr>
+<tr>
+<td>初始并发</td>
+<td>3，公网按失败率调</td>
+</tr>
+</tbody></table>
+<h2 id="八、断点续传与秒传：真跑一遍"><a href="#八、断点续传与秒传：真跑一遍" class="headerlink" title="八、断点续传与秒传：真跑一遍"></a>八、断点续传与秒传：真跑一遍</h2><h3 id="1-实验设置"><a href="#1-实验设置" class="headerlink" title="1. 实验设置"></a>1. 实验设置</h3><p>光讲流程太虚，所以我写了一个真的服务端 + 真的客户端跑通整条链路：本地起一个 HTTP 服务，造一个 64MB 随机文件，切成 32 片（每片 2MB），服务端提供三个接口：</p>
+<table>
+<thead>
+<tr>
+<th>接口</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GET /check</code></td>
+<td>问「这个 hash 收到哪了」→ 返回 exists / partial（带已收片列表）/ none</td>
+</tr>
+<tr>
+<td><code>POST /upload</code></td>
+<td>收单片，按 <code>hash/片号.part</code> 落盘；顺带<strong>校验片长</strong>，不符返回 422</td>
+</tr>
+<tr>
+<td><code>GET /merge</code></td>
+<td>缺片返回 409，齐全则按数字序拼接并返回合并后 md5</td>
+</tr>
+</tbody></table>
+<p>我还故意让服务端对某一片<strong>返回一次 500</strong>，用来验证重试路径。第一轮只传一半，模拟「用户关掉了页面」。</p>
+<h3 id="2-跑出来的结果"><a href="#2-跑出来的结果" class="headerlink" title="2. 跑出来的结果"></a>2. 跑出来的结果</h3><pre class=" language-bash"><code class="language-bash">N 首轮 <span class="token operator">|</span> 只传前一半 片数 16/32 <span class="token operator">|</span> 峰值并发<span class="token operator">=</span>3 <span class="token operator">|</span> 用时<span class="token operator">=</span>1244ms
+N 首轮 <span class="token operator">|</span> 服务端故意对 index3 返回 500 → i3:500<span class="token comment" spellcheck="true">#0</span>
+N 续传 <span class="token operator">|</span> /check 返回 partial uploaded<span class="token operator">=</span><span class="token punctuation">[</span>0,1,<span class="token punctuation">..</span>.,15<span class="token punctuation">]</span>
+N 续传 <span class="token operator">|</span> 第二轮只需传 16 片（50%）
+N 二轮 <span class="token operator">|</span> 补齐 请求次数 16（含重试） 峰值<span class="token operator">=</span>3 用时<span class="token operator">=</span>577ms
+N 乱序 <span class="token operator">|</span> 第二轮实际发出顺序 18,21,29,20,31,17,25,19,16,27<span class="token punctuation">..</span>.
+N 合并 <span class="token operator">|</span> 合并后 md5 <span class="token operator">==</span><span class="token operator">=</span> 源文件 md5 → <span class="token boolean">true</span>
+N 合并 <span class="token operator">|</span> 乱序到达 + 数字序合并 → md5 一致
+N 缺片 <span class="token operator">|</span> merge 缺片响应 missing_chunks missing<span class="token operator">=</span><span class="token punctuation">[</span>5<span class="token punctuation">]</span> → 拒绝合并
+N 秒传 <span class="token operator">|</span> /check 命中 exists → 上传消耗 0 字节
+N 总量 <span class="token operator">|</span> HTTP 请求数 64 <span class="token operator">|</span> 累计上传字节 128.00MB（含一次重传）</code></pre>
+<p>逐条读：</p>
+<ul>
+<li><strong>续传是有效的</strong>：第二轮只发了 16 个请求，用时从 1244ms 降到 577ms。差的不只是数量，第一轮里那片 500 触发了重试，多花的字节让总上传量变成 128MB——<strong>是文件本身的两倍</strong>。这个「重传浪费」是断点续传最直接的收益证明。</li>
+<li><strong>乱序到达不影响正确性</strong>：实际发出顺序是 18、21、29、20……完全乱掉，但只要服务端按<strong>片号数字序</strong>而不是<strong>到达序</strong>拼接，最终 md5 和源文件一致。<strong>落盘的文件名（片号）才是唯一可信的顺序依据。</strong></li>
+<li><strong>缺片必须拒绝合并</strong>：我故意留了一片没传，merge 返回 409 并列出了缺哪片。如果服务端不检查这一点，它会合并出一个「大小接近但内容残缺」的文件——<strong>这才是最可怕的，因为它看起来是成功的。</strong></li>
+<li><strong>秒传是真的 0 字节</strong>：hash 命中之后，一个上传请求都没发。</li>
+</ul>
+<h3 id="3-那个能把文件搞坏的排序坑"><a href="#3-那个能把文件搞坏的排序坑" class="headerlink" title="3. 那个能把文件搞坏的排序坑"></a>3. 那个能把文件搞坏的排序坑</h3><p>服务端拿到「已上传片列表」之后要做差集，客户端拿到列表之后要排序合并。这里有一个经典事故：</p>
+<pre class=" language-bash"><code class="language-bash">H 续传 <span class="token operator">|</span> 默认 sort<span class="token punctuation">(</span><span class="token punctuation">)</span> 字典序: chunk_1,chunk_10,chunk_11,chunk_12,chunk_2,<span class="token punctuation">..</span>.,chunk_9
+       <span class="token operator">|</span> 按数字排序:         chunk_1,chunk_2,<span class="token punctuation">..</span>.,chunk_12
+       <span class="token operator">|</span> 补零后字典序<span class="token operator">=</span>数字序: chunk_0,chunk_1,<span class="token punctuation">..</span>.,chunk_7</code></pre>
+<p><code>Array.prototype.sort()</code> 不带比较函数时<strong>按字符串字典序排</strong>。于是 10 号片排在 2 号前面。如果你的合并逻辑用了默认排序，拼出来的文件字节顺序是错的，但<strong>大小完全正确</strong>——md5 一比对就露馅，可如果你在合并端不比对 md5，用户拿到的就是一个打不开的文件，而且没有任何环节报过错。</p>
+<p>两种修法，二选一：</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 方案 A：显式数字比较</span>
+uploaded<span class="token punctuation">.</span><span class="token function">sort</span><span class="token punctuation">(</span><span class="token punctuation">(</span>a<span class="token punctuation">,</span> b<span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> a <span class="token operator">-</span> b<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment" spellcheck="true">// 方案 B：片号补零，让字典序恰好等于数字序（更稳，字符串 key 也不会错）</span>
+<span class="token keyword">const</span> key <span class="token operator">=</span> <span class="token function">String</span><span class="token punctuation">(</span>index<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">padStart</span><span class="token punctuation">(</span><span class="token number">6</span><span class="token punctuation">,</span> <span class="token string">'0'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 000000, 000001, ..., 000010</span></code></pre>
+<p>我推荐 B，因为<strong>服务端扫描目录拼接时你控制不了它的排序函数</strong>，但你能控制文件名。补零是一次性成本，永久规避。</p>
+<h3 id="4-脏数据也要防"><a href="#4-脏数据也要防" class="headerlink" title="4. 脏数据也要防"></a>4. 脏数据也要防</h3><p>续传时服务端返回的「已上传列表」不一定是干净的：</p>
+<pre class=" language-bash"><code class="language-bash">H 续传 <span class="token operator">|</span> 服务端返回<span class="token punctuation">[</span>0,1,2<span class="token punctuation">]</span> → 待传 17
+       <span class="token operator">|</span> 脏数据 <span class="token punctuation">[</span>3,3,<span class="token string">"7"</span>,99<span class="token punctuation">]</span> 去重后待传 18 <span class="token operator">|</span> 99号（不存在的片）被忽略 → <span class="token boolean">true</span></code></pre>
+<p>真实返回里出现重复项、字符串类型的数字、以及一个根本不存在的片号（比如分片被服务端清理过、或者你改了片大小）都是正常的。客户端算差集时必须<strong>先把「已上传」归一化成数字集合，再和自己真实的片号列表求差</strong>，不能直接信任。这类「用数字索引去查一个不存在的位置」的坑，本质和 <a href="/2026/120433113.html">JS 作用域链找不到变量返回什么</a> 里那类静默 <code>undefined</code> 是一家人：<strong>JS 不会为不存在的下标报错。</strong></p>
+<p>至于「上次传到哪」这件事存在哪里：本地可以存 <code>hash → 已传片号</code> 的映射（<code>localStorage</code> 之类，思路见 <a href="/2021/022546100.html">前端常用缓存方法</a>），但它只能是<strong>提示</strong>，不能是<strong>事实</strong>。事实必须由 <code>/check</code> 回答——因为用户换浏览器、清缓存、服务端过期清理都会让本地记录失真。</p>
+<h3 id="5-本节速查"><a href="#5-本节速查" class="headerlink" title="5. 本节速查"></a>5. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>续传的三步</td>
+<td><code>/check</code> 问进度 → 求差集只补缺片 → <code>/merge</code></td>
+</tr>
+<tr>
+<td>服务端 key 用什么</td>
+<td>整文件 hash + 用户，不用文件名</td>
+</tr>
+<tr>
+<td>实测收益</td>
+<td>第二轮只发 16/32 请求，1244ms → 577ms</td>
+</tr>
+<tr>
+<td>到达顺序可靠吗</td>
+<td>不可靠，必须按片号落盘、按数字序合并</td>
+</tr>
+<tr>
+<td>默认排序会怎样</td>
+<td>字典序把 10 排到 2 前面，文件大小对但内容错</td>
+</tr>
+<tr>
+<td>缺片必须怎样</td>
+<td>拒绝合并（实测 409 + 缺失列表）</td>
+</tr>
+<tr>
+<td>秒传的本质</td>
+<td>hash 命中后一个字节都不传</td>
+</tr>
+<tr>
+<td>本地续传记录的地位</td>
+<td>提示，不是事实；以服务端为准</td>
+</tr>
+</tbody></table>
+<h2 id="九、失败、重试与取消"><a href="#九、失败、重试与取消" class="headerlink" title="九、失败、重试与取消"></a>九、失败、重试与取消</h2><h3 id="1-先分类，再决定要不要重试"><a href="#1-先分类，再决定要不要重试" class="headerlink" title="1. 先分类，再决定要不要重试"></a>1. 先分类，再决定要不要重试</h3><p>分片上传的好处就在这里：<strong>一片失败不代表任务失败</strong>。但前提是你分得清「哪些错误值得再试一次」。</p>
+<table>
+<thead>
+<tr>
+<th>错误</th>
+<th>是否重试</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>网络断开、请求超时</td>
+<td>重试</td>
+<td>瞬态，再来一次大概率就好</td>
+</tr>
+<tr>
+<td>5xx</td>
+<td>重试，但要退避</td>
+<td>服务端过载，立刻重打只会加剧</td>
+</tr>
+<tr>
+<td>408 / 429</td>
+<td>重试，必须退避</td>
+<td>429 通常还带 <code>Retry-After</code>，优先听它的</td>
+</tr>
+<tr>
+<td>401</td>
+<td>刷新凭证后重试一次</td>
+<td>长任务里 token 会在中途过期，很常见</td>
+</tr>
+<tr>
+<td>403</td>
+<td>不重试</td>
+<td>权限问题不会自己好，参见 <a href="/2026/1204590.html">如何设计一套权限功能</a></td>
+</tr>
+<tr>
+<td>422 / 400</td>
+<td>不重试</td>
+<td>你的请求本身有问题（比如片长不对），重试一百次一样错</td>
+</tr>
+<tr>
+<td>404（分片会话不存在）</td>
+<td>不重试该片，重新走 <code>/check</code></td>
+<td>服务端把会话清了，得重新问进度</td>
+</tr>
+<tr>
+<td>409（合并时缺片）</td>
+<td>不重试合并，回去补片</td>
+<td>服务端明确告诉你缺哪些</td>
+</tr>
+</tbody></table>
+<p>我把 422 单独列出来，是因为第八节的实验里服务端就是用 422 拒绝「片长和声明不符」的请求的——<strong>这个错误重试毫无意义，必须当 bug 报出来。</strong> 状态码语义的完整梳理在 <a href="/2020/110529936.html">Http 常见状态码解析</a>。</p>
+<h3 id="2-退避到底该怎么退"><a href="#2-退避到底该怎么退" class="headerlink" title="2. 退避到底该怎么退"></a>2. 退避到底该怎么退</h3><p>不能失败就立刻重试。指数退避的标准做法是「基数 × 2 的 n 次方，再加随机抖动，最后封顶」。实测输出：</p>
+<pre class=" language-bash"><code class="language-bash">L 重试 <span class="token operator">|</span> 第0/1/2/3次等待 394 / 620 / 1318 / 2401 ms
+       <span class="token operator">|</span> 第10次（封顶生效）10101 ms → 不会指数爆炸</code></pre>
+<p>前三次差不多是 0.4s、0.6s、1.3s、2.4s，符合「翻倍」的直觉；<strong>关键是第 10 次</strong>：如果没有上限，第 10 次会是 512 秒，用户在页面上会以为浏览器死了。所以我加了封顶（实测那 10101ms 就是上限 + 抖动的结果）。</p>
+<p>抖动的意义不只是「错开时间」：一次网络恢复后，如果一个用户的 200 个失败分片同时发起重试，服务端会被自己的客户端打死——<strong>所有客户端用同一个退避序列，等于把故障同步化。</strong> 随机 jitter 就是打破同步。</p>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">function</span> <span class="token function">backoffMs</span><span class="token punctuation">(</span>attempt<span class="token punctuation">,</span> base <span class="token operator">=</span> <span class="token number">300</span><span class="token punctuation">,</span> cap <span class="token operator">=</span> <span class="token number">10000</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> exp <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">min</span><span class="token punctuation">(</span>cap<span class="token punctuation">,</span> base <span class="token operator">*</span> Math<span class="token punctuation">.</span><span class="token function">pow</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">,</span> attempt<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">return</span> Math<span class="token punctuation">.</span><span class="token function">round</span><span class="token punctuation">(</span>exp <span class="token operator">/</span> <span class="token number">2</span> <span class="token operator">+</span> Math<span class="token punctuation">.</span><span class="token function">random</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">*</span> <span class="token punctuation">(</span>exp <span class="token operator">/</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// full jitter 变体</span>
+<span class="token punctuation">}</span></code></pre>
+<h3 id="3-最危险的一种失败：静默漏片"><a href="#3-最危险的一种失败：静默漏片" class="headerlink" title="3. 最危险的一种失败：静默漏片"></a>3. 最危险的一种失败：静默漏片</h3><p>这是我这轮实验里唯一一个「我自己写的时候也差点漏掉」的问题：</p>
+<pre class=" language-bash"><code class="language-bash">F 并发 <span class="token operator">|</span> 某片失败且不重试 → done<span class="token operator">=</span>2/3 → 漏掉分片仍会走 merge</code></pre>
+<p>我模拟 3 片中有一片直接失败、worker 没有 reject 而是吞掉了错误，结果调度器照样认为「所有任务都结束了」，于是代码继续往下走，<strong>调用 merge</strong>。当然，如果服务端老实做了缺片检查，它会返回 409 把你救回来——但那是服务端的兜底，不是你的正确。</p>
+<p>三条规矩：</p>
+<table>
+<thead>
+<tr>
+<th>规矩</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单片重试次数用尽后必须让整体失败</td>
+<td>否则就是漏片事故</td>
+</tr>
+<tr>
+<td>合并前在客户端数一遍「成功片数 == 总片数」</td>
+<td>一行断言，成本零</td>
+</tr>
+<tr>
+<td>服务端也必须校验（缺片 409、总长度、md5）</td>
+<td>客户端的断言防自己，服务端的校验防篡改</td>
+</tr>
+</tbody></table>
+<h3 id="4-取消：AbortController-只拦住一半"><a href="#4-取消：AbortController-只拦住一半" class="headerlink" title="4. 取消：AbortController 只拦住一半"></a>4. 取消：<code>AbortController</code> 只拦住一半</h3><p>用户点了取消，你以为所有请求都停了。实测：</p>
+<pre class=" language-bash"><code class="language-bash">G Abort <span class="token operator">|</span> abort 时已启动任务数 9/10 <span class="token operator">|</span> signal.aborted <span class="token boolean">true</span> <span class="token operator">|</span> 未发出 1 个
+        → 取消只对未发出的片立即生效</code></pre>
+<p>10 个任务，取消那一刻已经发出了 9 个。<code>abort()</code> 的效果是：</p>
+<ul>
+<li>那 1 个还没发出的，永远不会发出（这部分是立即的）；</li>
+<li>已经发出的 9 个，<strong>只有你把 <code>signal</code> 真的传进了 <code>fetch</code>，连接才会被掐断</strong>；否则它们会继续跑完，只是结果被你丢掉；</li>
+<li>服务端那边已经落盘的半截分片<strong>不会自动消失</strong>，它需要你显式删除，或者靠服务端的过期清理。</li>
+</ul>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> ac <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">AbortController</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token function">put</span><span class="token punctuation">(</span>chunk<span class="token punctuation">,</span> meta<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> res <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">'/upload'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+    method<span class="token punctuation">:</span> <span class="token string">'POST'</span><span class="token punctuation">,</span>
+    signal<span class="token punctuation">:</span> ac<span class="token punctuation">.</span>signal<span class="token punctuation">,</span>
+    body<span class="token punctuation">:</span> chunk<span class="token punctuation">.</span>blob
+  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>res<span class="token punctuation">.</span>ok<span class="token punctuation">)</span> <span class="token keyword">throw</span> <span class="token keyword">new</span> <span class="token class-name">Error</span><span class="token punctuation">(</span><span class="token string">'chunk '</span> <span class="token operator">+</span> chunk<span class="token punctuation">.</span>index <span class="token operator">+</span> <span class="token string">' -> '</span> <span class="token operator">+</span> res<span class="token punctuation">.</span>status<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">return</span> res<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token comment" spellcheck="true">// 取消</span>
+<span class="token keyword">function</span> <span class="token function">cancelAll</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  ac<span class="token punctuation">.</span><span class="token function">abort</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  cancelled<span class="token punctuation">.</span>v <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>            <span class="token comment" spellcheck="true">// 同时告诉调度器别再发新的</span>
+  <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">'/abort'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> method<span class="token punctuation">:</span> <span class="token string">'POST'</span><span class="token punctuation">,</span> body<span class="token punctuation">:</span> JSON<span class="token punctuation">.</span><span class="token function">stringify</span><span class="token punctuation">(</span><span class="token punctuation">{</span> hash <span class="token punctuation">}</span><span class="token punctuation">)</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// 通知服务端清临时片</span>
+<span class="token punctuation">}</span></code></pre>
+<p>三个动作缺一不可：掐在途的、拦未发的、清服务端的。只做第一个的话，你的进度条会立刻消失，但带宽还在被吃满，服务端还留着一堆垃圾分片等人来扫。</p>
+<h3 id="5-本节速查-1"><a href="#5-本节速查-1" class="headerlink" title="5. 本节速查"></a>5. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>哪些错误不该重试</td>
+<td>400 / 403 / 422，重试无意义</td>
+</tr>
+<tr>
+<td>退避公式</td>
+<td>base × 2^n + jitter，且必须封顶</td>
+</tr>
+<tr>
+<td>实测退避值</td>
+<td>394 / 620 / 1318 / 2401ms，封顶后约 10.1s</td>
+</tr>
+<tr>
+<td>最危险的失败</td>
+<td>吞掉单片错误后继续 merge</td>
+</tr>
+<tr>
+<td>merge 前的免费保险</td>
+<td>客户端断言成功片数 == 总片数</td>
+</tr>
+<tr>
+<td><code>abort()</code> 的实际效果</td>
+<td>只立即拦住未发出的；在途的要看有没有传 signal</td>
+</tr>
+<tr>
+<td>取消要做的三件事</td>
+<td>掐在途、拦未发、清服务端临时片</td>
+</tr>
+</tbody></table>
+<h2 id="十、内存：别把-4096-片全建好再开始传"><a href="#十、内存：别把-4096-片全建好再开始传" class="headerlink" title="十、内存：别把 4096 片全建好再开始传"></a>十、内存：别把 4096 片全建好再开始传</h2><h3 id="1-三种写法的实测差别"><a href="#1-三种写法的实测差别" class="headerlink" title="1. 三种写法的实测差别"></a>1. 三种写法的实测差别</h3><pre class=" language-bash"><code class="language-bash">E 内存 <span class="token operator">|</span> 全量分片常驻 rss 增量  <span class="token operator">|</span> 59.2MB / 106ms
+E 内存 <span class="token operator">|</span> 逐片读完即弃 rss 增量  <span class="token operator">|</span> -44.8MB / 212ms
+E 内存 <span class="token operator">|</span> 一次性 readFileSync 整包 <span class="token operator">|</span> +52.0MB</code></pre>
+<p>第一行是「先把所有片都读成 ArrayBuffer 存在数组里」，第二行是「要用了才读，读完就丢」。两者处理的是同一批数据，代价差别是<strong>一个持续占用、一个基本不占用</strong>。第三行最糟：整文件读进内存。</p>
+<p>换算一下：2GB 文件按 5MB 切是 410 片（实测片数），每片 5MB，<strong>全量常驻就是 2GB</strong>——再加上浏览器为了发送这份数据可能再复制一次。这不是「有点慢」，这是直接失败。</p>
+<h3 id="2-按需读取的写法"><a href="#2-按需读取的写法" class="headerlink" title="2. 按需读取的写法"></a>2. 按需读取的写法</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">async</span> <span class="token keyword">function</span><span class="token operator">*</span> <span class="token function">readChunks</span><span class="token punctuation">(</span>file<span class="token punctuation">,</span> chunkSize<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> start <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> start <span class="token operator">&lt;</span> file<span class="token punctuation">.</span>size<span class="token punctuation">;</span> start <span class="token operator">+</span><span class="token operator">=</span> chunkSize<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> blob <span class="token operator">=</span> file<span class="token punctuation">.</span><span class="token function">slice</span><span class="token punctuation">(</span>start<span class="token punctuation">,</span> Math<span class="token punctuation">.</span><span class="token function">min</span><span class="token punctuation">(</span>start <span class="token operator">+</span> chunkSize<span class="token punctuation">,</span> file<span class="token punctuation">.</span>size<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">yield</span> <span class="token punctuation">{</span> index<span class="token punctuation">:</span> Math<span class="token punctuation">.</span><span class="token function">floor</span><span class="token punctuation">(</span>start <span class="token operator">/</span> chunkSize<span class="token punctuation">)</span><span class="token punctuation">,</span> blob <span class="token punctuation">}</span><span class="token punctuation">;</span>
+    <span class="token comment" spellcheck="true">// 注意：这里 yield 的是 Blob，不是 ArrayBuffer</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>关键点是<strong>传 <code>Blob</code> 而不是 <code>ArrayBuffer</code></strong>。<code>Blob</code> 是一个惰性句柄：把它塞进 <code>fetch</code> 的 body 时，浏览器是流式读取磁盘上的文件分段的，不需要 JS 层先持有全部字节。而一旦你调了 <code>arrayBuffer()</code>，那些字节就实打实进了内存。</p>
+<p>所以正确分工是：</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>用什么</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>上传</td>
+<td>直接把 <code>Blob</code> 塞进 body</td>
+<td>零拷贝，浏览器流式读</td>
+</tr>
+<tr>
+<td>算 hash</td>
+<td>必须 <code>arrayBuffer()</code> 读出来</td>
+<td>hash 要看字节</td>
+</tr>
+<tr>
+<td>算 hash 的位置</td>
+<td>Worker，且用 transferable</td>
+<td>见第六节</td>
+</tr>
+</tbody></table>
+<p>也就是说：<strong>上传可以完全不碰内存，只有 hash 那一块必须碰。</strong> 这就是为什么 hash 是整个流程里最贵的一步，也是为什么值得为它单独写一个 Worker。</p>
+<h3 id="3-本节速查-3"><a href="#3-本节速查-3" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>最省内存的读法</td>
+<td>生成器逐片读，用完即弃（实测可为负增长）</td>
+</tr>
+<tr>
+<td>最贵的读法</td>
+<td>整文件一次性读入（实测 64MB → +52MB）</td>
+</tr>
+<tr>
+<td>上传该传什么</td>
+<td><code>Blob</code>，让浏览器流式发送</td>
+</tr>
+<tr>
+<td>hash 该读什么</td>
+<td><code>ArrayBuffer</code>，且交给 Worker</td>
+</tr>
+<tr>
+<td>2GB/5MB 会有多少片</td>
+<td>410 片（实测片数），全量常驻就是 2GB</td>
+</tr>
+</tbody></table>
+<h2 id="十一、别自己扛：multipart-真相与直传方案"><a href="#十一、别自己扛：multipart-真相与直传方案" class="headerlink" title="十一、别自己扛：multipart 真相与直传方案"></a>十一、别自己扛：multipart 真相与直传方案</h2><h3 id="1-multipart-的开销其实可以忽略"><a href="#1-multipart-的开销其实可以忽略" class="headerlink" title="1. multipart 的开销其实可以忽略"></a>1. multipart 的开销其实可以忽略</h3><p>很多人怕分片是因为怕「表单开销」。数据在这里：</p>
+<pre class=" language-bash"><code class="language-bash">K 开销 <span class="token operator">|</span> 5MB分片 + 3字段 body <span class="token operator">=</span> 5.0003MB <span class="token operator">|</span> multipart 固定开销 0.35KB/片 <span class="token operator">|</span> 20片累计 7.03KB</code></pre>
+<p>每片 0.35KB，20 片加起来 7KB——<strong>相对于 100MB 的文件量，这是小数点后四位的误差。</strong> 用 <code>FormData</code> 发分片完全没问题。</p>
+<p>真正能吃掉你 33% 带宽的是另一件事：</p>
+<pre class=" language-bash"><code class="language-bash">K 开销 <span class="token operator">|</span> 整个文件 base64 再传 → 体积x1.33，5MB 变 6.65MB</code></pre>
+<p>把二进制编码成文本塞进 JSON，是「上传慢」的头号伪装者。<strong>要传二进制就传 <code>Blob</code>，别传字符串。</strong> 相关的请求体与编码差异，我在 <a href="/2020/121517223.html">http 请求方法理解</a> 里对比过。</p>
+<h3 id="2-三种架构，按「谁承担复杂度」区分"><a href="#2-三种架构，按「谁承担复杂度」区分" class="headerlink" title="2. 三种架构，按「谁承担复杂度」区分"></a>2. 三种架构，按「谁承担复杂度」区分</h3><table>
+<thead>
+<tr>
+<th>架构</th>
+<th>流程</th>
+<th>优点</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>后端中转</td>
+<td>前端 → 自己的服务器 → 落盘/转存</td>
+<td>权限、校验都在自己手里</td>
+<td>服务器带宽和磁盘被吃满</td>
+</tr>
+<tr>
+<td>前端直传（预签名）</td>
+<td>后端签发 URL → 前端 PUT 到对象存储</td>
+<td>服务器不过数据，最省</td>
+<td>需要正确处理凭证有效期与权限边界</td>
+</tr>
+<tr>
+<td>对象存储原生分片</td>
+<td><code>InitiateMultipartUpload</code> → 逐片 <code>UploadPart</code> → <code>Complete</code></td>
+<td>分片、续传、合并全由云管</td>
+<td>厂商锁定，回调与校验要自己接</td>
+</tr>
+</tbody></table>
+<p>选择标准可以粗暴一点：</p>
+<table>
+<thead>
+<tr>
+<th>情况</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>文件 &lt; 20MB、量小、内网</td>
+<td>整体上传，别过度设计</td>
+</tr>
+<tr>
+<td>文件几十 MB 到几 GB，已有对象存储</td>
+<td>前端直传 + 预签名，自己只管并发和重试</td>
+</tr>
+<tr>
+<td>超大文件、需要秒传和去重</td>
+<td>对象存储原生分片上传 + 自己存 hash 索引</td>
+</tr>
+<tr>
+<td>需要严格内容审核 / 转码后才能可见</td>
+<td>后端中转，或者上传后走回调</td>
+</tr>
+</tbody></table>
+<p>如果走直传，<strong>预签名 URL 的权限边界是个安全问题而不是性能问题</strong>：它等价于把一段写权限临时交给浏览器。URL 的有效期、能写的 key 前缀、能不能覆盖已有对象，这三件事必须在签发时收紧，否则就是一个绕过鉴权的口子。</p>
+<h3 id="3-一个诚实的提醒：并发和重试别自己实现太久"><a href="#3-一个诚实的提醒：并发和重试别自己实现太久" class="headerlink" title="3. 一个诚实的提醒：并发和重试别自己实现太久"></a>3. 一个诚实的提醒：并发和重试别自己实现太久</h3><p>我在第七、九节给了完整实现，是为了让你知道边界在哪。但生产项目里我的建议是：<strong>核心逻辑自己写一遍用于理解和排错，最终上线用成熟库或者云 SDK。</strong> 因为分片上传的真实复杂度不在切片，而在这堆边角上：断网后的重入、页面刷新后的恢复、多标签页抢同一个文件、服务端会话过期后的重传、跨域预检、大文件 hash 与上传的进度合并。每一件事都能单独吃掉一天。</p>
+<p>移动端（比如 uni-app 那种环境）还有额外的一套限制，没有 <code>Blob.slice</code> 可用、只能靠文件路径 + 分片参数来做，具体坑我记在 <a href="/2022/092845745.html">uniapp 实现图片上传、图片预览、录音及录音文件上传功能</a> 里。另外，如果传上来的是图片，<strong>先在前端压缩再上传</strong>往往比优化上传流程有效得多——一张 8MB 的手机照片压到 500KB，比任何并发调参都立竿见影，压缩与降级的思路在 <a href="/2022/022247417.html">网页图片加载优化方法总结</a> 里。</p>
+<h3 id="4-本节速查-4"><a href="#4-本节速查-4" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>multipart 开销</td>
+<td>0.35KB/片，可忽略</td>
+</tr>
+<tr>
+<td>真正的体积杀手</td>
+<td>base64，×1.33</td>
+</tr>
+<tr>
+<td>直传的代价</td>
+<td>服务器不过数据，但要管好预签名边界</td>
+</tr>
+<tr>
+<td>什么时候用云原生分片</td>
+<td>超大文件、需要服务端自动合并与续传</td>
+</tr>
+<tr>
+<td>上线策略</td>
+<td>自研理解原理，生产用成熟库/SDK</td>
+</tr>
+<tr>
+<td>比优化上传更有效的一件事</td>
+<td>先压缩</td>
+</tr>
+</tbody></table>
+<h2 id="十二、高频追问"><a href="#十二、高频追问" class="headerlink" title="十二、高频追问"></a>十二、高频追问</h2><p><strong>Q1：为什么不直接用 <code>FormData</code> 一次传完？我看到有人传 500MB 也成功了。</strong></p>
+<p>能成功不代表设计对。一次传成功依赖三个运气：网络没抖、网关没超时、服务端 body 上限够。而且它的失败成本是整个文件。<strong>分片方案的价值不是在顺利时体现的，是在第 4000 秒断网时体现的。</strong></p>
+<p><strong>Q2：断点续传到底是「续」还是「重传」？</strong></p>
+<p>如果服务端保留了之前收到的分片，那是真续传；否则只是「跳过已完成部分的重传」。所以续传必须同时具备两样东西：<strong>服务端分片有生命周期管理（不会被立刻清理）</strong>，以及<strong>一个能回答「收到哪了」的接口</strong>。只在前端存进度，是自我安慰。</p>
+<p><strong>Q3：秒传会不会被伪造？我随便报一个别人的 hash 是不是就白嫖了？</strong></p>
+<p>会。秒传的接口必须在服务端确认「这个 hash 确实已存在」之后才返回成功，并且要区分「文件已存在」和「我有权限引用这个文件」——否则就变成一个用户可以用 hash 探测「别人传过什么」，这是隐私问题。<strong>hash 命中不等于授权通过。</strong></p>
+<p><strong>Q4：片大小能不能动态调整？</strong></p>
+<p>可以，而且值得做。常见策略是「按网络质量分档」：先拿前几片的实际耗时估算带宽，弱网就降到 1<del>2MB 减少重传损失，好网就升到 8</del>10MB 减少请求数。<strong>但片大小一旦确定就必须写进 hash 会话</strong>，中途改会让「已上传片列表」全部失效。</p>
+<p><strong>Q5：多个大文件同时上传怎么办？</strong></p>
+<p>并发额度要<strong>全局共享</strong>，不能每个文件各开 5 路。否则 10 个文件就是 50 个在途请求，直接打满浏览器连接池，结果是每个文件都很慢。做法是所有文件共排队列，按文件轮转派发。</p>
+<p><strong>Q6：上传进度的字节数能不能直接用 <code>XMLHttpRequest.upload.onprogress</code>？</strong></p>
+<p>能，而且这是最准的来源，因为它是浏览器真实发出的字节计数。但它有两个前提：只能用 XHR（<code>fetch</code> 没有上传进度事件，除非换 <code>ReadableStream</code> 自己数），以及它统计的是含 multipart 开销的字节——好消息是实测这个开销只有 0.35KB/片，可以忽略。</p>
+<p><strong>Q7：为什么我算 hash 的时候页面完全不能点？</strong></p>
+<p>因为 hash 是同步 CPU 密集任务，JS 单线程，它跑多久，事件循环就停多久。实测 64MB 纯 JS 要 205ms，500MB 要约 2 秒——这两秒里点击、滚动、动画全部冻结。<strong>唯一的解法是把这段计算搬到 Worker</strong>（第六节）。</p>
+<p><strong>Q8：服务端已经收到了 31/32 片，最后一片一直失败，能不能强行合并？</strong></p>
+<p>不能。正确行为是：明确告诉用户「还差 1 片」并提供重试入口，同时让服务端的这批临时分片有 TTL。<strong>强行合并出来的文件是坏的，而且大小看起来是对的</strong>，这是最难排查的一类事故。</p>
+<p><strong>Q9：用 md5 是不是不安全？会不会被人构造出同样 hash 的不同文件？</strong></p>
+<p>md5 确实已经不能抗碰撞。在「用户上传文件 + 秒传比对」这个场景里，风险是真实的：<strong>攻击者可以构造一个和你某个已有文件同 md5 的不同文件，骗过秒传接口。</strong> 如果这个文件还会被其他人下载，这就是数据投毒。所以：<strong>秒传比对用 sha256，或者至少用「hash + 文件大小 + 分片数」组合键。</strong></p>
+<p><strong>Q10：浏览器上传和 WebSocket / gRPC 上传比有优势吗？</strong></p>
+<p>没有。HTTP 的优势是基础设施：网关、CDN、断点重试语义、鉴权中间件全都是现成的。WebSocket 长连接反而更难做续传（没有天然的请求边界）。<strong>除非你有明确的推送需求，否则就老实用 HTTP。</strong></p>
+<h2 id="十三、30-秒速答模板"><a href="#十三、30-秒速答模板" class="headerlink" title="十三、30 秒速答模板"></a>十三、30 秒速答模板</h2><p><strong>「大文件上传怎么做？」按这四层答，每层一句：</strong></p>
+<ol>
+<li><strong>切片</strong>：用 <code>Blob.slice</code> 按 2~5MB 切，<code>slice</code> 是零拷贝的，末片取 min，0 字节文件要特判。</li>
+<li><strong>指纹</strong>：整文件增量 hash 做秒传和续传 key，每片 hash 做单片校验，两者不能互相替代；hash 必须放 Worker，因为实测 5MB 单片要 15ms、10MB 要 34ms 会掉帧。</li>
+<li><strong>调度</strong>：限并发 3 起步、乱序完成要按下标回填、失败按错误码分类决定是否重试、退避必须封顶、取消要同时掐在途和拦未发。</li>
+<li><strong>服务端</strong>：先 <code>/check</code> 问进度、再只补缺片、merge 时校验缺片和总长度，分片号补零或者按数字序排，别让字典序把 10 排到 2 前面。</li>
+</ol>
+<p><strong>如果只能说一句话：</strong> 分片上传的本质是把失败的单位从「整个文件」缩小到「一片」，其余所有设计——hash、并发、重试、续传、秒传——都是为了把这个小单位的失败自动兜住。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>我按你现在处在哪个阶段给建议，别一上来就写并发调度器。</p>
+<table>
+<thead>
+<tr>
+<th>你的情况</th>
+<th>先做什么</th>
+<th>暂时别管</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>文件都在 20MB 以内</td>
+<td>直接 <code>FormData</code> 整体传，加个 loading 和超时</td>
+<td>分片、hash、Worker，全是负资产</td>
+</tr>
+<tr>
+<td>图片为主</td>
+<td>先做前端压缩（canvas / <code>createImageBitmap</code>），效果远好过任何上传优化</td>
+<td>秒传</td>
+</tr>
+<tr>
+<td>单文件上百 MB</td>
+<td>切片 + 并发限 3 + 单片重试 + 按字节的真实进度</td>
+<td>秒传、Worker</td>
+</tr>
+<tr>
+<td>视频/镜像级 GB 文件</td>
+<td>上面全部 + Worker hash + 断点续传 + 服务端缺片校验</td>
+<td>自己实现存储</td>
+</tr>
+<tr>
+<td>已经决定自己扛</td>
+<td>优先补三件：片长校验、片号补零、merge 前断言片数</td>
+<td>花哨的进度动画</td>
+</tr>
+<tr>
+<td>要给别人用 / 上线</td>
+<td>换成云 SDK 或成熟库，把自研版留作排错参照</td>
+<td>继续手写</td>
+</tr>
+</tbody></table>
+<p>两个我认为最值得带走的东西，不是代码，是习惯：</p>
+<table>
+<thead>
+<tr>
+<th>习惯</th>
+<th>这次救了我几次</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>结论先跑一遍再写</td>
+<td>想错三次：以为 base64 开销在 multipart 上、以为 <code>await</code> 让出能防掉帧、以为 abort 会停掉全部请求</td>
+</tr>
+<tr>
+<td>让服务端「宁拒绝不将就」</td>
+<td>缺片时返回 409 而不是硬拼，是唯一能拦住「大小对但内容错」文件的机制</td>
+</tr>
+</tbody></table>
+<p>第一条我这一年里反复确认它的重要性：这份草稿里原本写着「纯 JS md5 比原生慢 3<del>4 倍」，因为我手写的 MD5 实现有 bug，跑出来的数字看着也对但就是不对（校验一栏是 <code>false</code> 却没人看）。换成真实的库、并且先跑已知向量之后，数字才落到 2.4</del>2.6 倍。<strong>一个没做正确性校验的性能数字，比没有数字更危险。</strong></p>
+<p>如果你正在准备面试，「大文件上传」这道题的分差不在你知道多少名词，而在你能不能主动说出那两个坑：<strong>漏片合并</strong>和<strong>字典序排序</strong>。它们都不报错，都只在生产环境出现，而且都不是背八股能背到的。相关的 JS 基础查漏补缺可以看 <a href="/2026/120442378.html">JS 操作字符串、数组、对象的方法大全</a>——<code>sort()</code> 那条就在里面。</p>
+
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">BiLiang</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://liang996.github.io/2026/120437139.html">https://liang996.github.io/2026/120437139.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">BiLiang</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                    <span class="chip bg-color">前端面试</span>
+                                </a>
+                            
+                                <a href="/tags/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/">
+                                    <span class="chip bg-color">文件上传</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E6%80%A7%E8%83%BD/">
+                                    <span class="chip bg-color">前端性能</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: #ef5350;
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: #22AB38 !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: #019FE8 !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/zfb.png" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wx.png" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: #4cbf30;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid #42b983;
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: rgba(66, 185, 131, .1);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+    </div>
+</div>
+
+<script src="/libs/valine/av-min.js"></script>
+<script src="https://unpkg.com/valine/dist/Valine.min.js"></script>
+<script>
+    new Valine({
+        el: '#vcomments',
+        appId: 'S5uu9gqhvWl4fg9VoCfbKr8G-gzGzoHsz',
+        appKey: 'atYzx2bcExbhB3c4FFxnoI1Y',
+        notify: 'true' === 'true',
+        verify: 'true' === 'true',
+        visitor: 'true' === 'true',
+        avatar: 'wavatar',
+        pageSize: '10',
+        lang: 'zh-cn',
+        placeholder: '快来评论一下哟～～'
+    });
+</script>
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/120448621.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/16.jpg" class="responsive-img" alt="页面请求接口大规模并发白话拆解：一条公式、六层治理和十组实测数字">
+                        
+                        <span class="card-title">页面请求接口大规模并发白话拆解：一条公式、六层治理和十组实测数字</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            并发问题不是「请求太多」，而是「同一时刻到达的请求太多」。 本文用一条被实测严格验证的公式（总耗时 = 请求数 ÷ 并发度 × 单请求时长）串起六层治理： 浏览器连接池、并发控制器、优先级、批量化、缓存、限流熔断。 所有数字都在本地起了真服务跑出来——包括「并发从 1 提到 200 时吞吐涨 97 倍但单请求 p95 从 54ms 恶化到 97ms」「3 个慢请求能把 20 个快请求卡到 p50=3133ms」「熔断把 300 次穿透压到 5 次」。
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-04
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/">
+                        <span class="chip bg-color">性能优化</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%BD%91%E7%BB%9C/">
+                        <span class="chip bg-color">网络</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/1204590.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/14.jpg" class="responsive-img" alt="如何设计一套权限功能：模型选型、鉴权链路与越权兜底">
+                        
+                        <span class="card-title">如何设计一套权限功能：模型选型、鉴权链路与越权兜底</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            权限功能的难点从来不在建表，而在三件事：默认拒绝、前后端边界、撤权生效时间。 本文给一套可落地的设计：模型选型对照、七张表的字段定义、鉴权中间件顺序、 通配符匹配的正确写法、行级数据范围与 SQL 注入规避，以及一份越权口子清单。 文中所有安全结论都用 Node 脚本跑过，包括 alg:none 伪造、空密钥、前缀匹配漏洞和空 IN 集合。
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-04
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                        <span class="chip bg-color">工程化</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%9D%83%E9%99%90%E8%AE%BE%E8%AE%A1/">
+                        <span class="chip bg-color">权限设计</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+<!-- 代码块折行 -->
+
+<style type="text/css">
+code[class*="language-"], pre[class*="language-"] { white-space: pre !important; }
+</style>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+    <div class="container row center-align"
+        style="margin-bottom: 0px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            <span id="year">2019</span>
+            <a href="/about" target="_blank">BiLiang</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/liang996" target="_blank">Matery</a>
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">517.6k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/liang996" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:445143561@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=445143561" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 445143561" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
+
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
+
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
+
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+
+</body>
+
+</html>
