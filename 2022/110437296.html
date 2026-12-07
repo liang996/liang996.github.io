@@ -35,10 +35,10 @@
 <link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
 
-    
 
-                <body>
-                    <header class="navbar-fixed">
+
+<body>
+    <header class="navbar-fixed">
     <nav id="headNav" class="bg-color nav-transparent">
         <div id="navContainer" class="nav-wrapper container">
             <div class="brand-logo">
@@ -136,6 +136,17 @@
     <a href="/gallery" class="waves-effect waves-light">
       
       <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
     </a>
     
   </li>
@@ -254,6 +265,17 @@
       
         </li>
         
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
         
         <li><div class=" divider">
 </div>
@@ -329,7 +351,7 @@
 
 </header>
 
-                        
+    
 
 
 
@@ -548,15 +570,12 @@ console<span class="token punctuation">.</span><span class="token function">log<
 console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token operator">+</span>str<span class="token punctuation">)</span><span class="token punctuation">;</span><span class="token comment" spellcheck="true">// 123;</span>
  <span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span>
 
-
 <span class="token comment" spellcheck="true">//方法4. 乘以数字</span>
 console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">"123"</span><span class="token operator">*</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span><span class="token comment" spellcheck="true">// 123;</span>
  <span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span>
 <span class="token comment" spellcheck="true">//方法5.双波浪号 (~~) 运算符</span>
 
-console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token operator">~</span><span class="token operator">~</span>str<span class="token punctuation">)</span> <span class="token comment" spellcheck="true">// 123</span>
-
-</code></pre>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token operator">~</span><span class="token operator">~</span>str<span class="token punctuation">)</span> <span class="token comment" spellcheck="true">// 123</span></code></pre>
 <h2 id="4-运用三元运算符，来简化-if-true…else-条件的写法"><a href="#4-运用三元运算符，来简化-if-true…else-条件的写法" class="headerlink" title="4. 运用三元运算符，来简化 if true…else 条件的写法"></a>4. 运用三元运算符，来简化 if true…else 条件的写法</h2><pre class=" language-js"><code class="language-js"><span class="token keyword">let</span> test<span class="token punctuation">;</span>
 <span class="token keyword">if</span> <span class="token punctuation">(</span>x <span class="token operator">></span> <span class="token number">100</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
   test <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
@@ -569,8 +588,7 @@ test <span class="token operator">=</span> x <span class="token operator">></spa
 
   <span class="token comment" spellcheck="true">// 简化操作</span>
 
-<span class="token keyword">if</span><span class="token punctuation">(</span><span class="token punctuation">(</span>value<span class="token operator">?</span><span class="token operator">?</span><span class="token string">''</span><span class="token punctuation">)</span> <span class="token operator">!==</span> <span class="token string">''</span><span class="token punctuation">)</span><span class="token punctuation">{</span> <span class="token operator">...</span> <span class="token punctuation">}</span>
-</code></pre>
+<span class="token keyword">if</span><span class="token punctuation">(</span><span class="token punctuation">(</span>value<span class="token operator">?</span><span class="token operator">?</span><span class="token string">''</span><span class="token punctuation">)</span> <span class="token operator">!==</span> <span class="token string">''</span><span class="token punctuation">)</span><span class="token punctuation">{</span> <span class="token operator">...</span> <span class="token punctuation">}</span></code></pre>
 <p>补充：</p>
 <ol>
 <li><p>?? 是聚合运算符，又称为空值合并运算符，它只判断 null 和 undefined，如果左值为 null 或 undefined，就返回右值。默认返回左值。</p>
@@ -583,8 +601,7 @@ test <span class="token operator">=</span> x <span class="token operator">></spa
 <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token operator">!</span>obj<span class="token punctuation">.</span>a <span class="token operator">&amp;&amp;</span> <span class="token operator">!</span><span class="token operator">!</span>obj<span class="token punctuation">.</span>a<span class="token punctuation">.</span>b <span class="token operator">&amp;&amp;</span> <span class="token operator">!</span><span class="token operator">!</span>obj<span class="token punctuation">.</span>a<span class="token punctuation">.</span>b<span class="token punctuation">.</span>c<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token operator">...</span> <span class="token punctuation">}</span>
 
   <span class="token comment" spellcheck="true">// 简化操作</span>
-<span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token operator">!</span>obj1<span class="token punctuation">.</span>a<span class="token operator">?</span><span class="token punctuation">.</span>b<span class="token operator">?</span><span class="token punctuation">.</span>c<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token operator">...</span> <span class="token punctuation">}</span> <span class="token comment" spellcheck="true">//属性不存在会返回undefined</span>
-</code></pre>
+<span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token operator">!</span>obj1<span class="token punctuation">.</span>a<span class="token operator">?</span><span class="token punctuation">.</span>b<span class="token operator">?</span><span class="token punctuation">.</span>c<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token operator">...</span> <span class="token punctuation">}</span> <span class="token comment" spellcheck="true">//属性不存在会返回undefined</span></code></pre>
 <h2 id="8-对象属性简写"><a href="#8-对象属性简写" class="headerlink" title="8.对象属性简写"></a>8.对象属性简写</h2><p>描述：如果属性名与 key 名相同</p>
 <pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> obj <span class="token operator">=</span> <span class="token punctuation">{</span> x<span class="token punctuation">:</span> x<span class="token punctuation">,</span> y<span class="token punctuation">:</span> y <span class="token punctuation">}</span><span class="token punctuation">;</span>
 
@@ -1366,19 +1383,19 @@ b <span class="token operator">=</span> a <span class="token operator">===</span
             <div class="article-badge left-badge text-color">
                 <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
             <div class="card">
-                <a href="/2022/112328738.html">
+                <a href="/2022/112314202.html">
                     <div class="card-image">
                         
                         
-                        <img src="/medias/featureimages/9.jpg" class="responsive-img" alt="vue3学习总结">
+                        <img src="/medias/featureimages/11.jpg" class="responsive-img" alt="浅析vue-router动态路由传参的区别">
                         
-                        <span class="card-title">vue3学习总结</span>
+                        <span class="card-title">浅析vue-router动态路由传参的区别</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            最近由于项目升级，新项目要用vue3，为此在下班后的时间段里把vue3相关的知识用例子敲了一遍，然后把相关的知识点来总结一下
+                            
                         
                     </div>
                     <div class="publish-info">
@@ -1389,8 +1406,8 @@ b <span class="token operator">=</span> a <span class="token operator">===</span
                             
                             <i class="fas fa-bookmark fa-fw icon-category"></i>
                             
-                            <a href="/categories/vue3/" class="post-category">
-                                    vue3
+                            <a href="/categories/vue/" class="post-category">
+                                    vue
                                 </a>
                             
                             
@@ -1400,8 +1417,8 @@ b <span class="token operator">=</span> a <span class="token operator">===</span
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/tags/vue3/">
-                        <span class="chip bg-color">vue3</span>
+                    <a href="/tags/vue-router/">
+                        <span class="chip bg-color">vue-router</span>
                     </a>
                     
                 </div>
@@ -1415,19 +1432,19 @@ b <span class="token operator">=</span> a <span class="token operator">===</span
                 下一篇&nbsp;<i class="fas fa-chevron-right"></i>
             </div>
             <div class="card">
-                <a href="/2022/092828398.html">
+                <a href="/2022/092845745.html">
                     <div class="card-image">
                         
                         
-                        <img src="/medias/featureimages/19.jpg" class="responsive-img" alt="关于js多次点击触发定时器越走越快的问题">
+                        <img src="/medias/featureimages/16.jpg" class="responsive-img" alt="uniapp实现图片上传,图片预览，录音及录音文件上传功能">
                         
-                        <span class="card-title">关于js多次点击触发定时器越走越快的问题</span>
+                        <span class="card-title">uniapp实现图片上传,图片预览，录音及录音文件上传功能</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            关于js多次点击触发定时器越走越快的问题
+                            
                         
                     </div>
                     <div class="publish-info">
@@ -1438,8 +1455,8 @@ b <span class="token operator">=</span> a <span class="token operator">===</span
                             
                             <i class="fas fa-bookmark fa-fw icon-category"></i>
                             
-                            <a href="/categories/js/" class="post-category">
-                                    js
+                            <a href="/categories/uniapp/" class="post-category">
+                                    uniapp
                                 </a>
                             
                             
@@ -1449,8 +1466,8 @@ b <span class="token operator">=</span> a <span class="token operator">===</span
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/tags/js/">
-                        <span class="chip bg-color">js</span>
+                    <a href="/tags/uniapp/">
+                        <span class="chip bg-color">uniapp</span>
                     </a>
                     
                 </div>
@@ -1591,7 +1608,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
 
 
 
-                            <footer class="page-footer bg-color">
+    <footer class="page-footer bg-color">
     
     <div class="container row center-align"
         style="margin-bottom: 0px !important;">
@@ -1604,7 +1621,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">153.8k</span>&nbsp;字
+                class="white-color">517.6k</span>&nbsp;字
             
             
             
@@ -1664,7 +1681,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
 
 <div class="progress-bar"></div>
 
-                                <!-- 搜索遮罩框 -->
+    <!-- 搜索遮罩框 -->
 <div id="searchModal" class="modal">
     <div class="modal-content">
         <div class="search-header">
@@ -1683,46 +1700,40 @@ $(function () {
 });
 </script>
 
-                                    <!-- 回到顶部按钮 -->
+    <!-- 回到顶部按钮 -->
 <div id="backTop" class="top-scroll">
     <a class="btn-floating btn-large waves-effect waves-light" href="#!">
         <i class="fas fa-arrow-up"></i>
     </a>
 </div>
 
-                                        <script src="/js/cursor.js"></script>
-                                        <script src="/js/click_show_text.js"></script>
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
 
 
-                                        <script
-                                            src="/libs/materialize/materialize.min.js"></script>
-                                        <script
-                                            src="/libs/masonry/masonry.pkgd.min.js"></script>
-                                        <script
-                                            src="/libs/aos/aos.js"></script>
-                                        <script
-                                            src="/libs/scrollprogress/scrollProgress.min.js"></script>
-                                        <script
-                                            src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-                                        <script
-                                            src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
 
-                                        <script type="text/javascript">
-                                            //只在桌面版网页启用特效
-                                            var windowWidth = $(window).width();
-                                            if (windowWidth > 768) {
-                                                document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
-                                            }
-                                        </script>
-                                        <script type="text/javascript">
-                                            var OriginTitile = document.title, st;
-                                            document.addEventListener("visibilitychange", function () {
-                                                document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
-                                            })
-                                        </script>
-                                        <!-- Baidu Analytics -->
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
 
-                                            <!-- Baidu Push -->
+    <!-- Baidu Push -->
 
 <script>
     (function () {
@@ -1738,93 +1749,70 @@ $(function () {
     })();
 </script>
 
-                                                
-                                                    <script
-                                                        src="/libs/others/clicklove.js"
-                                                        async="async"></script>
-                                                    
-                                                        
-                                                            <script async
-                                                                src="/libs/others/busuanzi.pure.mini.js"></script>
-                                                            
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
 
-                                                                
+    
 
-                                                                        
+    
 
-                                                                                
-                                                                                    <script type="text/javascript"
-                                                                                        color="0,0,255"
-                                                                                        pointColor="0,0,255"
-                                                                                        opacity='0.7'
-                                                                                        zIndex="-1"
-                                                                                        count="99"
-                                                                                        src="/libs/background/canvas-nest.js"></script>
-                                                                                    
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
 
-                                                                                        
-                                                                                            
-                                                                                                <script
-                                                                                                    type="text/javascript"
-                                                                                                    size="150"
-                                                                                                    alpha='0.6'
-                                                                                                    zIndex="-1"
-                                                                                                    src="/libs/background/ribbon.min.js"
-                                                                                                    async="async"></script>
-                                                                                                
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
 
-                                                                                                    
-                                                                                                        <script
-                                                                                                            type="text/javascript"
-                                                                                                            src="/libs/background/ribbon-dynamic.js"
-                                                                                                            async="async"></script>
-                                                                                                        
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
 
-                                                                                                            
-                                                                                                                <script
-                                                                                                                    src="/libs/instantpage/instantpage.js"
-                                                                                                                    type="module"></script>
-                                                                                                                
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
 
-                                                                                                                    <div
-                                                                                                                        id="weather-v2-plugin-simple">
-                                                                                                                    </div>
-                                                                                                                    <script>
-                                                                                                                        WIDGET = {
-                                                                                                                            CONFIG: {
-                                                                                                                                "modules": "01234",
-                                                                                                                                "background": 1,
-                                                                                                                                "tmpColor": "FFFFFF",
-                                                                                                                                "tmpSize": 16,
-                                                                                                                                "cityColor": "FFFFFF",
-                                                                                                                                "citySize": 16,
-                                                                                                                                "aqiSize": 16,
-                                                                                                                                "weatherIconSize": 24,
-                                                                                                                                "alertIconSize": 18,
-                                                                                                                                "padding": "10px 10px 10px 10px",
-                                                                                                                                "shadow": "1",
-                                                                                                                                "language": "auto",
-                                                                                                                                "borderRadius": 5,
-                                                                                                                                "fixed": "false",
-                                                                                                                                "vertical": "middle",
-                                                                                                                                "horizontal": "center",
-                                                                                                                                "key": "cT3BGIaCRd"
-                                                                                                                            }
-                                                                                                                        }
-                                                                                                                    </script>
-                                                                                                                    <script
-                                                                                                                        src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
-                                                                                                                    <script
-                                                                                                                        src="https://cdn.jsdelivr.net/gh/stevenjoezhang/live2d-widget/autoload.js"></script>
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
 
-                                                                                                                    <script
-                                                                                                                        type="text/javascript"
-                                                                                                                        color="0,0,255"
-                                                                                                                        opacity='0.7'
-                                                                                                                        zIndex="-2"
-                                                                                                                        count="99"
-                                                                                                                        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
 
-                </body>
+</body>
 
 </html>

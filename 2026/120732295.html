@@ -1,0 +1,2124 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="前端线上白屏排查：先分清是哪种白，再决定查什么, HTML,CSS,JavaScript,React,node">
+    <meta name="description" content="专注于Web知识积累，热爱于每一份生活耕耘">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>前端线上白屏排查：先分清是哪种白，再决定查什么 | 灯@塔</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+
+    <script src="/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 5.2.0">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">灯@塔</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/gallery" class="waves-effect waves-light">
+      
+      <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+  <div class="mobile-head bg-color">
+    
+    <img src="/medias/logo.png" class="logo-img circle responsive-img">
+    
+    <div class="logo-name">灯@塔</div>
+    <div class="logo-desc">
+      
+      专注于Web知识积累，热爱于每一份生活耕耘
+      
+    </div>
+  </div>
+
+  
+
+  <ul class="menu-list mobile-menu-list">
+    
+    <li class="m-nav-item">
+      
+      <a href="/" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-home"></i>
+        
+        首页
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/tags" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-tags"></i>
+        
+        标签
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/categories" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-bookmark"></i>
+        
+        分类
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/archives" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-archive"></i>
+        
+        归档
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/about" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-user-circle"></i>
+        
+        关于
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/contact" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-comments"></i>
+        
+        留言板
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/friends" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-address-book"></i>
+        
+        友情链接
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/gallery" class="waves-effect waves-light">
+        
+        <i class="fas fa-fw fa-link"></i>
+        
+        我的相册
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
+        
+        <li><div class=" divider">
+</div>
+</li>
+<li>
+  <a href="https://github.com/liang996" class="waves-effect waves-light" target="_blank">
+    <i class="fab fa-github-square fa-fw"></i>Fork Me
+  </a>
+</li>
+
+</ul>
+</div>
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/liang996" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/22.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">前端线上白屏排查：先分清是哪种白，再决定查什么</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        height: calc(100vh - 250px);
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                <span class="chip bg-color">前端面试</span>
+                            </a>
+                        
+                            <a href="/tags/%E7%BA%BF%E4%B8%8A%E6%8E%92%E6%9F%A5/">
+                                <span class="chip bg-color">线上排查</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E7%9B%91%E6%8E%A7/">
+                                <span class="chip bg-color">前端监控</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                前端面试
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-07
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-07
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    7.6k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    28 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p><strong>先给结论</strong>：遇到白屏第一步不是翻代码，而是先判定「白在哪一层」——是 JS 压根没执行，还是执行了但没渲染出内容，还是渲染了但像素看不见，还是资源没到位把渲染卡住了。这四种白的排查方向完全不同，判错一层就是在错的方向上耗时间。而生产环境你不可能打开 F12，所以真正的解法是让页面自己把这三件事上报回来：错误、资源失败、首屏内容检测。</p>
+<blockquote>
+<p>面试里最常见的答法是：「先看控制台有没有报错，再看 Network，清缓存重试，实在不行回滚。」<br>这话不能算错，但它有三个漏洞：一是它默认你能打开调试工具；二是「看控制台」默认了 <code>window.onerror</code> 能抓到所有问题，实际上资源加载失败它一条都抓不到；<br>三是它没有区分「白屏的成因」和「白屏的检测」——监控要做的是后者，人做的是前者，两者混在一起谈就会漏掉「DOM 齐全但整页不可见」这类根本不会报错的白屏。</p>
+</blockquote>
+<p>说明一下我搭了什么：一个 Node 脚本 <code>bs-lab.js</code>（监听 127.0.0.1:5456）提供七个实验页面，页面里用 <code>fetch</code> 把检测结果 POST 回服务端写日志；另一个脚本 <code>bs-run.js</code> 逐个用 headless Chrome 打开页面并采集回传数据。运行环境是 Node v18.19.0、Chrome 158。七个页面分别是：W1 渲染前抛异常、W2 chunk 请求 404、W3 样式表阻塞 3010ms、W4 先渲染后报错、W5 整页 <code>visibility: hidden</code>、W6 五千节点下的检测成本、W7 用 PerformanceObserver 观测首帧时间。</p>
+<pre class=" language-bash"><code class="language-bash">【W1 启动期异常】innerText判白<span class="token operator">=</span>true  childCount<span class="token operator">=</span>false  rect<span class="token operator">=</span>true   页面children<span class="token operator">=</span>3  innerTextLen<span class="token operator">=</span>0
+【W1 错误捕获】window.onerror 抓到：Uncaught Error: render crashed @20
+【W1 计时坑】  load回调里 loadEventEnd-<span class="token punctuation">..</span>. <span class="token operator">=</span> -1796378809752（因为此刻 loadEventEnd 还是 0）
+【W2 chunk404】onerrorFired<span class="token operator">=</span>0   captureFired<span class="token operator">=</span>1   捕获阶段拿到 SCRIPT src<span class="token operator">=</span>/missing-*.js
+【W2 判定结果】innerText判白<span class="token operator">=</span>true  childCount<span class="token operator">=</span>false（容器 div 还挂着）
+【W3 样式阻塞】资源耗时 css dur<span class="token operator">=</span>3010.4ms   domContentLoaded<span class="token operator">=</span>3170ms
+【W3 判定结果】innerText<span class="token operator">=</span>false  childCount<span class="token operator">=</span>false  rect<span class="token operator">=</span>false —— 三种判定全部说「页面正常」
+【W7 首帧实测】first-paint<span class="token operator">=</span>1680.0ms  first-contentful-paint<span class="token operator">=</span>1680.0ms  LCP<span class="token operator">=</span>1680.0ms（样式延迟 1500ms）
+【W7 对照】    dcl<span class="token operator">=</span>1665.9ms  load<span class="token operator">=</span>1666.2ms —— 白屏时长基本等于 FCP，而不是等于 load
+【W4 后报错】  innerText<span class="token operator">=</span>false childCount<span class="token operator">=</span>false rect<span class="token operator">=</span>false both<span class="token operator">=</span>false，四种判定一致判「非白屏」
+【W4 错误】    200ms 后抛的 late error 仍被 window.onerror 抓到 —— 有报错不等于白屏
+【W5 看不见】  innerText<span class="token operator">=</span>true（歪打正着判对）  childCount<span class="token operator">=</span>false  rect<span class="token operator">=</span>false（漏报）
+【W5 真相】    getComputedStyle<span class="token punctuation">(</span>body<span class="token punctuation">)</span>.visibility<span class="token operator">=</span>hidden  display<span class="token operator">=</span>block
+【W6 成本】    五千节点：innerText 首次 35.70ms / 另一次 125.20ms，二次 1.10ms
+【W6 对照】    childCount<span class="token operator">=</span>0.00ms  rect<span class="token operator">=</span>0.10ms —— innerText 会强制同步布局，贵一到两个数量级</code></pre>
+<p><strong>最反直觉的是</strong> W3 那行：样式表把渲染整整卡住三秒、用户盯着三秒白屏，而 <code>innerText</code>、<code>childElementCount</code>、<code>getBoundingClientRect</code> 这三种最常用的白屏判定方式<strong>同时给出「页面正常」的结论</strong>。原因是白屏有两种成因完全不同的「白」——内容缺失导致的白，和渲染被阻塞导致的白。DOM 里字都在、容器也有高度，检测函数当然读得到；被卡住的是绘制，不是数据。所以只要你的监控里没有 FCP 或者首帧截图这一类「像素维度」的指标，样式阻塞型的白屏就是彻底隐身状态，线上出这类事故时你只能靠用户投诉发现。</p>
+<blockquote>
+<p>本文范围：本机 headless Chrome 复现的七类白屏、对应的检测代码与上报兜底写法。<br>本文未实测：真实 CDN 缓存不一致、Service Worker 版本残留、弱网与 DNS 劫持、低端 Android WebView 的白屏表现，以及各家监控平台（Sentry 等）的具体接入配置——<br>这些我只给判断思路和排查动作，不编数字。另外 W3 的 <code>dcl</code> 数值受内联脚本被样式表阻塞影响，不能当成真实业务页面的 DCL 来引用。</p>
+</blockquote>
+<a id="more"></a>
+
+<h2 id="一、先分清四种白，再动手查"><a href="#一、先分清四种白，再动手查" class="headerlink" title="一、先分清四种白，再动手查"></a>一、先分清四种白，再动手查</h2><p>白屏在用户侧只有一个表现——屏幕是白的。但它在技术侧至少分四种，而且每一种的排查入口都不一样。我把它们列成一张表，这张表就是本文的主干：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>本质</th>
+<th>DOM 状态</th>
+<th>会不会报错</th>
+<th>排查入口</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A 脚本没跑起来</td>
+<td>语法不兼容、入口 chunk 404、被插件或 CSP 拦截</td>
+<td>挂载点空着</td>
+<td>可能一条错误都没有</td>
+<td>Network 状态码 + HTML 内容</td>
+</tr>
+<tr>
+<td>B 跑起来但没渲染</td>
+<td>渲染函数抛异常、路由匹配失败、权限拦截后没兜底页</td>
+<td>挂载点空着或半残</td>
+<td>一定有异常</td>
+<td>Console / 错误上报</td>
+</tr>
+<tr>
+<td>C 渲染了但看不见</td>
+<td>整页 <code>visibility:hidden</code>、白底白字、层级被遮、transform 移出视口</td>
+<td>完整</td>
+<td>不报错</td>
+<td>computed style / 截图</td>
+</tr>
+<tr>
+<td>D 被阻塞住</td>
+<td>阻塞渲染的样式表、超大同步脚本、接口不返回而页面强依赖它</td>
+<td>完整或部分</td>
+<td>不报错</td>
+<td>Performance 时间线</td>
+</tr>
+</tbody></table>
+<p>关键的一条经验：<strong>A 和 C 都不报错</strong>。如果你只接了 JS 错误监控，那线上白屏你大概只能看见 B 这一类，覆盖率连一半都不到。这也是第三节要单独讲资源错误捕获的原因。</p>
+<p>怎么在不看代码的情况下快速分类？靠三个信号：</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 三段信号，够把白屏分到四个桶里</span>
+<span class="token keyword">const</span> sig <span class="token operator">=</span> <span class="token punctuation">{</span>
+  <span class="token comment" spellcheck="true">// 有没有执行到业务代码：入口打一个标记</span>
+  booted<span class="token punctuation">:</span> <span class="token operator">!</span><span class="token operator">!</span>window<span class="token punctuation">.</span>__APP_BOOTED<span class="token punctuation">,</span>
+  <span class="token comment" spellcheck="true">// 挂载点里有没有东西</span>
+  mounted<span class="token punctuation">:</span> <span class="token punctuation">(</span>document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">'app'</span><span class="token punctuation">)</span><span class="token operator">?</span><span class="token punctuation">.</span>childElementCount <span class="token operator">||</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token operator">></span> <span class="token number">0</span><span class="token punctuation">,</span>
+  <span class="token comment" spellcheck="true">// 有没有可读的文字</span>
+  text<span class="token punctuation">:</span> <span class="token punctuation">(</span>document<span class="token punctuation">.</span>body<span class="token operator">?</span><span class="token punctuation">.</span>innerText <span class="token operator">||</span> <span class="token string">''</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">trim</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>length
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token comment" spellcheck="true">// booted=false -> A 类，去查资源和执行</span>
+<span class="token comment" spellcheck="true">// booted=true, mounted=false -> B 类，去查异常</span>
+<span class="token comment" spellcheck="true">// mounted=true, text=0 -> C 类，去查样式与可见性</span>
+<span class="token comment" spellcheck="true">// 三者都正常但用户说白 -> D 类，去查 FCP 和阻塞资源</span></code></pre>
+<h3 id="本节速查"><a href="#本节速查" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>白屏分几类</td>
+<td>没执行 / 没渲染 / 看不见 / 被阻塞</td>
+<td>W1 W2 属前两类，W5 属看不见，W3 属被阻塞</td>
+</tr>
+<tr>
+<td>哪两类不报错</td>
+<td>没执行、看不见</td>
+<td>W2 <code>onerrorFired=0</code>，W5 全程无异常</td>
+</tr>
+<tr>
+<td>分类靠什么</td>
+<td>执行标记 + 挂载点 + 可读文字</td>
+<td>上面三段信号</td>
+</tr>
+</tbody></table>
+<h2 id="二、有调试条件时的排查顺序"><a href="#二、有调试条件时的排查顺序" class="headerlink" title="二、有调试条件时的排查顺序"></a>二、有调试条件时的排查顺序</h2><p>如果你能复现（或者能远程调试），按这个顺序走，每一步都能砍掉一半可能性：</p>
+<p><strong>第一步，确认影响面。</strong> 是所有用户都白，还是只有个别用户白。全量白通常指向一次发布、一个 CDN 节点、一份被污染的 HTML；个别白通常指向环境差异（浏览器版本、插件、网络、账号权限）。这一步决定你是「立刻回滚」还是「慢慢查」。</p>
+<p><strong>第二步，看 HTML 本身对不对。</strong> 直接 <code>view-source:</code> 或者 <code>curl</code> 拿原始响应，检查三件事：返回的是不是你的页面（有些网关会把错误包装成 200 的 HTML）、<code>&lt;script&gt;</code> 标签里的 chunk 路径在 CDN 上是否真实存在、有没有被注入奇怪脚本。很多「发布后白屏」到这一步就结案了。</p>
+<p><strong>第三步，Network 面板按状态排序。</strong> 过滤 JS/CSS，看有没有 4xx、5xx、<code>(failed) net::ERR_...</code>、以及长时间 <code>pending</code> 的请求。特别注意 <code>Initiator</code> 列——是谁在请求这个不存在的文件，通常能直接定位到旧版本的 HTML。</p>
+<p><strong>第四步，Console 找第一条错误。</strong> 注意是第一条，不是最后一条。级联故障里后面的错误全是噪音。</p>
+<p><strong>第五步，判断是不是被阻塞。</strong> 打开 Performance 录一段，看 FCP 出现在哪里、前面挂着什么长任务或大资源。这一步就是 W3 和 W7 实验对应的场景。</p>
+<p><strong>第六步，做版本对照。</strong> 把线上 <code>index.html</code> 与构建产物目录比对文件名 hash；确认 CDN 上旧 chunk 是否还在（很多人发布时是「先删旧再传新」，这个顺序本身就会造出一个白屏窗口期）；确认 HTML 的响应头缓存策略。</p>
+<p>有一个便宜的定位技巧值得单独提：<strong>在入口第一行打一个全局标记</strong>。</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// main.js 第一行</span>
+window<span class="token punctuation">.</span>__APP_BOOTED <span class="token operator">=</span> Date<span class="token punctuation">.</span><span class="token function">now</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment" spellcheck="true">// 兜底脚本里读它，就能区分「脚本没跑」和「脚本跑了但崩了」</span></code></pre>
+<p>这一行代码的价值在于：它把 A 类和 B 类分开了，而 A 类和 B 类的修法完全不同。没有它，你只知道「页面是白的」。</p>
+<h3 id="本节速查-1"><a href="#本节速查-1" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>看什么</th>
+<th>能定位到什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 影响面</td>
+<td>全量还是个别</td>
+<td>发布事故 / 环境问题</td>
+</tr>
+<tr>
+<td>2 原始 HTML</td>
+<td>是不是你的页面、chunk 路径是否存在</td>
+<td>网关错误页、CDN 缺文件、被劫持</td>
+</tr>
+<tr>
+<td>3 Network</td>
+<td>状态码与 pending</td>
+<td>资源 404、接口卡死</td>
+</tr>
+<tr>
+<td>4 Console</td>
+<td>第一条错误</td>
+<td>渲染异常源头</td>
+</tr>
+<tr>
+<td>5 Performance</td>
+<td>FCP 前的长任务与大资源</td>
+<td>阻塞型白屏</td>
+</tr>
+<tr>
+<td>6 版本对照</td>
+<td>HTML 与产物 hash、缓存头</td>
+<td>发布顺序导致的引用错位</td>
+</tr>
+</tbody></table>
+<h2 id="三、A-类：脚本压根没执行"><a href="#三、A-类：脚本压根没执行" class="headerlink" title="三、A 类：脚本压根没执行"></a>三、A 类：脚本压根没执行</h2><p>这一类的典型成因，按线上出现频率我排个序：入口 chunk 请求失败（404 或超时）、HTML 缓存了旧版本而静态文件已被替换、新浏览器语法在旧内核上直接解析失败、<code>defer</code>/<code>async</code> 顺序问题导致依赖未就绪、CSP 或浏览器插件把脚本拦了、构建产物路径 <code>publicPath</code> 配错。</p>
+<p>W2 实验复现的就是最常见的第一个：页面引用了一个不存在的 chunk。</p>
+<pre class=" language-bash"><code class="language-bash">【W2 chunk404】onerrorFired<span class="token operator">=</span>0   captureFired<span class="token operator">=</span>1   捕获阶段拿到 SCRIPT src<span class="token operator">=</span>/missing-*.js
+【W2 判定结果】innerText判白<span class="token operator">=</span>true  childCount<span class="token operator">=</span>false（容器 div 还挂着）</code></pre>
+<p>两行数据里有两个必须记住的结论。</p>
+<p>第一个：<strong>资源加载失败的 error 事件不冒泡，<code>window.onerror</code> 一条都收不到</strong>，实测 <code>onerrorFired=0</code>。必须用捕获阶段监听才能拿到：</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 资源错误只能靠捕获阶段拿到</span>
+window<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'error'</span><span class="token punctuation">,</span> <span class="token keyword">function</span> <span class="token punctuation">(</span>e<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> t <span class="token operator">=</span> e<span class="token punctuation">.</span>target<span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>t <span class="token operator">||</span> t <span class="token operator">===</span> window<span class="token punctuation">)</span> <span class="token keyword">return</span><span class="token punctuation">;</span>             <span class="token comment" spellcheck="true">// 这才是真正的 JS 运行时错误</span>
+  <span class="token function">report</span><span class="token punctuation">(</span><span class="token string">'asset'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+    tag<span class="token punctuation">:</span> t<span class="token punctuation">.</span>tagName<span class="token punctuation">,</span>                           <span class="token comment" spellcheck="true">// 实测拿到 SCRIPT</span>
+    src<span class="token punctuation">:</span> t<span class="token punctuation">.</span>src <span class="token operator">||</span> t<span class="token punctuation">.</span>href<span class="token punctuation">,</span>
+    type<span class="token punctuation">:</span> e<span class="token punctuation">.</span>type
+  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token boolean">true</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                                     <span class="token comment" spellcheck="true">// 第三个参数 true 是关键</span></code></pre>
+<p>第二个：<code>childElementCount</code> 判不出白屏。实验页面里挂载点 <code>&lt;div id="root"&gt;</code> 是空的，但 <code>document.body</code> 下仍有 3 个子节点，所以「子节点数为 0」这个判定直接失效。别把 <code>body.children.length === 0</code> 当白屏检测，它只能检测「页面被清空」这种极端情况。</p>
+<p>A 类的修复通常是工程性的：静态资源永久保留至少 N 个历史版本，不要在下一次发布时删除上一版产物；HTML 一律 <code>no-cache</code>，带 hash 的静态文件才允许长缓存；发布顺序改成「先传新产物、验证可访问、再切 HTML」。这部分和发布刷新问题是同一套根因，我在 <a href="/2026/120756965.html">前端发布新版本后页面不更新</a> 里单独展开。</p>
+<h3 id="本节速查-2"><a href="#本节速查-2" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>window.onerror</code> 能抓资源失败吗</td>
+<td>不能</td>
+<td><code>onerrorFired=0</code></td>
+</tr>
+<tr>
+<td>正确抓法</td>
+<td><code>addEventListener('error', fn, true)</code></td>
+<td><code>captureFired=1</code>，拿到 SCRIPT 与 src</td>
+</tr>
+<tr>
+<td><code>childCount</code> 能判白屏吗</td>
+<td>不能，容器在就不为 0</td>
+<td><code>children=3</code> 而内容区全空</td>
+</tr>
+</tbody></table>
+<h2 id="四、B-类：跑起来了但没渲染"><a href="#四、B-类：跑起来了但没渲染" class="headerlink" title="四、B 类：跑起来了但没渲染"></a>四、B 类：跑起来了但没渲染</h2><p>这是唯一「一定报错」的一类，也是最好查的一类：渲染函数抛异常、异步依赖没就绪、路由匹配不到组件、状态初始化失败导致渲染返回空。</p>
+<p>W1 复现的是 SPA 启动期崩溃——挂载点存在、脚本已执行，然后一个异常把渲染流程打断：</p>
+<pre class=" language-bash"><code class="language-bash">【W1 启动期异常】innerText判白<span class="token operator">=</span>true  childCount<span class="token operator">=</span>false  rect<span class="token operator">=</span>true   页面children<span class="token operator">=</span>3  innerTextLen<span class="token operator">=</span>0
+【W1 错误捕获】window.onerror 抓到：Uncaught Error: render crashed @20</code></pre>
+<p>值得注意 <code>rect=true</code> 这一项：挂载点是空的，所以 <code>body</code> 高度小于 1 像素，<code>getBoundingClientRect</code> 的判定在这里生效了。但它依赖一个前提——页面上没有别的东西撑高度。真实项目的 <code>body</code> 里通常还有骨架屏、loading、统计脚本注入的节点，所以 rect 判定在生产环境的可靠性远低于实验环境。这是我自己的实验页面都判对了、但我仍然不建议把它当唯一判定的原因。</p>
+<p>这一类修复的通用形态是「渲染层必须有兜底」，而不是「保证不报错」——因为你无法保证。</p>
+<pre class=" language-html"><code class="language-html"><span class="token comment" spellcheck="true">&lt;!-- 路由级兜底：任何组件抛异常，这一层还能出内容 --></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>template</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ErrorBoundary</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>RouterView</span> <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>template</span> <span class="token attr-name">#fallback</span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>crash-page<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>页面加载出错了<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">@click</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>reloadFresh<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>重新加载<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>template</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ErrorBoundary</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>template</span><span class="token punctuation">></span></span>
+
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">setup</span><span class="token punctuation">></span></span><span class="token script language-javascript">
+<span class="token keyword">function</span> <span class="token function">reloadFresh</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token comment" spellcheck="true">// 带时间戳绕开 HTML 缓存，比 location.reload() 更可能救回来</span>
+  location<span class="token punctuation">.</span>href <span class="token operator">=</span> location<span class="token punctuation">.</span>pathname <span class="token operator">+</span> <span class="token string">'?_r='</span> <span class="token operator">+</span> Date<span class="token punctuation">.</span><span class="token function">now</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span></code></pre>
+<p>React 侧同理，<code>componentDidCatch</code> 那一层要在最顶部路由就装上，只在业务组件里零散包 boundary 等于没包——因为入口之前的错误没人接。</p>
+<h3 id="本节速查-3"><a href="#本节速查-3" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>这一类会报错吗</td>
+<td>会，<code>window.onerror</code> 能抓到</td>
+<td>W1 抓到 @20 的异常</td>
+</tr>
+<tr>
+<td>rect 判定可靠吗</td>
+<td>实验里可靠，生产不一定</td>
+<td>依赖 body 没有别的内容撑高</td>
+</tr>
+<tr>
+<td>兜底放哪</td>
+<td>路由层 / 应用顶层</td>
+<td>组件级 boundary 接不住启动错误</td>
+</tr>
+</tbody></table>
+<h2 id="五、D-类：渲染被阻塞（本文最重要的一节）"><a href="#五、D-类：渲染被阻塞（本文最重要的一节）" class="headerlink" title="五、D 类：渲染被阻塞（本文最重要的一节）"></a>五、D 类：渲染被阻塞（本文最重要的一节）</h2><p>W3 和 W7 是我最想讲的两个实验，因为它们证明了：<strong>现有主流白屏检测方案对这一类基本是瞎的。</strong></p>
+<p>W3 让样式表延迟 3010ms 响应，模拟线上 CSS 慢的情况：</p>
+<pre class=" language-bash"><code class="language-bash">【W3 样式阻塞】资源耗时 css dur<span class="token operator">=</span>3010.4ms   domContentLoaded<span class="token operator">=</span>3170ms
+【W3 判定结果】innerText<span class="token operator">=</span>false  childCount<span class="token operator">=</span>false  rect<span class="token operator">=</span>false —— 三种判定全部说「页面正常」</code></pre>
+<p>W7 用 <code>PerformanceObserver</code> 观测同一结构下 1500ms 样式延迟时的真实首帧：</p>
+<pre class=" language-bash"><code class="language-bash">【W7 首帧实测】first-paint<span class="token operator">=</span>1680.0ms  first-contentful-paint<span class="token operator">=</span>1680.0ms  LCP<span class="token operator">=</span>1680.0ms
+【W7 对照】    dcl<span class="token operator">=</span>1665.9ms  load<span class="token operator">=</span>1666.2ms</code></pre>
+<p>样式表阻塞了 1500ms，FCP 就落在 1680ms——<strong>用户白屏的时长基本等于 FCP</strong>。所以「白屏时长」这个指标必须由 FCP 来定义，用 <code>load</code> 事件定义它是错的（慢接口、慢图片都会把 load 拖得很长，但那时候用户早就看到内容了）。</p>
+<p>W7 里还藏着一个坑：W1 和 W3 都在 <code>load</code> 回调里读 <code>performance.getEntriesByType('paint')</code>，结果两次都是空数组，FP/FCP 报回 -1；而改用 <code>PerformanceObserver</code> 加 <code>buffered: true</code> 就正常拿到了 1680ms。原因是 paint 条目的写入时机和 observer 的 buffered 回放机制，靠事件回调去「读快照」很容易读空。正确写法只有这一种：</p>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">let</span> fcp <span class="token operator">=</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+<span class="token keyword">new</span> <span class="token class-name">PerformanceObserver</span><span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token punctuation">(</span>list<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  list<span class="token punctuation">.</span><span class="token function">getEntries</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">forEach</span><span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token punctuation">(</span>e<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>e<span class="token punctuation">.</span>name <span class="token operator">===</span> <span class="token string">'first-contentful-paint'</span><span class="token punctuation">)</span> fcp <span class="token operator">=</span> e<span class="token punctuation">.</span>startTime<span class="token punctuation">;</span>
+  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">observe</span><span class="token punctuation">(</span><span class="token punctuation">{</span> type<span class="token punctuation">:</span> <span class="token string">'paint'</span><span class="token punctuation">,</span> buffered<span class="token punctuation">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// buffered 是拿到历史条目的关键</span></code></pre>
+<p>顺带说 W1 的另一行数据——在 <code>load</code> 事件回调里读 <code>loadEventEnd</code> 减 <code>navigationStart</code>，跑出了 <code>-1796378809752</code>。这不是溢出，是 <code>loadEventEnd</code> 当时仍为 0，减去一个 unix 时间戳得到的负数。<strong>任何在事件回调里读「事件结束时间」的代码都会踩这个坑</strong>，我自己在实验里也踩了。</p>
+<p>阻塞型白屏的治理手段就三条，按收益排序：把关键路径上的第三方同步脚本改 <code>async</code>/<code>defer</code>；CSS 该内联的内联、该拆的拆，别让首屏等一个几兆的样式表；把「等内容到位再显示」改成「先出骨架再补内容」，把白屏变成有反馈的等待。</p>
+<h3 id="本节速查-4"><a href="#本节速查-4" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>白屏时长该用什么定义</td>
+<td>FCP</td>
+<td>样式延迟 1500ms 时 FCP=1680ms</td>
+</tr>
+<tr>
+<td>三种 DOM 判定能发现阻塞吗</td>
+<td>不能</td>
+<td>W3 三项全判「正常」</td>
+</tr>
+<tr>
+<td>怎么可靠拿到 FCP</td>
+<td><code>PerformanceObserver</code> + <code>buffered:true</code></td>
+<td>load 回调里读 paint 数组返回空</td>
+</tr>
+</tbody></table>
+<h2 id="六、C-类：DOM-齐全但看不见"><a href="#六、C-类：DOM-齐全但看不见" class="headerlink" title="六、C 类：DOM 齐全但看不见"></a>六、C 类：DOM 齐全但看不见</h2><p>W5 把 <code>body</code> 设成 <code>visibility: hidden</code>，模拟「页面其实渲染好了，只是你看不见」。这种场景在真实项目里对应一堆情况：入场动画的初始态没被移除、主题变量把文字和背景设成了同色、<code>opacity</code> 动画依赖的 class 没加上、弹窗遮罩层级异常铺满全屏、滚动容器高度算成 0、图片型页面 CDN 图挂了但容器是白的。</p>
+<pre class=" language-bash"><code class="language-bash">【W5 看不见】  innerText<span class="token operator">=</span>true（歪打正着判对）  childCount<span class="token operator">=</span>false  rect<span class="token operator">=</span>false（漏报）
+【W5 真相】    getComputedStyle<span class="token punctuation">(</span>body<span class="token punctuation">)</span>.visibility<span class="token operator">=</span>hidden  display<span class="token operator">=</span>block</code></pre>
+<p>这里有个我必须说清楚的现象：<code>innerText</code> 判出了白屏，看起来它是对的。但它是<strong>歪打正着</strong>——<code>innerText</code> 的规范行为是不返回不可见文本，所以恰好和用户的观感一致。而 <code>childCount</code> 和 <code>rect</code> 都判「正常」，因为它们只看 DOM 结构和几何尺寸，看不见「可见性」这件事。</p>
+<p>也就是说，<code>innerText</code> 是唯一一个在四种白屏里都能给出正确方向的判定：启动崩溃时它为空，DOM 空时它为空，不可见时它也为空，只有 CSS 阻塞渲染这一类会漏（因为那时文字在 <code>innerText</code> 里是可读的）。这解释了为什么大部分线上监控方案首选 <code>innerText</code>。</p>
+<p>补齐 C 类的判定要加一层 computed style 检查：</p>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">function</span> <span class="token function">invisibleCheck</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> app <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">'app'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>app<span class="token punctuation">)</span> <span class="token keyword">return</span> <span class="token string">'no-mount'</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> cs <span class="token operator">=</span> <span class="token function">getComputedStyle</span><span class="token punctuation">(</span>app<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>cs<span class="token punctuation">.</span>visibility <span class="token operator">===</span> <span class="token string">'hidden'</span><span class="token punctuation">)</span> <span class="token keyword">return</span> <span class="token string">'visibility'</span><span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">+</span>cs<span class="token punctuation">.</span>opacity <span class="token operator">===</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token keyword">return</span> <span class="token string">'opacity'</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> r <span class="token operator">=</span> app<span class="token punctuation">.</span><span class="token function">getBoundingClientRect</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>r<span class="token punctuation">.</span>width <span class="token operator">&lt;</span> <span class="token number">1</span> <span class="token operator">||</span> r<span class="token punctuation">.</span>height <span class="token operator">&lt;</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token keyword">return</span> <span class="token string">'zero-box'</span><span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>r<span class="token punctuation">.</span>bottom <span class="token operator">&lt;</span> <span class="token number">0</span> <span class="token operator">||</span> r<span class="token punctuation">.</span>top <span class="token operator">></span> innerHeight<span class="token punctuation">)</span> <span class="token keyword">return</span> <span class="token string">'offscreen'</span><span class="token punctuation">;</span>
+  <span class="token keyword">return</span> <span class="token string">'ok'</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>四个分支对应四种真实事故：动画类没摘掉、透明度过渡、容器高度算成 0、transform 把内容推出视口。</p>
+<h3 id="本节速查-5"><a href="#本节速查-5" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>visibility:hidden</code> 能被谁抓到</td>
+<td><code>innerText</code>（巧合）与 computed style</td>
+<td>W5 中 childCount / rect 漏报</td>
+</tr>
+<tr>
+<td>为什么 innerText 最通用</td>
+<td>它不含不可见文本</td>
+<td>规范行为恰好等于用户观感</td>
+</tr>
+<tr>
+<td>C 类还有哪几种</td>
+<td>同色、遮挡、零高、移出视口</td>
+<td>上面四个分支</td>
+</tr>
+</tbody></table>
+<h2 id="七、写一个不漏报也不误报的白屏检测"><a href="#七、写一个不漏报也不误报的白屏检测" class="headerlink" title="七、写一个不漏报也不误报的白屏检测"></a>七、写一个不漏报也不误报的白屏检测</h2><p>W4 是反向用例：内容先正常渲染，200ms 之后才抛异常。检测必须判「非白屏」，否则用户一点开页面就收到一个错误弹窗。</p>
+<pre class=" language-bash"><code class="language-bash">【W4 后报错】  innerText<span class="token operator">=</span>false childCount<span class="token operator">=</span>false rect<span class="token operator">=</span>false both<span class="token operator">=</span>false，四种判定一致判「非白屏」
+【W4 错误】    200ms 后抛的 late error 仍被 window.onerror 抓到 —— 有报错不等于白屏</code></pre>
+<p>这条数据的实践含义是：<strong>错误事件和白屏事件必须分开上报，不能用「有错误」推断「是白屏」</strong>。很多监控面板把两者混成一个「异常率」，结果接口超时、埋点报错这种海量噪音把真正的白屏淹没了。</p>
+<p>再看检测本身的成本。W6 造了 5000 个文本节点，分别测四种判定的耗时：</p>
+<pre class=" language-bash"><code class="language-bash">【W6 成本】    五千节点：innerText 首次 35.70ms / 另一次 125.20ms，二次 1.10ms
+【W6 对照】    childCount<span class="token operator">=</span>0.00ms  rect<span class="token operator">=</span>0.10ms —— innerText 会强制同步布局，贵一到两个数量级</code></pre>
+<p>这里我要诚实交代：<code>innerText</code> 首次耗时三次跑出 125.20ms、36.60ms、35.70ms，波动很大，我不认为「约 100ms」是可靠数字。但稳定成立的是比值关系——同一页面第二次读 <code>innerText</code> 只需要 1.10ms，而 <code>childCount</code> 和 <code>rect</code> 基本是 0。差别在于 <code>innerText</code> 依赖布局信息，第一次读会触发强制同步布局（layout thrashing），第二次布局没变化就命中缓存。</p>
+<p>结论直接决定写法：<code>innerText</code> <strong>只能在关键时机测一次</strong>（比如 FCP 之后、<code>load</code> 之后各一次），绝不能放在定时器里轮询。要轮询就用 <code>childCount</code> 加一个更便宜的文本探测。</p>
+<p>综合上面六个实验，我给的检测函数是这样：</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 只在两个时机调用：FCP 触发后、load 后各一次；不要 setInterval</span>
+<span class="token keyword">function</span> <span class="token function">detectBlank</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> app <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">'app'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>window<span class="token punctuation">.</span>__APP_BOOTED<span class="token punctuation">)</span> <span class="token keyword">return</span> <span class="token string">'not-booted'</span><span class="token punctuation">;</span>          <span class="token comment" spellcheck="true">// A 类</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>app <span class="token operator">||</span> app<span class="token punctuation">.</span>childElementCount <span class="token operator">===</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token keyword">return</span> <span class="token string">'empty'</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// B 类</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token punctuation">(</span>app<span class="token punctuation">.</span>innerText <span class="token operator">||</span> <span class="token string">''</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">trim</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token keyword">return</span> <span class="token string">'invisible'</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// C 类（含不可见）</span>
+  <span class="token keyword">const</span> fcp <span class="token operator">=</span> window<span class="token punctuation">.</span>__FCP <span class="token operator">||</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>fcp <span class="token operator">></span> <span class="token number">4000</span> <span class="token operator">||</span> fcp <span class="token operator">===</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span> <span class="token keyword">return</span> <span class="token string">'paint-blocked'</span><span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// D 类</span>
+  <span class="token keyword">return</span> <span class="token string">'ok'</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>顺序是有讲究的：先查最便宜的标记，再查 DOM 数量，把最贵的 <code>innerText</code> 放后面，把只在拿不到 FCP 时才判的 D 类放最后。这样绝大多数正常页面只会走到前两行。</p>
+<h3 id="本节速查-6"><a href="#本节速查-6" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>报错就等于白屏吗</td>
+<td>不等于</td>
+<td>W4 四项一致判非白屏</td>
+</tr>
+<tr>
+<td>innerText 能轮询吗</td>
+<td>不能，会强制布局</td>
+<td>首次 35~125ms，二次 1.10ms</td>
+</tr>
+<tr>
+<td>检测在什么时机跑</td>
+<td>FCP 后 + load 后各一次</td>
+<td>配合上面四个分支</td>
+</tr>
+</tbody></table>
+<h2 id="八、线上兜底：让白屏自己把现场报回来"><a href="#八、线上兜底：让白屏自己把现场报回来" class="headerlink" title="八、线上兜底：让白屏自己把现场报回来"></a>八、线上兜底：让白屏自己把现场报回来</h2><p>生产环境没有 F12，能依赖的只有页面自己上报。三件套加一个兜底页，缺一个就有盲区。</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 1. JS 运行时错误</span>
+window<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'error'</span><span class="token punctuation">,</span> <span class="token keyword">function</span> <span class="token punctuation">(</span>e<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>e<span class="token punctuation">.</span>target <span class="token operator">!==</span> window<span class="token punctuation">)</span> <span class="token keyword">return</span><span class="token punctuation">;</span>                 <span class="token comment" spellcheck="true">// 资源错误交给第 2 条</span>
+  <span class="token function">report</span><span class="token punctuation">(</span><span class="token string">'js'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> msg<span class="token punctuation">:</span> e<span class="token punctuation">.</span>message<span class="token punctuation">,</span> line<span class="token punctuation">:</span> e<span class="token punctuation">.</span>lineno<span class="token punctuation">,</span> col<span class="token punctuation">:</span> e<span class="token punctuation">.</span>colno<span class="token punctuation">,</span> stack<span class="token punctuation">:</span> e<span class="token punctuation">.</span>error<span class="token operator">?</span><span class="token punctuation">.</span>stack <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+window<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'unhandledrejection'</span><span class="token punctuation">,</span> e <span class="token operator">=</span><span class="token operator">></span> <span class="token function">report</span><span class="token punctuation">(</span><span class="token string">'promise'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> reason<span class="token punctuation">:</span> <span class="token function">String</span><span class="token punctuation">(</span>e<span class="token punctuation">.</span>reason<span class="token punctuation">)</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment" spellcheck="true">// 2. 资源加载失败（必须捕获阶段，见 W2）</span>
+window<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'error'</span><span class="token punctuation">,</span> assetHandler<span class="token punctuation">,</span> <span class="token boolean">true</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment" spellcheck="true">// 3. 首屏指标 + 白屏判定（见第五、七节）</span>
+<span class="token keyword">new</span> <span class="token class-name">PerformanceObserver</span><span class="token punctuation">(</span>l <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span>
+  window<span class="token punctuation">.</span>__FCP <span class="token operator">=</span> l<span class="token punctuation">.</span><span class="token function">getEntries</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">find</span><span class="token punctuation">(</span>e <span class="token operator">=</span><span class="token operator">></span> e<span class="token punctuation">.</span>name <span class="token operator">===</span> <span class="token string">'first-contentful-paint'</span><span class="token punctuation">)</span><span class="token operator">?</span><span class="token punctuation">.</span>startTime<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">observe</span><span class="token punctuation">(</span><span class="token punctuation">{</span> type<span class="token punctuation">:</span> <span class="token string">'paint'</span><span class="token punctuation">,</span> buffered<span class="token punctuation">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+window<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'load'</span><span class="token punctuation">,</span> <span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token function">setTimeout</span><span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> v <span class="token operator">=</span> <span class="token function">detectBlank</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>v <span class="token operator">!==</span> <span class="token string">'ok'</span><span class="token punctuation">)</span> <span class="token function">report</span><span class="token punctuation">(</span><span class="token string">'blank'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+      kind<span class="token punctuation">:</span> v<span class="token punctuation">,</span>
+      fcp<span class="token punctuation">:</span> window<span class="token punctuation">.</span>__FCP<span class="token punctuation">,</span>
+      html<span class="token punctuation">:</span> document<span class="token punctuation">.</span>documentElement<span class="token punctuation">.</span>outerHTML<span class="token punctuation">.</span><span class="token function">slice</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">500</span><span class="token punctuation">)</span><span class="token punctuation">,</span>   <span class="token comment" spellcheck="true">// 关键：现场快照</span>
+      ua<span class="token punctuation">:</span> navigator<span class="token punctuation">.</span>userAgent<span class="token punctuation">,</span>
+      online<span class="token punctuation">:</span> navigator<span class="token punctuation">.</span>onLine
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token number">1000</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                                       <span class="token comment" spellcheck="true">// 给异步渲染留一点余地</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>上报里最值钱的是 <code>html</code> 那 500 个字符。它能让你在没有调试条件时直接判断：挂载点是不是空的（B 类）、有没有那个不该存在的旧 chunk 名（A 类）、返回的是不是网关错误页。比任何文字描述都有用。</p>
+<p>还有一个容易被忽略的维度：<strong>把发布版本号一起报</strong>。</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 构建时注入版本常量，白屏告警按版本聚合，一眼看出是不是这次发布导致的</span>
+<span class="token function">report</span><span class="token punctuation">(</span><span class="token string">'blank'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> kind<span class="token punctuation">:</span> v<span class="token punctuation">,</span> ver<span class="token punctuation">:</span> __BUILD_VERSION__<span class="token punctuation">,</span> fcp<span class="token punctuation">:</span> window<span class="token punctuation">.</span>__FCP <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>按版本聚合之后，「发布后 20 分钟内 blank 事件从 3 涨到 900」和「blank 一直稳定在每小时 3 次」是两种完全不同的事故，处理动作也完全不同：前者立刻回滚，后者是存量 bug 慢慢查。</p>
+<h3 id="本节速查-7"><a href="#本节速查-7" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>上报项</th>
+<th>覆盖类型</th>
+<th>抓法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>js / promise 错误</td>
+<td>B</td>
+<td><code>window.onerror</code> + <code>unhandledrejection</code></td>
+</tr>
+<tr>
+<td>asset 错误</td>
+<td>A</td>
+<td>捕获阶段 <code>error</code></td>
+</tr>
+<tr>
+<td>paint + blank 判定</td>
+<td>C / D</td>
+<td>PO <code>buffered</code> + 两时机检测</td>
+</tr>
+<tr>
+<td>版本号</td>
+<td>全部</td>
+<td>构建注入，按版本聚合告警</td>
+</tr>
+</tbody></table>
+<h2 id="九、发布相关白屏：最高频的一类"><a href="#九、发布相关白屏：最高频的一类" class="headerlink" title="九、发布相关白屏：最高频的一类"></a>九、发布相关白屏：最高频的一类</h2><p>线上白屏事故里，和发布直接相关的能占掉相当大比例（这个比例我没有数据支撑，只是经验判断，不写具体数字）。机制只有一个：<strong>用户手上的 HTML 引用的资源，服务端已经不存在了</strong>。</p>
+<p>三种典型形态：</p>
+<ol>
+<li>用户长时间挂着旧页面，点了个路由跳到懒加载 chunk，文件已被新版本替换 —— 表现为「只有老用户白屏，刷新就好」。</li>
+<li>HTML 被 CDN 缓存住了，<code>index.html</code> 是旧的，静态目录是新的 —— 表现为「部分地域白屏」。</li>
+<li>发布过程中先删旧文件再传新文件，中间有一个空窗 —— 表现为「发布那一刻集中白屏」。</li>
+</ol>
+<p>对应三个动作：</p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># HTML 永不缓存，带 hash 的产物永久缓存</span>
+Cache-Control: no-cache, must-revalidate      <span class="token comment" spellcheck="true"># index.html</span>
+Cache-Control: public, max-age<span class="token operator">=</span>31536000, immutable   <span class="token comment" spellcheck="true"># app.3f2a1b.js</span>
+
+<span class="token comment" spellcheck="true"># 发布顺序：先上传新产物 -> 抽验可访问 -> 再替换 HTML -> 旧产物保留至少 7 天</span></code></pre>
+<p>代码层的兜底是给动态加载加重试，并且<strong>只重试一次</strong>：</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 动态 import 失败（chunk 404）时，强制刷新一次拿新 HTML</span>
+<span class="token keyword">function</span> <span class="token function">lazyWithReload</span><span class="token punctuation">(</span>loader<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">return</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token function">loader</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token keyword">catch</span><span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token punctuation">(</span>err<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> k <span class="token operator">=</span> <span class="token string">'chunk-reload'</span><span class="token punctuation">;</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>sessionStorage<span class="token punctuation">.</span><span class="token function">getItem</span><span class="token punctuation">(</span>k<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token keyword">throw</span> err<span class="token punctuation">;</span>     <span class="token comment" spellcheck="true">// 已经刷过一次，别再刷，防死循环</span>
+    sessionStorage<span class="token punctuation">.</span><span class="token function">setItem</span><span class="token punctuation">(</span>k<span class="token punctuation">,</span> <span class="token string">'1'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    location<span class="token punctuation">.</span><span class="token function">reload</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">return</span> <span class="token keyword">new</span> <span class="token class-name">Promise</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                  <span class="token comment" spellcheck="true">// 挂住，避免继续渲染报错</span>
+  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>「只重试一次」这条必须写，否则会踩成无限刷新循环——刷完还是 404，又触发 reload，线上变成一直闪屏。这里用 <code>sessionStorage</code> 做一次性闸门是刻意的，因为 <code>location.reload()</code> 之后 sessionStorage 仍在，而 <code>localStorage</code> 会把这个保护带到下次会话之后，反而挡住了正常的故障恢复。</p>
+<p>完整的成因链和更多方案（版本轮询提示、manifest 探测、SW 更新策略）我写在 <a href="/2026/120756965.html">前端发布新版本后页面不更新</a> 里，本篇不重复。</p>
+<h3 id="本节速查-8"><a href="#本节速查-8" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>大概率原因</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>老用户白、刷新就好</td>
+<td>懒加载 chunk 已失效</td>
+<td>加载失败重试一次 + 保留旧产物</td>
+</tr>
+<tr>
+<td>某地域白</td>
+<td>HTML 被 CDN 缓存</td>
+<td>HTML <code>no-cache</code></td>
+</tr>
+<tr>
+<td>发布瞬间集中白</td>
+<td>先删后传的空窗</td>
+<td>改成先传后切</td>
+</tr>
+</tbody></table>
+<h2 id="十、环境差异型白屏"><a href="#十、环境差异型白屏" class="headerlink" title="十、环境差异型白屏"></a>十、环境差异型白屏</h2><p>这一类只影响部分用户，最难复现，也最容易被误判成「用户网络问题」而关闭工单。值得单独列的原因是每一条都有对应的排查动作：</p>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>排查动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>只有某个低版本内核白屏</td>
+<td>看构建目标里是否输出了 <code>?.</code>、<code>??</code>、<code>Promise.allSettled</code> 等未转译语法；入口 chunk 用对应内核跑一次</td>
+</tr>
+<tr>
+<td>只有部分安卓 WebView 白</td>
+<td>客户端是否拦截了请求、是否禁用了 JS、HTTPS 证书链在系统层是否完整；这块的兼容性细节我另有一篇移动端兼容性问题的文章展开</td>
+</tr>
+<tr>
+<td>只有公司内网白</td>
+<td>网关、代理、被拦截的第三方域名</td>
+</tr>
+<tr>
+<td>只有开了某插件的用户白</td>
+<td>无痕模式复现一次即可判断</td>
+</tr>
+<tr>
+<td>iOS 上白、安卓正常</td>
+<td>内存超限被系统回收、Safari 对大 DOM 的限制、<code>visibilitychange</code> 后未恢复</td>
+</tr>
+<tr>
+<td>用户说「刷新两次就好」</td>
+<td>强指向第九节的版本/缓存类，不是环境问题</td>
+</tr>
+</tbody></table>
+<p>有一条通用的定位手段：让页面在异常分支自己把 UA、是否在线、执行标记、HTML 片段回传（第八节已经写了）。有了 UA 分桶，「某个厂商某个系统版本集中白屏」这种模式一眼就能看出来，比让用户描述环境可靠得多。</p>
+<h3 id="本节速查-9"><a href="#本节速查-9" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>判断依据</th>
+<th>指向</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>按 UA 聚后有集中版本</td>
+<td>语法兼容 / WebView 限制</td>
+</tr>
+<tr>
+<td>按地域或运营商聚后有集中</td>
+<td>CDN、网关、劫持</td>
+</tr>
+<tr>
+<td>刷新可恢复</td>
+<td>发布与缓存</td>
+</tr>
+<tr>
+<td>无任何聚集特征</td>
+<td>个案（插件、代理、账号权限）</td>
+</tr>
+</tbody></table>
+<h2 id="十一、把「用户说白屏」变成可查的工单"><a href="#十一、把「用户说白屏」变成可查的工单" class="headerlink" title="十一、把「用户说白屏」变成可查的工单"></a>十一、把「用户说白屏」变成可查的工单</h2><p>因为生产白屏大多不可复现，所以收集现场信息的能力比排查技巧更值钱。我用的最小信息集是这几项，缺一项就很难往下推：</p>
+<pre class=" language-bash"><code class="language-bash">版本号（页面里可见的，或构建注入的）  精确到分钟的发生时间
+是否刷新过、刷新后是否恢复            无痕模式是否正常
+UA + 网络类型                        同一时间是否有发布 / 配置变更
+监控后台该用户的 blank 事件 kind       FCP 与资源耗时列表</code></pre>
+<p>其中 <code>kind</code> 直接把问题交给对应的章节，这是第八节那套检测代码的实际回报：<code>not-booted</code> 交给 A 类流程，<code>paint-blocked</code> 交给 D 类流程，不用再从零猜。</p>
+<h3 id="本节速查-10"><a href="#本节速查-10" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>要什么</th>
+<th>用来判什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>版本 + 时间</td>
+<td>是否关联某次发布</td>
+</tr>
+<tr>
+<td>刷新是否恢复</td>
+<td>缓存类 vs 存量 bug</td>
+</tr>
+<tr>
+<td>无痕 + UA</td>
+<td>插件与内核差异</td>
+</tr>
+<tr>
+<td>监控 kind</td>
+<td>直接分派到 A/B/C/D</td>
+</tr>
+</tbody></table>
+<h2 id="十二、几个真实踩过的坑"><a href="#十二、几个真实踩过的坑" class="headerlink" title="十二、几个真实踩过的坑"></a>十二、几个真实踩过的坑</h2><p><strong>骨架屏反而掩盖了白屏。</strong> 页面上放一个骨架屏，<code>innerText</code> 就有内容、<code>childCount</code> 就大于 0，检测永远判「正常」——哪怕骨架屏之后再也没等到真实内容。解法是骨架屏必须带超时：超过 N 秒没有真实内容就把它替换成兜底页并上报，而不是让它一直转。</p>
+<p><strong>检测函数在错误之前跑。</strong> 我把 W1 的检测放在同步执行流里，所以能抓到；但真实项目里如果 <code>load</code> 时就测、而首屏数据要等两次接口，那必然漏报。所以第七节坚持「两个时机」而不是一个。</p>
+<p><strong>用 <code>innerHTML</code> 代替 <code>innerText</code>。</strong> 前者会把隐藏内容、脚本标签内容一起算进来，判断结果和肉眼看到的完全不是一回事。这个错误我自己犯过一次，写完检测跑 W5 才发现 <code>innerHTML</code> 版本永远判不出问题。</p>
+<p><strong>在 <code>load</code> 回调里读 <code>loadEventEnd</code>。</strong> 得到 <code>-1796378809752</code> 这种荒谬数字的原因见第五节，不是 bug 是时机。这类「在事件里读该事件的结束时间」的写法在监控代码里非常常见。</p>
+<p><strong>只监控不兜底。</strong> 检测出白屏之后应该有动作：换成静态兜底页、给出一键重新加载、把版本提示显示出来。只有上报没有兜底，用户还是白的，只是你知道了而已。</p>
+<h3 id="本节速查-11"><a href="#本节速查-11" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>坑</th>
+<th>后果</th>
+<th>改法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>骨架屏常驻</td>
+<td>检测永远正常</td>
+<td>超时替换成兜底页</td>
+</tr>
+<tr>
+<td>只测一次时机</td>
+<td>异步渲染漏报</td>
+<td>FCP 后 + load 后</td>
+</tr>
+<tr>
+<td><code>innerHTML</code></td>
+<td>判不出隐藏型白屏</td>
+<td>用 <code>innerText</code></td>
+</tr>
+<tr>
+<td>事件里读结束时间</td>
+<td>负数耗时</td>
+<td>用 PO buffered</td>
+</tr>
+</tbody></table>
+<h2 id="十三、一页纸总结"><a href="#十三、一页纸总结" class="headerlink" title="十三、一页纸总结"></a>十三、一页纸总结</h2><p>把全文压成一句流程和四个判定：</p>
+<pre class=" language-bash"><code class="language-bash">白屏 -<span class="token operator">></span> 影响面（全量 / 个别）
+     -<span class="token operator">></span> 全量：先查发布（HTML 与产物版本、CDN 缓存、发布顺序）-<span class="token operator">></span> 该回滚就回滚
+     -<span class="token operator">></span> 个别：查环境（UA 分桶、无痕、网络、插件）
+     -<span class="token operator">></span> 分层定位：__APP_BOOTED? -<span class="token operator">></span> 挂载点有子节点? -<span class="token operator">></span> innerText 有文字? -<span class="token operator">></span> FCP 是否过大
+        否          否             空            <span class="token operator">></span>4s
+        A 类        B 类            C 类          D 类</code></pre>
+<p>一句话记忆：<strong>没执行查 Network，没渲染查异常，看不见查样式，被阻塞查 Performance。</strong> 而线上能不能自动分派到这四类，取决于你有没有同时接住错误、资源失败和首屏指标这三件东西。</p>
+<h2 id="十四、收尾"><a href="#十四、收尾" class="headerlink" title="十四、收尾"></a>十四、收尾</h2><p>排查技巧决定你查得多快，监控埋点决定你看不看得见。所以我给自己的验收标准不是「我会查白屏」，而是「任何一类白屏发生后的十分钟内，我的告警面板上会出现一条带 kind 和版本号的记录」。这一条标准比背二十个排查步骤有用。</p>
+<p>相关：</p>
+<ul>
+<li><a href="/2026/120756965.html">前端发布新版本后页面不更新：缓存、发布顺序与刷新兜底</a></li>
+<li><a href="/2026/120411296.html">网页从请求到渲染白话拆解</a></li>
+<li><a href="/2026/120611055.html">前端性能优化</a></li>
+<li><a href="/2026/120448621.html">页面请求接口大规模并发白话拆解</a></li>
+</ul>
+
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">BiLiang</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://liang996.github.io/2026/120732295.html">https://liang996.github.io/2026/120732295.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">BiLiang</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                    <span class="chip bg-color">前端面试</span>
+                                </a>
+                            
+                                <a href="/tags/%E7%BA%BF%E4%B8%8A%E6%8E%92%E6%9F%A5/">
+                                    <span class="chip bg-color">线上排查</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E7%9B%91%E6%8E%A7/">
+                                    <span class="chip bg-color">前端监控</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: #ef5350;
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: #22AB38 !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: #019FE8 !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/zfb.png" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wx.png" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: #4cbf30;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid #42b983;
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: rgba(66, 185, 131, .1);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+    </div>
+</div>
+
+<script src="/libs/valine/av-min.js"></script>
+<script src="https://unpkg.com/valine/dist/Valine.min.js"></script>
+<script>
+    new Valine({
+        el: '#vcomments',
+        appId: 'S5uu9gqhvWl4fg9VoCfbKr8G-gzGzoHsz',
+        appKey: 'atYzx2bcExbhB3c4FFxnoI1Y',
+        notify: 'true' === 'true',
+        verify: 'true' === 'true',
+        visitor: 'true' === 'true',
+        avatar: 'wavatar',
+        pageSize: '10',
+        lang: 'zh-cn',
+        placeholder: '快来评论一下哟～～'
+    });
+</script>
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/120756965.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/23.jpg" class="responsive-img" alt="前端发布新版本后页面不更新：缓存、发布顺序与刷新兜底的实测拆解">
+                        
+                        <span class="card-title">前端发布新版本后页面不更新：缓存、发布顺序与刷新兜底的实测拆解</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            「发了新版用户还在看旧页面」「让用户刷新，结果刷出白屏」是同一件事的两面。本文用本机浏览器实测台把 Cache-Control 的三档行为、无缓存头时的启发式缓存、协商缓存 304 的真实开销、以及旧 HTML 引用已删除 chunk 造成的 404 分别跑了一遍，然后给出缓存分层、发布顺序、动态加载兜底、版本探测和 Service Worker 更新这一整套解法。
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-07
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                        <span class="chip bg-color">工程化</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%BC%93%E5%AD%98%E7%AD%96%E7%95%A5/">
+                        <span class="chip bg-color">缓存策略</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/120756500.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/21.jpg" class="responsive-img" alt="Map、Set、WeakMap、WeakSet 和 Object 的区别">
+                        
+                        <span class="card-title">Map、Set、WeakMap、WeakSet 和 Object 的区别</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            这五个容器很多人只会背「Map 的键可以是任意类型、WeakMap 的键是弱引用」。我在本机把读写删遍历、内存、GC 全部跑了一遍，数字有几组跟流传说法相反：Map 的写入和删除确实比 Object 快（删快了 6.6 倍），但 Object 用整数键写入比 Map 快 17 倍；Map 遍历比 Object 的 for...in 快了 52 倍，但 Object 在「只查一个属性」的场景里并不慢。另外 WeakMap 的「弱」只保护键：值如果是被别处强引用着的对象，键照样一个都回收不掉。
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-07
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/JavaScript/">
+                        <span class="chip bg-color">JavaScript</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+<!-- 代码块折行 -->
+
+<style type="text/css">
+code[class*="language-"], pre[class*="language-"] { white-space: pre !important; }
+</style>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+    <div class="container row center-align"
+        style="margin-bottom: 0px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            <span id="year">2019</span>
+            <a href="/about" target="_blank">BiLiang</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/liang996" target="_blank">Matery</a>
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">517.6k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/liang996" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:445143561@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=445143561" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 445143561" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
+
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
+
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
+
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+
+</body>
+
+</html>

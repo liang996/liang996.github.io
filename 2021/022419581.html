@@ -35,10 +35,10 @@
 <link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
 
-    
 
-                <body>
-                    <header class="navbar-fixed">
+
+<body>
+    <header class="navbar-fixed">
     <nav id="headNav" class="bg-color nav-transparent">
         <div id="navContainer" class="nav-wrapper container">
             <div class="brand-logo">
@@ -136,6 +136,17 @@
     <a href="/gallery" class="waves-effect waves-light">
       
       <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
     </a>
     
   </li>
@@ -254,6 +265,17 @@
       
         </li>
         
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
         
         <li><div class=" divider">
 </div>
@@ -329,7 +351,7 @@
 
 </header>
 
-                        
+    
 
 
 
@@ -487,7 +509,7 @@
                 
                 <div class="post-date info-break-policy">
                     <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
-                    2021-12-07
+                    2026-12-07
                 </div>
                 
 
@@ -517,10 +539,10 @@
         <div class="card-content article-card-content">
             <div id="articleContent">
                 <h2 id="常用的前端缓存"><a href="#常用的前端缓存" class="headerlink" title="常用的前端缓存"></a>常用的前端缓存</h2><ul>
-<li>1.Cookie</li>
-<li>2.存储简单数据 w3ebstorage</li>
+<li>1.Cookie </li>
+<li>2.存储简单数据webstorage</li>
 </ul>
-<p>（1）localStorage<br>（2）sessionStorage</p>
+<p>（1）localStorage<br>（2）sessionStorage </p>
 <ul>
 <li>3.session</li>
 <li>4.存储复杂数据 — IndexedDB</li>
@@ -531,81 +553,80 @@
 <ul>
 <li><p>cookie 数据始终在同源的 http 请求中携带。而 localStorage 不会自动把数据发给服务器，仅在本地保存。</p>
 </li>
-<li><p>cookie 数据不能超过 4k，所以 cookie 只适合保存很小的数据。而 localStorage 可以达到 5M 或更大。</p>
+<li><p>cookie 数据不能超过4k，所以 cookie 只适合保存很小的数据。而 localStorage 可以达到5M或更大。</p>
 </li>
 <li><p>localStorage 始终有效，窗口或浏览器关闭也一直保存。</p>
 </li>
 <li><p>cookie 在过期时间之前一直有效，即使窗口或浏览器关闭。</p>
 </li>
 </ul>
-<h3 id="存入和读取"><a href="#存入和读取" class="headerlink" title="存入和读取"></a>存入和读取</h3><h4 id="localStorage-的使用"><a href="#localStorage-的使用" class="headerlink" title="localStorage 的使用"></a>localStorage 的使用</h4><ul>
-<li>写入数据</li>
-</ul>
-<pre class=" language-js"><code class="language-js">localStorage<span class="token punctuation">.</span><span class="token function">setItem</span><span class="token punctuation">(</span><span class="token string">"name"</span><span class="token punctuation">,</span> <span class="token string">"caibin"</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// 在localStorage中存储为 name:"caibin"</span>
+<h3 id="存入和读取"><a href="#存入和读取" class="headerlink" title="存入和读取"></a>存入和读取</h3><h4 id="localStorage的使用"><a href="#localStorage的使用" class="headerlink" title="localStorage的使用"></a>localStorage的使用</h4><ul>
+<li>写入数据<pre class=" language-js"><code class="language-js">localStorage<span class="token punctuation">.</span><span class="token function">setItem</span><span class="token punctuation">(</span><span class="token string">"name"</span><span class="token punctuation">,</span><span class="token string">"caibin"</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// 在localStorage中存储为 name:"caibin"</span>
 <span class="token comment" spellcheck="true">// 或</span>
-localStorage<span class="token punctuation">.</span>name <span class="token operator">=</span> <span class="token string">"lucy"</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// 改变localStorage中存入的值</span></code></pre>
-<ul>
-<li>读取数据</li>
-</ul>
-<pre class=" language-js"><code class="language-js">localStorage<span class="token punctuation">.</span><span class="token function">getItem</span><span class="token punctuation">(</span><span class="token string">"name"</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// 打印结果为 caibin</span>
+localStorage<span class="token punctuation">.</span>name <span class="token operator">=</span> <span class="token string">"lucy"</span><span class="token punctuation">;</span>            <span class="token comment" spellcheck="true">// 改变localStorage中存入的值 </span></code></pre>
+</li>
+<li>读取数据<pre class=" language-js"><code class="language-js">localStorage<span class="token punctuation">.</span><span class="token function">getItem</span><span class="token punctuation">(</span><span class="token string">"name"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>          <span class="token comment" spellcheck="true">// 打印结果为 caibin</span>
 <span class="token comment" spellcheck="true">// 或</span>
-<span class="token keyword">let</span> name <span class="token operator">=</span> window<span class="token punctuation">.</span>localStorage<span class="token punctuation">.</span>name<span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// 数据调取也可以使用这种方法</span></code></pre>
-<ul>
+<span class="token keyword">let</span> name <span class="token operator">=</span> window<span class="token punctuation">.</span>localStorage<span class="token punctuation">.</span>name<span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 数据调取也可以使用这种方法</span></code></pre>
+</li>
 <li>删除数据</li>
 </ul>
-<pre class=" language-js"><code class="language-js">localStorage<span class="token punctuation">.</span><span class="token function">removeItem</span><span class="token punctuation">(</span><span class="token string">"name"</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// 删除name字段存储的数据</span></code></pre>
+<pre class=" language-js"><code class="language-js">localStorage<span class="token punctuation">.</span><span class="token function">removeItem</span><span class="token punctuation">(</span><span class="token string">"name"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>       <span class="token comment" spellcheck="true">// 删除name字段存储的数据</span></code></pre>
 <ul>
-<li>清空数据</li>
-</ul>
-<pre class=" language-js"><code class="language-js">localStorage<span class="token punctuation">.</span><span class="token function">clear</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// 清空所有存储的数据</span>
-对象存取<span class="token punctuation">;</span>
+<li>清空数据<pre class=" language-js"><code class="language-js">localStorage<span class="token punctuation">.</span><span class="token function">clear</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                 <span class="token comment" spellcheck="true">// 清空所有存储的数据</span>
+对象存取
 <span class="token keyword">const</span> students <span class="token operator">=</span> <span class="token punctuation">{</span>
-  xiaomin<span class="token punctuation">:</span> <span class="token punctuation">{</span>
-    name<span class="token punctuation">:</span> <span class="token string">"xiaoming"</span><span class="token punctuation">,</span>
-    grade<span class="token punctuation">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
-  <span class="token punctuation">}</span><span class="token punctuation">,</span>
-  teemo<span class="token punctuation">:</span> <span class="token punctuation">{</span>
-    name<span class="token punctuation">:</span> <span class="token string">"teemo"</span><span class="token punctuation">,</span>
-    grade<span class="token punctuation">:</span> <span class="token number">3</span><span class="token punctuation">,</span>
-  <span class="token punctuation">}</span><span class="token punctuation">,</span>
-<span class="token punctuation">}</span><span class="token punctuation">;</span>
-
-<span class="token keyword">const</span> stuStr <span class="token operator">=</span> JSON<span class="token punctuation">.</span><span class="token function">stringify</span><span class="token punctuation">(</span>students<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// {"xiaomin":{"name":"xiaoming","grade":1},"teemo":{"name":"teemo","grade":3}}</span>
-localStorage<span class="token punctuation">.</span><span class="token function">setItem</span><span class="token punctuation">(</span><span class="token string">"students"</span><span class="token punctuation">,</span> stuStr<span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-<span class="token keyword">const</span> stus <span class="token operator">=</span> JSON<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span>localStorage<span class="token punctuation">.</span><span class="token function">getItem</span><span class="token punctuation">(</span><span class="token string">"students"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
-<p> 以上代码结果可以在控制台中的 Application 查看。</p>
-<h2 id="cookie-的使用"><a href="#cookie-的使用" class="headerlink" title="cookie 的使用"></a>cookie 的使用</h2><ul>
-<li>设置 cookie 的值</li>
+xiaomin<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+  name<span class="token punctuation">:</span> <span class="token string">"xiaoming"</span><span class="token punctuation">,</span>
+  grade<span class="token punctuation">:</span> <span class="token number">1</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span>
+teemo<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+  name<span class="token punctuation">:</span> <span class="token string">"teemo"</span><span class="token punctuation">,</span>
+  grade<span class="token punctuation">:</span> <span class="token number">3</span>
+<span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre>
+</li>
 </ul>
-<p>每个 cookie 都是一个键值对，可以把下面的字符串赋值给 document.cookie：</p>
-<pre class=" language-js"><code class="language-js">document<span class="token punctuation">.</span>cookie <span class="token operator">=</span> <span class="token string">"userId=828"</span><span class="token punctuation">;</span></code></pre>
+<p>const stuStr = JSON.stringify(students); // {“xiaomin”:{“name”:”xiaoming”,”grade”:1},”teemo”:{“name”:”teemo”,”grade”:3}}<br>localStorage.setItem(“students”,stuStr);</p>
+<p>const stus = JSON.parse(localStorage.getItem(“students”));</p>
+<pre><code>以上代码结果可以在控制台中的 Application 查看。
+
+## cookie的使用
+
+* 设置cookie的值
+
+每个 cookie 都是一个键值对，可以把下面的字符串赋值给 document.cookie：
+```js
+
+document.cookie="userId=828";</code></pre>
 <ul>
-<li>修改 cookie 值</li>
+<li>修改cookie值</li>
 </ul>
 <p>重新赋值即为修改。</p>
-<pre class=" language-js"><code class="language-js">document<span class="token punctuation">.</span>cookie <span class="token operator">=</span> <span class="token string">"userId=929"</span><span class="token punctuation">;</span></code></pre>
+<pre class=" language-js"><code class="language-js">document<span class="token punctuation">.</span>cookie<span class="token operator">=</span><span class="token string">"userId=929"</span><span class="token punctuation">;</span></code></pre>
 <ul>
-<li>cookie 的读取</li>
+<li>cookie的读取</li>
 </ul>
 <pre class=" language-js"><code class="language-js"><span class="token keyword">let</span> strCookie <span class="token operator">=</span> document<span class="token punctuation">.</span>cookie<span class="token punctuation">;</span>
 console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>strCookie<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// userId=828</span></code></pre>
 <ul>
-<li>设置 cookie 的失效日期</li>
+<li>设置cookie的失效日期</li>
 </ul>
 <p>在默认情况下，一个 cookie 的生命周期就是在浏览器关闭的时候结束。如果想要 cookie 能在浏览器关掉之后还可以使用，就必须要为该 cookie 设置有效期，也就是 cookie 的失效日期。</p>
-<pre class=" language-js"><code class="language-js"><span class="token keyword">let</span> date <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Date</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<pre class=" language-js"><code class="language-js">
+<span class="token keyword">let</span> date<span class="token operator">=</span><span class="token keyword">new</span> <span class="token class-name">Date</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token comment" spellcheck="true">//将date设置为10天以后的时间</span>
-date<span class="token punctuation">.</span><span class="token function">setTime</span><span class="token punctuation">(</span>date<span class="token punctuation">.</span><span class="token function">getTime</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token number">10</span> <span class="token operator">*</span> <span class="token number">24</span> <span class="token operator">*</span> <span class="token number">3600</span> <span class="token operator">*</span> <span class="token number">1000</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+date<span class="token punctuation">.</span><span class="token function">setTime</span><span class="token punctuation">(</span>date<span class="token punctuation">.</span><span class="token function">getTime</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">+</span><span class="token number">10</span><span class="token operator">*</span><span class="token number">24</span><span class="token operator">*</span><span class="token number">3600</span><span class="token operator">*</span><span class="token number">1000</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token comment" spellcheck="true">//将userId 的 cookie 设置为10天后过期</span>
-document<span class="token punctuation">.</span>cookie <span class="token operator">=</span> <span class="token string">"userId=929;expires="</span> <span class="token operator">+</span> date<span class="token punctuation">.</span><span class="token function">toGMTString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+document<span class="token punctuation">.</span>cookie<span class="token operator">=</span><span class="token string">"userId=929;expires="</span> <span class="token operator">+</span> date<span class="token punctuation">.</span><span class="token function">toGMTString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <ul>
-<li>设置 cookie 可访问的路径</li>
+<li>设置cookie可访问的路径</li>
 </ul>
-<p>为了控制 cookie 可以访问的目录，需要使用 path 参数设置 cookie</p>
-<pre class=" language-js"><code class="language-js">document<span class="token punctuation">.</span>cookie <span class="token operator">=</span> <span class="token string">"userId=929;path=/shop"</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// 表示当前cookie仅在shop目录下使用。</span>
+<p>为了控制cookie可以访问的目录，需要使用path参数设置cookie</p>
+<pre class=" language-js"><code class="language-js">document<span class="token punctuation">.</span>cookie<span class="token operator">=</span><span class="token string">"userId=929;path=/shop"</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// 表示当前cookie仅在shop目录下使用。</span>
 
-document<span class="token punctuation">.</span>cookie <span class="token operator">=</span> <span class="token string">"userId=929;path=/"</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// 表示当前cookie在整个网站下可用。</span></code></pre>
+document<span class="token punctuation">.</span>cookie<span class="token operator">=</span><span class="token string">"userId=929;path=/"</span><span class="token punctuation">;</span>     <span class="token comment" spellcheck="true">// 表示当前cookie在整个网站下可用。</span></code></pre>
 
             </div>
             <hr/>
@@ -1330,7 +1351,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
 
 
 
-                            <footer class="page-footer bg-color">
+    <footer class="page-footer bg-color">
     
     <div class="container row center-align"
         style="margin-bottom: 0px !important;">
@@ -1343,7 +1364,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">153.8k</span>&nbsp;字
+                class="white-color">517.6k</span>&nbsp;字
             
             
             
@@ -1403,7 +1424,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
 
 <div class="progress-bar"></div>
 
-                                <!-- 搜索遮罩框 -->
+    <!-- 搜索遮罩框 -->
 <div id="searchModal" class="modal">
     <div class="modal-content">
         <div class="search-header">
@@ -1422,46 +1443,40 @@ $(function () {
 });
 </script>
 
-                                    <!-- 回到顶部按钮 -->
+    <!-- 回到顶部按钮 -->
 <div id="backTop" class="top-scroll">
     <a class="btn-floating btn-large waves-effect waves-light" href="#!">
         <i class="fas fa-arrow-up"></i>
     </a>
 </div>
 
-                                        <script src="/js/cursor.js"></script>
-                                        <script src="/js/click_show_text.js"></script>
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
 
 
-                                        <script
-                                            src="/libs/materialize/materialize.min.js"></script>
-                                        <script
-                                            src="/libs/masonry/masonry.pkgd.min.js"></script>
-                                        <script
-                                            src="/libs/aos/aos.js"></script>
-                                        <script
-                                            src="/libs/scrollprogress/scrollProgress.min.js"></script>
-                                        <script
-                                            src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-                                        <script
-                                            src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
 
-                                        <script type="text/javascript">
-                                            //只在桌面版网页启用特效
-                                            var windowWidth = $(window).width();
-                                            if (windowWidth > 768) {
-                                                document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
-                                            }
-                                        </script>
-                                        <script type="text/javascript">
-                                            var OriginTitile = document.title, st;
-                                            document.addEventListener("visibilitychange", function () {
-                                                document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
-                                            })
-                                        </script>
-                                        <!-- Baidu Analytics -->
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
 
-                                            <!-- Baidu Push -->
+    <!-- Baidu Push -->
 
 <script>
     (function () {
@@ -1477,93 +1492,70 @@ $(function () {
     })();
 </script>
 
-                                                
-                                                    <script
-                                                        src="/libs/others/clicklove.js"
-                                                        async="async"></script>
-                                                    
-                                                        
-                                                            <script async
-                                                                src="/libs/others/busuanzi.pure.mini.js"></script>
-                                                            
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
 
-                                                                
+    
 
-                                                                        
+    
 
-                                                                                
-                                                                                    <script type="text/javascript"
-                                                                                        color="0,0,255"
-                                                                                        pointColor="0,0,255"
-                                                                                        opacity='0.7'
-                                                                                        zIndex="-1"
-                                                                                        count="99"
-                                                                                        src="/libs/background/canvas-nest.js"></script>
-                                                                                    
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
 
-                                                                                        
-                                                                                            
-                                                                                                <script
-                                                                                                    type="text/javascript"
-                                                                                                    size="150"
-                                                                                                    alpha='0.6'
-                                                                                                    zIndex="-1"
-                                                                                                    src="/libs/background/ribbon.min.js"
-                                                                                                    async="async"></script>
-                                                                                                
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
 
-                                                                                                    
-                                                                                                        <script
-                                                                                                            type="text/javascript"
-                                                                                                            src="/libs/background/ribbon-dynamic.js"
-                                                                                                            async="async"></script>
-                                                                                                        
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
 
-                                                                                                            
-                                                                                                                <script
-                                                                                                                    src="/libs/instantpage/instantpage.js"
-                                                                                                                    type="module"></script>
-                                                                                                                
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
 
-                                                                                                                    <div
-                                                                                                                        id="weather-v2-plugin-simple">
-                                                                                                                    </div>
-                                                                                                                    <script>
-                                                                                                                        WIDGET = {
-                                                                                                                            CONFIG: {
-                                                                                                                                "modules": "01234",
-                                                                                                                                "background": 1,
-                                                                                                                                "tmpColor": "FFFFFF",
-                                                                                                                                "tmpSize": 16,
-                                                                                                                                "cityColor": "FFFFFF",
-                                                                                                                                "citySize": 16,
-                                                                                                                                "aqiSize": 16,
-                                                                                                                                "weatherIconSize": 24,
-                                                                                                                                "alertIconSize": 18,
-                                                                                                                                "padding": "10px 10px 10px 10px",
-                                                                                                                                "shadow": "1",
-                                                                                                                                "language": "auto",
-                                                                                                                                "borderRadius": 5,
-                                                                                                                                "fixed": "false",
-                                                                                                                                "vertical": "middle",
-                                                                                                                                "horizontal": "center",
-                                                                                                                                "key": "cT3BGIaCRd"
-                                                                                                                            }
-                                                                                                                        }
-                                                                                                                    </script>
-                                                                                                                    <script
-                                                                                                                        src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
-                                                                                                                    <script
-                                                                                                                        src="https://cdn.jsdelivr.net/gh/stevenjoezhang/live2d-widget/autoload.js"></script>
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
 
-                                                                                                                    <script
-                                                                                                                        type="text/javascript"
-                                                                                                                        color="0,0,255"
-                                                                                                                        opacity='0.7'
-                                                                                                                        zIndex="-2"
-                                                                                                                        count="99"
-                                                                                                                        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
 
-                </body>
+</body>
 
 </html>

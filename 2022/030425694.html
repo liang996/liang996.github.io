@@ -35,10 +35,10 @@
 <link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
 
-    
 
-                <body>
-                    <header class="navbar-fixed">
+
+<body>
+    <header class="navbar-fixed">
     <nav id="headNav" class="bg-color nav-transparent">
         <div id="navContainer" class="nav-wrapper container">
             <div class="brand-logo">
@@ -136,6 +136,17 @@
     <a href="/gallery" class="waves-effect waves-light">
       
       <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
     </a>
     
   </li>
@@ -254,6 +265,17 @@
       
         </li>
         
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
         
         <li><div class=" divider">
 </div>
@@ -329,7 +351,7 @@
 
 </header>
 
-                        
+    
 
 
 
@@ -743,8 +765,7 @@ sessionStorage<span class="token punctuation">.</span><span class="token functio
 <span class="token comment" spellcheck="true">// 取值时：把获取到的Json字符串转换回对象</span>
 <span class="token keyword">var</span> userJsonStr <span class="token operator">=</span> sessionStorage<span class="token punctuation">.</span><span class="token function">getItem</span><span class="token punctuation">(</span><span class="token string">'user'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 userEntity <span class="token operator">=</span> JSON<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span>userJsonStr<span class="token punctuation">)</span><span class="token punctuation">;</span>
-console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>userEntity<span class="token punctuation">.</span>name<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// => tom</span>
-</code></pre>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>userEntity<span class="token punctuation">.</span>name<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// => tom</span></code></pre>
 <p>浏览器本地存储统称为 webStorage，包括了 localStorage 和 sessionStorage</p>
 <p><strong>四、session(附加)</strong></p>
 <p>上面提到了 cookie，顺带提一下 session。客户端第一次访问服务器，服务器种植一个 cookie，保存唯一的 sessionId。后面客户端再次访问，会读取此 sessionId，随即能在服务端读取到此 id 保存的会话对象。<br>特点：</p>
@@ -761,7 +782,7 @@ console<span class="token punctuation">.</span><span class="token function">log<
 <p>从上面的例子可以体会到作用域的概念，变量 inVariable 在全局作用域没有声明，所以在全局作用域下取值会报错。我们可以这样理解：</p>
 <p>1.<code>作用域就是一个独立的地盘，让变量不会外泄、暴露出去。</code></p>
 <p>2 . <code>作用域是分层的，内层作用域可以访问外层作用域的变量，反之则不行。</code></p>
-<p>3.<code>变量的作用域无非就是两种：全局变量和局部变量。 </code></p>
+<p>3.<code>变量的作用域无非就是两种：全局变量和局部变量。</code></p>
 <p>ES6 之前 JavaScript 没有块级作用域,只有全局作用域和函数作用域。ES6 的到来，为我们提供了‘块级作用域’,可通过新增命令 let 和 const 来体现。</p>
 <p><strong>2.</strong> 什么是作用域链</p>
 <p>根据在内部函数可以访问外部函数变量的这种机制，用链式查找决定哪些数据能被内部函数访问。<br>如果父级也没呢？再一层一层向上寻找，直到找到全局作用域还是没找到，就宣布放弃。这种一层一层的关系，就是 作用域链 。</p>
@@ -1305,29 +1326,33 @@ console<span class="token punctuation">.</span><span class="token function">log<
             <div class="article-badge left-badge text-color">
                 <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
             <div class="card">
-                <a href="/2022/052661760.html">
+                <a href="/2022/030419579.html">
                     <div class="card-image">
                         
                         
-                        <img src="/medias/featureimages/10.jpg" class="responsive-img" alt="vue2学习总结">
+                        <img src="/medias/featureimages/7.jpg" class="responsive-img" alt="vue中路由跳转传递参数的五种方式">
                         
-                        <span class="card-title">vue2学习总结</span>
+                        <span class="card-title">vue中路由跳转传递参数的五种方式</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            最近利用晚上空闲时间，把vue2相关的知识用例子都敲了一遍，然后把相关的知识点来总结一下
+                            
                         
                     </div>
                     <div class="publish-info">
                         <span class="publish-date">
-                            <i class="far fa-clock fa-fw icon-date"></i>2022-05-26
+                            <i class="far fa-clock fa-fw icon-date"></i>2022-03-04
                         </span>
                         <span class="publish-author">
                             
-                            <i class="fas fa-user fa-fw"></i>
-                            BiLiang
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/vue/" class="post-category">
+                                    vue
+                                </a>
+                            
                             
                         </span>
                     </div>
@@ -1350,31 +1375,31 @@ console<span class="token punctuation">.</span><span class="token function">log<
                 下一篇&nbsp;<i class="fas fa-chevron-right"></i>
             </div>
             <div class="card">
-                <a href="/2022/030444866.html">
+                <a href="/2022/022265068.html">
                     <div class="card-image">
                         
                         
-                        <img src="/medias/featureimages/19.jpg" class="responsive-img" alt="React跳转路由传参3种方法和区别">
+                        <img src="/medias/featureimages/16.jpg" class="responsive-img" alt="link和@import的区别有哪些">
                         
-                        <span class="card-title">React跳转路由传参3种方法和区别</span>
+                        <span class="card-title">link和@import的区别有哪些</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            日常业务中，路由跳转的同时传递参数是比较常见的，为此来总结一下react的跳转方式
+                            
                         
                     </div>
                     <div class="publish-info">
                             <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2022-03-04
+                                <i class="far fa-clock fa-fw icon-date"></i>2022-02-22
                             </span>
                         <span class="publish-author">
                             
                             <i class="fas fa-bookmark fa-fw icon-category"></i>
                             
-                            <a href="/categories/React/" class="post-category">
-                                    React
+                            <a href="/categories/css/" class="post-category">
+                                    css
                                 </a>
                             
                             
@@ -1384,8 +1409,8 @@ console<span class="token punctuation">.</span><span class="token function">log<
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/tags/React/">
-                        <span class="chip bg-color">React</span>
+                    <a href="/tags/css/">
+                        <span class="chip bg-color">css</span>
                     </a>
                     
                 </div>
@@ -1526,7 +1551,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
 
 
 
-                            <footer class="page-footer bg-color">
+    <footer class="page-footer bg-color">
     
     <div class="container row center-align"
         style="margin-bottom: 0px !important;">
@@ -1539,7 +1564,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">153.8k</span>&nbsp;字
+                class="white-color">517.6k</span>&nbsp;字
             
             
             
@@ -1599,7 +1624,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
 
 <div class="progress-bar"></div>
 
-                                <!-- 搜索遮罩框 -->
+    <!-- 搜索遮罩框 -->
 <div id="searchModal" class="modal">
     <div class="modal-content">
         <div class="search-header">
@@ -1618,46 +1643,40 @@ $(function () {
 });
 </script>
 
-                                    <!-- 回到顶部按钮 -->
+    <!-- 回到顶部按钮 -->
 <div id="backTop" class="top-scroll">
     <a class="btn-floating btn-large waves-effect waves-light" href="#!">
         <i class="fas fa-arrow-up"></i>
     </a>
 </div>
 
-                                        <script src="/js/cursor.js"></script>
-                                        <script src="/js/click_show_text.js"></script>
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
 
 
-                                        <script
-                                            src="/libs/materialize/materialize.min.js"></script>
-                                        <script
-                                            src="/libs/masonry/masonry.pkgd.min.js"></script>
-                                        <script
-                                            src="/libs/aos/aos.js"></script>
-                                        <script
-                                            src="/libs/scrollprogress/scrollProgress.min.js"></script>
-                                        <script
-                                            src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-                                        <script
-                                            src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
 
-                                        <script type="text/javascript">
-                                            //只在桌面版网页启用特效
-                                            var windowWidth = $(window).width();
-                                            if (windowWidth > 768) {
-                                                document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
-                                            }
-                                        </script>
-                                        <script type="text/javascript">
-                                            var OriginTitile = document.title, st;
-                                            document.addEventListener("visibilitychange", function () {
-                                                document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
-                                            })
-                                        </script>
-                                        <!-- Baidu Analytics -->
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
 
-                                            <!-- Baidu Push -->
+    <!-- Baidu Push -->
 
 <script>
     (function () {
@@ -1673,93 +1692,70 @@ $(function () {
     })();
 </script>
 
-                                                
-                                                    <script
-                                                        src="/libs/others/clicklove.js"
-                                                        async="async"></script>
-                                                    
-                                                        
-                                                            <script async
-                                                                src="/libs/others/busuanzi.pure.mini.js"></script>
-                                                            
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
 
-                                                                
+    
 
-                                                                        
+    
 
-                                                                                
-                                                                                    <script type="text/javascript"
-                                                                                        color="0,0,255"
-                                                                                        pointColor="0,0,255"
-                                                                                        opacity='0.7'
-                                                                                        zIndex="-1"
-                                                                                        count="99"
-                                                                                        src="/libs/background/canvas-nest.js"></script>
-                                                                                    
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
 
-                                                                                        
-                                                                                            
-                                                                                                <script
-                                                                                                    type="text/javascript"
-                                                                                                    size="150"
-                                                                                                    alpha='0.6'
-                                                                                                    zIndex="-1"
-                                                                                                    src="/libs/background/ribbon.min.js"
-                                                                                                    async="async"></script>
-                                                                                                
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
 
-                                                                                                    
-                                                                                                        <script
-                                                                                                            type="text/javascript"
-                                                                                                            src="/libs/background/ribbon-dynamic.js"
-                                                                                                            async="async"></script>
-                                                                                                        
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
 
-                                                                                                            
-                                                                                                                <script
-                                                                                                                    src="/libs/instantpage/instantpage.js"
-                                                                                                                    type="module"></script>
-                                                                                                                
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
 
-                                                                                                                    <div
-                                                                                                                        id="weather-v2-plugin-simple">
-                                                                                                                    </div>
-                                                                                                                    <script>
-                                                                                                                        WIDGET = {
-                                                                                                                            CONFIG: {
-                                                                                                                                "modules": "01234",
-                                                                                                                                "background": 1,
-                                                                                                                                "tmpColor": "FFFFFF",
-                                                                                                                                "tmpSize": 16,
-                                                                                                                                "cityColor": "FFFFFF",
-                                                                                                                                "citySize": 16,
-                                                                                                                                "aqiSize": 16,
-                                                                                                                                "weatherIconSize": 24,
-                                                                                                                                "alertIconSize": 18,
-                                                                                                                                "padding": "10px 10px 10px 10px",
-                                                                                                                                "shadow": "1",
-                                                                                                                                "language": "auto",
-                                                                                                                                "borderRadius": 5,
-                                                                                                                                "fixed": "false",
-                                                                                                                                "vertical": "middle",
-                                                                                                                                "horizontal": "center",
-                                                                                                                                "key": "cT3BGIaCRd"
-                                                                                                                            }
-                                                                                                                        }
-                                                                                                                    </script>
-                                                                                                                    <script
-                                                                                                                        src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
-                                                                                                                    <script
-                                                                                                                        src="https://cdn.jsdelivr.net/gh/stevenjoezhang/live2d-widget/autoload.js"></script>
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
 
-                                                                                                                    <script
-                                                                                                                        type="text/javascript"
-                                                                                                                        color="0,0,255"
-                                                                                                                        opacity='0.7'
-                                                                                                                        zIndex="-2"
-                                                                                                                        count="99"
-                                                                                                                        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
 
-                </body>
+</body>
 
 </html>

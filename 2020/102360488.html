@@ -35,10 +35,10 @@
 <link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
 
-    
 
-                <body>
-                    <header class="navbar-fixed">
+
+<body>
+    <header class="navbar-fixed">
     <nav id="headNav" class="bg-color nav-transparent">
         <div id="navContainer" class="nav-wrapper container">
             <div class="brand-logo">
@@ -136,6 +136,17 @@
     <a href="/gallery" class="waves-effect waves-light">
       
       <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
     </a>
     
   </li>
@@ -254,6 +265,17 @@
       
         </li>
         
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
         
         <li><div class=" divider">
 </div>
@@ -329,7 +351,7 @@
 
 </header>
 
-                        
+    
 
 
 
@@ -495,21 +517,21 @@
                 
                 <div class="post-date info-break-policy">
                     <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
-                    2021-02-04
+                    2026-12-07
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    3.1k
+                    2.2k
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    13 分
+                    9 分
                 </div>
                 
 
@@ -703,13 +725,7 @@
 <p> <strong>7.【iOS/Android】支付宝对接支付、提现</strong></p>
 <p><a target="_blank" rel="noopener" href="https://github.com/uiwjs/react-native-uiwjs-alipay">支付宝对接支付、提现</a></p>
 <p> <strong>8.复制功能组件</strong></p>
-<p><a target="_blank" rel="noopener" href="https://github.com/react-native-community/clipboard">复制功能组件</a><br> <strong>9.导航栏切换组件</strong></p>
-<p><a target="_blank" rel="noopener" href="https://github.com/satya164/react-native-tab-view#readme">导航栏切换组件</a><br><a target="_blank" rel="noopener" href="https://blog.csdn.net/qq_21937107/article/details/97113674">导航栏切换组件实例</a></p>
-<p> <strong>10.时间选择器组件</strong></p>
-<p><a target="_blank" rel="noopener" href="https://github.com/xgfe/react-native-datepicker#readme">时间选择器组件</a></p>
-<p> <strong>11.图表数据组件</strong></p>
-<p><a target="_blank" rel="noopener" href="https://github.com/FormidableLabs/victory-native">图表数据组件</a></p>
-<p><a target="_blank" rel="noopener" href="https://formidable.com/open-source/victory/docs/victory-line/">图表数据组件</a></p>
+<p><a target="_blank" rel="noopener" href="https://github.com/react-native-community/clipboard">复制功能组件</a></p>
 <h2 id="React-Native使用原生组件WebView调用pdf文件"><a href="#React-Native使用原生组件WebView调用pdf文件" class="headerlink" title="React Native使用原生组件WebView调用pdf文件"></a>React Native使用原生组件WebView调用pdf文件</h2><ul>
 <li>官方文档：<br>(<a target="_blank" rel="noopener" href="https://reactnative.cn/docs/webview#startinloadingstate">https://reactnative.cn/docs/webview#startinloadingstate</a>)</li>
 <li>参考文档：<br>(<a target="_blank" rel="noopener" href="https://www.jianshu.com/p/d4fa88cc3b3d">https://www.jianshu.com/p/d4fa88cc3b3d</a>)</li>
@@ -738,60 +754,13 @@ import { WebView } from "react-native-webview"</code></pre>
     );
   }</code></pre>
 <h2 id="React-Native-Android-打包应用"><a href="#React-Native-Android-打包应用" class="headerlink" title="React Native Android 打包应用"></a>React Native Android 打包应用</h2><p><a target="_blank" rel="noopener" href="https://reactnative.dev/docs/signed-apk-android/">官方教程参考</a></p>
-<p>1.生成上传需要的秘钥<br>官方教程 <a target="_blank" rel="noopener" href="https://reactnative.dev/docs/signed-apk-android/">https://reactnative.dev/docs/signed-apk-android/</a></p>
-<p>Android要求所有应用都必须先使用证书进行数字签名，然后才能安装。 为了通过Google Play商店分发您的Android应用，需要使用发布密钥对其进行签名，然后再将其用于以后的所有更新。 自2017年以来，借助Google Play的应用签名功能，Google Play可以自动管理签名发布。 但是，在将应用程序二进制文件上传到Google Play之前，需要使用上传密钥对其进行签名。 Android Developers文档上的<a target="_blank" rel="noopener" href="https://developer.android.com/tools/publishing/app-signing.html">“签署应用程序”</a>页面详细描述了该主题。 本指南简要介绍了该过程，并列出了打包JavaScript捆绑包所需的步骤。</p>
-<h2 id="生成上传需要的秘钥"><a href="#生成上传需要的秘钥" class="headerlink" title="生成上传需要的秘钥"></a>生成上传需要的秘钥</h2><blockquote>
-<p>Android要求所有应用都有一个数字签名才会被允许安装在用户手机上，Android开发者官网上的如何给你的 <a target="_blank" rel="noopener" href="https://developer.android.com/tools/publishing/app-signing.html">应用签名文档</a> 描述了签名的细节  </p>
-</blockquote>
-<p>生成签名有两种方式：</p>
-<ul>
-<li>Keytool命令行</li>
-<li>Android Studio界面生成</li>
-</ul>
-<p>您可以使用keytool生成专用签名密钥。 在Windows上，必须从 <code>C:\Program Files\Java\jdkx.x.x_x\bin</code> 运行keytool。</p>
-<p>⚠️  注意这个秘钥是私有的，请不要上传</p>
-<pre class=" language-shell"><code class="language-shell">$ keytool -genkeypair -v -keystore myProject-upload-key.keystore -alias myProject-key-alias -keyalg RSA -keysize 2048 -validity 10000</code></pre>
-<p>⚠️  生成打包用的 key，将 <code>keystore</code> 命名为 <code>myProject-release-key.keystore</code> 别名 <code>-alias</code> 为 <code>myProject-key-alias</code><br>⚠️  记住要输入的 <code>输入密钥库口令:</code></p>
-<pre class=" language-shell"><code class="language-shell"># 老命令
-keytool -genkey -v -keystore myProject-release-key.keystore -alias myProject-key-alias -keyalg RSA -keysize 2048 -validity 10000
-# 官方新命令
-keytool -genkeypair -v -keystore myProject-release-key.keystore -alias myProject-key-alias -keyalg RSA -keysize 2048 -validity 10000
-# 输入密钥库口令: myProject2020
-# 再次输入新口令:
-# 您的名字与姓氏是什么?
-#   [Unknown]:  Kenny Wong//根据实际情况
-# 您的组织单位名称是什么?
-#   [Unknown]:  junzhuo//根据实际情况
-# 您的组织名称是什么?
-#   [Unknown]:  junzhuo//根据实际情况
-# 您所在的城市或区域名称是什么?
-#   [Unknown]:  shanghai//根据实际情况
-# 您所在的省/市/自治区名称是什么?
-#   [Unknown]:  shanghai//根据实际情况
-# 该单位的双字母国家/地区代码是什么?
-#   [Unknown]:  zh//根据实际情况
-# CN=Kenny Wong, OU=junzhuo, O=junzhuo, L=shanghai, ST=shanghai, C=zh是否正确?
-#   [否]:  y
-#
-# 正在为以下对象生成 2,048 位RSA密钥对和自签名证书 (SHA256withRSA) (有效期为 10,000 天):
-#    CN=Kenny Wong, OU=junzhuo, O=junzhuo, L=shanghai, ST=shanghai, C=zh
-# 输入 <myProject-key-alias> 的密钥口令
-#   (如果和密钥库口令相同, 按回车):
-# [正在存储myProject-upload-key.keystore]
-#
-# 这是一个巨坑 不要迁移标准格式，否则打包错误
-# Warning:
-# JKS 密钥库使用专用格式。建议使用 "keytool -importkeystore -srckeystore myProject-upload-key.keystore -destkeystore myProject-upload-key.keystore -deststoretype pkcs12" 迁移到行业标准格式 PKCS12。</code></pre>
-<p>⚠️⚠️⚠️ 下面这是一个巨坑 不要迁移标准格式，否则打包错误，上面生成命令会提示下面命令，如果你照做了，坑可能爬不出来</p>
-<pre class=" language-shell"><code class="language-shell"># Warning:
-# JKS 密钥库使用专用格式。建议使用 "
-keytool -importkeystore -srckeystore myProject-upload-key.keystore -destkeystore myProject-upload-key.keystore -deststoretype pkcs12
-# " 迁移到行业标准格式 PKCS12。</code></pre>
+<p>1.生成上传需要的秘钥</p>
 <p>2.设置Gradle变量<br><img src="https://i.loli.net/2020/10/23/tmgZNR7Vc9CslwO.png" alt="image"><br>如果 Gradle 加载失败，<a target="_blank" rel="noopener" href="https://gradle.org/">https://gradle.org/</a> 点击下面按钮重新同步</p>
-<p>3.Android 打包应用<br><img src="https://i.loli.net/2020/10/23/tmgZNR7Vc9CslwO.png" alt="image"><br>如果 Gradle 加载失败，<a target="_blank" rel="noopener" href="https://gradle.org/">https://gradle.org/</a> 点击下面按钮重新同步<br><img src="https://i.loli.net/2020/10/27/ofLxJH1QK6rvTZt.png" alt="image"></p>
-<p><img src="https://i.loli.net/2020/10/27/HzPFajpQRrhO7Kv.png" alt="image"></p>
+<p>3.Android 打包应用<br><img src="https://i.loli.net/2020/10/23/tmgZNR7Vc9CslwO.png" alt="image"><br>如果 Gradle 加载失败，<a target="_blank" rel="noopener" href="https://gradle.org/">https://gradle.org/</a> 点击下面按钮重新同步<br><img src="https://shitu-query-nj.su.bcebos.com/2020-10-23/21/16a69e726f6a1868?authorization=bce-auth-v1/7e22d8caf5af46cc9310f1e3021709f3/2020-10-23T13:40:07Z/300/host/c23246323f851c7a33103beae7ecb6b72268d7915430cdf4910f94660bb80afa" alt="image"></p>
+<p><img src="https://shitu-query-nj.su.bcebos.com/2020-10-23/21/348e14556df0b5c2?authorization=bce-auth-v1/7e22d8caf5af46cc9310f1e3021709f3/2020-10-23T13:42:59Z/300/host/b6ee629ce4183f6cea650777f63b0c90026d055abdf2bc8aec60b8fcad1e15a3" alt="image"></p>
+<p><img src="https://shitu-query-nj.su.bcebos.com/2020-10-23/21/b018ae3c32e54225?authorization=bce-auth-v1/7e22d8caf5af46cc9310f1e3021709f3/2020-10-23T13:46:36Z/300/host/a70a7f211cc29d5939a55ff547604fa1b3237fdda91d5a7a7a66764d20e0e9dd" alt="image"></p>
 <p>记得选择生成目录 &lt;项目所在目录&gt;/android/app/build/outputs/apk</p>
-<p><img src="https://i.loli.net/2020/10/27/xCS7PF4ukXmHyQ5.png" alt="image"><br>然后点击<code>finish</code>按钮就可以了</p>
+<p><img src="https://shitu-query-nj.su.bcebos.com/2020-10-23/21/c07f003f93ae619d?authorization=bce-auth-v1/7e22d8caf5af46cc9310f1e3021709f3/2020-10-23T13:48:51Z/300/host/66e207050a8c902f43dc27f473f15f522102f755886d5f6c072ccf4098d7c047" alt="image"></p>
 <h2 id="React-Native安卓打包报错笔记"><a href="#React-Native安卓打包报错笔记" class="headerlink" title="React Native安卓打包报错笔记"></a>React Native安卓打包报错笔记</h2><p> <strong>打包时，报错信息如下</strong></p>
 <p><img src="https://i.loli.net/2020/10/23/GbDsgNt1RoExBfk.png" alt="image"><br> <strong>解决步骤</strong></p>
 <ul>
@@ -802,23 +771,12 @@ keytool -importkeystore -srckeystore myProject-upload-key.keystore -destkeystore
 <p>然后通过了，但是还有一个错误，错误信息如下：</p>
 <p><img src="https://i.loli.net/2020/10/23/tHn1cMd6eJUXjSY.png" alt="image"></p>
 <p>这个错误我先不管，打包是可以成功的</p>
-<h2 id="ios-打包应用"><a href="#ios-打包应用" class="headerlink" title="ios 打包应用"></a>ios 打包应用</h2><h1 id="ios打包笔记"><a href="#ios打包笔记" class="headerlink" title="ios打包笔记"></a>ios打包笔记</h1><p> <strong>准备：主要是获取项目打包的权限</strong></p>
-<p> <strong>第一步：</strong><br> <img src="https://raw.githubusercontent.com/liang996/gallery/master/%E5%8C%851.jpeg" alt="image"></p>
-<p> <strong>第二步：</strong></p>
-<p>  <img src="https://raw.githubusercontent.com/liang996/gallery/master/%E5%8C%852.png" alt="image"></p>
-<p>  <strong>第三步：</strong></p>
-<p>   <img src="https://raw.githubusercontent.com/liang996/gallery/master/%E5%8C%853.png" alt="image"></p>
+<h2 id="ios-打包应用"><a href="#ios-打包应用" class="headerlink" title="ios 打包应用"></a>ios 打包应用</h2><h1 id="ios打包笔记"><a href="#ios打包笔记" class="headerlink" title="ios打包笔记"></a>ios打包笔记</h1><p> <strong>第一步：</strong><br><img src="https://shitu-query-nj.su.bcebos.com/2020-10-23/21/03a1dc6b49e68f1f?authorization=bce-auth-v1/7e22d8caf5af46cc9310f1e3021709f3/2020-10-23T13:54:02Z/300/host/5cf39c4b0e4d7f4a29a47391f1041ffca6f2914c88d8b2f6c0bc24c85d81ce04" alt="image"><br> <strong>第二步：</strong><br><img src="https://shitu-query-nj.su.bcebos.com/2020-10-23/21/f0b1a7057e7a4597?authorization=bce-auth-v1/7e22d8caf5af46cc9310f1e3021709f3/2020-10-23T13:59:40Z/300/host/66f546310a443ed7fe60f2938c7a9e367f613e3d47bddbe3e0fa0a8ed8b15848" alt="image"><br> <strong>第三步：</strong></p>
+<p><img src="https://shitu-query-nj.su.bcebos.com/2020-10-23/22/e2395d007bfd8f65?authorization=bce-auth-v1/7e22d8caf5af46cc9310f1e3021709f3/2020-10-23T14:01:59Z/300/host/77686257ddb154e7a8e9131bc0f227ea7eaf610cc932c8be5e2581e4ee776626" alt="image"></p>
 <p> <strong>第四步：</strong></p>
-<p>  <img src="https://raw.githubusercontent.com/liang996/gallery/master/%E5%8C%854.png" alt="image"></p>
-<p> <strong>开始</strong></p>
-<p> <strong>第一步：</strong></p>
-<p><img src="https://i.loli.net/2020/10/27/TF1fnZwtbypjKI5.png" alt="image"></p>
-<p> <strong>第二步：</strong></p>
-<p><img src="https://i.loli.net/2020/10/27/5bJ9XD7z2lgZmIC.png" alt="image"></p>
-<p> <strong>第三步：</strong></p>
-<p><img src="https://i.loli.net/2020/10/27/XHLgbizrlCFWmeK.png" alt="image"></p>
+<p><img src="https://shitu-query-nj.su.bcebos.com/2020-10-23/22/d8d7939b693d5138?authorization=bce-auth-v1/7e22d8caf5af46cc9310f1e3021709f3/2020-10-23T14:03:15Z/300/host/a5dd936a378651d6bf602e8b082588dc185f7f9cb313a1317e2893681bf6a3c9" alt="image"></p>
 <p>然后直接<code>Next</code></p>
-<p> <strong>第五步：</strong><br><img src="https://i.loli.net/2020/10/27/PkIrvG5bQwljXUp.png" alt="image"></p>
+<p> <strong>第五步：</strong><br><img src="https://shitu-query-nj.su.bcebos.com/2020-10-23/22/e4579d6ad95f901c?authorization=bce-auth-v1/7e22d8caf5af46cc9310f1e3021709f3/2020-10-23T14:06:16Z/300/host/0e3932bbe2a7b96baf96eb83ad6a4f90733562778b67a595eada86023fcbe33a" alt="image"></p>
 <p>然后直接<code>export</code>即可</p>
 <h2 id="React-Native开发安卓高版本-安卓Q-读写文件出错解决及方法"><a href="#React-Native开发安卓高版本-安卓Q-读写文件出错解决及方法" class="headerlink" title="React Native开发安卓高版本 安卓Q 读写文件出错解决及方法"></a>React Native开发安卓高版本 安卓Q 读写文件出错解决及方法</h2><p>Android Q 默认开启沙箱模式 导致出现文件读写失败</p>
 <p>需要在使用动态权限申请的情况下在AndroidManifest.xml中加入</p>
@@ -1648,7 +1606,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
 
 
 
-                            <footer class="page-footer bg-color">
+    <footer class="page-footer bg-color">
     
     <div class="container row center-align"
         style="margin-bottom: 0px !important;">
@@ -1661,7 +1619,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">153.8k</span>&nbsp;字
+                class="white-color">517.6k</span>&nbsp;字
             
             
             
@@ -1721,7 +1679,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
 
 <div class="progress-bar"></div>
 
-                                <!-- 搜索遮罩框 -->
+    <!-- 搜索遮罩框 -->
 <div id="searchModal" class="modal">
     <div class="modal-content">
         <div class="search-header">
@@ -1740,46 +1698,40 @@ $(function () {
 });
 </script>
 
-                                    <!-- 回到顶部按钮 -->
+    <!-- 回到顶部按钮 -->
 <div id="backTop" class="top-scroll">
     <a class="btn-floating btn-large waves-effect waves-light" href="#!">
         <i class="fas fa-arrow-up"></i>
     </a>
 </div>
 
-                                        <script src="/js/cursor.js"></script>
-                                        <script src="/js/click_show_text.js"></script>
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
 
 
-                                        <script
-                                            src="/libs/materialize/materialize.min.js"></script>
-                                        <script
-                                            src="/libs/masonry/masonry.pkgd.min.js"></script>
-                                        <script
-                                            src="/libs/aos/aos.js"></script>
-                                        <script
-                                            src="/libs/scrollprogress/scrollProgress.min.js"></script>
-                                        <script
-                                            src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-                                        <script
-                                            src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
 
-                                        <script type="text/javascript">
-                                            //只在桌面版网页启用特效
-                                            var windowWidth = $(window).width();
-                                            if (windowWidth > 768) {
-                                                document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
-                                            }
-                                        </script>
-                                        <script type="text/javascript">
-                                            var OriginTitile = document.title, st;
-                                            document.addEventListener("visibilitychange", function () {
-                                                document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
-                                            })
-                                        </script>
-                                        <!-- Baidu Analytics -->
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
 
-                                            <!-- Baidu Push -->
+    <!-- Baidu Push -->
 
 <script>
     (function () {
@@ -1795,93 +1747,70 @@ $(function () {
     })();
 </script>
 
-                                                
-                                                    <script
-                                                        src="/libs/others/clicklove.js"
-                                                        async="async"></script>
-                                                    
-                                                        
-                                                            <script async
-                                                                src="/libs/others/busuanzi.pure.mini.js"></script>
-                                                            
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
 
-                                                                
+    
 
-                                                                        
+    
 
-                                                                                
-                                                                                    <script type="text/javascript"
-                                                                                        color="0,0,255"
-                                                                                        pointColor="0,0,255"
-                                                                                        opacity='0.7'
-                                                                                        zIndex="-1"
-                                                                                        count="99"
-                                                                                        src="/libs/background/canvas-nest.js"></script>
-                                                                                    
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
 
-                                                                                        
-                                                                                            
-                                                                                                <script
-                                                                                                    type="text/javascript"
-                                                                                                    size="150"
-                                                                                                    alpha='0.6'
-                                                                                                    zIndex="-1"
-                                                                                                    src="/libs/background/ribbon.min.js"
-                                                                                                    async="async"></script>
-                                                                                                
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
 
-                                                                                                    
-                                                                                                        <script
-                                                                                                            type="text/javascript"
-                                                                                                            src="/libs/background/ribbon-dynamic.js"
-                                                                                                            async="async"></script>
-                                                                                                        
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
 
-                                                                                                            
-                                                                                                                <script
-                                                                                                                    src="/libs/instantpage/instantpage.js"
-                                                                                                                    type="module"></script>
-                                                                                                                
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
 
-                                                                                                                    <div
-                                                                                                                        id="weather-v2-plugin-simple">
-                                                                                                                    </div>
-                                                                                                                    <script>
-                                                                                                                        WIDGET = {
-                                                                                                                            CONFIG: {
-                                                                                                                                "modules": "01234",
-                                                                                                                                "background": 1,
-                                                                                                                                "tmpColor": "FFFFFF",
-                                                                                                                                "tmpSize": 16,
-                                                                                                                                "cityColor": "FFFFFF",
-                                                                                                                                "citySize": 16,
-                                                                                                                                "aqiSize": 16,
-                                                                                                                                "weatherIconSize": 24,
-                                                                                                                                "alertIconSize": 18,
-                                                                                                                                "padding": "10px 10px 10px 10px",
-                                                                                                                                "shadow": "1",
-                                                                                                                                "language": "auto",
-                                                                                                                                "borderRadius": 5,
-                                                                                                                                "fixed": "false",
-                                                                                                                                "vertical": "middle",
-                                                                                                                                "horizontal": "center",
-                                                                                                                                "key": "cT3BGIaCRd"
-                                                                                                                            }
-                                                                                                                        }
-                                                                                                                    </script>
-                                                                                                                    <script
-                                                                                                                        src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
-                                                                                                                    <script
-                                                                                                                        src="https://cdn.jsdelivr.net/gh/stevenjoezhang/live2d-widget/autoload.js"></script>
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
 
-                                                                                                                    <script
-                                                                                                                        type="text/javascript"
-                                                                                                                        color="0,0,255"
-                                                                                                                        opacity='0.7'
-                                                                                                                        zIndex="-2"
-                                                                                                                        count="99"
-                                                                                                                        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
 
-                </body>
+</body>
 
 </html>

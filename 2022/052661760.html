@@ -35,10 +35,10 @@
 <link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
 
-    
 
-                <body>
-                    <header class="navbar-fixed">
+
+<body>
+    <header class="navbar-fixed">
     <nav id="headNav" class="bg-color nav-transparent">
         <div id="navContainer" class="nav-wrapper container">
             <div class="brand-logo">
@@ -136,6 +136,17 @@
     <a href="/gallery" class="waves-effect waves-light">
       
       <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
     </a>
     
   </li>
@@ -254,6 +265,17 @@
       
         </li>
         
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
         
         <li><div class=" divider">
 </div>
@@ -329,7 +351,7 @@
 
 </header>
 
-                        
+    
 
 
 
@@ -485,14 +507,14 @@
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    4.8k
+                    4.7k
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    19 分
+                    18 分
                 </div>
                 
 
@@ -552,7 +574,7 @@
 </li>
 <li><p>接收数据：</p>
 <ol>
-<li><p>第一种方式（只接收）：<code>props:['name'] </code></p>
+<li><p>第一种方式（只接收）：<code>props:['name']</code></p>
 </li>
 <li><p>第二种方式（限制类型）：<code>props:{name:String}</code></p>
 </li>
@@ -566,11 +588,9 @@
 <span class="token punctuation">}</span></code></pre>
 </li>
 </ol>
-<blockquote>
-<p>备注：props 是只读的，Vue 底层会监测你对 props 的修改，如果进行了修改，就会发出警告，若业务需求确实需要修改，那么请复制 props 的内容到 data 中一份，然后去修改 data 中的数据。</p>
-</blockquote>
 </li>
 </ol>
+<pre><code>&gt; 备注：props 是只读的，Vue 底层会监测你对 props 的修改，如果进行了修改，就会发出警告，若业务需求确实需要修改，那么请复制 props 的内容到 data 中一份，然后去修改 data 中的数据。</code></pre>
 <h2 id="mixin-混入"><a href="#mixin-混入" class="headerlink" title="mixin(混入)"></a>mixin(混入)</h2><ol>
 <li><p>功能：可以把多个组件共用的配置提取成一个混入对象</p>
 </li>
@@ -582,7 +602,7 @@
     ....
 }</code></pre>
 <p>第二步使用混入：</p>
-<p>​ 全局混入：<code>Vue.mixin(xxx)</code><br>​ 局部混入：<code>mixins:['xxx'] </code></p>
+<p>​ 全局混入：<code>Vue.mixin(xxx)</code><br>​ 局部混入：<code>mixins:['xxx']</code></p>
 </li>
 </ol>
 <h2 id="插件"><a href="#插件" class="headerlink" title="插件"></a>插件</h2><ol>
@@ -618,7 +638,7 @@
 <p>​ (1).拆分静态组件：组件要按照功能点拆分，命名不要与 html 元素冲突。</p>
 <p>​ (2).实现动态组件：考虑好数据的存放位置，数据是一个组件在用，还是一些组件在用：</p>
 <p>​ 1).一个组件在用：放在组件自身即可。</p>
-<p>​ 2). 一些组件在用：放在他们共同的父组件上（<span style="color:red">状态提升</span>）。</p>
+<p>​ 2). 一些组件在用：放在他们共同的父组件上（状态提升）。</p>
 <p>​ (3).实现交互：从绑定事件开始。</p>
 </li>
 <li><p>props 适用于：</p>
@@ -645,7 +665,7 @@
 <li><p><code>xxxxxStorage.removeItem('key');</code></p>
 <p>​ 该方法接受一个键名作为参数，并把该键名从存储中删除。</p>
 </li>
-<li><p><code> xxxxxStorage.clear()</code></p>
+<li><p><code>xxxxxStorage.clear()</code></p>
 <p>​ 该方法会清空存储中的所有数据。</p>
 </li>
 </ol>
@@ -660,9 +680,9 @@
 </li>
 </ol>
 <h2 id="组件的自定义事件"><a href="#组件的自定义事件" class="headerlink" title="组件的自定义事件"></a>组件的自定义事件</h2><ol>
-<li><p>一种组件间通信的方式，适用于：<strong style="color:red">子组件 ===&gt; 父组件</strong></p>
+<li><p>一种组件间通信的方式，适用于：<strong>子组件 ===&gt; 父组件</strong></p>
 </li>
-<li><p>使用场景：A 是父组件，B 是子组件，B 想给 A 传数据，那么就要在 A 中给 B 绑定自定义事件（<span style="color:red">事件的回调在 A 中</span>）。</p>
+<li><p>使用场景：A 是父组件，B 是子组件，B 想给 A 传数据，那么就要在 A 中给 B 绑定自定义事件（事件的回调在 A 中）。</p>
 </li>
 <li><p>绑定自定义事件：</p>
 <ol>
@@ -685,11 +705,11 @@
 </li>
 <li><p>组件上也可以绑定原生 DOM 事件，需要使用<code>native</code>修饰符。</p>
 </li>
-<li><p>注意：通过<code>this.$refs.xxx.$on('atguigu',回调)</code>绑定自定义事件时，回调<span style="color:red">要么配置在 methods 中</span>，<span style="color:red">要么用箭头函数</span>，否则 this 指向会出问题！</p>
+<li><p>注意：通过<code>this.$refs.xxx.$on('atguigu',回调)</code>绑定自定义事件时，回调要么配置在 methods 中，要么用箭头函数，否则 this 指向会出问题！</p>
 </li>
 </ol>
 <h2 id="全局事件总线（GlobalEventBus）"><a href="#全局事件总线（GlobalEventBus）" class="headerlink" title="全局事件总线（GlobalEventBus）"></a>全局事件总线（GlobalEventBus）</h2><ol>
-<li><p>一种组件间通信的方式，适用于<span style="color:red">任意组件间通信</span>。</p>
+<li><p>一种组件间通信的方式，适用于任意组件间通信。</p>
 </li>
 <li><p>安装全局事件总线：</p>
 <pre class=" language-js"><code class="language-js"><span class="token keyword">new</span> <span class="token class-name">Vue</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
@@ -702,7 +722,7 @@
 </li>
 <li><p>使用事件总线：</p>
 <ol>
-<li><p>接收数据：A 组件想接收数据，则在 A 组件中给$bus 绑定自定义事件，事件的<span style="color:red">回调留在 A 组件自身。</span></p>
+<li><p>接收数据：A 组件想接收数据，则在 A 组件中给$bus 绑定自定义事件，事件的回调留在 A 组件自身。</p>
 <pre class=" language-js"><code class="language-js"><span class="token function">methods</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
   <span class="token function">demo</span><span class="token punctuation">(</span>data<span class="token punctuation">)</span><span class="token punctuation">{</span><span class="token operator">...</span><span class="token operator">...</span><span class="token punctuation">}</span>
 <span class="token punctuation">}</span>
@@ -715,11 +735,11 @@
 </li>
 </ol>
 </li>
-<li><p>最好在 beforeDestroy 钩子中，用$off 去解绑<span style="color:red">当前组件所用到的</span>事件。</p>
+<li><p>最好在 beforeDestroy 钩子中，用$off 去解绑当前组件所用到的事件。</p>
 </li>
 </ol>
 <h2 id="消息订阅与发布（pubsub）"><a href="#消息订阅与发布（pubsub）" class="headerlink" title="消息订阅与发布（pubsub）"></a>消息订阅与发布（pubsub）</h2><ol>
-<li><p>一种组件间通信的方式，适用于<span style="color:red">任意组件间通信</span>。</p>
+<li><p>一种组件间通信的方式，适用于任意组件间通信。</p>
 </li>
 <li><p>使用步骤：</p>
 <ol>
@@ -727,7 +747,7 @@
 </li>
 <li><p>引入: <code>import pubsub from 'pubsub-js'</code></p>
 </li>
-<li><p>接收数据：A 组件想接收数据，则在 A 组件中订阅消息，订阅的<span style="color:red">回调留在 A 组件自身。</span></p>
+<li><p>接收数据：A 组件想接收数据，则在 A 组件中订阅消息，订阅的回调留在 A 组件自身。</p>
 <pre class=" language-js"><code class="language-js"><span class="token function">methods</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
   <span class="token function">demo</span><span class="token punctuation">(</span>data<span class="token punctuation">)</span><span class="token punctuation">{</span><span class="token operator">...</span><span class="token operator">...</span><span class="token punctuation">}</span>
 <span class="token punctuation">}</span>
@@ -738,7 +758,7 @@
 </li>
 <li><p>提供数据：<code>pubsub.publish('xxx',数据)</code></p>
 </li>
-<li><p>最好在 beforeDestroy 钩子中，用<code>PubSub.unsubscribe(pid)</code>去<span style="color:red">取消订阅。</span></p>
+<li><p>最好在 beforeDestroy 钩子中，用<code>PubSub.unsubscribe(pid)</code>去取消订阅。</p>
 </li>
 </ol>
 </li>
@@ -751,7 +771,7 @@
 <h2 id="Vue-封装的过度与动画"><a href="#Vue-封装的过度与动画" class="headerlink" title="Vue 封装的过度与动画"></a>Vue 封装的过度与动画</h2><ol>
 <li><p>作用：在插入、更新或移除 DOM 元素时，在合适的时候给元素添加样式类名。</p>
 </li>
-<li><p>图示：<img src="https://img04.sogoucdn.com/app/a/100520146/5990c1dff7dc7a8fb3b34b4462bd0105" style="width:60%"></p>
+<li><p>图示：<img src="https://img04.sogoucdn.com/app/a/100520146/5990c1dff7dc7a8fb3b34b4462bd0105"></p>
 </li>
 <li><p>写法：</p>
 <ol>
@@ -772,9 +792,8 @@
 </ul>
 </li>
 <li><p>使用<code>&lt;transition&gt;</code>包裹要过度的元素，并配置 name 属性：</p>
-<pre class=" language-vue"><code class="language-vue"><transition name="hello">
-    <h1 v-show="isShow">你好啊！</h1>
-</transition></code></pre>
+<pre class=" language-vue"><code class="language-vue">
+    你好啊！</code></pre>
 </li>
 <li><p>备注：若有多个元素需要过度，则需要使用：<code>&lt;transition-group&gt;</code>，且每个元素都要指定<code>key</code>值。</p>
 </li>
@@ -821,7 +840,7 @@
 <li>缺点：配置略微繁琐，请求资源时必须加前缀。</li>
 </ol>
 <h2 id="插槽"><a href="#插槽" class="headerlink" title="插槽"></a>插槽</h2><ol>
-<li><p>作用：让父组件可以向子组件指定位置插入 html 结构，也是一种组件间通信的方式，适用于 <strong style="color:red">父组件 ===&gt; 子组件</strong> 。</p>
+<li><p>作用：让父组件可以向子组件指定位置插入 html 结构，也是一种组件间通信的方式，适用于 <strong>父组件 ===&gt; 子组件</strong> 。</p>
 </li>
 <li><p>分类：默认插槽、具名插槽、作用域插槽</p>
 </li>
@@ -829,84 +848,42 @@
 <ol>
 <li><p>默认插槽：</p>
 <pre class=" language-vue"><code class="language-vue">父组件中：
-<Category>
-           <div>html结构1</div>
-        </Category>
-子组件中：
-<template>
-  <div>
-    <!-- 定义插槽 -->
-    <slot>插槽默认内容...</slot>
-  </div>
-</template></code></pre>
+
+           html结构1
+
+子组件中：</code></pre>
 </li>
 <li><p>具名插槽：</p>
 <pre class=" language-vue"><code class="language-vue">父组件中：
-<Category>
-            <template slot="center">
-              <div>html结构1</div>
-            </template>
 
-            <template v-slot:footer>
-               <div>html结构2</div>
-            </template>
-        </Category>
-子组件中：
-<template>
-  <div>
-    <!-- 定义插槽 -->
-    <slot name="center">插槽默认内容...</slot>
-    <slot name="footer">插槽默认内容...</slot>
-  </div>
-</template></code></pre>
-</li>
-<li><p>作用域插槽：</p>
-<ol>
-<li><p>理解：<span style="color:red">数据在组件的自身，但根据数据生成的结构需要组件的使用者来决定。</span>（games 数据在 Category 组件中，但使用数据所遍历出来的结构由 App 组件决定）</p>
-</li>
-<li><p>具体编码：</p>
-<pre class=" language-vue"><code class="language-vue">父组件中：
-<Category>
-            <template scope="scopeData">
-                <!-- 生成的是ul列表 -->
-                <ul>
-                    <li v-for="g in scopeData.games" :key="g">{{g}}</li>
-                </ul>
-            </template>
-        </Category>
 
-<Category>
-            <template slot-scope="scopeData">
-                <!-- 生成的是h4标题 -->
-                <h4 v-for="g in scopeData.games" :key="g">{{g}}</h4>
-            </template>
-        </Category>
-子组件中：
-<template>
-  <div>
-    <slot :games="games"></slot>
-  </div>
-</template>
 
-<script>
-export default {
-  name: "Category",
-  props: ["title"],
-  //数据在子组件自身
-  data() {
-    return {
-      games: ["红色警戒", "穿越火线", "劲舞团", "超级玛丽"],
-    };
-  },
-};
-</script></code></pre>
+
+</code></pre>
 </li>
 </ol>
 </li>
 </ol>
-<pre><code></code></pre>
-</li>
-</ol>
+<pre><code>    子组件中：
+    ```
+
+3.  作用域插槽：
+
+    1.  理解：数据在组件的自身，但根据数据生成的结构需要组件的使用者来决定。（games 数据在 Category 组件中，但使用数据所遍历出来的结构由 App 组件决定）
+
+    2.  具体编码：
+
+        ```vue
+        父组件中：
+
+
+
+
+
+
+
+        子组件中：
+        ```</code></pre>
 <h2 id="Vuex"><a href="#Vuex" class="headerlink" title="Vuex"></a>Vuex</h2><h3 id="1-概念"><a href="#1-概念" class="headerlink" title="1.概念"></a>1.概念</h3><p>​ 在 Vue 中实现集中式状态（数据）管理的一个 Vue 插件，对 vue 应用中多个组件的共享状态进行集中式的管理（读/写），也是一种组件间通信的方式，且适用于任意组件间通信。</p>
 <h3 id="2-何时使用？"><a href="#2-何时使用？" class="headerlink" title="2.何时使用？"></a>2.何时使用？</h3><p>​ 多个组件需要共享数据时</p>
 <h3 id="3-搭建-vuex-环境"><a href="#3-搭建-vuex-环境" class="headerlink" title="3.搭建 vuex 环境"></a>3.搭建 vuex 环境</h3><ol>
@@ -1142,10 +1119,9 @@ Vue<span class="token punctuation">.</span><span class="token function">use</spa
 <span class="token keyword">export</span> <span class="token keyword">default</span> router<span class="token punctuation">;</span></code></pre>
 </li>
 <li><p>实现切换（active-class 可配置高亮样式）</p>
-<pre class=" language-vue"><code class="language-vue"><router-link active-class="active" to="/about">About</router-link></code></pre>
+<pre class=" language-vue"><code class="language-vue">About</code></pre>
 </li>
 <li><p>指定展示位置</p>
-<pre class=" language-vue"><code class="language-vue"><router-view></router-view></code></pre>
 </li>
 </ol>
 <h3 id="2-几个注意点"><a href="#2-几个注意点" class="headerlink" title="2.几个注意点"></a>2.几个注意点</h3><ol>
@@ -1179,25 +1155,20 @@ Vue<span class="token punctuation">.</span><span class="token function">use</spa
 <span class="token punctuation">]</span><span class="token punctuation">;</span></code></pre>
 </li>
 <li><p>跳转（要写完整路径）：</p>
-<pre class=" language-vue"><code class="language-vue"><router-link to="/home/news">News</router-link></code></pre>
+<pre class=" language-vue"><code class="language-vue">News</code></pre>
 </li>
 </ol>
 <h3 id="4-路由的-query-参数"><a href="#4-路由的-query-参数" class="headerlink" title="4.路由的 query 参数"></a>4.路由的 query 参数</h3><ol>
 <li><p>传递参数</p>
-<pre class=" language-vue"><code class="language-vue"><!-- 跳转并携带query参数，to的字符串写法 -->
-<router-link :to="/home/message/detail?id=666&title=你好">跳转</router-link>
+<pre class=" language-vue"><code class="language-vue">
+跳转
 
-<!-- 跳转并携带query参数，to的对象写法 -->
-<router-link
-  :to="{
-    path: '/home/message/detail',
-    query: {
-      id: 666,
-      title: '你好',
-    },
-  }"
->跳转</router-link></code></pre>
+</code></pre>
 </li>
+</ol>
+<pre><code>跳转
+```</code></pre>
+<ol start="2">
 <li><p>接收参数：</p>
 <pre class=" language-js"><code class="language-js">$route<span class="token punctuation">.</span>query<span class="token punctuation">.</span>id<span class="token punctuation">;</span>
 $route<span class="token punctuation">.</span>query<span class="token punctuation">.</span>title<span class="token punctuation">;</span></code></pre>
@@ -1228,26 +1199,19 @@ $route<span class="token punctuation">.</span>query<span class="token punctuatio
 <span class="token punctuation">}</span></code></pre>
 </li>
 <li><p>简化跳转：</p>
-<pre class=" language-vue"><code class="language-vue"><!--简化前，需要写完整的路径 -->
-<router-link to="/demo/test/welcome">跳转</router-link>
+<pre class=" language-vue"><code class="language-vue">
+跳转
 
-<!--简化后，直接通过名字跳转 -->
-<router-link :to="{ name: 'hello' }">跳转</router-link>
-
-<!--简化写法配合传递参数 -->
-<router-link
-  :to="{
-    name: 'hello',
-    query: {
-      id: 666,
-      title: '你好',
-    },
-  }"
->跳转</router-link></code></pre>
+</code></pre>
 </li>
 </ol>
 </li>
 </ol>
+<pre><code>    跳转
+
+
+    跳转
+    ```</code></pre>
 <h3 id="6-路由的-params-参数"><a href="#6-路由的-params-参数" class="headerlink" title="6.路由的 params 参数"></a>6.路由的 params 参数</h3><ol>
 <li><p>配置路由，声明接收 params 参数</p>
 <pre class=" language-js"><code class="language-js"><span class="token punctuation">{</span>
@@ -1272,23 +1236,17 @@ $route<span class="token punctuation">.</span>query<span class="token punctuatio
 <span class="token punctuation">}</span></code></pre>
 </li>
 <li><p>传递参数</p>
-<pre class=" language-vue"><code class="language-vue"><!-- 跳转并携带params参数，to的字符串写法 -->
-<router-link :to="/home/message/detail/666/你好">跳转</router-link>
+<pre class=" language-vue"><code class="language-vue">
+跳转
 
-<!-- 跳转并携带params参数，to的对象写法 -->
-<router-link
-  :to="{
-    name: 'xiangqing',
-    params: {
-      id: 666,
-      title: '你好',
-    },
-  }"
->跳转</router-link></code></pre>
-<blockquote>
-<p>特别注意：路由携带 params 参数时，若使用 to 的对象写法，则不能使用 path 配置项，必须使用 name 配置！</p>
-</blockquote>
+</code></pre>
 </li>
+</ol>
+<pre><code>跳转
+```
+
+&gt; 特别注意：路由携带 params 参数时，若使用 to 的对象写法，则不能使用 path 配置项，必须使用 name 配置！</code></pre>
+<ol start="3">
 <li><p>接收参数：</p>
 <pre class=" language-js"><code class="language-js">$route<span class="token punctuation">.</span>params<span class="token punctuation">.</span>id<span class="token punctuation">;</span>
 $route<span class="token punctuation">.</span>params<span class="token punctuation">.</span>title<span class="token punctuation">;</span></code></pre>
@@ -1320,7 +1278,7 @@ $route<span class="token punctuation">.</span>params<span class="token punctuati
 <li>如何开启<code>replace</code>模式：<code>&lt;router-link replace .......&gt;News&lt;/router-link&gt;</code></li>
 </ol>
 <h3 id="9-编程式路由导航"><a href="#9-编程式路由导航" class="headerlink" title="9.编程式路由导航"></a>9.编程式路由导航</h3><ol>
-<li><p>作用：不借助<code>&lt;router-link&gt; </code>实现路由跳转，让路由跳转更加灵活</p>
+<li><p>作用：不借助<code>&lt;router-link&gt;</code> 实现路由跳转，让路由跳转更加灵活</p>
 </li>
 <li><p>具体编码：</p>
 <pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">//$router的两个API</span>
@@ -1348,9 +1306,6 @@ $route<span class="token punctuation">.</span>params<span class="token punctuati
 <li><p>作用：让不展示的路由组件保持挂载，不被销毁。</p>
 </li>
 <li><p>具体编码：</p>
-<pre class=" language-vue"><code class="language-vue"><keep-alive include="News"> 
-    <router-view></router-view>
-</keep-alive></code></pre>
 </li>
 </ol>
 <h3 id="11-两个新的生命周期钩子"><a href="#11-两个新的生命周期钩子" class="headerlink" title="11.两个新的生命周期钩子"></a>11.两个新的生命周期钩子</h3><ol>
@@ -1945,7 +1900,7 @@ beforeRouteLeave <span class="token punctuation">(</span>to<span class="token pu
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            Vue 和 React 区别
+                            
                         
                     </div>
                     <div class="publish-info">
@@ -1998,19 +1953,19 @@ beforeRouteLeave <span class="token punctuation">(</span>to<span class="token pu
                 下一篇&nbsp;<i class="fas fa-chevron-right"></i>
             </div>
             <div class="card">
-                <a href="/2022/030425694.html">
+                <a href="/2022/030444866.html">
                     <div class="card-image">
                         
                         
-                        <img src="/medias/featureimages/2.jpg" class="responsive-img" alt="个人面试总结三">
+                        <img src="/medias/featureimages/19.jpg" class="responsive-img" alt="React跳转路由传参3种方法和区别">
                         
-                        <span class="card-title">个人面试总结三</span>
+                        <span class="card-title">React跳转路由传参3种方法和区别</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            前端面试
+                            
                         
                     </div>
                     <div class="publish-info">
@@ -2021,8 +1976,8 @@ beforeRouteLeave <span class="token punctuation">(</span>to<span class="token pu
                             
                             <i class="fas fa-bookmark fa-fw icon-category"></i>
                             
-                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
-                                    前端面试
+                            <a href="/categories/React/" class="post-category">
+                                    React
                                 </a>
                             
                             
@@ -2032,8 +1987,8 @@ beforeRouteLeave <span class="token punctuation">(</span>to<span class="token pu
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
-                        <span class="chip bg-color">前端面试</span>
+                    <a href="/tags/React/">
+                        <span class="chip bg-color">React</span>
                     </a>
                     
                 </div>
@@ -2174,7 +2129,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
 
 
 
-                            <footer class="page-footer bg-color">
+    <footer class="page-footer bg-color">
     
     <div class="container row center-align"
         style="margin-bottom: 0px !important;">
@@ -2187,7 +2142,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">153.8k</span>&nbsp;字
+                class="white-color">517.6k</span>&nbsp;字
             
             
             
@@ -2247,7 +2202,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
 
 <div class="progress-bar"></div>
 
-                                <!-- 搜索遮罩框 -->
+    <!-- 搜索遮罩框 -->
 <div id="searchModal" class="modal">
     <div class="modal-content">
         <div class="search-header">
@@ -2266,46 +2221,40 @@ $(function () {
 });
 </script>
 
-                                    <!-- 回到顶部按钮 -->
+    <!-- 回到顶部按钮 -->
 <div id="backTop" class="top-scroll">
     <a class="btn-floating btn-large waves-effect waves-light" href="#!">
         <i class="fas fa-arrow-up"></i>
     </a>
 </div>
 
-                                        <script src="/js/cursor.js"></script>
-                                        <script src="/js/click_show_text.js"></script>
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
 
 
-                                        <script
-                                            src="/libs/materialize/materialize.min.js"></script>
-                                        <script
-                                            src="/libs/masonry/masonry.pkgd.min.js"></script>
-                                        <script
-                                            src="/libs/aos/aos.js"></script>
-                                        <script
-                                            src="/libs/scrollprogress/scrollProgress.min.js"></script>
-                                        <script
-                                            src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-                                        <script
-                                            src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
 
-                                        <script type="text/javascript">
-                                            //只在桌面版网页启用特效
-                                            var windowWidth = $(window).width();
-                                            if (windowWidth > 768) {
-                                                document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
-                                            }
-                                        </script>
-                                        <script type="text/javascript">
-                                            var OriginTitile = document.title, st;
-                                            document.addEventListener("visibilitychange", function () {
-                                                document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
-                                            })
-                                        </script>
-                                        <!-- Baidu Analytics -->
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
 
-                                            <!-- Baidu Push -->
+    <!-- Baidu Push -->
 
 <script>
     (function () {
@@ -2321,93 +2270,70 @@ $(function () {
     })();
 </script>
 
-                                                
-                                                    <script
-                                                        src="/libs/others/clicklove.js"
-                                                        async="async"></script>
-                                                    
-                                                        
-                                                            <script async
-                                                                src="/libs/others/busuanzi.pure.mini.js"></script>
-                                                            
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
 
-                                                                
+    
 
-                                                                        
+    
 
-                                                                                
-                                                                                    <script type="text/javascript"
-                                                                                        color="0,0,255"
-                                                                                        pointColor="0,0,255"
-                                                                                        opacity='0.7'
-                                                                                        zIndex="-1"
-                                                                                        count="99"
-                                                                                        src="/libs/background/canvas-nest.js"></script>
-                                                                                    
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
 
-                                                                                        
-                                                                                            
-                                                                                                <script
-                                                                                                    type="text/javascript"
-                                                                                                    size="150"
-                                                                                                    alpha='0.6'
-                                                                                                    zIndex="-1"
-                                                                                                    src="/libs/background/ribbon.min.js"
-                                                                                                    async="async"></script>
-                                                                                                
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
 
-                                                                                                    
-                                                                                                        <script
-                                                                                                            type="text/javascript"
-                                                                                                            src="/libs/background/ribbon-dynamic.js"
-                                                                                                            async="async"></script>
-                                                                                                        
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
 
-                                                                                                            
-                                                                                                                <script
-                                                                                                                    src="/libs/instantpage/instantpage.js"
-                                                                                                                    type="module"></script>
-                                                                                                                
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
 
-                                                                                                                    <div
-                                                                                                                        id="weather-v2-plugin-simple">
-                                                                                                                    </div>
-                                                                                                                    <script>
-                                                                                                                        WIDGET = {
-                                                                                                                            CONFIG: {
-                                                                                                                                "modules": "01234",
-                                                                                                                                "background": 1,
-                                                                                                                                "tmpColor": "FFFFFF",
-                                                                                                                                "tmpSize": 16,
-                                                                                                                                "cityColor": "FFFFFF",
-                                                                                                                                "citySize": 16,
-                                                                                                                                "aqiSize": 16,
-                                                                                                                                "weatherIconSize": 24,
-                                                                                                                                "alertIconSize": 18,
-                                                                                                                                "padding": "10px 10px 10px 10px",
-                                                                                                                                "shadow": "1",
-                                                                                                                                "language": "auto",
-                                                                                                                                "borderRadius": 5,
-                                                                                                                                "fixed": "false",
-                                                                                                                                "vertical": "middle",
-                                                                                                                                "horizontal": "center",
-                                                                                                                                "key": "cT3BGIaCRd"
-                                                                                                                            }
-                                                                                                                        }
-                                                                                                                    </script>
-                                                                                                                    <script
-                                                                                                                        src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
-                                                                                                                    <script
-                                                                                                                        src="https://cdn.jsdelivr.net/gh/stevenjoezhang/live2d-widget/autoload.js"></script>
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
 
-                                                                                                                    <script
-                                                                                                                        type="text/javascript"
-                                                                                                                        color="0,0,255"
-                                                                                                                        opacity='0.7'
-                                                                                                                        zIndex="-2"
-                                                                                                                        count="99"
-                                                                                                                        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
 
-                </body>
+</body>
 
 </html>

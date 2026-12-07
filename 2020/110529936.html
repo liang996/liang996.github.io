@@ -35,10 +35,10 @@
 <link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
 
-    
 
-                <body>
-                    <header class="navbar-fixed">
+
+<body>
+    <header class="navbar-fixed">
     <nav id="headNav" class="bg-color nav-transparent">
         <div id="navContainer" class="nav-wrapper container">
             <div class="brand-logo">
@@ -136,6 +136,17 @@
     <a href="/gallery" class="waves-effect waves-light">
       
       <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
     </a>
     
   </li>
@@ -254,6 +265,17 @@
       
         </li>
         
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
         
         <li><div class=" divider">
 </div>
@@ -329,7 +351,7 @@
 
 </header>
 
-                        
+    
 
 
 
@@ -491,21 +513,21 @@
                 
                 <div class="post-date info-break-policy">
                     <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
-                    2021-12-23
+                    2026-12-07
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    1.9k
+                    4.9k
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    6 分
+                    18 分
                 </div>
                 
 
@@ -522,115 +544,341 @@
             <div id="articleContent">
                 <h1 id="目录"><a href="#目录" class="headerlink" title="目录"></a>目录</h1><ul>
 <li><a href="#%E7%9B%AE%E5%BD%95">目录</a></li>
-<li><a href="#http%E7%8A%B6%E6%80%81%E7%A0%81%E5%88%86%E7%B1%BB">HTTP 状态码分类</a></li>
+<li><a href="#http%E7%8A%B6%E6%80%81%E7%A0%81%E5%88%86%E7%B1%BB">HTTP状态码分类</a></li>
 <li><a href="#%E4%B8%80%E4%BA%9B%E5%B8%B8%E8%A7%81%E7%9A%84%E7%8A%B6%E6%80%81%E7%A0%81%E4%B8%BA">一些常见的状态码为：</a></li>
-<li><a href="#%E4%BB%A51%E5%BC%80%E7%9A%84%E7%8A%B6%E6%80%81%E7%A0%81%E6%8E%A5%E5%8F%97%E7%9A%84%E8%AF%B7%E6%B1%82%E6%AD%A3%E5%9C%A8%E5%A4%84%E7%90%86">以 1 开的状态码（接受的请求正在处理）</a></li>
-<li><a href="#%E4%BB%A52%E5%BC%80%E7%9A%84%E7%8A%B6%E6%80%81%E7%A0%81%E8%AF%B7%E6%B1%82%E6%88%90%E5%8A%9F">以 2 开的状态码（请求成功）</a></li>
-<li><a href="#%E4%BB%A53%E5%BC%80%E7%9A%84%E7%8A%B6%E6%80%81%E7%A0%81%E9%87%8D%E5%AE%9A%E5%90%91">以 3 开的状态码（重定向）</a></li>
-<li><a href="#%E4%BB%A54%E5%BC%80%E7%9A%84%E7%8A%B6%E6%80%81%E7%A0%81%E8%AF%B7%E6%B1%82%E9%94%99%E8%AF%AF">以 4 开的状态码（请求错误）</a></li>
-<li><a href="#%E4%BB%A54%E5%BC%80%E7%9A%84%E7%8A%B6%E6%80%81%E7%A0%81%E8%AF%B7%E6%B1%82%E9%94%99%E8%AF%AF-1">以 5 开的状态码（请求错误）</a></li>
+<li><a href="#%E4%BB%A51%E5%BC%80%E7%9A%84%E7%8A%B6%E6%80%81%E7%A0%81%E6%8E%A5%E5%8F%97%E7%9A%84%E8%AF%B7%E6%B1%82%E6%AD%A3%E5%9C%A8%E5%A4%84%E7%90%86">以1开的状态码（接受的请求正在处理）</a></li>
+<li><a href="#%E4%BB%A52%E5%BC%80%E7%9A%84%E7%8A%B6%E6%80%81%E7%A0%81%E8%AF%B7%E6%B1%82%E6%88%90%E5%8A%9F">以2开的状态码（请求成功）</a></li>
+<li><a href="#%E4%BB%A53%E5%BC%80%E7%9A%84%E7%8A%B6%E6%80%81%E7%A0%81%E9%87%8D%E5%AE%9A%E5%90%91">以3开的状态码（重定向）</a></li>
+<li><a href="#%E4%BB%A54%E5%BC%80%E7%9A%84%E7%8A%B6%E6%80%81%E7%A0%81%E8%AF%B7%E6%B1%82%E9%94%99%E8%AF%AF">以4开的状态码（请求错误）</a></li>
+<li><a href="#%E4%BB%A55%E5%BC%80%E7%9A%84%E7%8A%B6%E6%80%81%E7%A0%81%E6%9C%8D%E5%8A%A1%E5%99%A8%E9%94%99%E8%AF%AF">以5开的状态码（服务器错误）</a></li>
+<li><a href="#%E6%98%93%E6%B7%B7%E6%B7%86%E7%8A%B6%E6%80%81%E7%A0%81%E9%80%9F%E8%AE%B0">易混淆状态码速记</a></li>
 </ul>
-<p>HTTP 状态码（英语：HTTP Status Code）是用以表示网页服务器超文本传输协议响应状态的 3 位数字代码。HTTP 状态码的作用是：Web 服务器用来告诉客户端，发生了什么事。</p>
-<h2 id="HTTP-状态码分类"><a href="#HTTP-状态码分类" class="headerlink" title="HTTP 状态码分类"></a>HTTP 状态码分类</h2><p>HTTP 状态码被分为五大类， 目前我们使用的 HTTP 协议版本是 1.1， 支持以下的状态码。随着协议的发展，HTTP 规范中会定义更多的状态码。</p>
+<p>HTTP状态码（英语：HTTP Status Code）是用以表示网页服务器超文本传输协议响应状态的3位数字代码。HTTP状态码的作用是：Web服务器用来告诉客户端，发生了什么事。</p>
+<h2 id="HTTP状态码分类"><a href="#HTTP状态码分类" class="headerlink" title="HTTP状态码分类"></a>HTTP状态码分类</h2><p>HTTP状态码被分为五大类。 这些状态码最初主要由 HTTP/1.1（RFC 7231 等）定义，HTTP/2、HTTP/3 沿用同一套语义；随着协议的发展，HTTP规范中会定义更多的状态码。</p>
 <ul>
 <li>100-199 信息，服务器收到请求，需要请求者继续执行操作</li>
-<li>200-299 用于表示请求成功，操作被成功接收并处理</li>
-<li>300-399 重定向，需要进一步的操作以完成请求，用于已经移动的文件并且常被包含在定位头信息中指定新的地址信息。</li>
-<li>400-499 客户端请求出错，服务器无法处理请求</li>
-<li>500-599 用于指出服务器错误，服务器在处理请求的过程中发生了错误</li>
+<li>　200-299 用于表示请求成功，操作被成功接收并处理</li>
+<li>　300-399 重定向，需要进一步的操作以完成请求，用于已经移动的文件并且常被包含在定位头信息中指定新的地址信息。</li>
+<li>　400-499 客户端请求出错，服务器无法处理请求</li>
+<li>　500-599 用于指出服务器错误，服务器在处理请求的过程中发生了错误</li>
 </ul>
+<blockquote>
+<p>记忆口诀：<strong>1xx 还在路上，2xx 成功，3xx 换个地方，4xx 是你的错，5xx 是我的错</strong>。</p>
+</blockquote>
 <h2 id="一些常见的状态码为："><a href="#一些常见的状态码为：" class="headerlink" title="一些常见的状态码为："></a>一些常见的状态码为：</h2><p>200 - 服务器成功返回网页</p>
-<p>400- 访问的页面域名不存在或者请求错误。主要分为两种。</p>
-<ul>
-<li><p>1、语义有误，当前请求无法被服务器理解。除非进行修改，否则客户端不应该重复提交这个请求。</p>
-</li>
-<li><p>2、请求参数有误。</p>
-</li>
-</ul>
+<p>400 - 客户端请求的语法错误，服务器无法理解</p>
 <p>401 - 请求要求用户的身份认证</p>
 <p>403 - 服务器理解请求客户端的请求，但是拒绝执行此请求</p>
 <p>404 - 请求的网页不存在</p>
 <p>405 - 客户端请求中的方法被禁止。</p>
 <p>500 - 服务器内部错误，无法完成请求</p>
 <p>503 - 服务不可用</p>
-<h2 id="以-1-开的状态码（接受的请求正在处理）"><a href="#以-1-开的状态码（接受的请求正在处理）" class="headerlink" title="以 1 开的状态码（接受的请求正在处理）"></a>以 1 开的状态码（接受的请求正在处理）</h2><ul>
+<h2 id="以1开的状态码（接受的请求正在处理）"><a href="#以1开的状态码（接受的请求正在处理）" class="headerlink" title="以1开的状态码（接受的请求正在处理）"></a>以1开的状态码（接受的请求正在处理）</h2><ul>
 <li><p>100 （继续）： 请求者应当继续提出请求。服务器返回此代码表示已收到请求的第一部分，正在等待其余部分。</p>
+<p>实战中最常见的场景是 <code>Expect: 100-continue</code>：客户端先只发请求头，等服务器回 100 后再发（可能很大的）请求体，避免白白上传一个注定被拒绝的请求（例如 413）。</p>
 </li>
 <li><p>101 （切换协议）： 请求者已要求服务器切换协议，服务器已确认并准备切换。</p>
+<p>WebSocket 握手就靠它：客户端发 <code>Upgrade: websocket</code>，服务端回 <code>101 Switching Protocols</code>，之后这条连接就不再走 HTTP 语义了。</p>
+</li>
+<li><p>102 （处理中）： 服务器已收到并正在处理请求，但还没有响应可用（WebDAV，RFC 2518）。主要用于避免客户端长时间等待而超时。</p>
+</li>
+<li><p>103 （早期提示）： 允许服务器在最终响应之前先发送一些响应头（RFC 8297），典型用途是提前下发 <code>Link: &lt;style.css&gt;; rel=preload</code>，让浏览器提前开始预加载资源。</p>
 </li>
 </ul>
-<h2 id="以-2-开的状态码（请求成功）"><a href="#以-2-开的状态码（请求成功）" class="headerlink" title="以 2 开的状态码（请求成功）"></a>以 2 开的状态码（请求成功）</h2><ul>
-<li>200 （成功）： 表示从客户端发送给服务器的请求被正常处理并返回；一般用于 GET 与 POST 请求</li>
-<li>201 （已创建）： 请求成功并且服务器创建了新的资源。</li>
-<li>202 （已接受） ：服务器已经接受请求，但未处理完成</li>
-<li>203 （非授权信息）： 服务器已成功处理了请求，但返回的 meta 信息不在原始的服务器，而是一个副本。</li>
-<li>204 （无内容）： 服务器成功处理了请求，但在返回的响应报文中不含实体的主体部分（没有资源可以返回）。</li>
-<li>205 （重置内容）： 服务器成功处理了请求，但没有返回任何内容。</li>
-<li>206 （部分内容）： 服务器成功处理了部分 GET 请求，响应报文中包含由 Content-Range 指定范围的实体内容。</li>
+<blockquote>
+<p>注意：1xx 属于<strong>信息性响应</strong>，不算最终状态码，客户端会继续等待后续响应。</p>
+</blockquote>
+<h2 id="以2开的状态码（请求成功）"><a href="#以2开的状态码（请求成功）" class="headerlink" title="以2开的状态码（请求成功）"></a>以2开的状态码（请求成功）</h2><ul>
+<li><p>200 （成功）： 表示从客户端发送给服务器的请求被正常处理并返回，响应中带有响应体。</p>
+<p>它不局限于 GET/POST，PUT、DELETE、PATCH 等任何方法成功都可以返回 200。<strong>「200 = 一定是 GET/POST」是常见误解</strong>；什么时候该用 201 / 204 而不是 200，看下面几条。</p>
+</li>
+<li><p>201 （已创建）： 请求成功并且服务器创建了新的资源。</p>
+<p>典型场景是 POST 创建资源，响应头里通常会带 <code>Location</code> 指明新资源的地址。注意 201 是允许带响应体的（常见做法是把新建的资源回传给前端）。</p>
+</li>
+<li><p>202 （已接受） ：服务器已经接受请求，但尚未处理完成；它不保证请求最终会被执行（可能被拒绝或处理失败）。</p>
+<p>典型场景是异步任务：接口收到请求后先丢进消息队列，立刻返回 202 和一个任务 ID，然后前端轮询或用 WebSocket 拿结果。</p>
+</li>
+<li><p>203 （非授权信息）： 服务器已成功处理了请求，但返回的meta信息不在原始的服务器，而是一个副本。</p>
+<p>常见于中间有<strong>缓存/转换代理</strong>的场景：响应头被代理修改过（比如压缩、裁剪），需要告诉客户端「内容来自原服务器，但被中间层动过手脚」。</p>
+</li>
+<li><p>204 （无内容）： 服务器成功处理了请求，但在返回的响应报文中不含实体的主体部分（没有资源可以返回）。</p>
+<p>典型场景是 <code>DELETE</code> 成功、或者保存表单成功但不需要刷新页面。<strong>204 响应绝对不能带响应体</strong>，所以 <code>fetch</code> 拿到的 <code>res.json()</code> 会直接抛错。</p>
+</li>
+<li><p>205 （重置内容）： 服务器成功处理了请求，响应不含内容，并且要求客户端<strong>重置</strong>发送该请求的文档视图（例如清空表单、回到初始状态）。</p>
+<p>和 204 的区别：204 只是「没内容给你」；205 额外要求「把你那边界面重置一下」。205 同样不能带响应体。</p>
+</li>
+<li><p>206 （部分内容）： 服务器成功处理了部分 GET 请求，响应报文中包含由 Content-Range 指定范围的实体内容。</p>
+<p>触发条件是请求头里带了 <code>Range</code>，典型场景有三个：</p>
+<ol>
+<li>断点续传 / 大文件分片下载；</li>
+<li>视频、音频拖动进度条（播放器按需请求某一段字节）；</li>
+<li>多线程/多连接分段下载。</li>
+</ol>
+<p>响应里必须带 <code>Content-Range: bytes 0-499/1234</code> 这样的头告诉客户端「这次给你的是哪一段、总共多大」。如果 <code>Range</code> 范围越界，服务端应返回 <strong>416</strong> 而不是 206。</p>
+<pre class=" language-http"><code class="language-http">GET /video.mp4 HTTP/1.1
+<span class="token header-name keyword">Range:</span> bytes=0-499
+
+<span class="token response-status">HTTP/1.1 <span class="token property">206 Partial Content</span></span>
+<span class="token header-name keyword">Content-Range:</span> bytes 0-499/123456
+<span class="token header-name keyword">Content-Length:</span> 500</code></pre>
+</li>
+<li><p>207 （多状态）： WebDAV 的批量操作响应（RFC 4918），响应体是 XML，里面可以包含多个子状态码，因为一次请求里的多个子操作可能有的成功、有的失败。</p>
+</li>
 </ul>
-<h2 id="以-3-开的状态码（重定向）"><a href="#以-3-开的状态码（重定向）" class="headerlink" title="以 3 开的状态码（重定向）"></a>以 3 开的状态码（重定向）</h2><p>表示要完成请求，需要进一步操作。 通常，这些状态代码用来重定向。</p>
+<h2 id="以3开的状态码（重定向）"><a href="#以3开的状态码（重定向）" class="headerlink" title="以3开的状态码（重定向）"></a>以3开的状态码（重定向）</h2><p>表示要完成请求，需要进一步操作。 通常，这些状态代码用来重定向。</p>
 <ul>
 <li><p>300 （多种选择）： 针对请求，服务器可执行多种操作。服务器可根据请求者 (user agent) 选择一项操作，或提供操作列表供请求者选择。</p>
 </li>
-<li><p>301 （永久移动）： 永久性重定向，表示请求的资源被分配了新的 URL，之后应使用更改的 URL；</p>
+<li><p>301 （永久移动）： 永久性重定向，表示请求的资源被分配了新的URL，之后应使用更改的URL；搜索引擎会把权重转移到新地址。</p>
+<p><strong>语义上允许把请求方法从 POST 改成 GET</strong>（历史遗留行为，浏览器都这么干），所以 POST 请求遇到 301 后数据会丢。<strong>如果必须保留 POST，用 308。</strong></p>
 </li>
-<li><p>302 （临时移动）： 临时移动。与 301 类似。但资源只是临时被移动。客户端应继续使用原有 URI</p>
+<li><p>302 （临时移动）： 临时移动。与301类似。但资源只是临时被移动。客户端应继续使用原有URI。</p>
+<p>实践中浏览器的行为和 301 一样：也可能把 POST 降级成 GET。所以「302 = 一定保持原方法」同样是误解。</p>
 </li>
-<li><p>303 （查看其他位置）：查看其它地址。与 301 类似。使用 GET 和 POST 请求查看</p>
+<li><p>303 （查看其他位置）： 服务器把请求重定向到另一个地址，<strong>并且明确要求客户端用 GET 去请求新地址</strong>（HEAD 除外）。</p>
+<p>这是它和 301/302 最大的区别：302 的「改 GET」是历史遗留的惯例，而 303 是规范层面写死的语义。典型场景是 POST 提交表单成功后，重定向到结果页，避免用户刷新时重复提交（Post/Redirect/Get 模式）。</p>
 </li>
 <li><p>304 （未修改）： 自从上次请求后，请求的网页未修改过。服务器返回此响应时，不会返回网页内容。</p>
+<p>304 <strong>不是重定向</strong>，它属于「条件请求 + 缓存协商」的结果：客户端带 <code>If-None-Match</code>（配合 ETag）或 <code>If-Modified-Since</code>（配合 Last-Modified）发请求，服务端判断资源没变就回 304，响应里<strong>没有响应体</strong>，浏览器直接用本地缓存。</p>
+<pre class=" language-http"><code class="language-http">GET /app.js HTTP/1.1
+<span class="token header-name keyword">If-None-Match:</span> "abc123"
+
+<span class="token response-status">HTTP/1.1 <span class="token property">304 Not Modified</span></span>
+<span class="token header-name keyword">ETag:</span> "abc123"
+<span class="token header-name keyword">Cache-Control:</span> max-age=0</code></pre>
+<p>需要注意的两点：</p>
+<ol>
+<li>304 只用于<strong>协商缓存（对比缓存）</strong>。如果响应头里是 <code>Cache-Control: max-age=31536000</code>（强缓存），浏览器根本不会发请求，直接读本地缓存，连 304 都看不到。</li>
+<li>304 响应虽然没 body，但可以（也应该）带上 <code>ETag</code>、<code>Cache-Control</code>、<code>Expires</code> 等缓存相关的头，用来更新本地缓存的过期信息。</li>
+</ol>
 </li>
 <li><p>305 （使用代理）： 请求者只能使用代理访问请求的网页。如果服务器返回此响应，还表示请求者应使用代理。</p>
+<p><strong>该状态码因安全考虑已被废弃（deprecated）</strong>，现代框架和服务器基本不会再返回，实际中看到的多半是历史代码。</p>
 </li>
-<li><p>307 （临时重定向）：临时重定向。与 302 类似。使用 GET 请求重定向</p>
+<li><p>306 （未使用）： 已被保留但不再使用，早期草案里用于「切换代理」。</p>
+</li>
+<li><p>307 （临时重定向）： 临时重定向。<strong>与302类似，但明确要求客户端保持原有的请求方法和请求体不变</strong>——原请求是 POST 就还是 POST，body 一个字节都不能丢。</p>
+<p>用一句话概括：307 = 「临时，且别乱改我的请求」；308 = 「永久，且别乱改我的请求」。</p>
+</li>
+<li><p>308 （永久重定向）： 永久重定向（RFC 7538）。语义等同 301，但<strong>要求客户端保持原有的请求方法与请求体</strong>。</p>
+<p>典型场景：接口从 HTTP 迁到 HTTPS、或者 API 换域名了，但业务上仍是 POST/PUT 提交，这时必须用 308，用 301 会把请求体丢掉。</p>
 </li>
 </ul>
-<h2 id="以-4-开的状态码（请求错误）"><a href="#以-4-开的状态码（请求错误）" class="headerlink" title="以 4 开的状态码（请求错误）"></a>以 4 开的状态码（请求错误）</h2><p>这些状态代码表示请求可能出错，妨碍了客户端的请求，服务器无法处理请求。</p>
+<h3 id="301-302-303-307-308-对比表"><a href="#301-302-303-307-308-对比表" class="headerlink" title="301 / 302 / 303 / 307 / 308 对比表"></a>301 / 302 / 303 / 307 / 308 对比表</h3><table>
+<thead>
+<tr>
+<th>状态码</th>
+<th>永久/临时</th>
+<th>允许改方法</th>
+<th>允许丢请求体</th>
+<th>典型场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>301</td>
+<td>永久</td>
+<td>是（可能降级为 GET）</td>
+<td>是</td>
+<td>域名迁移、http→https、SEO 权重转移</td>
+</tr>
+<tr>
+<td>302</td>
+<td>临时</td>
+<td>是（可能降级为 GET）</td>
+<td>是</td>
+<td>临时活动页、登录跳转</td>
+</tr>
+<tr>
+<td>303</td>
+<td>临时</td>
+<td>必须改成 GET</td>
+<td>—</td>
+<td>PRG 模式：POST 后跳结果页，防重复提交</td>
+</tr>
+<tr>
+<td>307</td>
+<td>临时</td>
+<td>否</td>
+<td>否</td>
+<td>临时跳转但要保留 POST body（如表单校验失败回退）</td>
+</tr>
+<tr>
+<td>308</td>
+<td>永久</td>
+<td>否</td>
+<td>否</td>
+<td>API 永久换域名且仍需 POST/PUT</td>
+</tr>
+</tbody></table>
+<h2 id="以4开的状态码（请求错误）"><a href="#以4开的状态码（请求错误）" class="headerlink" title="以4开的状态码（请求错误）"></a>以4开的状态码（请求错误）</h2><p>这些状态代码表示请求可能出错，妨碍了客户端的请求，服务器无法处理请求。</p>
 <ul>
-<li><p>400&nbsp;&nbsp; （错误请求）：客户端请求的语法错误，服务器无法理解</p>
+<li><p>400 （错误请求）：客户端请求的语法错误，服务器无法理解。</p>
+<p>常见触发点：JSON 格式写错、query 参数类型不对、缺少必填字段、请求体编码错误。<strong>401/403/404 表示「请求本身格式没问题」，400 表示「格式就有问题」</strong>。</p>
 </li>
-<li><p>401&nbsp;&nbsp; （未授权）： 请求要求身份验证。 对于需要登录的网页，服务器可能返回此响应。</p>
+<li><p>401 （未授权）： 请求要求身份验证。 对于需要登录的网页，服务器可能返回此响应。</p>
+<p>规范里 401 的准确含义是 <strong>Unauthorized（未认证）</strong>：你<strong>没带身份信息，或者身份信息无效</strong>。响应里必须带 <code>WWW-Authenticate</code> 头说明用什么认证方式（Basic / Bearer / Digest 等）。</p>
+<p>典型场景：没带 token、token 过期、token 签名不合法。</p>
 </li>
-<li><p>403&nbsp;&nbsp; （禁止）： 服务器理解请求客户端的请求，但是拒绝执行此请求。</p>
+<li><p>403 （禁止）： 服务器理解请求客户端的请求，但是拒绝执行此请求。</p>
+<p>和 401 的区别（面试常考）：<strong>401 是「你是谁？我不认识你」；403 是「我知道你是谁，但你没权限干这个」</strong>。403 不应该用来表示「没登录」——没登录该返回 401。<br>另外，即使带着合法凭证继续重试，403 也不会成功，这是它与 401 的另一个关键差别。</p>
 </li>
-<li><p>404&nbsp;&nbsp; （未找到）：服务器无法根据客户端的请求找到资源（网页）。</p>
+<li><p>404 （未找到）：服务器无法根据客户端的请求找到资源（网页）。</p>
+<p>404 也常被服务端「吞掉」本该返回 403 的场景（出于安全考虑不暴露资源是否存在），所以<strong>看到 404 不一定是真的「资源不存在」</strong>。</p>
 </li>
-<li><p>405&nbsp;&nbsp; （方法禁用）：客户端请求中的方法被禁止。</p>
+<li><p>405 （方法禁用）：客户端请求中的方法被禁止。</p>
+<p>例如接口只支持 GET，你发了 DELETE。响应里应带 <code>Allow</code> 头列出允许的方法（如 <code>Allow: GET, POST</code>），前端可据此改用正确方法。</p>
 </li>
-<li><p>406&nbsp;&nbsp; （不接受）： 服务器无法根据客户端请求的内容特性完成请求。</p>
+<li><p>406 （不接受）： 服务器无法根据客户端请求的内容特性完成请求。</p>
+<p>常见于内容协商失败：<code>Accept: application/xml</code> 但服务端只能给 JSON。开发中如果前端显式指定了 <code>Accept</code> 却写错类型，很容易踩到。</p>
 </li>
-<li><p>407&nbsp;&nbsp; （需要代理授权）： 此状态代码与 401（未授权）类似，但指定请求者应当授权使用代理。</p>
+<li><p>407 （需要代理授权）： 此状态代码与 401（未授权）类似，但指定请求者应当授权使用代理。</p>
 </li>
-<li><p>408&nbsp;&nbsp; （请求超时）：&nbsp; 服务器等候请求时发生超时。</p>
+<li><p>408 （请求超时）： 服务器等候请求时发生超时。</p>
+<p>指的是<strong>客户端发请求太慢</strong>（比如发了头就一直没发 body），服务器等不下去了。如果是「服务器处理太慢」导致客户端放弃，那是 504 而不是 408。</p>
 </li>
-<li><p>409&nbsp;&nbsp; （冲突）：&nbsp; 服务器在完成请求时发生冲突。 服务器必须在响应中包含有关冲突的信息。</p>
+<li><p>409 （冲突）： 服务器在完成请求时发生冲突。 服务器必须在响应中包含有关冲突的信息。</p>
+<p>典型场景：创建资源时唯一键重复、乐观锁版本号对不上（<code>If-Match</code> 的 ETag 不匹配）、用 <code>PUT</code> 更新一个已被别人改掉的资源。</p>
 </li>
-<li><p>410&nbsp;&nbsp; （已删除）： 客户端请求的资源已经不存在。410 不同于 404，如果资源以前有现在被永久删除了可使用 410 代码，网站设计人员可通过 301 代码指定资源的新位置</p>
+<li><p>410 （已删除）： 客户端请求的资源已经不存在。410不同于404，如果资源以前有现在被永久删除了可使用410代码，网站设计人员可通过301代码指定资源的新位置。</p>
 </li>
-<li><p>411&nbsp;&nbsp; （需要有效长度）： 服务器不接受不含有效内容长度标头字段的请求。</p>
+<li><p>411 （需要有效长度）： 服务器不接受不含有效内容长度标头字段的请求。</p>
 </li>
-<li><p>412&nbsp;&nbsp; （未满足前提条件）： 服务器未满足请求者在请求中设置的其中一个前提条件。</p>
+<li><p>412 （未满足前提条件）： 服务器未满足请求者在请求中设置的其中一个前提条件。</p>
 </li>
-<li><p>413&nbsp;&nbsp; （请求实体过大）： 服务器无法处理请求，因为请求实体过大，超出服务器的处理能力。</p>
+<li><p>413 （请求实体过大）： 服务器无法处理请求，因为请求实体过大，超出服务器的处理能力。</p>
+<p>常见于上传文件超过 Nginx <code>client_max_body_size</code> 或后端框架的上限。响应里可选地带上 <code>Retry-After</code> 表示「过多久你再试」。</p>
 </li>
-<li><p>414&nbsp;&nbsp; （请求的 URI 过长）： 请求的 URI（通常为网址）过长，服务器无法处理。</p>
+<li><p>414 （请求的 URI 过长）： 请求的 URI（通常为网址）过长，服务器无法处理。</p>
 </li>
-<li><p>415&nbsp;&nbsp; （不支持的媒体类型）： 请求的格式不受请求页面的支持。</p>
+<li><p>415 （不支持的媒体类型）： 请求的格式不受请求页面的支持。</p>
+<p>常见于 <code>Content-Type</code> 写错：后端要 <code>application/json</code>，你发了 <code>text/plain</code> 或 <code>application/x-www-form-urlencoded</code>。</p>
 </li>
-<li><p>416&nbsp;&nbsp; （请求范围不符合要求）： 如果页面无法提供请求的范围，则服务器会返回此状态代码。</p>
+<li><p>416 （请求范围不符合要求）： 如果页面无法提供请求的范围，则服务器会返回此状态代码。</p>
+<p>例如文件只有 1000 字节，你请求 <code>Range: bytes=2000-3000</code>。</p>
 </li>
-<li><p>417&nbsp;&nbsp; （未满足期望值） 服务器未满足”期望”请求标头字段的要求。</p>
+<li><p>417 （未满足期望值） 服务器未满足”期望”请求标头字段的要求。</p>
+</li>
+<li><p>418 （我是一个茶壶）： 来自 1998 年的愚人节 RFC 2324，本意是个玩笑，<strong>不是正式标准</strong>，但被 Node.js（<code>I'm a teapot</code>）、Go、Spring 等大量实现保留了下来，常见于彩蛋、测试用 Mock、或阻止爬虫访问。</p>
+</li>
+<li><p>422 （无法处理的实体）： 请求格式正确、Content-Type 也对，但<strong>语义上有错误</strong>（RFC 4918）。典型场景是参数校验失败：字段类型合法但取值不合法（邮箱格式对但已被占用、年龄传了负数）。</p>
+<p>与 400 的区别：<strong>400 = 你连话都说不利索（语法/格式问题）；422 = 你话说清楚了，但内容我没法接受（语义问题）</strong>。实际开发中 REST API 的表单校验用 422 比 400 更清晰。</p>
+</li>
+<li><p>428 （需要前置条件）： 要求客户端必须带条件请求头（RFC 6585），用于防止「丢失更新」——服务端要求你先 GET 拿到 ETag，再带 <code>If-Match</code> 来 PUT，避免覆盖别人刚做的修改。</p>
+</li>
+<li><p>429 （请求过多）： 用户在给定时间内发送了太多请求（RFC 6585），即<strong>限流</strong>。</p>
+<p>响应里应带 <code>Retry-After</code> 告诉客户端多久后重试。实战里配 <code>X-RateLimit-Limit</code> / <code>X-RateLimit-Remaining</code> / <code>X-RateLimit-Reset</code> 一类响应头，前端可以据此做退避重试或提示「操作太频繁」。</p>
+</li>
+<li><p>431 （请求头字段过大）： 请求头中的单个字段或整体过大（RFC 6585）。常见于 Cookie 塞太多、或者自定义头里塞了超长 token。</p>
+</li>
+<li><p>451 （因法律原因不可用）： 资源因法律要求被屏蔽（RFC 7725），数字 451 影射《华氏451度》。响应体里通常会说明是哪个机构、依据哪条法律要求屏蔽的。</p>
 </li>
 </ul>
-<h2 id="以-5-开的状态码（请求错误）"><a href="#以-5-开的状态码（请求错误）" class="headerlink" title="以 5 开的状态码（请求错误）"></a>以 5 开的状态码（请求错误）</h2><p>这些状态代码表示服务器在尝试处理请求时发生内部错误。 这些错误可能是服务器本身的错误，而不是请求出错。</p>
+<h2 id="以5开的状态码（服务器错误）"><a href="#以5开的状态码（服务器错误）" class="headerlink" title="以5开的状态码（服务器错误）"></a>以5开的状态码（服务器错误）</h2><p>这些状态代码表示服务器在尝试处理请求时发生内部错误。 这些错误可能是服务器本身的错误，而不是请求出错。</p>
 <ul>
-<li>500 （服务器内部错误）： 服务器遇到错误，无法完成请求。</li>
-<li>501 （尚未实施）： 服务器不具备完成请求的功能。例如，服务器无法识别请求方法时可能会返回此代码。</li>
-<li>502 （错误网关）： 服务器作为网关或代理，从上游服务器收到无效响应。</li>
-<li>503 （服务不可用）： 服务器目前无法使用（由于超载或停机维护）。通常，这只是暂时状态。</li>
-<li>504 （网关超时）： 服务器作为网关或代理，但是没有及时从上游服务器收到请求。</li>
-<li>505 （HTTP 版本不受支持）： 服务器不支持请求中所用的 HTTP 协议版本。</li>
+<li><p>500 （服务器内部错误）： 服务器遇到错误，无法完成请求。</p>
+<p>「代码抛了未捕获异常」通常就是它。<strong>生产环境不要把详细报错栈直接暴露给客户端</strong>（安全风险），但要记日志。</p>
+</li>
+<li><p>501 （尚未实施）： 服务器不具备完成请求的功能。例如，服务器无法识别请求方法时可能会返回此代码。</p>
+<p>和 405 的区别：<strong>405 = 这个资源不支持该方法（方法本身合法）；501 = 服务器压根不认识这个方法/功能还没实现</strong>。比如向一个老服务器发 <code>PATCH</code>、或者服务器不支持 <code>Transfer-Encoding: chunked</code>。</p>
+</li>
+<li><p>502 （错误网关）： 服务器作为网关或代理，从上游服务器收到无效响应。</p>
+<p>典型链路：浏览器 → Nginx → Node/PHP。Node 进程挂了、端口没监听、上游连接被重置、或者上游返回了 Nginx 无法解析的东西，就会变成 502。排查时<strong>先看上游服务是不是活着</strong>。</p>
+</li>
+<li><p>503 （服务不可用）： 服务器目前无法使用（由于超载或停机维护）。通常，这只是暂时状态。</p>
+<p>与 500 的区别：<strong>500 是「我炸了」，503 是「我暂时忙不过来/在维护，你过会儿再来」</strong>。503 应带 <code>Retry-After</code> 头。限流、熔断、维护页都属于 503。SEO 上 503 也比 500 友好——搜索引擎会稍后再来而不是当作永久故障。</p>
+</li>
+<li><p>504 （网关超时）： 服务器作为网关或代理，但是没有及时从上游服务器收到响应。</p>
+<p>常见于上游处理太慢（比如慢 SQL、复杂报表），超过了 Nginx <code>proxy_read_timeout</code>。<strong>客户端自己主动放弃请求属于超时，但服务端视角看到的是「上游没按时给结果」，仍是 504。</strong></p>
+</li>
+<li><p>505 （HTTP 版本不受支持）： 服务器不支持请求中所用的 HTTP 协议版本。</p>
+</li>
+<li><p>507 （存储空间不足）： WebDAV（RFC 4918），服务器无法存储完成请求所需的表示。</p>
+</li>
+<li><p>511 （需要网络认证）： 客户端需要先完成网络层面的认证才能访问（RFC 6585）。典型场景是<strong>连接公共 WiFi 后弹出的那个「登录/关注公众号」Portal 页面</strong>——它就是靠 511 拦截并重定向的。</p>
+</li>
 </ul>
+<h3 id="5xx-排查思路速记"><a href="#5xx-排查思路速记" class="headerlink" title="5xx 排查思路速记"></a>5xx 排查思路速记</h3><table>
+<thead>
+<tr>
+<th>状态码</th>
+<th>谁的锅</th>
+<th>排查方向</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>500</td>
+<td>业务代码</td>
+<td>看应用日志、异常栈</td>
+</tr>
+<tr>
+<td>501</td>
+<td>服务器能力</td>
+<td>该方法/功能是否实现</td>
+</tr>
+<tr>
+<td>502</td>
+<td>上游服务</td>
+<td>上游进程是否存活、端口、连接是否被重置</td>
+</tr>
+<tr>
+<td>503</td>
+<td>负载/维护</td>
+<td>流量是否打满、熔断限流策略、发布维护</td>
+</tr>
+<tr>
+<td>504</td>
+<td>上游太慢</td>
+<td>慢查询、上游耗时、代理超时配置</td>
+</tr>
+</tbody></table>
+<h2 id="易混淆状态码速记"><a href="#易混淆状态码速记" class="headerlink" title="易混淆状态码速记"></a>易混淆状态码速记</h2><table>
+<thead>
+<tr>
+<th>一组</th>
+<th>关键区别</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>301 / 308</td>
+<td>都是永久；301 可能把 POST 变 GET，308 保持原方法</td>
+</tr>
+<tr>
+<td>302 / 307</td>
+<td>都是临时；302 可能把 POST 变 GET，307 保持原方法</td>
+</tr>
+<tr>
+<td>302 / 303</td>
+<td>303 强制用 GET 访问新地址</td>
+</tr>
+<tr>
+<td>401 / 403</td>
+<td>401 没身份/身份无效；403 身份有效但无权限</td>
+</tr>
+<tr>
+<td>404 / 410</td>
+<td>404 找不到；410 明确表示「曾经有，已永久删除」</td>
+</tr>
+<tr>
+<td>400 / 422</td>
+<td>400 语法/格式错；422 格式对但语义错</td>
+</tr>
+<tr>
+<td>405 / 501</td>
+<td>405 该资源不支持此方法；501 服务器不认识此方法</td>
+</tr>
+<tr>
+<td>408 / 504</td>
+<td>408 客户端发太慢；504 上游响应太慢</td>
+</tr>
+<tr>
+<td>500 / 503</td>
+<td>500 崩溃；503 暂时不可用（可重试）</td>
+</tr>
+<tr>
+<td>204 / 205</td>
+<td>204 无响应体；205 无响应体且要求客户端重置视图</td>
+</tr>
+</tbody></table>
 
             </div>
             <hr/>
@@ -1379,7 +1627,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
 
 
 
-                            <footer class="page-footer bg-color">
+    <footer class="page-footer bg-color">
     
     <div class="container row center-align"
         style="margin-bottom: 0px !important;">
@@ -1392,7 +1640,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">153.8k</span>&nbsp;字
+                class="white-color">517.6k</span>&nbsp;字
             
             
             
@@ -1452,7 +1700,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
 
 <div class="progress-bar"></div>
 
-                                <!-- 搜索遮罩框 -->
+    <!-- 搜索遮罩框 -->
 <div id="searchModal" class="modal">
     <div class="modal-content">
         <div class="search-header">
@@ -1471,46 +1719,40 @@ $(function () {
 });
 </script>
 
-                                    <!-- 回到顶部按钮 -->
+    <!-- 回到顶部按钮 -->
 <div id="backTop" class="top-scroll">
     <a class="btn-floating btn-large waves-effect waves-light" href="#!">
         <i class="fas fa-arrow-up"></i>
     </a>
 </div>
 
-                                        <script src="/js/cursor.js"></script>
-                                        <script src="/js/click_show_text.js"></script>
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
 
 
-                                        <script
-                                            src="/libs/materialize/materialize.min.js"></script>
-                                        <script
-                                            src="/libs/masonry/masonry.pkgd.min.js"></script>
-                                        <script
-                                            src="/libs/aos/aos.js"></script>
-                                        <script
-                                            src="/libs/scrollprogress/scrollProgress.min.js"></script>
-                                        <script
-                                            src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-                                        <script
-                                            src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
 
-                                        <script type="text/javascript">
-                                            //只在桌面版网页启用特效
-                                            var windowWidth = $(window).width();
-                                            if (windowWidth > 768) {
-                                                document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
-                                            }
-                                        </script>
-                                        <script type="text/javascript">
-                                            var OriginTitile = document.title, st;
-                                            document.addEventListener("visibilitychange", function () {
-                                                document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
-                                            })
-                                        </script>
-                                        <!-- Baidu Analytics -->
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
 
-                                            <!-- Baidu Push -->
+    <!-- Baidu Push -->
 
 <script>
     (function () {
@@ -1526,93 +1768,70 @@ $(function () {
     })();
 </script>
 
-                                                
-                                                    <script
-                                                        src="/libs/others/clicklove.js"
-                                                        async="async"></script>
-                                                    
-                                                        
-                                                            <script async
-                                                                src="/libs/others/busuanzi.pure.mini.js"></script>
-                                                            
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
 
-                                                                
+    
 
-                                                                        
+    
 
-                                                                                
-                                                                                    <script type="text/javascript"
-                                                                                        color="0,0,255"
-                                                                                        pointColor="0,0,255"
-                                                                                        opacity='0.7'
-                                                                                        zIndex="-1"
-                                                                                        count="99"
-                                                                                        src="/libs/background/canvas-nest.js"></script>
-                                                                                    
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
 
-                                                                                        
-                                                                                            
-                                                                                                <script
-                                                                                                    type="text/javascript"
-                                                                                                    size="150"
-                                                                                                    alpha='0.6'
-                                                                                                    zIndex="-1"
-                                                                                                    src="/libs/background/ribbon.min.js"
-                                                                                                    async="async"></script>
-                                                                                                
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
 
-                                                                                                    
-                                                                                                        <script
-                                                                                                            type="text/javascript"
-                                                                                                            src="/libs/background/ribbon-dynamic.js"
-                                                                                                            async="async"></script>
-                                                                                                        
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
 
-                                                                                                            
-                                                                                                                <script
-                                                                                                                    src="/libs/instantpage/instantpage.js"
-                                                                                                                    type="module"></script>
-                                                                                                                
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
 
-                                                                                                                    <div
-                                                                                                                        id="weather-v2-plugin-simple">
-                                                                                                                    </div>
-                                                                                                                    <script>
-                                                                                                                        WIDGET = {
-                                                                                                                            CONFIG: {
-                                                                                                                                "modules": "01234",
-                                                                                                                                "background": 1,
-                                                                                                                                "tmpColor": "FFFFFF",
-                                                                                                                                "tmpSize": 16,
-                                                                                                                                "cityColor": "FFFFFF",
-                                                                                                                                "citySize": 16,
-                                                                                                                                "aqiSize": 16,
-                                                                                                                                "weatherIconSize": 24,
-                                                                                                                                "alertIconSize": 18,
-                                                                                                                                "padding": "10px 10px 10px 10px",
-                                                                                                                                "shadow": "1",
-                                                                                                                                "language": "auto",
-                                                                                                                                "borderRadius": 5,
-                                                                                                                                "fixed": "false",
-                                                                                                                                "vertical": "middle",
-                                                                                                                                "horizontal": "center",
-                                                                                                                                "key": "cT3BGIaCRd"
-                                                                                                                            }
-                                                                                                                        }
-                                                                                                                    </script>
-                                                                                                                    <script
-                                                                                                                        src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
-                                                                                                                    <script
-                                                                                                                        src="https://cdn.jsdelivr.net/gh/stevenjoezhang/live2d-widget/autoload.js"></script>
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
 
-                                                                                                                    <script
-                                                                                                                        type="text/javascript"
-                                                                                                                        color="0,0,255"
-                                                                                                                        opacity='0.7'
-                                                                                                                        zIndex="-2"
-                                                                                                                        count="99"
-                                                                                                                        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
 
-                </body>
+</body>
 
 </html>

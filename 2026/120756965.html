@@ -1,0 +1,2045 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="前端发布新版本后页面不更新：缓存、发布顺序与刷新兜底的实测拆解, HTML,CSS,JavaScript,React,node">
+    <meta name="description" content="专注于Web知识积累，热爱于每一份生活耕耘">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>前端发布新版本后页面不更新：缓存、发布顺序与刷新兜底的实测拆解 | 灯@塔</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+
+    <script src="/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 5.2.0">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">灯@塔</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/gallery" class="waves-effect waves-light">
+      
+      <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+  <div class="mobile-head bg-color">
+    
+    <img src="/medias/logo.png" class="logo-img circle responsive-img">
+    
+    <div class="logo-name">灯@塔</div>
+    <div class="logo-desc">
+      
+      专注于Web知识积累，热爱于每一份生活耕耘
+      
+    </div>
+  </div>
+
+  
+
+  <ul class="menu-list mobile-menu-list">
+    
+    <li class="m-nav-item">
+      
+      <a href="/" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-home"></i>
+        
+        首页
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/tags" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-tags"></i>
+        
+        标签
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/categories" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-bookmark"></i>
+        
+        分类
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/archives" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-archive"></i>
+        
+        归档
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/about" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-user-circle"></i>
+        
+        关于
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/contact" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-comments"></i>
+        
+        留言板
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/friends" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-address-book"></i>
+        
+        友情链接
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/gallery" class="waves-effect waves-light">
+        
+        <i class="fas fa-fw fa-link"></i>
+        
+        我的相册
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
+        
+        <li><div class=" divider">
+</div>
+</li>
+<li>
+  <a href="https://github.com/liang996" class="waves-effect waves-light" target="_blank">
+    <i class="fab fa-github-square fa-fw"></i>Fork Me
+  </a>
+</li>
+
+</ul>
+</div>
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/liang996" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/23.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">前端发布新版本后页面不更新：缓存、发布顺序与刷新兜底的实测拆解</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        height: calc(100vh - 250px);
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                <span class="chip bg-color">前端面试</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                                <span class="chip bg-color">工程化</span>
+                            </a>
+                        
+                            <a href="/tags/%E7%BC%93%E5%AD%98%E7%AD%96%E7%95%A5/">
+                                <span class="chip bg-color">缓存策略</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                前端面试
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-07
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-07
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    5.9k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    22 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p><strong>先给结论</strong>：发布后页面不更新，本质上只有一个矛盾——浏览器对 HTML 的缓存时间和你对静态资源的缓存时间必须相反。带 hash 的产物要缓存到天荒地老，<code>index.html</code> 必须一次都不缓存。这两条只要配反一条，就会出现「用户看旧页面」；如果发布时又把旧产物先删了，就会出现「用户刷出新白屏」。所以解法不是叫用户强刷，而是把缓存分层、把发布顺序改成先传后切、给动态加载加一次性重载兜底。</p>
+<blockquote>
+<p>面试里的标准答法是：「让用户 Ctrl+F5 强刷，或者清缓存，实在不行在 URL 后面加个时间戳。」<br>这套答案的问题在于：它把工程问题转嫁成了用户操作。第一，普通用户不会强刷，客服也解释不清；第二，在移动端 WebView 里根本没有强刷这个入口；<br>第三，URL 加时间戳只对那一个资源有效，<code>index.html</code> 如果被 CDN 缓存住，你在客户端加什么都没用；<br>第四，如果旧产物已经被删了，用户刷新拿到新 HTML 反而会因为引用不到旧 chunk 而白屏——刷新不是无害的。</p>
+</blockquote>
+<p>说明一下我搭了什么：一个 Node 脚本 <code>rf-lab.js</code>（监听 127.0.0.1:5457）提供五个页面，每个页面只引一个 CSS，但响应头不同；驱动脚本 <code>rf-run.js</code> 用 headless Chrome 以<strong>同一个 user-data-dir 连续访问两次</strong>——第一次模拟新用户，第二次模拟「已经打开过一次的老用户」，然后同时比对服务端日志（有没有真的收到请求）和页面里的 <code>PerformanceResourceTiming</code>。运行环境 Node v18.19.0、Chrome 158。另外我顺手检查了这个博客仓库自己的构建产物命名，作为反面样本。</p>
+<pre class=" language-bash"><code class="language-bash">【强缓存 P1】第一次 hit<span class="token comment" spellcheck="true">#1 200 transferSize=321 ；第二次服务端零命中，transferSize=0  dur=6.2ms</span>
+【协商 P2 】第二次带上 If-None-Match<span class="token operator">=</span><span class="token string">"v1"</span> -<span class="token operator">></span> 304，但 transferSize<span class="token operator">=</span>300（响应头本身就要 300 字节）
+【禁存 P3 】no-store 第二次仍无 If-None-Match，直接 200，transferSize<span class="token operator">=</span>321
+【无头 P5 】完全不发 Cache-Control，第二次照样全量 200，transferSize<span class="token operator">=</span>321 —— 启发式缓存没生效
+【命名坑】 本仓库产物是 matery.js / matery.css，没有 contenthash
+【旧引用】 P4 引用的 app.<span class="token operator">&lt;</span>时间戳<span class="token operator">></span>.js 服务端 404，捕获阶段抓到 SCRIPT 元素错误，cap<span class="token operator">=</span>1
+【404不缓存】P4 第二次访问，服务端又收到了一次同样的 chunk 请求 —— 失败响应没进缓存
+【成本对照】同一 profile 第二次访问，命中缓存的 CSS 耗时 8.8ms -<span class="token operator">></span> 5.9ms</code></pre>
+<p><strong>最反直觉的是</strong> P5 和 P4 这两条。P5 说明「我没有配 Cache-Control」并不等于「不缓存」也不等于「会缓存」——在没有任何可校验标识（既没有 ETag 也没有 Last-Modified）的情况下，Chrome 每次都重新拉全量 321 字节，一次缓存都没用上；也就是说，什么都不配的默认状态对首屏性能是纯亏的。而 P4 更麻烦：404 响应不会被缓存，所以只要旧 HTML 还挂在用户手上，他每次切路由都会重新打一次必然失败的请求，<strong>页面不会自愈，但也不会彻底死掉</strong>，用户看到的就是「有时能开有时白屏」，这种症状几乎所有人第一反应都是「用户网络不好」。</p>
+<blockquote>
+<p>本文范围：本机 Chrome 对五种缓存头的真实行为、旧引用 404 的捕获、以及配套的发布顺序与代码兜底写法。<br>本文未实测：CDN 边缘节点的缓存一致性（要真实 CDN 环境）、Service Worker 的更新时机（需要 HTTPS 与真实 SW 注册）、<br>多站点/多实例灰度下的版本错配、以及各家云平台的缓存刷新 API。这些我只给排查思路和写法，不给数字。</p>
+</blockquote>
+<a id="more"></a>
+
+<h2 id="一、先把两种「没更新」分开"><a href="#一、先把两种「没更新」分开" class="headerlink" title="一、先把两种「没更新」分开"></a>一、先把两种「没更新」分开</h2><p>用户报「页面没更新」，其实是两个不同的故障，混在一起谈就会开错药：</p>
+<table>
+<thead>
+<tr>
+<th>症状</th>
+<th>真实原因</th>
+<th>用户刷新有用吗</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>看到的还是旧界面，刷新还是旧界面</td>
+<td><code>index.html</code> 被缓存，HTML 里引的还是旧 hash 产物</td>
+<td>弱刷无用，需要强刷或等缓存过期</td>
+</tr>
+<tr>
+<td>旧界面，但刷新一次就变新了</td>
+<td>HTML 没缓存，但某个异步 chunk 命中了强缓存</td>
+<td>有用（这属于正常情况）</td>
+</tr>
+<tr>
+<td>刷新之后直接白屏</td>
+<td>新 HTML 引用的产物还没同步上，或旧 HTML 引用的产物已被删</td>
+<td>危险，见第五节</td>
+</tr>
+<tr>
+<td>只有部分用户不更新</td>
+<td>CDN 边缘节点缓存不一致 / 灰度分桶</td>
+<td>与该节点过期时间有关</td>
+</tr>
+<tr>
+<td>界面是新的，数据是旧的</td>
+<td>接口被缓存或前端本地状态残留</td>
+<td>与静态资源无关，别一起查</td>
+</tr>
+</tbody></table>
+<p>第三行和最后一行最容易被忽略。前者把「让用户体验一下新版」变成了事故现场；后者经常被人拿去查半天缓存，其实是接口层或者 <code>localStorage</code> 里存了旧结构的数据。</p>
+<p>所以接到这类反馈，我第一步永远是问一句：<strong>现在的界面到底是旧的还是空白的？刷新之后有没有变化？</strong> 这两个信号就能把问题分到完全不同的三条路上。</p>
+<h3 id="本节速查"><a href="#本节速查" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>先查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一直旧</td>
+<td>HTML 的缓存头与 CDN</td>
+</tr>
+<tr>
+<td>刷新即新</td>
+<td>正常，异步 chunk 强缓存</td>
+</tr>
+<tr>
+<td>刷新变白</td>
+<td>发布顺序与产物保留</td>
+</tr>
+<tr>
+<td>界面新数据旧</td>
+<td>接口缓存与本地存储版本</td>
+</tr>
+</tbody></table>
+<h2 id="二、浏览器缓存的三档，用数据说话"><a href="#二、浏览器缓存的三档，用数据说话" class="headerlink" title="二、浏览器缓存的三档，用数据说话"></a>二、浏览器缓存的三档，用数据说话</h2><p>缓存只有三种行为，我把它跑成了三组对照：</p>
+<p><strong>强缓存</strong>：不发请求，直接从磁盘/内存拿。实测 P1 用 <code>max-age=31536000, immutable</code>，第二次访问时<strong>服务端完全没有收到这个 CSS 的请求</strong>，页面里读到的 <code>transferSize</code> 是 0，<code>encodedBodySize</code> 仍是 21——这个组合是判断「真的命中了本地缓存」最可靠的信号：传输 0 字节但资源有内容。</p>
+<p><strong>协商缓存</strong>：一定要发请求，服务端没变就回 304 不带 body。实测 P2 第二次访问带上了 <code>If-None-Match: "v1"</code>，服务端回 304。但注意 <code>transferSize=300</code>——304 省的是 body，不是那一趟往返和响应头。</p>
+<p><strong>禁用缓存</strong>：<code>no-store</code>，每次都全量重下。实测 P3 第二次仍然没有 <code>If-None-Match</code>、仍然 200、仍然 321 字节。</p>
+<pre class=" language-bash"><code class="language-bash">P1 immutable  -<span class="token operator">></span> 第二次：服务端 0 次命中，transferSize<span class="token operator">=</span>0
+P2 no-cache   -<span class="token operator">></span> 第二次：If-None-Match 命中 -<span class="token operator">></span> 304，transferSize<span class="token operator">=</span>300
+P3 no-store   -<span class="token operator">></span> 第二次：无条件 200，transferSize<span class="token operator">=</span>321
+P5 无缓存头    -<span class="token operator">></span> 第二次：无条件 200，transferSize<span class="token operator">=</span>321</code></pre>
+<p>P5 值得单独解释一句：很多人以为不发 <code>Cache-Control</code> 浏览器会「保守地不缓存」，其实规范里有个 heuristic freshness（通常按 <code>Last-Modified</code> 推算），但我的响应里连 <code>Last-Modified</code> 都没有，于是没有任何可用依据，只能重新请求。<strong>结论是：缓存策略必须显式配，不要指望默认值。</strong></p>
+<h3 id="本节速查-1"><a href="#本节速查-1" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>档位</th>
+<th>发请求吗</th>
+<th>省什么</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>强缓存 max-age</td>
+<td>不发</td>
+<td>往返 + body</td>
+<td>文件名带 hash 的产物</td>
+</tr>
+<tr>
+<td>协商 no-cache + ETag</td>
+<td>发，回 304</td>
+<td>body</td>
+<td>内容可能变、又想省流量的资源</td>
+</tr>
+<tr>
+<td>禁用 no-store</td>
+<td>发，全量</td>
+<td>什么都不省</td>
+<td>HTML、含敏感数据的响应</td>
+</tr>
+</tbody></table>
+<h2 id="三、正确配置：HTML-与产物必须相反"><a href="#三、正确配置：HTML-与产物必须相反" class="headerlink" title="三、正确配置：HTML 与产物必须相反"></a>三、正确配置：HTML 与产物必须相反</h2><p>把上一节的三档用到发布上，规则非常短：</p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># index.html：一次都不缓存，保证用户永远拿到最新入口</span>
+Cache-Control: no-cache, must-revalidate
+
+<span class="token comment" spellcheck="true"># 带 hash 的 js/css/img：缓存一年，永不主动失效（因为内容变了文件名就变了）</span>
+Cache-Control: public, max-age<span class="token operator">=</span>31536000, immutable
+
+<span class="token comment" spellcheck="true"># HTML 里的内联引用不要加查询串版本号（那会让 hash 缓存失效）</span></code></pre>
+<p>Nginx 侧的写法：</p>
+<pre class=" language-bash"><code class="language-bash">location <span class="token operator">=</span> /index.html <span class="token punctuation">{</span>
+  add_header Cache-Control <span class="token string">"no-cache, must-revalidate"</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+location ~* \.<span class="token punctuation">(</span>js<span class="token operator">|</span>css<span class="token operator">|</span>png<span class="token operator">|</span>jpg<span class="token operator">|</span>woff2<span class="token punctuation">)</span>$ <span class="token punctuation">{</span>
+  expires 1y<span class="token punctuation">;</span>
+  add_header Cache-Control <span class="token string">"public, immutable"</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>为什么 HTML 用 <code>no-cache</code> 而不是 <code>no-store</code>？因为 <code>no-cache</code> 是「必须校验但可以用 304」，实测 P2 那条 304 只花了 300 字节；<code>no-store</code> 是完全不存，每次拉全量。HTML 通常几百字节到几 KB，走 304 是更划算的选择，而且对首屏更快。<strong>这是我看完自己那组 304 数据之后才把「HTML 不缓存」细化成「HTML 只协商不存 body」的。</strong></p>
+<p>一个易踩的坑：<code>immutable</code> 会让浏览器连前进/后退都不重新校验，配合错误的文件名复用（不带 hash 却用了 immutable）就会造成本文开头那种「怎么刷都不更新」。这两件事必须一起改：要么带 hash + immutable，要么不带 hash + 短 max-age。</p>
+<h3 id="本节速查-2"><a href="#本节速查-2" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>配置</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>index.html</td>
+<td><code>no-cache, must-revalidate</code></td>
+<td>走 304，实测开销 300 字节</td>
+</tr>
+<tr>
+<td>hash 产物</td>
+<td><code>max-age=31536000, immutable</code></td>
+<td>服务端零命中</td>
+</tr>
+<tr>
+<td>不带 hash 的产物</td>
+<td>短 max-age 或加 hash</td>
+<td>否则永远刷不掉</td>
+</tr>
+</tbody></table>
+<h2 id="四、文件名-hash-是这一切的地基"><a href="#四、文件名-hash-是这一切的地基" class="headerlink" title="四、文件名 hash 是这一切的地基"></a>四、文件名 hash 是这一切的地基</h2><p>上面所有策略都建立在一个前提上：<strong>内容变了，文件名必须变</strong>。否则你没法给一年缓存，因为你无法区分新旧。</p>
+<p>这个博客仓库就是现成的反面样本——我列了一下它的产物：</p>
+<pre class=" language-bash"><code class="language-bash">public/js/matery.js      public/css/matery.css
+public/css/gitment.css   public/css/my.css</code></pre>
+<p>一个 hash 都没有。这意味着只要 GitHub Pages 或者中间任何一层缓存给了这个 <code>matery.css</code> 一点新鲜期，我改了主题样式用户就是看不到，而且<strong>没有任何客户端手段能可靠解决</strong>，只能等缓存过期。静态博客这样问题不大（用户重开一次多半就新了），但业务项目这样配就是事故源。</p>
+<p>现代构建默认都会带 hash（Vite 的 <code>-a1b2c3d4</code>、webpack 的 <code>[contenthash:8]</code>），要注意的反而是三种把 hash 弄丢的做法：</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 反例一：固定文件名，缓存策略就无从谈起</span>
+output<span class="token punctuation">.</span>filename <span class="token operator">=</span> <span class="token string">'js/[name].js'</span><span class="token punctuation">;</span>
+
+<span class="token comment" spellcheck="true">// 正例：contenthash 且 chunkhash 对懒加载块更稳</span>
+output<span class="token punctuation">:</span> <span class="token punctuation">{</span>
+  filename<span class="token punctuation">:</span> <span class="token string">'js/[name].[contenthash:8].js'</span><span class="token punctuation">,</span>
+  chunkFilename<span class="token punctuation">:</span> <span class="token string">'js/[name].[contenthash:8].chunk.js'</span>
+<span class="token punctuation">}</span></code></pre>
+<p>还有一个隐蔽版本：用 <code>[hash]</code>（整个构建的哈希）而不是 <code>[contenthash]</code>。改一行代码导致所有文件的 hash 全变，用户缓存瞬间全部失效，发布后所有人的首屏都变成冷启动。<strong>hash 粒度选错，会把你自己的发布变成一次全网缓存击穿。</strong></p>
+<h3 id="本节速查-3"><a href="#本节速查-3" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>做法</th>
+<th>后果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>固定文件名 + 长缓存</td>
+<td>改了永远刷不掉（本仓库现状）</td>
+</tr>
+<tr>
+<td><code>[contenthash]</code></td>
+<td>只有真变过的文件失效，正确</td>
+</tr>
+<tr>
+<td><code>[hash]</code> 全局哈希</td>
+<td>每次发布全员冷启动</td>
+</tr>
+</tbody></table>
+<h2 id="五、发布顺序：把「刷新变白」的窗口关掉"><a href="#五、发布顺序：把「刷新变白」的窗口关掉" class="headerlink" title="五、发布顺序：把「刷新变白」的窗口关掉"></a>五、发布顺序：把「刷新变白」的窗口关掉</h2><p>用户手上的 HTML 是有寿命的。他可能三小时前打开页面，现在点了个路由跳到懒加载页面——这时请求的是<strong>三小时前那份 HTML 里写着的文件名</strong>。如果你的发布动作是「先删旧产物，再传新产物」，那这几分钟里他拿到的就是一个 404。</p>
+<p>实测 P4 复现了这个场景，并且给出一个我原本没预料到的细节：</p>
+<pre class=" language-bash"><code class="language-bash">第一次：SERVER chunk request /assets/app.1796379096373.js -<span class="token operator">></span> 404，页面捕获 SCRIPT 错误 cap<span class="token operator">=</span>1
+第二次：同一条 chunk 请求又到了服务端 -<span class="token operator">></span> 404（失败响应没有进缓存）</code></pre>
+<p>含义是：404 不会被缓存，所以每次触发都会重新请求、重新失败。用户表现就是<strong>偶发白屏、有时又正常</strong>，而且和他点了哪些路由强相关——这正好解释了线上最常见的一类「说不清楚」的白屏工单。</p>
+<p>三条硬性动作：</p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 1. 先传新产物，验证可访问，最后才替换 HTML</span>
+上传静态目录 -<span class="token operator">></span> curl 抽验 index.html 引用的 3 个 chunk 均 200 -<span class="token operator">></span> 切 HTML
+
+<span class="token comment" spellcheck="true"># 2. 旧产物保留，不删。至少覆盖「最长会话时长」，常见做法保留 7 天</span>
+<span class="token function">find</span> dist-old -mtime +7 -delete
+
+<span class="token comment" spellcheck="true"># 3. 回滚要同时回滚 HTML 和产物，不能只回滚 HTML</span></code></pre>
+<p>第 2 条经常被当成浪费存储而省掉，但它是「刷新不白屏」的唯一保险。第 3 条更狠：只把 HTML 回滚到旧版，而旧版引用的产物已经被删了，就是一次纯白屏事故——<strong>回滚必须是成对的</strong>。</p>
+<h3 id="本节速查-4"><a href="#本节速查-4" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>动作</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>先传产物再切 HTML</td>
+<td>消除引用空窗</td>
+</tr>
+<tr>
+<td>旧产物保留若干天</td>
+<td>让老 HTML 依然可用</td>
+</tr>
+<tr>
+<td>HTML 与产物成对回滚</td>
+<td>避免回滚本身造成白屏</td>
+</tr>
+</tbody></table>
+<h2 id="六、动态加载失败的兜底：重载一次，且只重载一次"><a href="#六、动态加载失败的兜底：重载一次，且只重载一次" class="headerlink" title="六、动态加载失败的兜底：重载一次，且只重载一次"></a>六、动态加载失败的兜底：重载一次，且只重载一次</h2><p>发布顺序做对了仍然会有存量问题（用户 HTML 太老、CDN 不一致），所以代码层要兜底。核心是给懒加载加捕获 + 一次性强刷：</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// Vue Router 的懒加载统一包一层</span>
+<span class="token keyword">function</span> <span class="token function">lazy</span><span class="token punctuation">(</span>loader<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">return</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token function">loader</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token keyword">catch</span><span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token punctuation">(</span>err<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> KEY <span class="token operator">=</span> <span class="token string">'reload-after-chunk-fail'</span><span class="token punctuation">;</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>sessionStorage<span class="token punctuation">.</span><span class="token function">getItem</span><span class="token punctuation">(</span>KEY<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token keyword">throw</span> err<span class="token punctuation">;</span>      <span class="token comment" spellcheck="true">// 已经试过了，别再来</span>
+    sessionStorage<span class="token punctuation">.</span><span class="token function">setItem</span><span class="token punctuation">(</span>KEY<span class="token punctuation">,</span> <span class="token string">'1'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    location<span class="token punctuation">.</span><span class="token function">reload</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">return</span> <span class="token keyword">new</span> <span class="token class-name">Promise</span><span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>               <span class="token comment" spellcheck="true">// 挂住，避免继续渲染报错组件</span>
+  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token keyword">const</span> Home <span class="token operator">=</span> <span class="token function">lazy</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token keyword">import</span><span class="token punctuation">(</span><span class="token string">'@/views/Home.vue'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>三个细节都是必要的：</p>
+<ul>
+<li>闸门必须用 <code>sessionStorage</code> 而不是 <code>localStorage</code>。<code>reload()</code> 之后 sessionStorage 还在，能挡住循环；而 <code>localStorage</code> 会把这个「已重载」状态带到几天后的下一次真实故障，那时候反而不再自救。</li>
+<li><code>return new Promise(() =&gt; {})</code> 是为了让路由解析挂起，否则 Vue Router 会拿到 rejected 的组件并立刻渲染错误态，用户先看到一个报错再看到刷新，体验更差。</li>
+<li>这个方案只对「重载后能拿到新 HTML」的场景有效。如果 HTML 本身被强缓存住了，重载拿到的还是旧 HTML，那就回到第三节的配置问题——<strong>代码兜底救不了缓存配置错误</strong>。</li>
+</ul>
+<p>React 侧对应做法是给 <code>React.lazy</code> 外面包同一层 <code>catch</code>，逻辑完全一致。另外路由切换失败也可以在全局 <code>errorHandler</code> 里统一判：错误信息里包含 <code>Loading chunk</code> / <code>Failed to fetch dynamically imported module</code> 就走重载分支。</p>
+<h3 id="本节速查-5"><a href="#本节速查-5" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>要点</th>
+<th>写法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>只重载一次</td>
+<td><code>sessionStorage</code> 闸门</td>
+</tr>
+<tr>
+<td>避免报错闪现</td>
+<td>返回挂起的 Promise</td>
+</tr>
+<tr>
+<td>适用边界</td>
+<td>HTML 不缓存才有意义</td>
+</tr>
+</tbody></table>
+<h2 id="七、主动发现新版本：三种探测方案对比"><a href="#七、主动发现新版本：三种探测方案对比" class="headerlink" title="七、主动发现新版本：三种探测方案对比"></a>七、主动发现新版本：三种探测方案对比</h2><p>「等用户刷新」是被动的。想让用户及时用上新版，需要前端主动探测：</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>做法</th>
+<th>代价</th>
+<th>适合</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>轮询 version.json</td>
+<td>定时请求一个只含版本号的 JSON，比对后提示「有新版本，点击刷新」</td>
+<td>每次至少一趟往返；实测 304 的响应头就 300 字节</td>
+<td>内部系统、长会话后台</td>
+</tr>
+<tr>
+<td>入口 manifest 探测</td>
+<td>请求 <code>index.html</code> 并用 ETag 校验，变了再提示</td>
+<td>同上，但能覆盖整站</td>
+<td>需要精确判断时</td>
+</tr>
+<tr>
+<td>响应头版本标记</td>
+<td>接口响应带 <code>X-App-Version</code>，前端发现和自己不一致就提示</td>
+<td>零额外请求，最省</td>
+<td>有后端配合的项目</td>
+</tr>
+</tbody></table>
+<p>第三种我最推荐，因为它把探测成本降到了 0——用户本来就在调接口，顺手把服务端版本带回来就行。前端拿到不一致的版本号后不要自动跳转，先提示：自动刷新会打断用户正在填的表单。</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// axios 拦截器：顺手做版本比对</span>
+<span class="token keyword">let</span> bootVersion <span class="token operator">=</span> <span class="token keyword">null</span><span class="token punctuation">;</span>
+instance<span class="token punctuation">.</span>interceptors<span class="token punctuation">.</span>response<span class="token punctuation">.</span><span class="token function">use</span><span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token punctuation">(</span>res<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> v <span class="token operator">=</span> res<span class="token punctuation">.</span>headers<span class="token punctuation">[</span><span class="token string">'x-app-version'</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>bootVersion<span class="token punctuation">)</span> bootVersion <span class="token operator">=</span> v<span class="token punctuation">;</span>
+  <span class="token keyword">else</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>v <span class="token operator">&amp;&amp;</span> v <span class="token operator">!==</span> bootVersion <span class="token operator">&amp;&amp;</span> <span class="token operator">!</span>sessionStorage<span class="token punctuation">.</span><span class="token function">getItem</span><span class="token punctuation">(</span><span class="token string">'ver-notified'</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    sessionStorage<span class="token punctuation">.</span><span class="token function">setItem</span><span class="token punctuation">(</span><span class="token string">'ver-notified'</span><span class="token punctuation">,</span> <span class="token string">'1'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    toast<span class="token punctuation">.</span><span class="token function">show</span><span class="token punctuation">(</span><span class="token string">'发现新版本，保存后请刷新页面'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> action<span class="token punctuation">:</span> <span class="token punctuation">{</span> text<span class="token punctuation">:</span> <span class="token string">'刷新'</span><span class="token punctuation">,</span> fn<span class="token punctuation">:</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> location<span class="token punctuation">.</span><span class="token function">reload</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+  <span class="token keyword">return</span> res<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>轮询频率我给不出「实测最优值」——这取决于会话时长和产品形态，本文未实测。工程上常见的做法是长会话系统 5 分钟一次并在页面重新可见时补一次（<code>visibilitychange</code>），避免定时器在后台标签页白跑。</p>
+<h3 id="本节速查-6"><a href="#本节速查-6" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>需求</th>
+<th>选择</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>零成本、有后端</td>
+<td>响应头版本号</td>
+</tr>
+<tr>
+<td>纯静态部署</td>
+<td>轮询 version.json，配 no-cache</td>
+</tr>
+<tr>
+<td>提示但别打断</td>
+<td>只 toast + 手动刷新按钮</td>
+</tr>
+</tbody></table>
+<h2 id="八、Service-Worker：把「多一次才更新」变成可控"><a href="#八、Service-Worker：把「多一次才更新」变成可控" class="headerlink" title="八、Service Worker：把「多一次才更新」变成可控"></a>八、Service Worker：把「多一次才更新」变成可控</h2><p>如果项目接了 PWA 或者用 SW 做离线包，那么「发布后不更新」的锅通常就在 SW。SW 的经典症状是：<strong>发布完用户看到的是上一个版本，关掉再开一次才看到新版</strong>。原因是 SW 的更新分两个时机——脚本变更检查发生在网络请求之后，而新 SW 默认要等所有旧标签页关闭才会接管。</p>
+<p>标准解法是三行配合一个手动触发点：</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// sw.js：安装完立刻等待激活</span>
+self<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'install'</span><span class="token punctuation">,</span> e <span class="token operator">=</span><span class="token operator">></span> self<span class="token punctuation">.</span><span class="token function">skipWaiting</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment" spellcheck="true">// 激活后立刻接管所有已打开的客户端</span>
+self<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'activate'</span><span class="token punctuation">,</span> e <span class="token operator">=</span><span class="token operator">></span> e<span class="token punctuation">.</span><span class="token function">waitUntil</span><span class="token punctuation">(</span>self<span class="token punctuation">.</span>clients<span class="token punctuation">.</span><span class="token function">claim</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 页面侧：检测到 waiting 的 SW 时，由用户点「刷新」触发</span>
+navigator<span class="token punctuation">.</span>serviceWorker<span class="token operator">?</span><span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'controlling'</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> location<span class="token punctuation">.</span><span class="token function">reload</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token string">'serviceWorker'</span> <span class="token keyword">in</span> navigator<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  navigator<span class="token punctuation">.</span>serviceWorker<span class="token punctuation">.</span><span class="token function">register</span><span class="token punctuation">(</span><span class="token string">'/sw.js'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token punctuation">(</span>reg<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    reg<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'updatefound'</span><span class="token punctuation">,</span> <span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      <span class="token keyword">const</span> nw <span class="token operator">=</span> reg<span class="token punctuation">.</span>installing<span class="token punctuation">;</span>
+      nw<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'statechange'</span><span class="token punctuation">,</span> <span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>nw<span class="token punctuation">.</span>state <span class="token operator">===</span> <span class="token string">'installed'</span> <span class="token operator">&amp;&amp;</span> navigator<span class="token punctuation">.</span>serviceWorker<span class="token punctuation">.</span>controller<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+          toast<span class="token punctuation">.</span><span class="token function">show</span><span class="token punctuation">(</span><span class="token string">'新版本已就绪'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> action<span class="token punctuation">:</span> <span class="token punctuation">{</span> text<span class="token punctuation">:</span> <span class="token string">'刷新'</span><span class="token punctuation">,</span> fn<span class="token punctuation">:</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> reg<span class="token punctuation">.</span>waiting <span class="token operator">&amp;&amp;</span> reg<span class="token punctuation">.</span>waiting<span class="token punctuation">.</span><span class="token function">postMessage</span><span class="token punctuation">(</span><span class="token string">'SKIP'</span><span class="token punctuation">)</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+      <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>但要强调：<code>skipWaiting</code> 让新旧版本在同一时刻混跑，如果新 SW 缓存了新版资源而当前页面还是旧 JS 在跑，就会出现「旧代码请求新资源名」的反向 404。<strong>所以 SW 项目必须做到资源名全局唯一（hash）+ 离线包按版本目录隔离</strong>，否则 skipWaiting 是从「不更新」换成「白屏」。这部分我未在本机实测，只给结论和条件。</p>
+<h3 id="本节速查-7"><a href="#本节速查-7" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>处理</th>
+<th>前提</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>用户多开一次才更新</td>
+<td><code>skipWaiting</code> + <code>clients.claim</code></td>
+<td>资源名必须带 hash</td>
+</tr>
+<tr>
+<td>新旧混跑 404</td>
+<td>离线包按版本目录隔离</td>
+<td>不能省</td>
+</tr>
+<tr>
+<td>紧急下线错误版本</td>
+<td>SW 主动删旧 cache 并 reload</td>
+<td>需提前留接口</td>
+</tr>
+</tbody></table>
+<h2 id="九、刷新这个动作本身的坑"><a href="#九、刷新这个动作本身的坑" class="headerlink" title="九、刷新这个动作本身的坑"></a>九、刷新这个动作本身的坑</h2><p>「叫用户刷新」这句话里藏了几个不显然的行为差异：</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>实际效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F5 / 地址栏回车</td>
+<td>重新请求 HTML；带 hash 的强缓存资源仍不重新校验</td>
+</tr>
+<tr>
+<td>Ctrl+F5</td>
+<td>HTML 与其引用的主资源绕过缓存，但异步 chunk 在之后被触发时仍可能命中强缓存</td>
+</tr>
+<tr>
+<td><code>location.reload()</code></td>
+<td>等价于普通刷新，不会绕过缓存</td>
+</tr>
+<tr>
+<td><code>location.reload(true)</code></td>
+<td>参数在规范里已废弃，主流浏览器忽略它</td>
+</tr>
+<tr>
+<td>无痕窗口</td>
+<td>每次会话独立缓存，用于验证「是不是缓存导致」最有效</td>
+</tr>
+<tr>
+<td><code>?_t=时间戳</code></td>
+<td>只让 HTML 这一个 URL 绕过缓存；对已写死在 HTML 里的资源名无影响</td>
+</tr>
+</tbody></table>
+<p>排查时的实用组合：<strong>先开无痕窗口看是不是新版本</strong>——是，就确认了缓存问题而不是发布问题；不是，就去看服务端是不是真的部署上去了。这一步能省掉大量扯皮。</p>
+<p>代码里如果确实需要「强制拿新 HTML」，正确写法是给它一个一次性查询串（我在白屏那篇的兜底页里就是这么写的）：</p>
+<pre class=" language-js"><code class="language-js">location<span class="token punctuation">.</span>href <span class="token operator">=</span> location<span class="token punctuation">.</span>pathname <span class="token operator">+</span> <span class="token string">'?_r='</span> <span class="token operator">+</span> Date<span class="token punctuation">.</span><span class="token function">now</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>但注意副作用：查询串会带进后续所有相对路径拼接、埋点归因和分享链接，最好只在兜底路径用，别当成常规刷新手段。</p>
+<h3 id="本节速查-8"><a href="#本节速查-8" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>想验证</th>
+<th>用什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>是不是缓存</td>
+<td>无痕窗口</td>
+</tr>
+<tr>
+<td>是不是服务端没上去</td>
+<td>直接 curl 资源 URL</td>
+</tr>
+<tr>
+<td>是不是 CDN 不一致</td>
+<td>多地探测 / 换网络对比</td>
+</tr>
+</tbody></table>
+<h2 id="十、发布后用户状态：新版把老数据读崩了"><a href="#十、发布后用户状态：新版把老数据读崩了" class="headerlink" title="十、发布后用户状态：新版把老数据读崩了"></a>十、发布后用户状态：新版把老数据读崩了</h2><p>一类特殊的不更新问题：页面是新的，但行为像坏的。根因是<strong>本地存储的数据结构属于旧版本</strong>。</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 常见事故：老用户 localStorage 里存的是旧结构</span>
+<span class="token keyword">const</span> prefs <span class="token operator">=</span> JSON<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span>localStorage<span class="token punctuation">.</span><span class="token function">getItem</span><span class="token punctuation">(</span><span class="token string">'prefs'</span><span class="token punctuation">)</span> <span class="token operator">||</span> <span class="token string">'{}'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">if</span> <span class="token punctuation">(</span>prefs<span class="token punctuation">.</span>theme<span class="token punctuation">.</span>mode <span class="token operator">===</span> <span class="token string">'dark'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token punctuation">}</span>   <span class="token comment" spellcheck="true">// 老数据没有 theme 这一层 -> 直接抛错 -> 白屏</span></code></pre>
+<p>这类问题在发布当天集中爆发，症状和缓存问题几乎一样（个别用户白屏），但修法是版本迁移：</p>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> STORE_KEY <span class="token operator">=</span> <span class="token string">'prefs'</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> CURRENT <span class="token operator">=</span> <span class="token number">3</span><span class="token punctuation">;</span>
+<span class="token keyword">function</span> <span class="token function">loadPrefs</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> raw <span class="token operator">=</span> JSON<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span>localStorage<span class="token punctuation">.</span><span class="token function">getItem</span><span class="token punctuation">(</span>STORE_KEY<span class="token punctuation">)</span> <span class="token operator">||</span> <span class="token string">'null'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>raw <span class="token operator">||</span> raw<span class="token punctuation">.</span>__v <span class="token operator">===</span> CURRENT<span class="token punctuation">)</span> <span class="token keyword">return</span> raw <span class="token operator">&amp;&amp;</span> raw<span class="token punctuation">.</span>data<span class="token punctuation">;</span>
+  <span class="token keyword">let</span> data <span class="token operator">=</span> raw<span class="token punctuation">.</span>__v <span class="token operator">?</span> raw<span class="token punctuation">.</span>data <span class="token punctuation">:</span> raw<span class="token punctuation">;</span>            <span class="token comment" spellcheck="true">// 兼容最初无版本字段的老数据</span>
+  <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> v <span class="token operator">=</span> <span class="token punctuation">(</span>raw<span class="token punctuation">.</span>__v <span class="token operator">||</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span> v <span class="token operator">&lt;</span> CURRENT<span class="token punctuation">;</span> v<span class="token operator">++</span><span class="token punctuation">)</span> data <span class="token operator">=</span> <span class="token function">migrate</span><span class="token punctuation">(</span>v<span class="token punctuation">,</span> data<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">savePrefs</span><span class="token punctuation">(</span>data<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">return</span> data<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token keyword">function</span> <span class="token function">savePrefs</span><span class="token punctuation">(</span>data<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  localStorage<span class="token punctuation">.</span><span class="token function">setItem</span><span class="token punctuation">(</span>STORE_KEY<span class="token punctuation">,</span> JSON<span class="token punctuation">.</span><span class="token function">stringify</span><span class="token punctuation">(</span><span class="token punctuation">{</span> __v<span class="token punctuation">:</span> CURRENT<span class="token punctuation">,</span> data <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>关键原则：<strong>读写本地存储一律走一层封装，并给结构带版本号</strong>。裸 <code>localStorage.getItem</code> 散落全项目，等于把兼容性交给运气。同一个道理适用于 IndexedDB（它本身就要求 <code>version</code> + <code>onupgradeneeded</code>）。</p>
+<h3 id="本节速查-9"><a href="#本节速查-9" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>大概率</th>
+<th>修</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>新版 + 个别用户报错</td>
+<td>老数据结构</td>
+<td>存储版本号 + 迁移</td>
+</tr>
+<tr>
+<td>升级后登录态丢失</td>
+<td>token key 改名</td>
+<td>保留一个发布周期的双读</td>
+</tr>
+<tr>
+<td>发布当天集中白屏</td>
+<td>存储或发布顺序</td>
+<td>看错误堆栈第一条</td>
+</tr>
+</tbody></table>
+<h2 id="十一、发布后怎么知道自己有没有搞坏"><a href="#十一、发布后怎么知道自己有没有搞坏" class="headerlink" title="十一、发布后怎么知道自己有没有搞坏"></a>十一、发布后怎么知道自己有没有搞坏</h2><p>不看监控的话，「发布是否成功」这件事要等到用户投诉才知道。最少接三个指标：</p>
+<pre class=" language-bash"><code class="language-bash">入口 HTML 的 200/304 比例           异常：大量 5xx 或 HTML 拿到旧内容
+chunk 请求 404 数量（按版本聚合）    直接反映发布顺序问题
+按 buildVersion 分组的 blank / js error 事件数</code></pre>
+<p><code>buildVersion</code> 必须在构建时注入并随错误一起上报（写法见 <a href="/2026/120732295.html">前端线上白屏排查</a> 第八节），否则你只能看到「错误率涨了」而说不出「是哪一次发布涨的」。加上它之后，判断从「要不要回滚」变成「回滚到哪个版本」，这是完全不同的决策成本。</p>
+<h3 id="本节速查-10"><a href="#本节速查-10" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>说明什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>chunk 404 激增</td>
+<td>旧产物被删 / HTML 与产物不匹配</td>
+</tr>
+<tr>
+<td>新版本错误率显著高于旧版本</td>
+<td>这次发布的代码问题</td>
+</tr>
+<tr>
+<td>两版本错误率都高但都是空屏</td>
+<td>基础设施或 CDN</td>
+</tr>
+</tbody></table>
+<h2 id="十二、发布检查清单"><a href="#十二、发布检查清单" class="headerlink" title="十二、发布检查清单"></a>十二、发布检查清单</h2><p>抄进发布模板即可：</p>
+<pre class=" language-bash"><code class="language-bash"><span class="token punctuation">[</span> <span class="token punctuation">]</span> 产物文件名含 contenthash，且 chunkFilename 也带 <span class="token function">hash</span>
+<span class="token punctuation">[</span> <span class="token punctuation">]</span> index.html 响应头为 no-cache；静态资源为 max-age<span class="token operator">=</span>31536000, immutable
+<span class="token punctuation">[</span> <span class="token punctuation">]</span> 发布顺序：传产物 -<span class="token operator">></span> 抽验引用可达 -<span class="token operator">></span> 切 HTML
+<span class="token punctuation">[</span> <span class="token punctuation">]</span> 旧版本产物保留至少 7 天
+<span class="token punctuation">[</span> <span class="token punctuation">]</span> 回滚方案是 HTML + 产物成对回滚，并且验证过
+<span class="token punctuation">[</span> <span class="token punctuation">]</span> 懒加载失败有一次性重载兜底（含 sessionStorage 闸门）
+<span class="token punctuation">[</span> <span class="token punctuation">]</span> 本地存储读写有版本号与迁移逻辑
+<span class="token punctuation">[</span> <span class="token punctuation">]</span> 错误上报带 buildVersion，看板按版本分组
+<span class="token punctuation">[</span> <span class="token punctuation">]</span> 有 Service Worker 时确认 skipWaiting 的混跑风险已隔离
+<span class="token punctuation">[</span> <span class="token punctuation">]</span> 发布后观察 15 分钟 chunk 404 与 blank 事件</code></pre>
+<h3 id="本节速查-11"><a href="#本节速查-11" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>最容易漏的三项</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>旧产物保留</td>
+<td>不保留就必然有刷新白屏</td>
+</tr>
+<tr>
+<td>上报带版本</td>
+<td>没有它无法定位是哪次发布</td>
+</tr>
+<tr>
+<td>chunkFilename 也带 hash</td>
+<td>只给入口加 hash，懒加载块照样撞缓存</td>
+</tr>
+</tbody></table>
+<h2 id="十三、收尾"><a href="#十三、收尾" class="headerlink" title="十三、收尾"></a>十三、收尾</h2><p>这个话题的完整链条其实是一句话：<strong>HTML 决定用户看到哪个版本，产物保留策略决定他能不能安全地看到那个版本，兜底代码决定出问题时的损失有多大。</strong> 三段里最容易配的是前两段，最容易漏的是第三段——而线上事故往往出在最容易漏的那一段。</p>
+<p>顺带说一句：这个博客本身没有 contenthash，所以我改主题样式之后确实遇到过自己看不到更新的情况，只能靠 Ctrl+F5 或等缓存过期。这也是我为什么对「文件名 hash 是地基」这条特别坚持。</p>
+<p>相关：</p>
+<ul>
+<li><a href="/2026/120732295.html">前端线上白屏排查：先分清是哪种白，再决定查什么</a></li>
+<li><a href="/2026/120411296.html">网页从请求到渲染白话拆解</a></li>
+<li><a href="/2026/120611055.html">前端性能优化</a></li>
+<li><a href="/2021/022546100.html">前端常用缓存方法</a></li>
+</ul>
+
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">BiLiang</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://liang996.github.io/2026/120756965.html">https://liang996.github.io/2026/120756965.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">BiLiang</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                    <span class="chip bg-color">前端面试</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                                    <span class="chip bg-color">工程化</span>
+                                </a>
+                            
+                                <a href="/tags/%E7%BC%93%E5%AD%98%E7%AD%96%E7%95%A5/">
+                                    <span class="chip bg-color">缓存策略</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: #ef5350;
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: #22AB38 !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: #019FE8 !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/zfb.png" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wx.png" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: #4cbf30;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid #42b983;
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: rgba(66, 185, 131, .1);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+    </div>
+</div>
+
+<script src="/libs/valine/av-min.js"></script>
+<script src="https://unpkg.com/valine/dist/Valine.min.js"></script>
+<script>
+    new Valine({
+        el: '#vcomments',
+        appId: 'S5uu9gqhvWl4fg9VoCfbKr8G-gzGzoHsz',
+        appKey: 'atYzx2bcExbhB3c4FFxnoI1Y',
+        notify: 'true' === 'true',
+        verify: 'true' === 'true',
+        visitor: 'true' === 'true',
+        avatar: 'wavatar',
+        pageSize: '10',
+        lang: 'zh-cn',
+        placeholder: '快来评论一下哟～～'
+    });
+</script>
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/120790246.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/31.jpg" class="responsive-img" alt="前端线上白屏怎么查：分层定位、取证清单与工程兜底">
+                        
+                        <span class="card-title">前端线上白屏怎么查：分层定位、取证清单与工程兜底</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            白屏不是一个 bug，是一类结果。这篇不讲「看控制台」这种正确的废话，讲一套能照着走的流程：先止血、再定影响面、 再取一份能在没有 F12 的环境里复盘的证据包、然后按五层模型分层定位，最后把它变成监控告警和发布规范里的固定动作。 附一份可打印的排查清单和面试高频追问的答法。
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-07
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%BA%BF%E4%B8%8A%E6%8E%92%E6%9F%A5/">
+                        <span class="chip bg-color">线上排查</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E7%9B%91%E6%8E%A7/">
+                        <span class="chip bg-color">前端监控</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/120732295.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/22.jpg" class="responsive-img" alt="前端线上白屏排查：先分清是哪种白，再决定查什么">
+                        
+                        <span class="card-title">前端线上白屏排查：先分清是哪种白，再决定查什么</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            白屏不是一个 bug，是一类结果。本文在本机搭了浏览器实测台，用七个页面分别复现启动期异常、chunk 404、CSS 阻塞渲染、可见性白屏和「先渲染后报错」，实测出四种白屏判定方式各自的误报与漏报，以及检测本身的性能成本。 最后给出一套能直接抄进工单的排查顺序和线上兜底代码。
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-07
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%BA%BF%E4%B8%8A%E6%8E%92%E6%9F%A5/">
+                        <span class="chip bg-color">线上排查</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E7%9B%91%E6%8E%A7/">
+                        <span class="chip bg-color">前端监控</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+<!-- 代码块折行 -->
+
+<style type="text/css">
+code[class*="language-"], pre[class*="language-"] { white-space: pre !important; }
+</style>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+    <div class="container row center-align"
+        style="margin-bottom: 0px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            <span id="year">2019</span>
+            <a href="/about" target="_blank">BiLiang</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/liang996" target="_blank">Matery</a>
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">517.6k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/liang996" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:445143561@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=445143561" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 445143561" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
+
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
+
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
+
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+
+</body>
+
+</html>

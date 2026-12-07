@@ -1,0 +1,2109 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="AI 流式输出白话拆解：一个分片不等于一行、不等于一个字符、也不等于一段完整的 Markdown, HTML,CSS,JavaScript,React,node">
+    <meta name="description" content="专注于Web知识积累，热爱于每一份生活耕耘">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>AI 流式输出白话拆解：一个分片不等于一行、不等于一个字符、也不等于一段完整的 Markdown | 灯@塔</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+
+    <script src="/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 5.2.0">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">灯@塔</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/gallery" class="waves-effect waves-light">
+      
+      <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+  <div class="mobile-head bg-color">
+    
+    <img src="/medias/logo.png" class="logo-img circle responsive-img">
+    
+    <div class="logo-name">灯@塔</div>
+    <div class="logo-desc">
+      
+      专注于Web知识积累，热爱于每一份生活耕耘
+      
+    </div>
+  </div>
+
+  
+
+  <ul class="menu-list mobile-menu-list">
+    
+    <li class="m-nav-item">
+      
+      <a href="/" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-home"></i>
+        
+        首页
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/tags" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-tags"></i>
+        
+        标签
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/categories" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-bookmark"></i>
+        
+        分类
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/archives" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-archive"></i>
+        
+        归档
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/about" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-user-circle"></i>
+        
+        关于
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/contact" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-comments"></i>
+        
+        留言板
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/friends" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-address-book"></i>
+        
+        友情链接
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/gallery" class="waves-effect waves-light">
+        
+        <i class="fas fa-fw fa-link"></i>
+        
+        我的相册
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
+        
+        <li><div class=" divider">
+</div>
+</li>
+<li>
+  <a href="https://github.com/liang996" class="waves-effect waves-light" target="_blank">
+    <i class="fab fa-github-square fa-fw"></i>Fork Me
+  </a>
+</li>
+
+</ul>
+</div>
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/liang996" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/40.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">AI 流式输出白话拆解：一个分片不等于一行、不等于一个字符、也不等于一段完整的 Markdown</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        height: calc(100vh - 250px);
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                <span class="chip bg-color">前端面试</span>
+                            </a>
+                        
+                            <a href="/tags/JavaScript/">
+                                <span class="chip bg-color">JavaScript</span>
+                            </a>
+                        
+                            <a href="/tags/AI/">
+                                <span class="chip bg-color">AI</span>
+                            </a>
+                        
+                            <a href="/tags/%E7%BD%91%E7%BB%9C%E8%AF%B7%E6%B1%82/">
+                                <span class="chip bg-color">网络请求</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                前端面试
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-08
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-08
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    4.4k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    16 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p><strong>一句话结论：流式输出的全部难点在于三个错位——一个网络分片不等于一行（JSON 会被切开）、不等于一个完整字符（一个汉字的三个字节会被切开）、也不等于一段完整的 Markdown（代码块围栏只到一半）。解法只有三句话：半行留到下次、解码器开流式模式、未闭合的结构先补全再渲染。</strong></p>
+<p>先看最常见的「能跑但会偶发报错」的写法：</p>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> res <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">'/api/chat'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> method<span class="token punctuation">:</span> <span class="token string">'POST'</span><span class="token punctuation">,</span> body<span class="token punctuation">:</span> JSON<span class="token punctuation">.</span><span class="token function">stringify</span><span class="token punctuation">(</span><span class="token punctuation">{</span> prompt <span class="token punctuation">}</span><span class="token punctuation">)</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> reader <span class="token operator">=</span> res<span class="token punctuation">.</span>body<span class="token punctuation">.</span><span class="token function">getReader</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">while</span> <span class="token punctuation">(</span><span class="token boolean">true</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> <span class="token punctuation">{</span> value<span class="token punctuation">,</span> done <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> reader<span class="token punctuation">.</span><span class="token function">read</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>done<span class="token punctuation">)</span> <span class="token keyword">break</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> text <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">TextDecoder</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">decode</span><span class="token punctuation">(</span>value<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">const</span> line <span class="token keyword">of</span> text<span class="token punctuation">.</span><span class="token function">split</span><span class="token punctuation">(</span><span class="token string">'\n'</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>line<span class="token punctuation">.</span><span class="token function">startsWith</span><span class="token punctuation">(</span><span class="token string">'data: '</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token keyword">continue</span><span class="token punctuation">;</span>
+    <span class="token keyword">const</span> data <span class="token operator">=</span> JSON<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span>line<span class="token punctuation">.</span><span class="token function">slice</span><span class="token punctuation">(</span><span class="token number">6</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment" spellcheck="true">// ← 这里会偶发抛错</span>
+    <span class="token function">append</span><span class="token punctuation">(</span>data<span class="token punctuation">.</span>choices<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">.</span>delta<span class="token punctuation">.</span>content<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>它错在哪？不是错在没用 <code>EventSource</code>，而是错在<strong>假设「一个分片里装的是若干完整的行」</strong>。真实网络按字节切分，切点可以落在任何位置——包括一行 JSON 的中间、一个汉字的中间。<strong>这类错误是偶发的</strong>：本地测试全绿，线上偶尔炸一次。</p>
+<p>为了不把结论写成口号，我写了一个探针 <code>sse-lab.js</code>：把一段 SSE 文本按指定切点切成若干 <code>Uint8Array</code> 分片（切点故意落在 JSON 中间、汉字中间、围栏中间），六种场景各跑一遍，真实输出如下：</p>
+<pre class=" language-bash"><code class="language-bash">S1 半行     <span class="token operator">|</span> 朴素逐块 parse 报错：SyntaxError: Unexpected end of JSON input
+S1 半行     <span class="token operator">|</span> 带缓冲的解析结果：你好（应为 你好）
+S2 编码     <span class="token operator">|</span> stream:false → 含替换字符 U+FFFD：true；解出 <span class="token string">"data: {\"delta\":\"???文\"}"</span>
+S2 编码     <span class="token operator">|</span> stream:true  → 解出 <span class="token string">"data: {\"delta\":\"中文\"}"</span>（完整）
+S3 杂项     <span class="token operator">|</span> 忽略空行/注释行 6 行，收到结束标记<span class="token operator">=</span>true，拼接结果<span class="token operator">=</span>AB
+S4 残留     <span class="token operator">|</span> 已解析：完整；未 flush 的残留半行：<span class="token string">"data: {\"delta\":\"被截"</span>
+S5 中断     <span class="token operator">|</span> 中断后抛错类型<span class="token operator">=</span>AbortError，已渲染内容保留<span class="token operator">=</span>12（后续分片不再处理）
+S6 Markdown <span class="token operator">|</span> 当前围栏数<span class="token operator">=</span>1（奇数<span class="token operator">=</span>未闭合）；朴素渲染：文本里残留反引号<span class="token operator">=</span>true
+S6 Markdown <span class="token operator">|</span> 补闭合后：围栏成对<span class="token operator">=</span>true，可安全渲染</code></pre>
+<p>第一行就是问题本身：**逐块 parse 直接抛 <code>Unexpected end of JSON input</code>**。第二、三行是解法，第五行是「流被截断」时的残留，第六行是中断行为。</p>
+<blockquote>
+<p>说明一下本文范围：只讲<strong>前端消费流</strong>这一侧（SSE 解析、取消、错误处理、增量渲染），不讲服务端怎么生成流、不讲 WebSocket 方案、不讲具体厂商的 SDK 差异。<br>探针里的分片是我手动切出来的（用 <code>TextEncoder</code> 编码后按字节切片），用来稳定复现问题；真实网络的行为与之一致，只是切点不可控。<br>另外 S5 的中断在探针里是显式抛出模拟的，真实浏览器中 <code>abort()</code> 会让 <code>read()</code> 以 <code>AbortError</code> reject，行为一致。</p>
+</blockquote>
+<a id="more"></a>
+
+<h2 id="一、先把「流」说白"><a href="#一、先把「流」说白" class="headerlink" title="一、先把「流」说白"></a>一、先把「流」说白</h2><h3 id="1-流式输出的数据长什么样"><a href="#1-流式输出的数据长什么样" class="headerlink" title="1. 流式输出的数据长什么样"></a>1. 流式输出的数据长什么样</h3><p>大模型接口普遍用 <strong>SSE（Server-Sent Events）</strong>，它就是一个纯文本流，格式规则很少：</p>
+<pre class=" language-text"><code class="language-text">data: {"delta":"你"}
+
+data: {"delta":"好"}
+
+: 这是注释行（心跳）
+event: message
+data: [DONE]
+</code></pre>
+<p>规则只有四条：</p>
+<table>
+<thead>
+<tr>
+<th>规则</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一个字段一行，形如 <code>字段名: 值</code></td>
+<td>常见字段是 <code>data</code>、<code>event</code>、<code>id</code>、<code>retry</code></td>
+</tr>
+<tr>
+<td>空行表示一帧结束</td>
+<td>一帧里的多个 <code>data</code> 行会用换行拼起来</td>
+</tr>
+<tr>
+<td>以 <code>:</code> 开头的行是注释</td>
+<td>常被用作心跳保活</td>
+</tr>
+<tr>
+<td>默认事件类型是 <code>message</code></td>
+<td><code>event:</code> 字段可以改</td>
+</tr>
+</tbody></table>
+<h3 id="2-为什么不用-EventSource"><a href="#2-为什么不用-EventSource" class="headerlink" title="2. 为什么不用 EventSource"></a>2. 为什么不用 <code>EventSource</code></h3><p><code>EventSource</code> 只支持 GET、自动重连、不方便带请求体。而调用大模型需要 POST 一个 JSON，所以绝大多数场景只能手写 <code>fetch</code> + <code>ReadableStream</code> 解析——<strong>这也是为什么必须自己处理半行和编码问题。</strong></p>
+<h3 id="3-三个错位就是全部难点"><a href="#3-三个错位就是全部难点" class="headerlink" title="3. 三个错位就是全部难点"></a>3. 三个错位就是全部难点</h3><table>
+<thead>
+<tr>
+<th>错位</th>
+<th>表现</th>
+<th>解法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>分片 ≠ 行</td>
+<td>JSON 被切开，<code>JSON.parse</code> 抛错</td>
+<td>残留缓冲，半行留到下次</td>
+</tr>
+<tr>
+<td>分片 ≠ 字符</td>
+<td>汉字的三字节被切开，出现替换字符</td>
+<td><code>TextDecoder</code> 开 <code>{ stream: true }</code></td>
+</tr>
+<tr>
+<td>分片 ≠ 结构</td>
+<td>Markdown 围栏只到一半</td>
+<td>未闭合结构先补全再渲染</td>
+</tr>
+</tbody></table>
+<h3 id="4-本节速查"><a href="#4-本节速查" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SSE 的四个规则</td>
+<td>字段行、空行分帧、<code>:</code> 注释、默认 event</td>
+</tr>
+<tr>
+<td>为什么不用 EventSource</td>
+<td>只能 GET，不能带请求体</td>
+</tr>
+<tr>
+<td>三个错位是什么</td>
+<td>分片 ≠ 行 / 字符 / 结构</td>
+</tr>
+</tbody></table>
+<h2 id="二、坑一：半行（最常见）"><a href="#二、坑一：半行（最常见）" class="headerlink" title="二、坑一：半行（最常见）"></a>二、坑一：半行（最常见）</h2><h3 id="1-复现"><a href="#1-复现" class="headerlink" title="1. 复现"></a>1. 复现</h3><pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 切点落在 JSON 中间</span>
+<span class="token keyword">const</span> sse <span class="token operator">=</span> <span class="token string">'data: {"delta":"你"}\n\ndata: {"delta":"好"}\n\ndata: [DONE]\n\n'</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> chunks <span class="token operator">=</span> <span class="token punctuation">[</span>sse<span class="token punctuation">.</span><span class="token function">slice</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">,</span> sse<span class="token punctuation">.</span><span class="token function">slice</span><span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">25</span><span class="token punctuation">)</span><span class="token punctuation">,</span> sse<span class="token punctuation">.</span><span class="token function">slice</span><span class="token punctuation">(</span><span class="token number">25</span><span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// 第二个分片是半截 JSON</span></code></pre>
+<p>朴素做法逐块 <code>JSON.parse</code>：</p>
+<pre class=" language-bash"><code class="language-bash">S1 半行 <span class="token operator">|</span> 朴素逐块 parse 报错：SyntaxError: Unexpected end of JSON input</code></pre>
+<h3 id="2-正确做法：残留缓冲"><a href="#2-正确做法：残留缓冲" class="headerlink" title="2. 正确做法：残留缓冲"></a>2. 正确做法：残留缓冲</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> decoder <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">TextDecoder</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">let</span> buf <span class="token operator">=</span> <span class="token string">''</span><span class="token punctuation">;</span>
+<span class="token keyword">while</span> <span class="token punctuation">(</span><span class="token boolean">true</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> <span class="token punctuation">{</span> value<span class="token punctuation">,</span> done <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> reader<span class="token punctuation">.</span><span class="token function">read</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>done<span class="token punctuation">)</span> <span class="token keyword">break</span><span class="token punctuation">;</span>
+  buf <span class="token operator">+</span><span class="token operator">=</span> decoder<span class="token punctuation">.</span><span class="token function">decode</span><span class="token punctuation">(</span>value<span class="token punctuation">,</span> <span class="token punctuation">{</span> stream<span class="token punctuation">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> lines <span class="token operator">=</span> buf<span class="token punctuation">.</span><span class="token function">split</span><span class="token punctuation">(</span><span class="token string">'\n'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  buf <span class="token operator">=</span> lines<span class="token punctuation">.</span><span class="token function">pop</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>              <span class="token comment" spellcheck="true">// 关键：最后一段可能不完整，留到下次</span>
+  <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">const</span> line <span class="token keyword">of</span> lines<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>line<span class="token punctuation">.</span><span class="token function">startsWith</span><span class="token punctuation">(</span><span class="token string">'data: '</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token keyword">continue</span><span class="token punctuation">;</span>
+    <span class="token keyword">const</span> payload <span class="token operator">=</span> line<span class="token punctuation">.</span><span class="token function">slice</span><span class="token punctuation">(</span><span class="token number">6</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>payload <span class="token operator">===</span> <span class="token string">'[DONE]'</span><span class="token punctuation">)</span> <span class="token keyword">return</span><span class="token punctuation">;</span>
+    <span class="token function">handle</span><span class="token punctuation">(</span>JSON<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span>payload<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<pre class=" language-bash"><code class="language-bash">S1 半行 <span class="token operator">|</span> 带缓冲的解析结果：你好（应为 你好）</code></pre>
+<p><code>lines.pop()</code> 这一行是整个流式解析的核心：<strong>它把「可能是半行」的那一段留下来，等下一个分片补全。</strong></p>
+<h3 id="3-本节速查"><a href="#3-本节速查" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>半行的典型报错</td>
+<td><code>Unexpected end of JSON input</code></td>
+</tr>
+<tr>
+<td>解法</td>
+<td>累积缓冲，<code>split('\n')</code> 后 <code>pop()</code> 留残余</td>
+</tr>
+<tr>
+<td>为什么偶发</td>
+<td>切点是否落在行中间由网络决定</td>
+</tr>
+</tbody></table>
+<h2 id="三、坑二：UTF-8-跨分片"><a href="#三、坑二：UTF-8-跨分片" class="headerlink" title="三、坑二：UTF-8 跨分片"></a>三、坑二：UTF-8 跨分片</h2><h3 id="1-复现-1"><a href="#1-复现-1" class="headerlink" title="1. 复现"></a>1. 复现</h3><p>一个汉字在 UTF-8 里占三个字节。如果切点落在这三个字节中间：</p>
+<pre class=" language-bash"><code class="language-bash">S2 编码 <span class="token operator">|</span> stream:false → 含替换字符 U+FFFD：true；解出 <span class="token string">"data: {\"delta\":\"???文\"}"</span>
+S2 编码 <span class="token operator">|</span> stream:true  → 解出 <span class="token string">"data: {\"delta\":\"中文\"}"</span>（完整）</code></pre>
+<p><strong>不开流式模式时，解码器不知道「这个字节还没完」，直接吐出一个替换字符</strong>，而且这个字符会永久留在文本里——用户看到的是乱码。</p>
+<h3 id="2-正确做法"><a href="#2-正确做法" class="headerlink" title="2. 正确做法"></a>2. 正确做法</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> decoder <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">TextDecoder</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment" spellcheck="true">// 每次都传 { stream: true }，告诉解码器「后面还有」</span>
+buf <span class="token operator">+</span><span class="token operator">=</span> decoder<span class="token punctuation">.</span><span class="token function">decode</span><span class="token punctuation">(</span>value<span class="token punctuation">,</span> <span class="token punctuation">{</span> stream<span class="token punctuation">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment" spellcheck="true">// 流结束时再 flush 一次（通常返回空串，但语义上该调）</span>
+decoder<span class="token punctuation">.</span><span class="token function">decode</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<h3 id="3-本节速查-1"><a href="#3-本节速查-1" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>乱码的根因</td>
+<td>多字节字符被切在两个分片里</td>
+</tr>
+<tr>
+<td>解法</td>
+<td><code>decode(value, { stream: true })</code></td>
+</tr>
+<tr>
+<td>流结束要做什么</td>
+<td>再调一次 <code>decode()</code> 做 flush</td>
+</tr>
+</tbody></table>
+<h2 id="四、坑三：杂项行与结束标记"><a href="#四、坑三：杂项行与结束标记" class="headerlink" title="四、坑三：杂项行与结束标记"></a>四、坑三：杂项行与结束标记</h2><p>真实流里不止 <code>data:</code> 行：</p>
+<pre class=" language-text"><code class="language-text">: ping            ← 注释/心跳，必须忽略
+event: message    ← 事件类型，不是数据
+                  ← 空行，帧结束
+data: [DONE]      ← 结束标记</code></pre>
+<pre class=" language-bash"><code class="language-bash">S3 杂项 <span class="token operator">|</span> 忽略空行/注释行 6 行，收到结束标记<span class="token operator">=</span>true，拼接结果<span class="token operator">=</span>AB</code></pre>
+<p>处理规则：</p>
+<table>
+<thead>
+<tr>
+<th>行</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>空行</td>
+<td>忽略（它是帧分隔符）</td>
+</tr>
+<tr>
+<td><code>:</code> 开头</td>
+<td>忽略（注释/心跳）</td>
+</tr>
+<tr>
+<td><code>data: [DONE]</code></td>
+<td>结束，停止读取</td>
+</tr>
+<tr>
+<td>其他 <code>字段: 值</code></td>
+<td>按需处理 <code>event</code> / <code>id</code> / <code>retry</code></td>
+</tr>
+<tr>
+<td><code>data: </code></td>
+<td>解析 JSON</td>
+</tr>
+</tbody></table>
+<h3 id="本节速查"><a href="#本节速查" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>心跳行长什么样</td>
+<td><code>: 任意内容</code></td>
+</tr>
+<tr>
+<td>结束标记</td>
+<td><code>data: [DONE]</code>（厂商约定的常见做法）</td>
+</tr>
+<tr>
+<td>空行要不要处理</td>
+<td>忽略即可</td>
+</tr>
+</tbody></table>
+<h2 id="五、坑四：末尾残留与截断"><a href="#五、坑四：末尾残留与截断" class="headerlink" title="五、坑四：末尾残留与截断"></a>五、坑四：末尾残留与截断</h2><p>流可能在任意位置断掉——用户刷新、网络中断、服务端出错。此时缓冲里会留下一段<strong>永远补不完整的半行</strong>：</p>
+<pre class=" language-bash"><code class="language-bash">S4 残留 <span class="token operator">|</span> 已解析：完整；未 flush 的残留半行：<span class="token string">"data: {\"delta\":\"被截"</span></code></pre>
+<p><strong>这段残留必须丢弃或按「不完整」处理，绝不能直接 <code>JSON.parse</code>。</strong>它通常意味着流没正常结束，应该走错误分支提示用户「生成中断，可重试」。</p>
+<h3 id="本节速查-1"><a href="#本节速查-1" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>残留半行说明什么</td>
+<td>流没有正常结束</td>
+</tr>
+<tr>
+<td>该怎么处理</td>
+<td>丢弃 + 提示中断，不要 parse</td>
+</tr>
+</tbody></table>
+<h2 id="六、坑五：取消与错误分类"><a href="#六、坑五：取消与错误分类" class="headerlink" title="六、坑五：取消与错误分类"></a>六、坑五：取消与错误分类</h2><h3 id="1-取消"><a href="#1-取消" class="headerlink" title="1. 取消"></a>1. 取消</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> ac <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">AbortController</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> res <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span>url<span class="token punctuation">,</span> <span class="token punctuation">{</span> method<span class="token punctuation">:</span> <span class="token string">'POST'</span><span class="token punctuation">,</span> body<span class="token punctuation">,</span> signal<span class="token punctuation">:</span> ac<span class="token punctuation">.</span>signal <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment" spellcheck="true">// 用户点停止</span>
+ac<span class="token punctuation">.</span><span class="token function">abort</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<pre class=" language-bash"><code class="language-bash">S5 中断 <span class="token operator">|</span> 中断后抛错类型<span class="token operator">=</span>AbortError，已渲染内容保留<span class="token operator">=</span>12（后续分片不再处理）</code></pre>
+<p>两点要记住：<strong>已渲染的内容要保留</strong>（用户看到的是「说到一半停下」，不是清空），以及 <strong><code>AbortError</code> 要单独放行</strong>，否则会被当成失败弹错误。</p>
+<h3 id="2-错误必须分三类"><a href="#2-错误必须分三类" class="headerlink" title="2. 错误必须分三类"></a>2. 错误必须分三类</h3><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>判断</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>用户取消</td>
+<td><code>err.name === 'AbortError'</code></td>
+<td>静默结束，保留已渲染内容</td>
+</tr>
+<tr>
+<td>网络/服务端错误</td>
+<td><code>fetch</code> reject，或 <code>!res.ok</code></td>
+<td>提示失败并允许重试</td>
+</tr>
+<tr>
+<td>业务错误</td>
+<td>流里返回了错误结构</td>
+<td>按业务码提示</td>
+</tr>
+</tbody></table>
+<p><strong>特别提醒：<code>!res.ok</code> 时响应体往往不是 SSE 格式</strong>（可能是 JSON 错误信息），所以要先判 <code>res.ok</code> 再开始读流，否则会解析出一个莫名其妙的错误。</p>
+<h3 id="3-本节速查-2"><a href="#3-本节速查-2" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>取消后内容要清空吗</td>
+<td>不清空，保留已渲染部分</td>
+</tr>
+<tr>
+<td>AbortError 怎么处理</td>
+<td>单独放行，不弹错误</td>
+</tr>
+<tr>
+<td>为什么先判 res.ok</td>
+<td>非 2xx 时响应体不是 SSE</td>
+</tr>
+</tbody></table>
+<h2 id="七、坑六：增量-Markdown"><a href="#七、坑六：增量-Markdown" class="headerlink" title="七、坑六：增量 Markdown"></a>七、坑六：增量 Markdown</h2><h3 id="1-问题"><a href="#1-问题" class="headerlink" title="1. 问题"></a>1. 问题</h3><p>模型输出的 Markdown 是逐字到达的，<strong>代码块围栏经常只到一半</strong>：</p>
+<pre class=" language-bash"><code class="language-bash">S6 Markdown <span class="token operator">|</span> 当前围栏数<span class="token operator">=</span>1（奇数<span class="token operator">=</span>未闭合）；朴素渲染：文本里残留反引号<span class="token operator">=</span>true
+S6 Markdown <span class="token operator">|</span> 补闭合后：围栏成对<span class="token operator">=</span>true，可安全渲染</code></pre>
+<p>直接把未闭合的文本丢给 Markdown 渲染器，页面会<strong>显示三个反引号并不断闪烁</strong>——因为每来一个字，渲染结果都在「代码块」和「普通文本」之间来回跳。</p>
+<h3 id="2-三种处理策略"><a href="#2-三种处理策略" class="headerlink" title="2. 三种处理策略"></a>2. 三种处理策略</h3><table>
+<thead>
+<tr>
+<th>策略</th>
+<th>做法</th>
+<th>适合</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>补全后渲染</td>
+<td>统计围栏数量，奇数就补一个结尾围栏</td>
+<td>通用、便宜</td>
+</tr>
+<tr>
+<td>增量解析</td>
+<td>用支持增量输入的 Markdown 解析器</td>
+<td>结构复杂、要求高</td>
+</tr>
+<tr>
+<td>尾部延迟渲染</td>
+<td>最后几个字符先不渲染，等结构确定</td>
+<td>简单文本为主</td>
+</tr>
+</tbody></table>
+<p><strong>补全是性价比最高的</strong>：统计反引号、表格竖线、未闭合的粗体标记，缺什么补什么，渲染就稳定了。</p>
+<h3 id="3-还有两个抖动源"><a href="#3-还有两个抖动源" class="headerlink" title="3. 还有两个抖动源"></a>3. 还有两个抖动源</h3><ul>
+<li><strong>表格</strong>：只到表头时渲染成表格、下一帧又变回段落。常见做法是「行数不足时先按纯文本渲染」。</li>
+<li><strong>列表与引用</strong>：缩进未完成时层级会跳变。可以对尾部若干字符做延迟渲染，等结构稳定再上屏。</li>
+</ul>
+<h3 id="4-本节速查-1"><a href="#4-本节速查-1" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>页面闪烁的根因</td>
+<td>未闭合结构每帧渲染结果不同</td>
+</tr>
+<tr>
+<td>最省事的解法</td>
+<td>围栏奇数时补一个结尾围栏</td>
+</tr>
+<tr>
+<td>还有哪些抖动源</td>
+<td>表格、列表缩进、粗体标记</td>
+</tr>
+</tbody></table>
+<h2 id="八、渲染性能：别每个分片都更新一次"><a href="#八、渲染性能：别每个分片都更新一次" class="headerlink" title="八、渲染性能：别每个分片都更新一次"></a>八、渲染性能：别每个分片都更新一次</h2><p>一个分片可能只带一两个字。如果每收到一个分片就 <code>setState</code> / 改响应式数据，渲染开销会远超解析开销。</p>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">let</span> pending <span class="token operator">=</span> <span class="token string">''</span><span class="token punctuation">;</span>
+<span class="token keyword">let</span> scheduled <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">onDelta</span><span class="token punctuation">(</span>delta<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  pending <span class="token operator">+</span><span class="token operator">=</span> delta<span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>scheduled<span class="token punctuation">)</span> <span class="token keyword">return</span><span class="token punctuation">;</span>
+  scheduled <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+  <span class="token function">requestAnimationFrame</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span>     <span class="token comment" spellcheck="true">// 一帧合并一次</span>
+    scheduled <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
+    fullText <span class="token operator">+</span><span class="token operator">=</span> pending<span class="token punctuation">;</span>
+    pending <span class="token operator">=</span> <span class="token string">''</span><span class="token punctuation">;</span>
+    <span class="token function">render</span><span class="token punctuation">(</span>fullText<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>要点：<strong>用 <code>requestAnimationFrame</code> 把一帧内的多个分片合并成一次渲染</strong>；Markdown 渲染本身也要节流，长文本可以只重渲染尾部变化的部分。</p>
+<h3 id="本节速查-2"><a href="#本节速查-2" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>为什么不能每个分片都渲染</td>
+<td>分片很小，渲染开销远大于解析</td>
+</tr>
+<tr>
+<td>怎么合并</td>
+<td><code>requestAnimationFrame</code> 批量提交</td>
+</tr>
+<tr>
+<td>Markdown 要不要全量重渲染</td>
+<td>长文本尽量只重渲染尾部</td>
+</tr>
+</tbody></table>
+<h2 id="九、一个能直接抄的完整实现"><a href="#九、一个能直接抄的完整实现" class="headerlink" title="九、一个能直接抄的完整实现"></a>九、一个能直接抄的完整实现</h2><pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">/**
+ * 消费 SSE 流式响应
+ * @param {Response} res        fetch 的响应（必须已通过 res.ok 检查）
+ * @param {object}   handlers   { onDelta(text), onDone(usage), onError(err) }
+ * @param {AbortSignal} signal  外部传入的中断信号
+ */</span>
+<span class="token keyword">export</span> <span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token function">consumeStream</span><span class="token punctuation">(</span>res<span class="token punctuation">,</span> <span class="token punctuation">{</span> onDelta<span class="token punctuation">,</span> onDone<span class="token punctuation">,</span> onError <span class="token punctuation">}</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> reader <span class="token operator">=</span> res<span class="token punctuation">.</span>body<span class="token punctuation">.</span><span class="token function">getReader</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> decoder <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">TextDecoder</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">let</span> buf <span class="token operator">=</span> <span class="token string">''</span><span class="token punctuation">;</span>
+
+  <span class="token keyword">try</span> <span class="token punctuation">{</span>
+    <span class="token keyword">while</span> <span class="token punctuation">(</span><span class="token boolean">true</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      <span class="token keyword">const</span> <span class="token punctuation">{</span> value<span class="token punctuation">,</span> done <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">await</span> reader<span class="token punctuation">.</span><span class="token function">read</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+      <span class="token keyword">if</span> <span class="token punctuation">(</span>done<span class="token punctuation">)</span> <span class="token keyword">break</span><span class="token punctuation">;</span>
+
+      <span class="token comment" spellcheck="true">// 坑二：必须开流式解码，否则多字节字符会被切坏</span>
+      buf <span class="token operator">+</span><span class="token operator">=</span> decoder<span class="token punctuation">.</span><span class="token function">decode</span><span class="token punctuation">(</span>value<span class="token punctuation">,</span> <span class="token punctuation">{</span> stream<span class="token punctuation">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+      <span class="token keyword">const</span> lines <span class="token operator">=</span> buf<span class="token punctuation">.</span><span class="token function">split</span><span class="token punctuation">(</span><span class="token string">'\n'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+      buf <span class="token operator">=</span> lines<span class="token punctuation">.</span><span class="token function">pop</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                       <span class="token comment" spellcheck="true">// 坑一：半行留到下次</span>
+
+      <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">const</span> line <span class="token keyword">of</span> lines<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>line <span class="token operator">===</span> <span class="token string">''</span> <span class="token operator">||</span> line<span class="token punctuation">.</span><span class="token function">startsWith</span><span class="token punctuation">(</span><span class="token string">':'</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token keyword">continue</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 空行与注释/心跳</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>line<span class="token punctuation">.</span><span class="token function">startsWith</span><span class="token punctuation">(</span><span class="token string">'data:'</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token keyword">continue</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">const</span> payload <span class="token operator">=</span> line<span class="token punctuation">.</span><span class="token function">slice</span><span class="token punctuation">(</span><span class="token number">5</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">trimStart</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>payload <span class="token operator">===</span> <span class="token string">'[DONE]'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> onDone<span class="token operator">?</span><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token keyword">return</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+
+        <span class="token keyword">let</span> chunk<span class="token punctuation">;</span>
+        <span class="token keyword">try</span> <span class="token punctuation">{</span> chunk <span class="token operator">=</span> JSON<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span>payload<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+        <span class="token keyword">catch</span> <span class="token punctuation">{</span> <span class="token keyword">continue</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>                    <span class="token comment" spellcheck="true">// 解析失败不炸整条流</span>
+
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>chunk<span class="token punctuation">.</span>error<span class="token punctuation">)</span> <span class="token punctuation">{</span> onError<span class="token operator">?</span><span class="token punctuation">.</span><span class="token punctuation">(</span>chunk<span class="token punctuation">.</span>error<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token keyword">return</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+        <span class="token keyword">const</span> delta <span class="token operator">=</span> chunk<span class="token punctuation">.</span>choices<span class="token operator">?</span><span class="token punctuation">.</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token operator">?</span><span class="token punctuation">.</span>delta<span class="token operator">?</span><span class="token punctuation">.</span>content<span class="token punctuation">;</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>delta<span class="token punctuation">)</span> <span class="token function">onDelta</span><span class="token punctuation">(</span>delta<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>chunk<span class="token punctuation">.</span>usage<span class="token punctuation">)</span> onDone<span class="token operator">?</span><span class="token punctuation">.</span><span class="token punctuation">(</span>chunk<span class="token punctuation">.</span>usage<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 用量通常在最后一帧</span>
+      <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment" spellcheck="true">// 坑四：结束时不 flush 残余，说明流被截断</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>buf<span class="token punctuation">.</span><span class="token function">trim</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> onError<span class="token operator">?</span><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">Error</span><span class="token punctuation">(</span><span class="token string">'stream ended with incomplete frame'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span> <span class="token keyword">catch</span> <span class="token punctuation">(</span><span class="token class-name">err</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>err<span class="token punctuation">.</span>name <span class="token operator">===</span> <span class="token string">'AbortError'</span><span class="token punctuation">)</span> <span class="token keyword">return</span><span class="token punctuation">;</span>      <span class="token comment" spellcheck="true">// 坑五：取消是正常路径</span>
+    onError<span class="token operator">?</span><span class="token punctuation">.</span><span class="token punctuation">(</span>err<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span> <span class="token keyword">finally</span> <span class="token punctuation">{</span>
+    reader<span class="token punctuation">.</span>releaseLock<span class="token operator">?</span><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>调用侧：</p>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> ac <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">AbortController</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> res <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">'/api/chat'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+  method<span class="token punctuation">:</span> <span class="token string">'POST'</span><span class="token punctuation">,</span>
+  headers<span class="token punctuation">:</span> <span class="token punctuation">{</span> <span class="token string">'Content-Type'</span><span class="token punctuation">:</span> <span class="token string">'application/json'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  body<span class="token punctuation">:</span> JSON<span class="token punctuation">.</span><span class="token function">stringify</span><span class="token punctuation">(</span><span class="token punctuation">{</span> messages<span class="token punctuation">,</span> stream<span class="token punctuation">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+  signal<span class="token punctuation">:</span> ac<span class="token punctuation">.</span>signal
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>res<span class="token punctuation">.</span>ok<span class="token punctuation">)</span> <span class="token keyword">throw</span> <span class="token keyword">new</span> <span class="token class-name">Error</span><span class="token punctuation">(</span><span class="token string">'HTTP '</span> <span class="token operator">+</span> res<span class="token punctuation">.</span>status<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 先判 ok，再读流</span>
+
+<span class="token keyword">let</span> text <span class="token operator">=</span> <span class="token string">''</span><span class="token punctuation">;</span>
+<span class="token keyword">await</span> <span class="token function">consumeStream</span><span class="token punctuation">(</span>res<span class="token punctuation">,</span> <span class="token punctuation">{</span>
+  onDelta<span class="token punctuation">:</span> <span class="token punctuation">(</span>d<span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span> text <span class="token operator">+</span><span class="token operator">=</span> d<span class="token punctuation">;</span> <span class="token function">scheduleRender</span><span class="token punctuation">(</span>text<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  onDone<span class="token punctuation">:</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token function">finalize</span><span class="token punctuation">(</span>text<span class="token punctuation">)</span><span class="token punctuation">,</span>
+  onError<span class="token punctuation">:</span> <span class="token punctuation">(</span>e<span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token function">showError</span><span class="token punctuation">(</span>e<span class="token punctuation">)</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment" spellcheck="true">// 停止按钮：ac.abort()</span></code></pre>
+<h2 id="十、常见翻车清单"><a href="#十、常见翻车清单" class="headerlink" title="十、常见翻车清单"></a>十、常见翻车清单</h2><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>大概率原因</th>
+<th>修法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>偶发 <code>Unexpected end of JSON input</code></td>
+<td>没做半行缓冲</td>
+<td><code>split</code> 后 <code>pop()</code> 留残余</td>
+</tr>
+<tr>
+<td>中文偶发乱码</td>
+<td>解码器没开流式模式</td>
+<td><code>decode(value, { stream: true })</code></td>
+</tr>
+<tr>
+<td>页面显示三个反引号并闪烁</td>
+<td>未闭合围栏直接渲染</td>
+<td>围栏奇数时补结尾</td>
+</tr>
+<tr>
+<td>点停止后弹出「请求失败」</td>
+<td>没放行 <code>AbortError</code></td>
+<td>判断 <code>err.name</code></td>
+</tr>
+<tr>
+<td>点停止后内容被清空</td>
+<td>取消时清了状态</td>
+<td>保留已渲染文本</td>
+</tr>
+<tr>
+<td>报错信息是一堆 SSE 文本</td>
+<td>没先判 <code>res.ok</code></td>
+<td>读流前先检查状态码</td>
+</tr>
+<tr>
+<td>输入很快时页面很卡</td>
+<td>每个分片都触发渲染</td>
+<td>rAF 合并 + 节流</td>
+</tr>
+<tr>
+<td>流结束时内容少一截</td>
+<td>末尾残留被丢弃但没提示</td>
+<td>检测残留并提示中断</td>
+</tr>
+<tr>
+<td>重试后内容重复</td>
+<td>重连时没从断点续</td>
+<td>重连前清空或做去重</td>
+</tr>
+</tbody></table>
+<h2 id="十一、高频追问"><a href="#十一、高频追问" class="headerlink" title="十一、高频追问"></a>十一、高频追问</h2><p><strong>Q1：流式输出的核心难点是什么？</strong></p>
+<p>三个错位：一个分片不等于一行（JSON 会被切开）、不等于一个完整字符（多字节 UTF-8 会被切开）、不等于一段完整的 Markdown（围栏只到一半）。对应三个解法：半行缓冲、流式解码、结构补全。</p>
+<p><strong>Q2：为什么不能用 <code>EventSource</code>？</strong></p>
+<p><code>EventSource</code> 只支持 GET、不方便带请求体，而调用大模型通常要 POST 一个 JSON，所以一般用 <code>fetch</code> + <code>ReadableStream</code> 手写解析。</p>
+<p><strong>Q3：半行怎么处理？</strong></p>
+<p>把已解码的文本累积起来，<code>split('\n')</code> 之后 <code>pop()</code> 出最后一段留到下一个分片；只有完整行才进入解析。</p>
+<p><strong>Q4：为什么要 <code>{ stream: true }</code>？</strong></p>
+<p>告诉解码器「后面可能还有字节」，这样被切开的多字节字符会等后续字节到齐再输出，否则会吐出替换字符造成乱码。</p>
+<p><strong>Q5：心跳和注释行怎么处理？</strong></p>
+<p>以 <code>:</code> 开头的行是注释（常用作心跳），空行是帧分隔符，两者都直接忽略。</p>
+<p><strong>Q6：<code>[DONE]</code> 之后要做什么？</strong></p>
+<p>结束读取、释放 reader 锁、把最终文本落库或渲染成最终态。注意有些接口的用量统计在最后一帧，别漏读。</p>
+<p><strong>Q7：取消和失败怎么区分？</strong></p>
+<p><code>AbortError</code> 是用户主动取消，静默结束并保留已渲染内容；网络错误和 <code>!res.ok</code> 是失败，提示重试；流里返回的业务错误结构按业务码提示。</p>
+<p><strong>Q8：Markdown 闪烁怎么解决？</strong></p>
+<p>最省事的是「未闭合结构先补全」：统计代码围栏数量，奇数就补一个结尾围栏再交给渲染器。表格和列表层级抖动可以对尾部字符做延迟渲染。</p>
+<p><strong>Q9：流被截断怎么办？</strong></p>
+<p>结束时不 flush 残留缓冲：如果还剩下非空内容，说明流没正常结束，应当提示「生成中断，可重试」，而不是直接当成功。</p>
+<p><strong>Q10：为什么点停止还能省 token？</strong></p>
+<p>因为中断后服务端会停止继续生成，未生成的 token 不再计费。这也是流式除了体验之外的另一个实际收益。</p>
+<h2 id="十二、30-秒速答模板"><a href="#十二、30-秒速答模板" class="headerlink" title="十二、30 秒速答模板"></a>十二、30 秒速答模板</h2><p><strong>「AI 流式输出怎么实现？」</strong></p>
+<blockquote>
+<p>用 <code>fetch</code> 的 <code>ReadableStream</code> 逐块读 SSE：累积解码后的文本，<code>split('\n')</code> 后 <code>pop()</code> 留残余（半行缓冲），<code>TextDecoder</code> 必须传 <code>{ stream: true }</code>（防止多字节字符被切坏），忽略空行与 <code>:</code> 注释行，遇到 <code>data: [DONE]</code> 结束。取消用 <code>AbortController</code>，<code>AbortError</code> 要单独放行并保留已渲染内容；读流前先判 <code>res.ok</code>；结束时若还有残留说明流被截断。渲染侧用 <code>requestAnimationFrame</code> 合并分片，Markdown 未闭合的围栏先补全再渲染，否则页面会闪烁。</p>
+</blockquote>
+<p><strong>如果只能说一句话：</strong> 流式解析的三条铁律是「半行留到下次、解码开流式、结构先补全」，其余都是细节。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>按你现在处在哪个阶段，建议不一样：</p>
+<table>
+<thead>
+<tr>
+<th>你的情况</th>
+<th>先做什么</th>
+<th>暂时别管</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第一次接流式接口</td>
+<td>先把半行缓冲和 <code>stream: true</code> 做对</td>
+<td>Markdown 增量渲染</td>
+</tr>
+<tr>
+<td>已经能跑但偶发报错</td>
+<td>加上 <code>res.ok</code> 判断与残留检测</td>
+<td>性能优化</td>
+</tr>
+<tr>
+<td>页面闪烁</td>
+<td>做未闭合围栏补全</td>
+<td>换解析库</td>
+</tr>
+<tr>
+<td>高频使用、长文本</td>
+<td>rAF 合并渲染 + 只重渲染尾部</td>
+<td>增量解析器</td>
+</tr>
+</tbody></table>
+<p>两个值得带走的习惯：</p>
+<table>
+<thead>
+<tr>
+<th>习惯</th>
+<th>它救过我什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>永远假设分片会切开任何东西</td>
+<td>半行、乱码、围栏三类问题一次看穿</td>
+</tr>
+<tr>
+<td>先判 <code>res.ok</code> 再读流</td>
+<td>避免把错误响应当成流解析出一堆莫名其妙的信息</td>
+</tr>
+</tbody></table>
+<p>最后一句：<strong>流式输出看起来只是「读一段显示一段」，但它把网络的不可靠完整暴露给了前端。</strong>把这三条铁律写进你的解析函数里，剩下的问题都会变得很好查。</p>
+<p>相关：</p>
+<ul>
+<li><a href="/2026/120714426.html">请求竞态白话拆解</a>——多个流/请求互相覆盖时的处理</li>
+<li><a href="/2026/120448621.html">页面请求接口大规模并发白话拆解</a>——并发与调度</li>
+<li><a href="/2021/120712612.html">JS 防抖和节流</a>——渲染节流的基础</li>
+<li><a href="/2026/120411296.html">网页从请求到渲染白话拆解</a>——响应与渲染的时序</li>
+<li><a href="/2020/110529936.html">Http 常见状态码解析</a>——<code>res.ok</code> 背后的状态码语义</li>
+</ul>
+
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">BiLiang</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://liang996.github.io/2026/120871426.html">https://liang996.github.io/2026/120871426.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">BiLiang</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                    <span class="chip bg-color">前端面试</span>
+                                </a>
+                            
+                                <a href="/tags/JavaScript/">
+                                    <span class="chip bg-color">JavaScript</span>
+                                </a>
+                            
+                                <a href="/tags/AI/">
+                                    <span class="chip bg-color">AI</span>
+                                </a>
+                            
+                                <a href="/tags/%E7%BD%91%E7%BB%9C%E8%AF%B7%E6%B1%82/">
+                                    <span class="chip bg-color">网络请求</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: #ef5350;
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: #22AB38 !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: #019FE8 !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/zfb.png" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wx.png" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: #4cbf30;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid #42b983;
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: rgba(66, 185, 131, .1);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+    </div>
+</div>
+
+<script src="/libs/valine/av-min.js"></script>
+<script src="https://unpkg.com/valine/dist/Valine.min.js"></script>
+<script>
+    new Valine({
+        el: '#vcomments',
+        appId: 'S5uu9gqhvWl4fg9VoCfbKr8G-gzGzoHsz',
+        appKey: 'atYzx2bcExbhB3c4FFxnoI1Y',
+        notify: 'true' === 'true',
+        verify: 'true' === 'true',
+        visitor: 'true' === 'true',
+        avatar: 'wavatar',
+        pageSize: '10',
+        lang: 'zh-cn',
+        placeholder: '快来评论一下哟～～'
+    });
+</script>
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/120958532.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/28.jpg" class="responsive-img" alt="移动端浏览器兼容性问题与破解办法：100vh、安全区、350ms 与幽灵滚动的实测">
+                        
+                        <span class="card-title">移动端浏览器兼容性问题与破解办法：100vh、安全区、350ms 与幽灵滚动的实测</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            在 127.0.0.1:5461 搭了一台 headless Chrome 移动端实测台，17 个页面分别验证 viewport、视口单位、安全区、 passive、点击时序、0.5px、滚动链和特性检测。最反直觉的一条：双指放大到 scale 5 时视觉视口只剩 168.8px， 而 vh / dvh / svh / lvh 四种单位一个都没动。
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-09
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/CSS/">
+                        <span class="chip bg-color">CSS</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%A7%BB%E5%8A%A8%E7%AB%AF/">
+                        <span class="chip bg-color">移动端</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/120863924.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/39.jpg" class="responsive-img" alt="常见网络攻击白话拆解：它们到底在攻什么，前端和后端分别怎么防">
+                        
+                        <span class="card-title">常见网络攻击白话拆解：它们到底在攻什么，前端和后端分别怎么防</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            网络攻击听起来有很多名词，但思路只有五种：骗人点、骗系统信、塞爆它、偷数据、拦路劫持。 这篇用白话把这五类攻击讲清楚——它们各自在攻什么、为什么能成功、以及对应的防御手段， 并单独拎出前端最该关心的 XSS、CSRF、依赖投毒和敏感信息泄漏。
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-08
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/">
+                        <span class="chip bg-color">网络安全</span>
+                    </a>
+                    
+                    <a href="/tags/HTTP/">
+                        <span class="chip bg-color">HTTP</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+<!-- 代码块折行 -->
+
+<style type="text/css">
+code[class*="language-"], pre[class*="language-"] { white-space: pre !important; }
+</style>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+    <div class="container row center-align"
+        style="margin-bottom: 0px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            <span id="year">2019</span>
+            <a href="/about" target="_blank">BiLiang</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/liang996" target="_blank">Matery</a>
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">517.6k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/liang996" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:445143561@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=445143561" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 445143561" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
+
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
+
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
+
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+
+</body>
+
+</html>

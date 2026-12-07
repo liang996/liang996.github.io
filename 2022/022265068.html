@@ -35,10 +35,10 @@
 <link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
 
-    
 
-                <body>
-                    <header class="navbar-fixed">
+
+<body>
+    <header class="navbar-fixed">
     <nav id="headNav" class="bg-color nav-transparent">
         <div id="navContainer" class="nav-wrapper container">
             <div class="brand-logo">
@@ -136,6 +136,17 @@
     <a href="/gallery" class="waves-effect waves-light">
       
       <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
     </a>
     
   </li>
@@ -254,6 +265,17 @@
       
         </li>
         
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
         
         <li><div class=" divider">
 </div>
@@ -329,7 +351,7 @@
 
 </header>
 
-                        
+    
 
 
 
@@ -494,14 +516,14 @@
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    395
+                    3.1k
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    1 分
+                    12 分
                 </div>
                 
 
@@ -517,29 +539,188 @@
         <div class="card-content article-card-content">
             <div id="articleContent">
                 <h2 id="相同点"><a href="#相同点" class="headerlink" title="相同点"></a>相同点</h2><p>都属于外部引用 CSS 方式</p>
-<h2 id="不同点"><a href="#不同点" class="headerlink" title="不同点"></a>不同点</h2><h4 id="1-写法不同"><a href="#1-写法不同" class="headerlink" title="1.写法不同"></a>1.写法不同</h4><pre class=" language-css"><code class="language-css">&lt;link rel=<span class="token string">"stylesheet"</span> rev=<span class="token string">"stylesheet"</span> href=<span class="token string">"CSS文件"</span> type=<span class="token string">"text/css"</span> media=<span class="token string">"all"</span> /></code></pre>
-<pre class=" language-css"><code class="language-css">
-&lt;style type=<span class="token string">"text/css"</span> media=<span class="token string">"screen"</span>>
-<span class="token atrule"><span class="token rule">@import</span> <span class="token url">url("CSS文件")</span><span class="token punctuation">;</span></span>
+<h2 id="不同点"><a href="#不同点" class="headerlink" title="不同点"></a>不同点</h2><h4 id="1-写法不同"><a href="#1-写法不同" class="headerlink" title="1.写法不同"></a>1.写法不同</h4><pre class=" language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>link</span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>stylesheet<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>style.css<span class="token punctuation">"</span></span> <span class="token attr-name">media</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>all<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span></code></pre>
+<pre class=" language-css"><code class="language-css">&lt;style media=<span class="token string">"screen"</span>>
+  <span class="token atrule"><span class="token rule">@import</span> <span class="token url">url("style.css")</span><span class="token punctuation">;</span></span>
 &lt;/style></code></pre>
-<h4 id="2-加载顺序区别"><a href="#2-加载顺序区别" class="headerlink" title="2.加载顺序区别"></a>2.加载顺序区别</h4><pre><code>A.link引用CSS时，在页面载入时同时加载；
+<blockquote>
+<p>勘误：原文里的 <code>rev="stylesheet"</code> 是 HTML4 时代的反向关系属性，HTML5 中已废弃，保留无意义；<code>type="text/css"</code> 也已被浏览器忽略（省略即可）。另外 <code>&lt;link&gt;</code> 是 HTML 标签，代码块应标 <code>html</code> 而不是 <code>css</code>。</p>
+</blockquote>
+<p><code>@import</code> 也可以带媒体条件：</p>
+<pre class=" language-css"><code class="language-css"><span class="token atrule"><span class="token rule">@import</span> <span class="token url">url("print.css")</span> print<span class="token punctuation">;</span></span>
+<span class="token atrule"><span class="token rule">@import</span> <span class="token url">url("mobile.css")</span> screen and <span class="token punctuation">(</span><span class="token property">max-width</span><span class="token punctuation">:</span> 600px<span class="token punctuation">)</span><span class="token punctuation">;</span></span></code></pre>
+<h4 id="2-加载顺序区别"><a href="#2-加载顺序区别" class="headerlink" title="2.加载顺序区别"></a>2.加载顺序区别</h4><p>原说法「@import 需要页面完全载入以后加载」是不准确的，纠正如下：</p>
+<pre><code>A.link 写在 &lt;head&gt; 里的样式表是「渲染阻塞资源」：浏览器解析到它就开始下载，
+  下载并解析完成前不会首次渲染（但 HTML 解析可以继续，preload scanner 还能提前发现更多资源）。
 
-B.@import需要页面网页完全载入以后加载。</code></pre>
-<h4 id="3-兼容不同"><a href="#3-兼容不同" class="headerlink" title="3.兼容不同"></a>3.兼容不同</h4><pre><code>link是XHTML标签，无兼容问题；
+B.@import 是被「包含它的那个样式表」解析到时才发起请求的：
+  浏览器必须先下载并解析父样式表，才能发现 @import 的地址，所以是「瀑布式」串行。
 
-@import是在CSS2.1提出的，低版本的浏览器不支持。</code></pre>
-<h3 id="4、从属关系区别"><a href="#4、从属关系区别" class="headerlink" title="4、从属关系区别"></a>4、从属关系区别</h3><pre><code>link是XHTML标签，除了加载CSS外，还可以定义RSS等其他事务；
+C.两者都不是「等页面完全载入才加载」。真正晚的是 defer/async 脚本、load 事件之后的动态插入。</code></pre>
+<p>结论：多个 <code>&lt;link&gt;</code> 可以被预加载扫描器一次性发现、并行下载；<code>@import</code> 链（a.css 里 @import b.css，b.css 里再 @import c.css）只能一层一层串行。</p>
+<h4 id="3-兼容不同"><a href="#3-兼容不同" class="headerlink" title="3.兼容不同"></a>3.兼容不同</h4><pre><code>link 是 HTML 标签（早期只有 XHTML 的说法，HTML4/HTML5 里就是普通 HTML 标签），无兼容问题；
 
-@import是 CSS 提供的语法规则，只有导入样式表的作用；
-</code></pre>
-<h3 id="5-DOM-可控性区别"><a href="#5-DOM-可控性区别" class="headerlink" title="5.DOM 可控性区别"></a>5.DOM 可控性区别</h3><pre><code>link支持使用Javascript控制DOM去改变样式；
+@import 是 CSS 语法，最早出现在 CSS1，规范上很老，现代浏览器全部支持。
+早年的「低版本浏览器不支持」主要指 IE5 之前的极老环境，现在可以不考虑。</code></pre>
+<h3 id="4、从属关系区别"><a href="#4、从属关系区别" class="headerlink" title="4、从属关系区别"></a>4、从属关系区别</h3><pre><code>link 是 HTML 标签，除了加载 CSS 外，还能做别的事：rel="preload" / rel="prefetch" /
+rel="icon" / rel="canonical" / rel="alternate"（RSS、hreflang 等）；
 
-而@import不支持。
-</code></pre>
-<h2 id="补充-1-写法最优方法"><a href="#补充-1-写法最优方法" class="headerlink" title="补充 1.写法最优方法"></a>补充 1.写法最优方法</h2><p>@import url(style.css) 和@import url(“style.css”)是最优的写法选择，兼容的浏览器最多。</p>
-<p>从字节优化的角度来看@import url(style.css)最值得推荐。</p>
+@import 是 CSS 提供的语法规则，只有导入样式表的作用。</code></pre>
+<h3 id="5-DOM-可控性区别"><a href="#5-DOM-可控性区别" class="headerlink" title="5.DOM 可控性区别"></a>5.DOM 可控性区别</h3><p>原说法「@import 不支持 JS 控制」需要修正：</p>
+<pre><code>link 元素是 DOM 节点，可以 JS 动态创建、删除，也可以改 media / 置 disabled 属性来「按需启用、关闭」某一份样式表。
+
+@import 不是 DOM 节点，无法单独「禁用」或「单独切换」被导入的那份样式表。
+但它并不是「JS 完全管不了」：用 JS 动态插入 &lt;style&gt; 里写 @import 是可以生效的，
+只是粒度更粗（要删就把整个 &lt;style&gt; 删掉），而且动态插入的 @import 同样要等父 style 解析后才开始下载。</code></pre>
+<p>示例（按需启用样式表）：</p>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> link <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">'link'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+link<span class="token punctuation">.</span>rel <span class="token operator">=</span> <span class="token string">'stylesheet'</span><span class="token punctuation">;</span>
+link<span class="token punctuation">.</span>href <span class="token operator">=</span> <span class="token string">'theme-dark.css'</span><span class="token punctuation">;</span>
+document<span class="token punctuation">.</span>head<span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span>link<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 需要时加载；之后可用 link.disabled = true 关闭</span></code></pre>
+<h2 id="补充-1-写法最优方法"><a href="#补充-1-写法最优方法" class="headerlink" title="补充 1.写法最优方法"></a>补充 1.写法最优方法</h2><p>原说法「<code>@import url(style.css)</code> 和 <code>@import url("style.css")</code> 兼容的浏览器最多」没有依据，已删除。</p>
+<p>准确的说法是：</p>
+<ul>
+<li>语法上 <code>@import</code> 后面接字符串或 <code>url()</code> 都合法（<code>@import "style.css";</code> / <code>@import url(style.css);</code>）。实际写 <code>url()</code> 最稳妥，兼容历史写法；<code>url(style.css)</code> 与 <code>url("style.css")</code> 在现代浏览器里等价，差别只有几个字节。</li>
+<li><strong>位置限制（重要）</strong>：<code>@import</code> 必须出现在样式表最前面，除了 <code>@charset</code> 和 <code>@layer</code> 声明之外，不能有任何其它规则（包括普通样式规则）排在它前面，否则该 <code>@import</code> 会被忽略。写在 <code>&lt;style&gt;</code> 里同理，必须是 <code>&lt;style&gt;</code> 内的第一批规则。</li>
+</ul>
+<pre class=" language-css"><code class="language-css"><span class="token atrule"><span class="token rule">@charset</span> <span class="token string">"UTF-8"</span><span class="token punctuation">;</span></span>        <span class="token comment" spellcheck="true">/* @charset 必须是文件第一个东西，且一个文件只能有一个 */</span>
+<span class="token atrule"><span class="token rule">@import</span> <span class="token url">url("base.css")</span><span class="token punctuation">;</span></span> <span class="token comment" spellcheck="true">/* 紧跟其后 */</span>
+<span class="token atrule"><span class="token rule">@import</span> <span class="token url">url("theme.css")</span><span class="token punctuation">;</span></span>
+<span class="token selector">body </span><span class="token punctuation">{</span> <span class="token property">margin</span><span class="token punctuation">:</span> <span class="token number">0</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>      <span class="token comment" spellcheck="true">/* 普通规则必须排在所有 @import 之后 */</span></code></pre>
 <h2 id="补充-2-link-与-import-区别与选择"><a href="#补充-2-link-与-import-区别与选择" class="headerlink" title="补充 2.link 与@import 区别与选择"></a>补充 2.link 与@import 区别与选择</h2><p>首页 link 和 import 语法结构不同，前者<code>&lt;link&gt;</code>是 html 标签，只能放入 html 源代码中使用，后者可看作为 css 样式，作用是引入 css 样式功能。import 在 html 使用时候需要<code>&lt;style type="text/css"&gt;</code>标签，同时可以直接“@import url(CSS 文件路径地址);”放如 css 文件或 css 代码里引入其它 css 文件。</p>
 <p>本质上两者使用选择区别不大，但为了软件中编辑布局网页 html 代码，一般使用 link 较多，也推荐使用 link。</p>
+<blockquote>
+<p>补充：<code>@import</code> 的作用就是「把另一个样式表的规则导入到当前样式表的层叠位置」，被导入的规则在层叠顺序上位于 <code>@import</code> 出现的位置；多个 <code>@import</code> 之间如果选择器权重相同，按 <code>@import</code> 出现的先后决定胜负。</p>
+</blockquote>
+<h2 id="补充-3-lt-link-gt-的其它-rel：stylesheet-preload-prefetch"><a href="#补充-3-lt-link-gt-的其它-rel：stylesheet-preload-prefetch" class="headerlink" title="补充 3.<link> 的其它 rel：stylesheet / preload / prefetch"></a>补充 3.<code>&lt;link&gt;</code> 的其它 rel：stylesheet / preload / prefetch</h2><p>这三个经常被混用，职责完全不同：</p>
+<table>
+<thead>
+<tr>
+<th>rel</th>
+<th>用途</th>
+<th>优先级</th>
+<th>是否阻塞渲染</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>stylesheet</code></td>
+<td>真正生效的样式表</td>
+<td>高</td>
+<td>是（渲染阻塞）</td>
+</tr>
+<tr>
+<td><code>preload</code></td>
+<td>「这个资源本页马上要用」，只是提前下载</td>
+<td>高</td>
+<td>否（不阻塞渲染，但需要自己再切换成 stylesheet）</td>
+</tr>
+<tr>
+<td><code>prefetch</code></td>
+<td>「下一个页面可能会用到」，空闲时下载</td>
+<td>最低</td>
+<td>否</td>
+</tr>
+</tbody></table>
+<p><code>preload</code> 配合样式表的常见写法（下载不阻塞渲染，加载完再挂成样式表）：</p>
+<pre class=" language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>link</span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>preload<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>style.css<span class="token punctuation">"</span></span> <span class="token attr-name">as</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>style<span class="token punctuation">"</span></span> <span class="token attr-name">onload</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>this.rel<span class="token punctuation">=</span><span class="token punctuation">'</span>stylesheet<span class="token punctuation">'</span><span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>noscript</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>link</span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>stylesheet<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>style.css<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>noscript</span><span class="token punctuation">></span></span></code></pre>
+<p>注意：</p>
+<ul>
+<li><code>as="style"</code> 不能省，否则浏览器不知道资源类型，会重复下载。</li>
+<li><code>preload</code> 有缓存窗口：如果下载完在一定时间内没有被使用，浏览器控制台会报警告并且<strong>不再保证</strong>它留在缓存里（未实测具体时长，且各浏览器不同）。</li>
+<li><code>prefetch</code> 面向的是<strong>下一次导航</strong>，不是当前页；当前页用不上它。</li>
+</ul>
+<h2 id="补充-4-让样式表不阻塞渲染的两种经典技巧"><a href="#补充-4-让样式表不阻塞渲染的两种经典技巧" class="headerlink" title="补充 4.让样式表不阻塞渲染的两种经典技巧"></a>补充 4.让样式表不阻塞渲染的两种经典技巧</h2><p>渲染阻塞的样式表越大，首屏越晚出来。常见两种做法：</p>
+<p><strong>（1）<code>media="print"</code> 骗过阻塞</strong></p>
+<p><code>media</code> 不匹配当前环境的样式表，浏览器会<strong>降级下载、不阻塞渲染</strong>；等 <code>onload</code> 再把 media 改回 <code>all</code>：</p>
+<pre class=" language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>link</span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>stylesheet<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>non-critical.css<span class="token punctuation">"</span></span> <span class="token attr-name">media</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>print<span class="token punctuation">"</span></span> <span class="token attr-name">onload</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>this.media<span class="token punctuation">=</span><span class="token punctuation">'</span>all<span class="token punctuation">'</span><span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span></code></pre>
+<p>同样的思路也可以用于「按屏幕尺寸拆包」，只下载当前尺寸需要的那一份：</p>
+<pre class=" language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>link</span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>stylesheet<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>mobile.css<span class="token punctuation">"</span></span> <span class="token attr-name">media</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>screen and (max-width: 600px)<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>link</span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>stylesheet<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>desktop.css<span class="token punctuation">"</span></span> <span class="token attr-name">media</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>screen and (min-width: 601px)<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span></code></pre>
+<p><code>@import</code> 也能带媒体条件，但它是<strong>无条件先下载父样式表</strong>，再决定要不要导入，所以拆包效果远不如 <code>media</code> 属性。</p>
+<p><strong>（2）关键 CSS（Critical CSS）内联</strong></p>
+<p>把首屏真正需要的那一小段 CSS 直接写进 <code>&lt;head&gt;</code>，让首屏不依赖任何外部样式表，其余样式再异步加载：</p>
+<pre class=" language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>style</span><span class="token punctuation">></span></span><span class="token style language-css">
+  <span class="token comment" spellcheck="true">/* 首屏必需：导航、布局骨架、背景色等 */</span>
+  <span class="token selector">body </span><span class="token punctuation">{</span> <span class="token property">margin</span><span class="token punctuation">:</span> <span class="token number">0</span><span class="token punctuation">;</span> <span class="token property">background</span><span class="token punctuation">:</span> <span class="token hexcode">#fff</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+  <span class="token selector"><span class="token class">.header</span> </span><span class="token punctuation">{</span> <span class="token property">height</span><span class="token punctuation">:</span> <span class="token number">56</span>px<span class="token punctuation">;</span> <span class="token punctuation">}</span>
+</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>style</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>link</span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>preload<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>rest.css<span class="token punctuation">"</span></span> <span class="token attr-name">as</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>style<span class="token punctuation">"</span></span> <span class="token attr-name">onload</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>this.rel<span class="token punctuation">=</span><span class="token punctuation">'</span>stylesheet<span class="token punctuation">'</span><span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span></code></pre>
+<p>关键 CSS 提取可以用 <code>critical</code> / <code>penthouse</code> 这类工具，也可以人工维护（页面结构稳定时人工往往更靠谱）。</p>
+<h2 id="补充-5-FOUC（无样式内容闪烁）"><a href="#补充-5-FOUC（无样式内容闪烁）" class="headerlink" title="补充 5.FOUC（无样式内容闪烁）"></a>补充 5.FOUC（无样式内容闪烁）</h2><p>FOUC = Flash of Unstyled Content：样式表还没生效，浏览器就把内容画出来了，样式到位后页面「跳」一下。</p>
+<p>容易触发 FOUC 的场景：</p>
+<ul>
+<li>用 JS 动态插入 <code>&lt;link rel="stylesheet"&gt;</code>（插入前页面可能已经画过一帧）。</li>
+<li>把 <code>&lt;link&gt;</code> 放在 <code>&lt;body&gt;</code> 后面 / 文档末尾。</li>
+<li>用 <code>media="print"</code> + <code>onload</code> 技巧异步加载样式时，样式晚于内容出现。</li>
+</ul>
+<p>传统兜底技巧（让内容先不显示，等样式到位再显示）：</p>
+<pre class=" language-css"><code class="language-css"><span class="token selector">body </span><span class="token punctuation">{</span> <span class="token property">visibility</span><span class="token punctuation">:</span> hidden<span class="token punctuation">;</span> <span class="token punctuation">}</span></code></pre>
+<pre class=" language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>link</span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>stylesheet<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>style.css<span class="token punctuation">"</span></span> <span class="token attr-name">onload</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>document.body.style.visibility<span class="token punctuation">=</span><span class="token punctuation">'</span>visible<span class="token punctuation">'</span><span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span></code></pre>
+<p>不过这个技巧有争议：</p>
+<ul>
+<li><code>visibility: hidden</code> 仍会参与布局，只是不可见；如果样式表一直加载失败或 <code>onload</code> 因跨域/错误没触发，页面就<strong>永久空白</strong>，所以务必配一个兜底（比如 <code>setTimeout</code> 强制显示）。</li>
+<li>现在更推荐的做法是「关键 CSS 内联 + 其余异步」，从根上避免闪烁，而不是先藏后显。</li>
+</ul>
+<h2 id="补充-6-lt-link-gt-写在-lt-body-gt-里可以吗？"><a href="#补充-6-lt-link-gt-写在-lt-body-gt-里可以吗？" class="headerlink" title="补充 6.<link> 写在 <body> 里可以吗？"></a>补充 6.<code>&lt;link&gt;</code> 写在 <code>&lt;body&gt;</code> 里可以吗？</h2><p>可以。HTML 规范允许 <code>&lt;link rel="stylesheet"&gt;</code> 出现在 <code>&lt;body&gt;</code> 中（<code>body-ok</code> 的 link 类型，<code>stylesheet</code> 属于其中之一）。但<strong>不推荐</strong>：</p>
+<ul>
+<li>解析到它之前的内容可能已经被渲染，容易出现 FOUC。</li>
+<li>浏览器对它的调度优先级不如放在 <code>&lt;head&gt;</code> 里靠前时好（未实测各浏览器的具体调度差异）。</li>
+</ul>
+<p>结论：样式表放 <code>&lt;head&gt;</code>，<code>&lt;/head&gt;</code> 之前。</p>
+<h2 id="补充-7-动态插入-lt-link-gt-的行为"><a href="#补充-7-动态插入-lt-link-gt-的行为" class="headerlink" title="补充 7.动态插入 <link> 的行为"></a>补充 7.动态插入 <code>&lt;link&gt;</code> 的行为</h2><pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> link <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">'link'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+link<span class="token punctuation">.</span>rel <span class="token operator">=</span> <span class="token string">'stylesheet'</span><span class="token punctuation">;</span>
+link<span class="token punctuation">.</span>href <span class="token operator">=</span> <span class="token string">'late.css'</span><span class="token punctuation">;</span>
+document<span class="token punctuation">.</span>head<span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span>link<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<ul>
+<li>动态插入的 <code>&lt;link&gt;</code> <strong>不会阻塞 HTML 解析</strong>（不是 parser-blocking）。</li>
+<li>但它下载完成前样式未生效，页面可能已经渲染过，所以<strong>可能产生 FOUC</strong>。</li>
+<li>插入后如果样式表里又有 <code>@import</code>，同样要等它下载+解析后才继续，形成串行。</li>
+<li>想让动态样式加载完再做事，用 <code>load</code> 事件：</li>
+</ul>
+<pre class=" language-js"><code class="language-js">link<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'load'</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span> <span class="token comment" spellcheck="true">/* 样式已生效 */</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+link<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'error'</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span> <span class="token comment" spellcheck="true">/* 加载失败，需要降级 */</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<h2 id="补充-8-import-串行加载的原理"><a href="#补充-8-import-串行加载的原理" class="headerlink" title="补充 8.@import 串行加载的原理"></a>补充 8.<code>@import</code> 串行加载的原理</h2><p>对比一下请求瀑布：</p>
+<pre><code>&lt;link&gt;（并行）：
+  HTML 解析 → preload scanner 发现 a.css / b.css / c.css → 三个请求同时发出
+
+@import（串行）：
+  下载 a.css → 解析 a.css → 发现 @import b.css → 下载 b.css → 解析 → 发现 @import c.css → 下载 c.css</code></pre>
+<p>根因是 <code>@import</code> 的地址写在 CSS 文本内部，浏览器必须拿到并解析完父样式表才知道要请求什么；而 <code>&lt;link href&gt;</code> 直接写在 HTML 里，预加载扫描器可以提前发现。</p>
+<p><strong>缓解办法</strong>：</p>
+<ol>
+<li>用构建工具在打包期把 <code>@import</code> 展开成同一份 CSS（见下一节）。</li>
+<li>手工把 <code>@import</code> 的内容拆成多个 <code>&lt;link&gt;</code> 并行加载。</li>
+<li>如果必须用 <code>@import</code>，尽量减少层数（只做一层）。</li>
+</ol>
+<h2 id="补充-9-HTTP-2-下的现状"><a href="#补充-9-HTTP-2-下的现状" class="headerlink" title="补充 9.HTTP/2 下的现状"></a>补充 9.HTTP/2 下的现状</h2><ul>
+<li>HTTP/2 的多路复用让「同一个连接上的多个请求」不再像 HTTP/1.1 那样排头阻塞，<code>&lt;link&gt;</code> 并行的收益主要体现在<strong>发现得更早</strong>，而不是「同域并发数上限」了。</li>
+<li>HTTP/2 Server Push 理论上可以把 CSS 主动推给浏览器，省掉一个 RTT；但<strong>主流浏览器（Chrome 等）已经移除/不再默认支持 Server Push</strong>，现在不要再基于它做优化（该结论随浏览器版本变化，属于需要自行核对的现状，未实测）。</li>
+<li>所以结论没变：<strong>HTTP/2 不会让 <code>@import</code> 变快</strong>，因为它的问题是「发现得晚」，属于串行依赖，跟连接复用无关。</li>
+</ul>
+<h2 id="补充-10-构建工具怎么处理-import"><a href="#补充-10-构建工具怎么处理-import" class="headerlink" title="补充 10.构建工具怎么处理 @import"></a>补充 10.构建工具怎么处理 <code>@import</code></h2><p>实际项目里，源码里的 <code>@import</code> 往往在打包阶段就被消化掉了：</p>
+<ul>
+<li><strong>webpack</strong>：走 <code>css-loader</code> 时，<code>@import</code> 和 <code>url()</code> 会被解析成模块依赖，最终被 <code>mini-css-extract-plugin</code> 之类合并成一份（或几份）CSS 文件；产物里基本看不到 <code>@import</code>。</li>
+<li><strong>Vite</strong>：CSS 管线内置 <code>postcss-import</code>，同样会把 <code>@import</code> 的文件在构建期<strong>内联合并</strong>掉。</li>
+</ul>
+<p>所以「<code>@import</code> 串行」这个缺点在工程化项目里通常不明显；它主要影响的是<strong>手写 HTML/CSS、没有构建流程</strong>的场景（以及构建产物里仍然残留 <code>@import</code> 的情况）。</p>
+<blockquote>
+<p>以上 webpack / Vite 的行为是基于其文档的常见配置推断，具体取决于项目里的 loader / plugin 配置，未在本机实测。</p>
+</blockquote>
+<h2 id="补充-11-性能实践小结"><a href="#补充-11-性能实践小结" class="headerlink" title="补充 11.性能实践小结"></a>补充 11.性能实践小结</h2><ol>
+<li>样式表放 <code>&lt;head&gt;</code>，用 <code>&lt;link rel="stylesheet"&gt;</code>，不要用 <code>@import</code>。</li>
+<li>首屏关键 CSS 内联，其余用 <code>preload</code> / <code>media="print"</code> 技巧异步加载。</li>
+<li>按媒体查询拆包（<code>media</code> 属性），别指望 <code>@import</code> 做条件加载。</li>
+<li><code>@import</code> 若非用不可，只用一层，且必须放在样式表最前面（<code>@charset</code> 之后）。</li>
+<li><code>preload</code> 要写 <code>as="style"</code>；<code>prefetch</code> 留给下一个页面。</li>
+<li>避免用 JS 动态插入关键样式表，容易 FOUC。</li>
+<li>打包阶段让工具把 <code>@import</code> 合并掉，产物里最好一份 CSS 都没有 <code>@import</code>。</li>
+</ol>
+<h2 id="关于本文结论的可靠性说明"><a href="#关于本文结论的可靠性说明" class="headerlink" title="关于本文结论的可靠性说明"></a>关于本文结论的可靠性说明</h2><ul>
+<li>「<code>@import</code> 必须写在最前面（除 <code>@charset</code> / <code>@layer</code> 外）」「<code>@charset</code> 必须是文件首项」「<code>preload</code> 需 <code>as</code> 属性」属于 CSS / HTML 规范层面或长期稳定的浏览器行为，可靠。</li>
+<li>「<code>media="print"</code> 降级下载不阻塞渲染」「动态插入 <code>&lt;link&gt;</code> 不阻塞 HTML 解析但可能 FOUC」「Server Push 现状」属于浏览器实现行为，<strong>未在本机实测</strong>，不同版本可能存在差异。</li>
+<li>各 <code>rel</code> 的下载优先级为定性描述，<strong>未实测</strong>具体调度细节；本文不给出任何毫秒数、百分比等环境相关数字。</li>
+</ul>
 
             </div>
             <hr/>
@@ -1039,31 +1220,31 @@ B.@import需要页面网页完全载入以后加载。</code></pre>
             <div class="article-badge left-badge text-color">
                 <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
             <div class="card">
-                <a href="/2022/022247417.html">
+                <a href="/2022/030425694.html">
                     <div class="card-image">
                         
                         
-                        <img src="/medias/featureimages/20.jpg" class="responsive-img" alt="网页图片加载优化方法总结">
+                        <img src="/medias/featureimages/2.jpg" class="responsive-img" alt="个人面试总结三">
                         
-                        <span class="card-title">网页图片加载优化方法总结</span>
+                        <span class="card-title">个人面试总结三</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            网页图片加载优化方法总结
+                            
                         
                     </div>
                     <div class="publish-info">
                         <span class="publish-date">
-                            <i class="far fa-clock fa-fw icon-date"></i>2022-02-22
+                            <i class="far fa-clock fa-fw icon-date"></i>2022-03-04
                         </span>
                         <span class="publish-author">
                             
                             <i class="fas fa-bookmark fa-fw icon-category"></i>
                             
-                            <a href="/categories/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/" class="post-category">
-                                    性能优化
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
                                 </a>
                             
                             
@@ -1073,8 +1254,8 @@ B.@import需要页面网页完全载入以后加载。</code></pre>
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/">
-                        <span class="chip bg-color">性能优化</span>
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
                     </a>
                     
                 </div>
@@ -1100,7 +1281,7 @@ B.@import需要页面网页完全载入以后加载。</code></pre>
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            JS作为面向对象的弱类型语言，继承也是其非常强大的特性之一。那么如何在JS中实现继承呢？下面就列举几种继承的方式。
+                            
                         
                     </div>
                     <div class="publish-info">
@@ -1264,7 +1445,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
 
 
 
-                            <footer class="page-footer bg-color">
+    <footer class="page-footer bg-color">
     
     <div class="container row center-align"
         style="margin-bottom: 0px !important;">
@@ -1277,7 +1458,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">153.8k</span>&nbsp;字
+                class="white-color">517.6k</span>&nbsp;字
             
             
             
@@ -1337,7 +1518,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
 
 <div class="progress-bar"></div>
 
-                                <!-- 搜索遮罩框 -->
+    <!-- 搜索遮罩框 -->
 <div id="searchModal" class="modal">
     <div class="modal-content">
         <div class="search-header">
@@ -1356,46 +1537,40 @@ $(function () {
 });
 </script>
 
-                                    <!-- 回到顶部按钮 -->
+    <!-- 回到顶部按钮 -->
 <div id="backTop" class="top-scroll">
     <a class="btn-floating btn-large waves-effect waves-light" href="#!">
         <i class="fas fa-arrow-up"></i>
     </a>
 </div>
 
-                                        <script src="/js/cursor.js"></script>
-                                        <script src="/js/click_show_text.js"></script>
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
 
 
-                                        <script
-                                            src="/libs/materialize/materialize.min.js"></script>
-                                        <script
-                                            src="/libs/masonry/masonry.pkgd.min.js"></script>
-                                        <script
-                                            src="/libs/aos/aos.js"></script>
-                                        <script
-                                            src="/libs/scrollprogress/scrollProgress.min.js"></script>
-                                        <script
-                                            src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-                                        <script
-                                            src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
 
-                                        <script type="text/javascript">
-                                            //只在桌面版网页启用特效
-                                            var windowWidth = $(window).width();
-                                            if (windowWidth > 768) {
-                                                document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
-                                            }
-                                        </script>
-                                        <script type="text/javascript">
-                                            var OriginTitile = document.title, st;
-                                            document.addEventListener("visibilitychange", function () {
-                                                document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
-                                            })
-                                        </script>
-                                        <!-- Baidu Analytics -->
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
 
-                                            <!-- Baidu Push -->
+    <!-- Baidu Push -->
 
 <script>
     (function () {
@@ -1411,93 +1586,70 @@ $(function () {
     })();
 </script>
 
-                                                
-                                                    <script
-                                                        src="/libs/others/clicklove.js"
-                                                        async="async"></script>
-                                                    
-                                                        
-                                                            <script async
-                                                                src="/libs/others/busuanzi.pure.mini.js"></script>
-                                                            
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
 
-                                                                
+    
 
-                                                                        
+    
 
-                                                                                
-                                                                                    <script type="text/javascript"
-                                                                                        color="0,0,255"
-                                                                                        pointColor="0,0,255"
-                                                                                        opacity='0.7'
-                                                                                        zIndex="-1"
-                                                                                        count="99"
-                                                                                        src="/libs/background/canvas-nest.js"></script>
-                                                                                    
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
 
-                                                                                        
-                                                                                            
-                                                                                                <script
-                                                                                                    type="text/javascript"
-                                                                                                    size="150"
-                                                                                                    alpha='0.6'
-                                                                                                    zIndex="-1"
-                                                                                                    src="/libs/background/ribbon.min.js"
-                                                                                                    async="async"></script>
-                                                                                                
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
 
-                                                                                                    
-                                                                                                        <script
-                                                                                                            type="text/javascript"
-                                                                                                            src="/libs/background/ribbon-dynamic.js"
-                                                                                                            async="async"></script>
-                                                                                                        
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
 
-                                                                                                            
-                                                                                                                <script
-                                                                                                                    src="/libs/instantpage/instantpage.js"
-                                                                                                                    type="module"></script>
-                                                                                                                
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
 
-                                                                                                                    <div
-                                                                                                                        id="weather-v2-plugin-simple">
-                                                                                                                    </div>
-                                                                                                                    <script>
-                                                                                                                        WIDGET = {
-                                                                                                                            CONFIG: {
-                                                                                                                                "modules": "01234",
-                                                                                                                                "background": 1,
-                                                                                                                                "tmpColor": "FFFFFF",
-                                                                                                                                "tmpSize": 16,
-                                                                                                                                "cityColor": "FFFFFF",
-                                                                                                                                "citySize": 16,
-                                                                                                                                "aqiSize": 16,
-                                                                                                                                "weatherIconSize": 24,
-                                                                                                                                "alertIconSize": 18,
-                                                                                                                                "padding": "10px 10px 10px 10px",
-                                                                                                                                "shadow": "1",
-                                                                                                                                "language": "auto",
-                                                                                                                                "borderRadius": 5,
-                                                                                                                                "fixed": "false",
-                                                                                                                                "vertical": "middle",
-                                                                                                                                "horizontal": "center",
-                                                                                                                                "key": "cT3BGIaCRd"
-                                                                                                                            }
-                                                                                                                        }
-                                                                                                                    </script>
-                                                                                                                    <script
-                                                                                                                        src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
-                                                                                                                    <script
-                                                                                                                        src="https://cdn.jsdelivr.net/gh/stevenjoezhang/live2d-widget/autoload.js"></script>
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
 
-                                                                                                                    <script
-                                                                                                                        type="text/javascript"
-                                                                                                                        color="0,0,255"
-                                                                                                                        opacity='0.7'
-                                                                                                                        zIndex="-2"
-                                                                                                                        count="99"
-                                                                                                                        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
 
-                </body>
+</body>
 
 </html>

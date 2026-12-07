@@ -1,0 +1,3153 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="网页从请求到渲染白话拆解：十二个阶段、十四组实测和一条能背下来的时间轴, HTML,CSS,JavaScript,React,node">
+    <meta name="description" content="专注于Web知识积累，热爱于每一份生活耕耘">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>网页从请求到渲染白话拆解：十二个阶段、十四组实测和一条能背下来的时间轴 | 灯@塔</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+
+    <script src="/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 5.2.0">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">灯@塔</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/gallery" class="waves-effect waves-light">
+      
+      <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+  <div class="mobile-head bg-color">
+    
+    <img src="/medias/logo.png" class="logo-img circle responsive-img">
+    
+    <div class="logo-name">灯@塔</div>
+    <div class="logo-desc">
+      
+      专注于Web知识积累，热爱于每一份生活耕耘
+      
+    </div>
+  </div>
+
+  
+
+  <ul class="menu-list mobile-menu-list">
+    
+    <li class="m-nav-item">
+      
+      <a href="/" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-home"></i>
+        
+        首页
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/tags" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-tags"></i>
+        
+        标签
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/categories" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-bookmark"></i>
+        
+        分类
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/archives" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-archive"></i>
+        
+        归档
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/about" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-user-circle"></i>
+        
+        关于
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/contact" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-comments"></i>
+        
+        留言板
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/friends" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-address-book"></i>
+        
+        友情链接
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/gallery" class="waves-effect waves-light">
+        
+        <i class="fas fa-fw fa-link"></i>
+        
+        我的相册
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
+        
+        <li><div class=" divider">
+</div>
+</li>
+<li>
+  <a href="https://github.com/liang996" class="waves-effect waves-light" target="_blank">
+    <i class="fab fa-github-square fa-fw"></i>Fork Me
+  </a>
+</li>
+
+</ul>
+</div>
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/liang996" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/17.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">网页从请求到渲染白话拆解：十二个阶段、十四组实测和一条能背下来的时间轴</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        height: calc(100vh - 250px);
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                <span class="chip bg-color">前端面试</span>
+                            </a>
+                        
+                            <a href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/">
+                                <span class="chip bg-color">性能优化</span>
+                            </a>
+                        
+                            <a href="/tags/%E6%B8%B2%E6%9F%93%E5%8E%9F%E7%90%86/">
+                                <span class="chip bg-color">渲染原理</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                前端面试
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-04
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-04
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    14.2k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    54 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p><strong>一句话结论：这条链路不是「一段一段串行」的，而是「下载、解析、布局、绘制四件事同时在流水线上跑」。所以真正值得背的不是流程图的顺序，而是每一段的阻塞关系——谁挡在首次绘制前面、谁只是挡在 DOM 就绪前面、谁其实谁都不挡。本文所有结论都用真浏览器量过。</strong></p>
+<p>面试官问「从输入 URL 到页面展示发生了什么」，标准答案是那串背词：DNS 解析 → TCP 三次握手 → 发请求 → 服务器响应 → 浏览器解析 HTML → 构建 DOM 树 → 构建 CSSOM → 合并成渲染树 → 布局 → 绘制。</p>
+<p>这串词没错，但它有一个致命的问题：<strong>它把一件「并发流水线」的事描述成了一件「串行接力」的事。</strong> 于是追问一句就露馅：</p>
+<ul>
+<li>「CSS 阻塞解析吗？」——背词里没有答案，因为 CSSOM 只在渲染树那一步出现过。</li>
+<li>「<code>&lt;script&gt;</code> 放在 body 末尾为什么不挡白屏，但挡 DOMContentLoaded？」——背词里根本没有这两种区别。</li>
+<li>「我把图片都加了 <code>width</code>/<code>height</code>，CLS 为什么还是不为 0？」——背词到「绘制」就断了。</li>
+</ul>
+<p>为了把这些空档填上，我在本地搭了两套实测台：一套是 Node 18 起的真 HTTP/HTTP2 服务，专量连接、压缩、缓存和多路复用；另一套是给真浏览器用的一批测试页，每个页面自己采集时序、自己 POST 回服务端落盘。</p>
+<p>先把最关键的几行摆出来（下面每一行都能在对应章节找到完整数据）：</p>
+<pre class=" language-bash"><code class="language-bash">【建连】  60 个请求每请求新建连接 224.9ms  vs  复用同一条 167.3ms（少建 60 条 TCP）
+【复用】  h1 串行 6035ms <span class="token operator">|</span> h1 200并发 669ms<span class="token punctuation">(</span>新建 201 条<span class="token punctuation">)</span> <span class="token operator">|</span> h2 200并发 42.88ms<span class="token punctuation">(</span>新建 1 条<span class="token punctuation">)</span>
+【复用】  h2 单连接串行 5340ms  <span class="token operator">&lt;</span>- 多路复用救不了你自己写的串行代码
+【压缩】  300KB JS -<span class="token operator">></span> <span class="token function">gzip</span> 5.9KB<span class="token punctuation">(</span>50.6x<span class="token punctuation">)</span> / brotli 4.0KB<span class="token punctuation">(</span>74.4x<span class="token punctuation">)</span>
+【压缩】  但 brotli 现场压缩耗时 565.52ms vs <span class="token function">gzip</span> 0.72ms -<span class="token operator">></span> TTFB 0.83ms 变 564.32ms
+【缓存】  200 完整响应 654615 字节 p50<span class="token operator">=</span>2.84ms  vs  304 零字节 p50<span class="token operator">=</span>0.53ms
+【解析】  202890 字节 HTML -<span class="token operator">></span> domInteractive 27ms  <span class="token operator">|</span>  1028890 字节 -<span class="token operator">></span> 86ms
+【阻塞】  无外部资源 FCP 40ms <span class="token operator">|</span> 外链 CSS<span class="token punctuation">(</span>800ms<span class="token punctuation">)</span> FCP 836ms <span class="token operator">|</span> 内联 style FCP 40ms
+【阻塞】  body 尾同步脚本: FCP 36ms<span class="token punctuation">(</span>没挡<span class="token punctuation">)</span> 但 domInteractive 17ms -<span class="token operator">></span> 823ms
+【阻塞】  <span class="token function">head</span> 内同步脚本: FCP 844ms  <span class="token operator">&lt;</span>- 一起挡
+【阻塞】  202KB 文档 + 1.2s 同步脚本: 放 <span class="token function">head</span> FCP 1332ms vs 放 body 尾 FCP 116ms
+【布局】  1500 个节点读写交替 665ms vs 先读后写 2ms
+【布局】  3000/30000/150000 节点: 布局 22ms / 188ms / 1207ms（节点 x5，耗时 x8.5）
+【绘制】  改 <span class="token function">top</span> 单次强制布局 8ms vs 改 transform 1ms；无脏节点时读取 1ms
+【指标】  图片不写宽高 -<span class="token operator">></span> 下方文字被顶下 303px<span class="token punctuation">(</span>CLS 0.0094<span class="token punctuation">)</span>；写宽高 -<span class="token operator">></span> 0px<span class="token punctuation">(</span>CLS 0<span class="token punctuation">)</span>
+【跨域】  缺 Timing-Allow-Origin -<span class="token operator">></span> 分段字段全 0、nextHopProtocol 空、body 0
+【优先级】preload 让同一段 JS 的完成时刻从 260ms 提前到 106ms</code></pre>
+<p>第十三行那条（1332ms vs 116ms）是我自己没预料到的结果：同样的 202KB 文档、同样的 1.2 秒阻塞脚本，<strong>唯一区别是那个 <code>&lt;script&gt;</code> 写在 <code>&lt;head&gt;</code> 还是写在 <code>&lt;/body&gt;</code> 前面</strong>，首屏白屏时间差 11.5 倍。这就是「背顺序」和「懂阻塞」的差距。</p>
+<blockquote>
+<p><strong>本文不讨论框架</strong>（Vue/React 的虚拟 DOM diff 是另一条链路，那是「数据到 DOM」，本文讲「DOM 到像素」）。也不复述流程名词的字典定义，只讲每一段<strong>由谁决定、花多久、怎么量</strong>。</p>
+<p>博客里 <a href="/2026/120416877.html">2026年春前端面试（一）</a> 已经有这道题的简答版（「从输入 URL 到页面展示的全过程」和「重绘与重排」），<a href="/2021/121522883.html">个人面试记录二</a> 里也有更早的记录。本文是它的<strong>实测展开版</strong>——那两篇给你能说的话，这一篇给你说话时的底气。</p>
+</blockquote>
+<a id="more"></a>
+
+<h2 id="一、先把链路摊开：一条真实测出来的时间轴"><a href="#一、先把链路摊开：一条真实测出来的时间轴" class="headerlink" title="一、先把链路摊开：一条真实测出来的时间轴"></a>一、先把链路摊开：一条真实测出来的时间轴</h2><h3 id="1-先别背名词，先看一条数"><a href="#1-先别背名词，先看一条数" class="headerlink" title="1. 先别背名词，先看一条数"></a>1. 先别背名词，先看一条数</h3><p>我在本地起了一个页面服务，让 HTML 响应故意晚 250ms 才返回（模拟一个不快的服务端），页面里只有一个标题、一段中文和一个色块——<strong>没有任何外部资源</strong>。然后读 Navigation Timing Level 2 的完整字段：</p>
+<pre class=" language-bash"><code class="language-bash">B1 完整导航时序（服务端延迟 250ms，三次独立运行）
+字段                        第1次   第2次   第3次
+fetchStart                    3       1       2
+domainLookupStart             3       1       2
+domainLookupEnd               3       1       2   <span class="token operator">&lt;</span>- DNS 耗时 <span class="token operator">=</span> 0
+connectStart                  3       1       2
+connectEnd                    3       1       2   <span class="token operator">&lt;</span>- TCP 耗时 <span class="token operator">=</span> 0
+secureConnectionStart         0       0       0   <span class="token operator">&lt;</span>- 不是 https，字段不启用
+requestStart                  7       6       4
+responseStart               259     258     256   <span class="token operator">&lt;</span>- 服务端真的等了 250ms
+responseEnd                 259     259     258
+domInteractive              274     271     268
+domContentLoadedEventStart  274     271     268
+domComplete                 275     271     268
+loadEventStart              275     271     268
+first-paint                 304     280     292
+first-contentful-paint      304     280     292
+largest-contentful-paint    304     280     292
+layout-shift                  0       0       0
+protocol                  http/1.1 同左    同左
+transferSize / encodedBodySize  2876/2576   3039/2739</code></pre>
+<p>这张表里有六个可以直接背走的事实：</p>
+<p><strong>（1）DNS 和 TCP 都是 0。</strong> 三个字段两两相等（<code>domainLookupStart === domainLookupEnd</code>、<code>connectStart === connectEnd</code>），意味着<strong>这两步没有花任何可观测的时间</strong>——一个是命中了浏览器/系统 DNS 缓存，一个是复用了已建立的连接。这说明：<strong>「DNS 查询耗时」在你自己的开发机上永远是 0，你必须去线上真实用户的 RUM 数据里才能看到它。</strong> 别在本地测完就去讲 DNS 优化。</p>
+<p><strong>（2）<code>secureConnectionStart = 0</code>。</strong> 注意这里的 <code>0</code> 和上面的「两个值相等」不是一回事：<code>0</code> 表示<strong>这个字段没被赋值</strong>（因为是 http，没有 TLS），而不是「TLS 花了 0 毫秒」。这是读 Navigation Timing 最容易犯的错——<strong>0 有两种含义</strong>：「没发生」和「发生了但耗时为 0」。区分方法是看它是不是 <code>https</code>（<code>protocol</code> 字段）以及前后字段是否同为 0。</p>
+<p><strong>（3）<code>responseStart - requestStart = 252ms</code>，这就是 TTFB。</strong> 而 <code>responseEnd - responseStart = 0~2ms</code>——因为文档只有 2.7KB。<strong>TTFB 和传输时间是完全独立的两段</strong>，很多人把「网络慢」笼统归为一件事，实际上前者是服务端 + 往返，后者才是带宽。</p>
+<p><strong>（4）<code>domInteractive - responseEnd = 15ms</code>。</strong> 这是「解析 + 首次样式布局」的成本，跟文档体积走。下一节会看到 200KB 是 22ms，1MB 是 82ms。</p>
+<p><strong>（5）<code>first-contentful-paint</code> 比 <code>domInteractive</code> 晚了 14~30ms。</strong> 也就是说：<strong>DOM 已经就绪了，屏幕还是白的。</strong> 绘制是解析之后的独立阶段。这条区分是回答「DOMContentLoaded 和首屏有什么关系」的唯一正确答案：<strong>没关系。</strong></p>
+<p><strong>（6）<code>loadEventStart === domComplete</code>。</strong> 因为这个页面没有需要等的图片。真实页面上这两个字段之间会拉开几百毫秒——<code>load</code> 要等所有图片、样式、子框架。这也是为什么 <code>window.onload</code> 是最不该用来做业务初始化的时机。</p>
+<blockquote>
+<p><strong>一个诚实的说明：</strong> 上表的资源列表里出现过一条 <code>0/@vite/client</code>，那是自动化浏览器自己注入的脚本，不是我的测试页产生的。同理，这台内嵌视图的首帧呈现不稳定（我第一轮跑的部分数据 FCP 全是 0），所以下面凡是引用 FCP 的地方我都标了批次。<strong>测不到的东西我不会编。</strong></p>
+</blockquote>
+<h3 id="2-十二个阶段，四件事并行"><a href="#2-十二个阶段，四件事并行" class="headerlink" title="2. 十二个阶段，四件事并行"></a>2. 十二个阶段，四件事并行</h3><p>把官方流程词重排一遍，实际并行关系是这样的：</p>
+<pre class=" language-text"><code class="language-text">用户输入 / 点击
+   |
+   |-- 1 URL 解析 + 安全检查 + 拦截器
+   |-- 2 Service Worker 匹配（有 SW 时）
+   |-- 3 进程 / 渲染器分配
+   |-- 4 缓存查找（强缓存命中 -> 直接跳到底部）
+   |-- 5 DNS 解析
+   |-- 6 TCP 建连（HTTP/2 时：1 条连接跑 N 个流）
+   |-- 7 TLS 握手（https）
+   |-- 8 发送请求
+   |-- 9 等待响应（TTFB）  <-- 服务端时间
+   |-- 10 接收响应体（可流式）
+   |
+   |    以下四件事在字节还没下完时就同时在跑：
+   |-- 11 字节 -> Token -> DOM（增量解析）
+   |        \-- 遇 <script src> 暂停
+   |-- 12 CSS -> CSSOM  ->  渲染树  ->  Layout  ->  Paint  ->  Composite
+   |                                \-> 层、光栅化、GPU 合成 -> 屏幕
+   |-- 13 domInteractive -> DOMContentLoaded -> 脚本 -> load 事件
+   |-- 14 后续交互：重排 / 重绘 / 合成 / 事件循环</code></pre>
+<p>对应到「谁挡谁」，这张表才是本文的主线：</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>挡 HTML 解析</th>
+<th>挡首次绘制</th>
+<th>挡 DOMContentLoaded</th>
+<th>挡 load</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DNS / TCP / TLS</td>
+<td>是（文档本身拿不到）</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td>TTFB（服务端慢）</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>&lt;link rel=stylesheet&gt;</code></td>
+<td><strong>间接挡</strong>（挡在它后面的脚本）</td>
+<td><strong>是</strong></td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>&lt;style&gt;</code> 内联</td>
+<td>否</td>
+<td>否</td>
+<td>否</td>
+<td>否</td>
+</tr>
+<tr>
+<td>head 内 <code>&lt;script src&gt;</code></td>
+<td>是</td>
+<td><strong>是</strong></td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td>body 尾 <code>&lt;script src&gt;</code></td>
+<td>是（挡在那一刻起）</td>
+<td><strong>否</strong></td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>&lt;script defer&gt;</code></td>
+<td>否</td>
+<td>否</td>
+<td><strong>是</strong></td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>&lt;script async&gt;</code></td>
+<td>否</td>
+<td>否</td>
+<td><strong>否</strong></td>
+<td>是</td>
+</tr>
+<tr>
+<td>图片</td>
+<td>否</td>
+<td>否（非 LCP 元素时）</td>
+<td>否</td>
+<td><strong>是</strong></td>
+</tr>
+</tbody></table>
+<p><strong>这张表是我下面七、八、九节的全部内容预览。</strong> 前四行是「网络段」，你控制不了多少；第五行往后全是「HTML 里怎么写」，是你今天就能改的。</p>
+<h3 id="3-本节速查"><a href="#3-本节速查" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一句话链路</td>
+<td>导航 → 建连 → 响应 → 解析 → 样式 → 布局 → 绘制 → 合成 → 交互</td>
+</tr>
+<tr>
+<td>真实执行形态</td>
+<td>下载 / 解析 / 布局 / 绘制 是流水线并行，不是串行接力</td>
+</tr>
+<tr>
+<td>本地测不到什么</td>
+<td>DNS（命中缓存 = 0）、TLS（本机没上 https）、真实 RTT、CDN</td>
+</tr>
+<tr>
+<td>TTFB 是哪个差值</td>
+<td><code>responseStart - requestStart</code>，实测 252ms</td>
+</tr>
+<tr>
+<td>DOM 就绪等于看得见吗</td>
+<td>不等于，实测 FCP 比 <code>domInteractive</code> 晚 14~30ms</td>
+</tr>
+<tr>
+<td>时序字段里的 <code>0</code></td>
+<td>两种含义：未启用 / 真的为 0，要靠 <code>protocol</code> 区分</td>
+</tr>
+</tbody></table>
+<h2 id="二、导航阶段：地址栏里那串字符先被做了什么"><a href="#二、导航阶段：地址栏里那串字符先被做了什么" class="headerlink" title="二、导航阶段：地址栏里那串字符先被做了什么"></a>二、导航阶段：地址栏里那串字符先被做了什么</h2><h3 id="1-在发出第一个字节之前，已经跑完了五件事"><a href="#1-在发出第一个字节之前，已经跑完了五件事" class="headerlink" title="1. 在发出第一个字节之前，已经跑完了五件事"></a>1. 在发出第一个字节之前，已经跑完了五件事</h3><p>大部分背词从「DNS 解析」开始，但 DNS 之前还有一串事，它们决定了「你点了回车之后有没有反应」：</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>做什么</th>
+<th>出问题的表现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>URL 解析</td>
+<td>补协议、百分号编码、算出 origin（scheme+host+port）</td>
+<td>少写 <code>https://</code> 变成搜索关键词</td>
+</tr>
+<tr>
+<td>安全与策略</td>
+<td>混合内容拦截、CSP <code>upgrade-insecure-requests</code>、HSTS 强升 https</td>
+<td>页面部分资源被静默拦掉</td>
+</tr>
+<tr>
+<td>拦截器 / 扩展</td>
+<td>浏览器插件、企业代理可以改写甚至吞掉请求</td>
+<td>「我本地好使，别人电脑不行」的经典原因之一</td>
+</tr>
+<tr>
+<td>Service Worker</td>
+<td><code>fetch</code> 事件可以完全接管，返回缓存或改响应</td>
+<td>上线后用户看到旧版本，<code>updateViaCache</code> 相关</td>
+</tr>
+<tr>
+<td>进程分配</td>
+<td>跨站导航会新开一个渲染进程（Site Isolation）</td>
+<td>新标签页/跨站跳转比同站跳转明显更慢</td>
+</tr>
+</tbody></table>
+<p>最后一条是很多人完全没听过的「隐藏成本」：<strong>同站内跳转（<code>a.com/x</code> → <code>a.com/y</code>）复用渲染进程，跨站跳转（<code>a.com</code> → <code>b.com</code>）要新建进程</strong>，新建进程本身就是一段几十到上百毫秒的开销。这就是「从搜索引擎点进你的站比从站内点进同一页慢」的物理原因，跟你写了什么代码无关。</p>
+<h3 id="2-重定向在时序里几乎隐形，这是它的坑"><a href="#2-重定向在时序里几乎隐形，这是它的坑" class="headerlink" title="2. 重定向在时序里几乎隐形，这是它的坑"></a>2. 重定向在时序里几乎隐形，这是它的坑</h3><p>Navigation Timing 只有一个 <code>redirectCount</code> 和（同源的）<code>redirectStart/redirectEnd</code>。实测这条链路里的 <code>redirectCount: 0</code>，<code>redirectStart/redirectEnd</code> 都是 <code>0</code>。</p>
+<p>要记住的是：<strong>每一次 301/302 都是一整个「建连 + 请求 + 响应」的往返</strong>，而它在 <code>domInteractive</code> 之前，你在 FCP 上看不出结构差别，只能看到 <code>fetchStart</code> 之前的时间被吃掉了。<strong>跨域的跳转，<code>redirect*</code> 字段还会因为同源策略被抹平成 0</strong>——所以线上排查「为什么第一个字节这么晚」，<code>curl -sIL</code> 看响应头链比看浏览器时序更快。</p>
+<h3 id="3-unloadEventStart-那个奇怪的数"><a href="#3-unloadEventStart-那个奇怪的数" class="headerlink" title="3. unloadEventStart 那个奇怪的数"></a>3. <code>unloadEventStart</code> 那个奇怪的数</h3><p>上面三次运行里 <code>unloadEventStart</code> 分别是 262 / 262 / 11 / 260，<code>unloadEventEnd</code> 与之相等。<strong>同站导航时，上一个文档的 <code>unload</code> 阶段会计入这里。</strong> 它非零意味着上一个页面挂了 <code>unload</code>/<code>beforeunload</code> 处理——这类处理器会<strong>阻止浏览器优化往返</strong>（Chrome 的 back/forward cache 对挂了 <code>unload</code> 的页面直接不生效）。</p>
+<p>现代写法应该用 <code>pagehide</code> + <code>visibilitychange</code>。这条我在本文里只能给你指到这儿，<code>bfcache</code> 的完整条件要另开一篇。</p>
+<h3 id="4-本节速查"><a href="#4-本节速查" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DNS 之前有几步</td>
+<td>URL 解析、安全策略、拦截器/扩展、SW 匹配、进程分配</td>
+</tr>
+<tr>
+<td>跨站为什么更慢</td>
+<td>新开渲染进程（Site Isolation），进程创建本身是成本</td>
+</tr>
+<tr>
+<td>重定向的真实代价</td>
+<td>每跳一次 = 完整一次往返，且时序字段几乎看不出来</td>
+</tr>
+<tr>
+<td>跨域重定向字段</td>
+<td>被抹平为 0，改用 <code>curl -I</code> 看响应链</td>
+</tr>
+<tr>
+<td><code>unloadEventStart</code> 非 0</td>
+<td>上一页有 unload 处理，会杀掉 bfcache</td>
+</tr>
+<tr>
+<td>Service Worker 命中</td>
+<td>网络段整体跳过，但解析绘制一段照旧</td>
+</tr>
+</tbody></table>
+<h2 id="三、DNS：本机测不出真实值，但能量出它「不在」"><a href="#三、DNS：本机测不出真实值，但能量出它「不在」" class="headerlink" title="三、DNS：本机测不出真实值，但能量出它「不在」"></a>三、DNS：本机测不出真实值，但能量出它「不在」</h2><h3 id="1-我尝试了，然后失败了"><a href="#1-我尝试了，然后失败了" class="headerlink" title="1. 我尝试了，然后失败了"></a>1. 我尝试了，然后失败了</h3><p>我在 Node 侧跑了 200 次解析：</p>
+<pre class=" language-bash"><code class="language-bash">N5 dns.lookup<span class="token punctuation">(</span><span class="token string">'127.0.0.1'</span><span class="token punctuation">)</span> x20   avg <span class="token operator">=</span> 0.01ms
+N5 dns.lookup<span class="token punctuation">(</span><span class="token string">'localhost'</span><span class="token punctuation">)</span>  x20  调用本身 avg <span class="token operator">=</span> 0.34ms</code></pre>
+<p><code>0.01ms</code> 不是 DNS 快，是<strong>根本没走网络</strong>——loopback 在 hosts 文件里就查到了。浏览器侧那三次运行里 <code>domainLookupStart === domainLookupEnd</code>，也是同一件事。</p>
+<p>所以本节我只写我能站得住的话：</p>
+<blockquote>
+<p><strong>DNS 的耗时要在线上量，不能在本机量。</strong> 我在本机得到的 0ms 是「查表命中」，不是「解析很快」。任何声称「我本地测了 DNS 没问题」的结论都是无效的。</p>
+</blockquote>
+<h3 id="2-DNS-在时序里应该怎么读"><a href="#2-DNS-在时序里应该怎么读" class="headerlink" title="2. DNS 在时序里应该怎么读"></a>2. DNS 在时序里应该怎么读</h3><table>
+<thead>
+<tr>
+<th>观察</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>domainLookupStart === domainLookupEnd</code></td>
+<td>命中缓存（浏览器 / 系统 / hosts），或者压根没查</td>
+</tr>
+<tr>
+<td><code>domainLookupStart === fetchStart</code></td>
+<td>连接已复用，连查都不用查</td>
+</tr>
+<tr>
+<td>差值明显且稳定</td>
+<td>真的在做递归查询，考虑预解析</td>
+</tr>
+<tr>
+<td>差值明显但只在第一次出现</td>
+<td>冷启动成本，<code>dns-prefetch</code> / <code>preconnect</code> 可以把它挪到用户还没点到之前</td>
+</tr>
+</tbody></table>
+<p><strong><code>preconnect</code> 比 <code>dns-prefetch</code> 更值钱</strong>，因为前者把 DNS + TCP + TLS 三段全预掉了，后者只预 DNS。用法：</p>
+<pre class=" language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>link</span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>preconnect<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>https://api.example.com<span class="token punctuation">"</span></span> <span class="token attr-name">crossorigin</span><span class="token punctuation">></span></span></code></pre>
+<p>注意跨域资源（字体、XHR）必须写 <code>crossorigin</code>，否则预连的socket 因为凭证模式不同而<strong>匹配不上，白连一次</strong>。这是 <code>preconnect</code> 最常见的失效原因。</p>
+<h3 id="3-一个真实的量级参照（非本机实测，公开经验值）"><a href="#3-一个真实的量级参照（非本机实测，公开经验值）" class="headerlink" title="3. 一个真实的量级参照（非本机实测，公开经验值）"></a>3. 一个真实的量级参照（非本机实测，公开经验值）</h3><p>为了不误导，下面这组数字明确标注来源不是我测的：</p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>典型量级</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一次完整 DNS 递归解析</td>
+<td>20~120ms</td>
+<td>公开经验值，<strong>本文未实测</strong></td>
+</tr>
+<tr>
+<td>一个 RTT（国内移动网络）</td>
+<td>30~80ms</td>
+<td>公开经验值，<strong>本文未实测</strong></td>
+</tr>
+<tr>
+<td>TLS 1.2 握手</td>
+<td>2 个 RTT</td>
+<td>协议规定</td>
+</tr>
+<tr>
+<td>TLS 1.3 握手</td>
+<td>1 个 RTT（会话恢复 0-RTT）</td>
+<td>协议规定</td>
+</tr>
+</tbody></table>
+<p><strong>本文实测到的只有 loopback 那一档，所以真实网络里的这三段我一个字都不给它编数字。</strong> 你要在面试里讲这些，请说「量级」而不是「我测出是 45ms」。</p>
+<h3 id="4-本节速查-1"><a href="#4-本节速查-1" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>本机能量出 DNS 吗</td>
+<td>不能，loopback 查表 0.01ms</td>
+</tr>
+<tr>
+<td>怎么判断命中缓存</td>
+<td><code>domainLookupStart === domainLookupEnd</code></td>
+</tr>
+<tr>
+<td><code>preconnect</code> vs <code>dns-prefetch</code></td>
+<td>前者覆盖 DNS+TCP+TLS，后者只 DNS</td>
+</tr>
+<tr>
+<td><code>preconnect</code> 最常见的坑</td>
+<td>跨域资源漏写 <code>crossorigin</code>，预连无效</td>
+</tr>
+<tr>
+<td>真实 RTT / TLS 数字</td>
+<td>本文未实测，只给量级并标注来源</td>
+</tr>
+</tbody></table>
+<h2 id="四、建连阶段：TCP-握手、keep-alive-与-HTTP-2-的真相"><a href="#四、建连阶段：TCP-握手、keep-alive-与-HTTP-2-的真相" class="headerlink" title="四、建连阶段：TCP 握手、keep-alive 与 HTTP/2 的真相"></a>四、建连阶段：TCP 握手、keep-alive 与 HTTP/2 的真相</h2><h3 id="1-一次握手到底花多久"><a href="#1-一次握手到底花多久" class="headerlink" title="1. 一次握手到底花多久"></a>1. 一次握手到底花多久</h3><p>这是 Node 侧真跑的结果（127.0.0.1，<code>net.connect</code> 计时 200 次）：</p>
+<pre class=" language-bash"><code class="language-bash">N1 TCP 三次握手 x200   avg 0.31ms <span class="token operator">|</span> p50 0.25ms <span class="token operator">|</span> p95 0.49ms <span class="token operator">|</span> max 4.83ms</code></pre>
+<p><strong>loopback 的握手成本几乎为 0，因为它没有真的往返。</strong> 但注意 <code>max 4.83ms</code> 这个尾巴——即使在本机，握手时间也有 15 倍的抖动。<strong>握手的成本不是「平均多久」，是「发生几次」。</strong> 一次跨洋握手是两个 RTT（SYN、SYN-ACK 之后才发数据），RTT 200ms 就是 400ms 起步。</p>
+<h3 id="2-keep-alive-的价值，量出来了"><a href="#2-keep-alive-的价值，量出来了" class="headerlink" title="2. keep-alive 的价值，量出来了"></a>2. keep-alive 的价值，量出来了</h3><p>60 个请求打同一个本地接口，服务端零延迟：</p>
+<pre class=" language-bash"><code class="language-bash">N1 每请求新建连接  总耗时 224.90ms  平均 TTFB 2.71ms  服务端看到 261 条连接
+N1 复用单连接      总耗时 167.29ms  新建连接 1 条</code></pre>
+<p><strong>224.90 → 167.29，省了 25.6%。</strong> 而且省掉的是<strong>连接数</strong>：从 60 条降到 1 条。这个数字在本地看着不痛不痒，因为一次握手只有 0.31ms。把它换成公网 40ms RTT，60 个请求就是 <strong>60 × 80ms ≈ 4.8 秒</strong> 的纯握手开销——这才是 <code>Connection: keep-alive</code> 存在的理由。</p>
+<p>顺带一个容易忽略的点：连接不是免费的资源。每条 TCP 连接在服务端要占 socket、内核缓冲、可能还有一个线程或一条多路复用注册。<strong>「并发高」打挂服务端，很多时候打挂的不是应用逻辑，是连接数上限</strong>——这部分我写在 <a href="/2026/120448621.html">页面请求接口大规模并发白话拆解</a> 里，那里有更完整的实测（同域 100 个请求实测总耗时 20238ms、服务端峰值 in-flight = 1）。</p>
+<h3 id="3-HTTP-2-多路复用：我测出了它，也测出了它的边界"><a href="#3-HTTP-2-多路复用：我测出了它，也测出了它的边界" class="headerlink" title="3. HTTP/2 多路复用：我测出了它，也测出了它的边界"></a>3. HTTP/2 多路复用：我测出了它，也测出了它的边界</h3><p>200 个请求，服务端每个延迟 25ms，理论下限 25ms（如果全部真并行）：</p>
+<pre class=" language-bash"><code class="language-bash">N4  HTTP/1.1  单连接串行  6035.19ms  新建 TCP 1      理论下限 5000ms
+N4  HTTP/1.1  200 并发     669.30ms  新建 TCP 201
+N4  HTTP/2    单连接串行  5340.19ms  （仍被上一条响应钳住）
+N4  HTTP/2    200 并发      42.88ms  新建 TCP 1   -<span class="token operator">></span> 比 h1 串行快 140.75 倍</code></pre>
+<p>这四行是本文最有解释力的数据，逐行说：</p>
+<p><strong>第一行</strong>：h1 单连接上一个个发，6035ms ≈ 200 × 25ms + 开销。这就是「队头阻塞」——前一个响应没回，后一个请求连发不出去。</p>
+<p><strong>第二行</strong>：h1 想快只能开更多连接，于是<strong>新建了 201 条 TCP</strong>。这是 h1 时代所有「域名分片」「连接池调优」的根源：并发是用连接数换来的，而连接数是有硬上限和资源代价的。</p>
+<p><strong>第三行（关键）</strong>：<strong>h2 串行仍然是 5340ms。</strong> 我特意把这一条跑出来，就是要打掉那个流传最广的误解——「上了 HTTP/2 就不用管并发了」。<strong>多路复用解决的是「一条连接上能同时跑多个请求」，它完全不解决「你的代码一个一个 await」。</strong> 你在 h2 上写串行 <code>for + await</code>，一秒都不会变快。</p>
+<p><strong>第四行</strong>：h2 用 1 条连接跑完 200 个并发请求，42.88ms——比理论下限 25ms 多一点，比 h1 串行快 140 倍。<strong>这才是多路复用的真实价值：把「并发度」和「连接数」解耦。</strong></p>
+<p>需要标注的边界（<strong>必须诚实</strong>）：</p>
+<table>
+<thead>
+<tr>
+<th>未验证项</th>
+<th>情况</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>浏览器里的 <code>h2</code></td>
+<td>本机只跑通 h2c（明文 HTTP/2，Node <code>http2.connect('http://127.0.0.1:port')</code>），浏览器侧协议字段实测到的是 <code>http/1.1</code>，因为测试服务只开了 h1</td>
+</tr>
+<tr>
+<td>真实互联网上的 TLS+h2</td>
+<td>未实测（需要证书与外网）</td>
+</tr>
+<tr>
+<td>HTTP/3 / QUIC</td>
+<td>完全未测</td>
+</tr>
+<tr>
+<td>h2 的队头阻塞</td>
+<td>传输层没有了，但 <strong>TCP 层丢包仍会阻塞所有流</strong>（QUIC 解决的就是这个），本文未实测</td>
+</tr>
+</tbody></table>
+<h3 id="4-那-HTTP-2-时代还要不要合并请求"><a href="#4-那-HTTP-2-时代还要不要合并请求" class="headerlink" title="4. 那 HTTP/2 时代还要不要合并请求"></a>4. 那 HTTP/2 时代还要不要合并请求</h3><p>要，但理由变了。h2 消灭了「6 条连接」的硬约束，却没有消灭：</p>
+<ul>
+<li>每个资源的<strong>发现成本</strong>（HTML 里要多一行、要多一次解析）；</li>
+<li><strong>带宽分配</strong>：并发流多了，每个流分到的带宽变少，关键资源反而更晚可用；</li>
+<li><strong>服务端处理窗口</strong>：<code>MAX_CONCURRENT_STREAMS</code> 仍然钳住真实并发。</li>
+</ul>
+<p>所以结论不是「h2 就不用优化了」，而是「优化的重心从『少发请求』变成『先发对的请求』」——这一层就是第十一节的内容。</p>
+<h3 id="5-本节速查"><a href="#5-本节速查" class="headerlink" title="5. 本节速查"></a>5. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>本机 TCP 握手</td>
+<td>avg 0.31ms，max 4.83ms（loopback，无真实 RTT）</td>
+</tr>
+<tr>
+<td>keep-alive 实测收益</td>
+<td>60 请求 224.90ms → 167.29ms，连接 60 → 1</td>
+</tr>
+<tr>
+<td>h1 靠什么提并发</td>
+<td>加连接（实测 200 并发新建 201 条）</td>
+</tr>
+<tr>
+<td>h2 靠什么提并发</td>
+<td>单连接多流（实测 200 并发新建 1 条，42.88ms）</td>
+</tr>
+<tr>
+<td>h2 救得了什么</td>
+<td>救「一条连接串行排队」</td>
+</tr>
+<tr>
+<td>h2 救不了什么</td>
+<td>救不了你自己 <code>await</code> 串行（实测仍 5340ms）</td>
+</tr>
+<tr>
+<td>本机未验证</td>
+<td>浏览器 h2/h3、真实 TLS、真实 RTT、CDN</td>
+</tr>
+</tbody></table>
+<h2 id="五、响应阶段：字节数才是网络账单"><a href="#五、响应阶段：字节数才是网络账单" class="headerlink" title="五、响应阶段：字节数才是网络账单"></a>五、响应阶段：字节数才是网络账单</h2><h3 id="1-同一份代码，三种体积，三个字段"><a href="#1-同一份代码，三种体积，三个字段" class="headerlink" title="1. 同一份代码，三种体积，三个字段"></a>1. 同一份代码，三种体积，三个字段</h3><p><code>PerformanceResourceTiming</code> 有三个尺寸字段，混用就得出错误结论：</p>
+<pre class=" language-bash"><code class="language-bash">B1 实测（同一个 2.7KB 文档）  transferSize 3039 <span class="token operator">|</span> encodedBodySize 2739 <span class="token operator">|</span> decodedBodySize 2739
+B1 实测（另一个批次）         transferSize 2876 <span class="token operator">|</span> encodedBodySize 2576 <span class="token operator">|</span> decodedBodySize 2576</code></pre>
+<p>三者关系：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+<th>包含响应头吗</th>
+<th>是压缩后的吗</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>transferSize</code></td>
+<td>实际从网络收到的字节</td>
+<td><strong>是</strong>（约 +300 字节头）</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>encodedBodySize</code></td>
+<td>响应体的压缩字节</td>
+<td>否</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>decodedBodySize</code></td>
+<td>解压后的真实字节</td>
+<td>否</td>
+<td>否</td>
+</tr>
+</tbody></table>
+<p><code>transferSize - encodedBodySize = 300</code> 这个差值就是 HTTP 响应头。<strong>当你的资源是几百字节级别（小图标、小 CSS），头部开销能占到传输量的一半以上</strong>——这是「把十几个小 CSS 合成一个」的真正收益来源，不是省连接数（那是 h1 的事）。</p>
+<p>顺带：<code>decodedBodySize / encodedBodySize</code> 的比值就是你的实际压缩率，<strong>这个比值是线上可直接观测的压缩效果指标</strong>，不用去翻网关日志。</p>
+<h3 id="2-压缩：brotli-更小，但有一个能让首屏炸掉的坑"><a href="#2-压缩：brotli-更小，但有一个能让首屏炸掉的坑" class="headerlink" title="2. 压缩：brotli 更小，但有一个能让首屏炸掉的坑"></a>2. 压缩：brotli 更小，但有一个能让首屏炸掉的坑</h3><p>我拿同一份 300KB 的合成 JS 源码和一份 639.3KB 的 JSON 做了完整对比（Node 18 <code>zlib</code>，gzip level 9 / brotli quality 11，都是默认最高档）：</p>
+<pre class=" language-bash"><code class="language-bash">N2 JS   300.0KB -<span class="token operator">></span> <span class="token function">gzip</span> 5.9KB <span class="token punctuation">(</span>50.59x<span class="token punctuation">)</span> <span class="token operator">|</span> brotli 4.0KB <span class="token punctuation">(</span>74.35x<span class="token punctuation">)</span>
+N2 JSON 639.3KB -<span class="token operator">></span> <span class="token function">gzip</span> 35.3KB <span class="token punctuation">(</span>18.1x<span class="token punctuation">)</span> <span class="token operator">|</span> brotli 14.8KB <span class="token punctuation">(</span>43.11x<span class="token punctuation">)</span>
+
+N2 压缩耗时/次   <span class="token function">gzip</span>    0.72ms
+N2 压缩耗时/次   brotli  565.52ms   <span class="token operator">&lt;</span>- 785 倍
+N2 解压耗时/次   <span class="token function">gzip</span>    0.37ms <span class="token operator">|</span> brotli  0.31ms</code></pre>
+<p>然后是最要紧的一组——<strong>同一段 JS，三种下发方式，浏览器视角的总耗时</strong>：</p>
+<pre class=" language-bash"><code class="language-bash">N2 传输实测（各请求 8 次，同一台机器同一个服务）
+无压缩   实际字节 300.0KB   TTFB   0.83ms   总耗时   1.14ms   content-encoding: -
+<span class="token function">gzip</span>     实际字节   5.9KB   TTFB   1.52ms   总耗时   1.57ms   content-encoding: <span class="token function">gzip</span>
+brotli   实际字节   4.0KB   TTFB 564.32ms   总耗时 564.41ms   content-encoding: br</code></pre>
+<p>看出来了吗：<strong>brotli 那一行「体积最小」但「最慢 360 倍」。</strong> 原因不是 brotli 算法慢，而是这个服务在<strong>每次请求时现场压缩</strong>。TTFB 从 0.83ms 涨到 564.32ms，压缩的 565ms 全部计入了用户等待。</p>
+<p>所以正确姿势只有一条：<strong>压缩必须发生在构建期（或 CDN 边缘），绝不能发生在请求路径上。</strong> 判断你的站有没有踩这个坑，只要看 TTFB——<strong>一个纯静态 JS 的 TTFB 有几百毫秒，几乎一定是运行时压缩。</strong></p>
+<p>反过来，解压成本可以忽略（0.31~0.37ms），所以「压缩会不会让客户端变慢」这个担心在数量级上不成立。</p>
+<table>
+<thead>
+<tr>
+<th>选择</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HTML / JS / CSS</td>
+<td>brotli，<strong>构建期</strong>预压成 <code>.br</code> 由服务器直发</td>
+</tr>
+<tr>
+<td>已经压缩过的（图片、字体、zip）</td>
+<td>不要再压，收益接近 0 还费 CPU</td>
+</tr>
+<tr>
+<td>流式 / 无法预压的大 JSON</td>
+<td>gzip，或者换成分块下发</td>
+</tr>
+<tr>
+<td>极小文件（&lt;1KB）</td>
+<td>压不压意义不大，头部开销才是主要成本</td>
+</tr>
+</tbody></table>
+<h3 id="3-304-不是「免费」的"><a href="#3-304-不是「免费」的" class="headerlink" title="3. 304 不是「免费」的"></a>3. 304 不是「免费」的</h3><p>浏览器缓存命中有三种情况，成本差一个数量级：</p>
+<pre class=" language-bash"><code class="language-bash">N3 同一 /etag 资源（654615 字节）
+200 完整响应 <span class="token keyword">:</span> 字节 654615  总耗时 p50<span class="token operator">=</span>2.84ms  p95<span class="token operator">=</span>3.02ms
+304 协商命中 <span class="token keyword">:</span> 字节      0  总耗时 p50<span class="token operator">=</span>0.53ms  p95<span class="token operator">=</span>0.70ms</code></pre>
+<p><strong>304 省掉了 654615 字节，但省不掉那一次完整的往返。</strong> 0.53ms 是 loopback，换成公网就是 30~80ms，而且<strong>这个请求仍然占用并发窗口，仍然要排队</strong>。</p>
+<p>三种缓存的代价对比：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>触发条件</th>
+<th>网络成本</th>
+<th>时序表现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>强缓存命中</td>
+<td><code>Cache-Control: max-age</code> 未过期</td>
+<td><strong>0 次请求</strong></td>
+<td>时序字段几乎全 0，或整条资源条目都不出现</td>
+</tr>
+<tr>
+<td>协商缓存命中</td>
+<td><code>ETag</code> / <code>If-Modified-Since</code> 命中</td>
+<td>1 次往返，0 字节体</td>
+<td>有完整分段，<code>encodedBodySize</code> 极小</td>
+</tr>
+<tr>
+<td>未命中</td>
+<td>无缓存头</td>
+<td>1 次往返 + 全部字节</td>
+<td>正常</td>
+</tr>
+</tbody></table>
+<p><strong>这就是为什么「给静态资源配 <code>max-age=31536000, immutable</code>」比「配好 ETag」重要得多</strong>——前者让请求根本不存在，后者只是让响应变小。<strong>能消灭一次往返，比缩小一次往返的响应体值钱多了。</strong> 具体怎么设计缓存键、版本号放哪，<a href="/2021/022546100.html">前端常用缓存方法</a> 里有整理；状态码层面的 304/200/206 区别见 <a href="/2020/110529936.html">Http 常见状态码解析</a>。</p>
+<h3 id="4-一个必须知道的字段：responseStatus"><a href="#4-一个必须知道的字段：responseStatus" class="headerlink" title="4. 一个必须知道的字段：responseStatus"></a>4. 一个必须知道的字段：<code>responseStatus</code></h3><p>新一点的 Chrome 里 <code>responseStatus</code> 直接给了状态码（我三次运行都读到 <code>200</code>）。这意味着<strong>排查缓存问题时，你不必再从 <code>transferSize === 0</code> 反推了</strong>，直接读这个字段。老浏览器没有，所以线上采集要写 fallback。</p>
+<h3 id="5-本节速查-1"><a href="#5-本节速查-1" class="headerlink" title="5. 本节速查"></a>5. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>三个尺寸字段</td>
+<td><code>transferSize</code>（含头）&gt; <code>encodedBodySize</code>（压缩后）≤ <code>decodedBodySize</code>（原始）</td>
+</tr>
+<tr>
+<td>头部开销实测</td>
+<td>约 300 字节，小文件的主要成本</td>
+</tr>
+<tr>
+<td>brotli vs gzip 体积</td>
+<td>300KB JS：4.0KB vs 5.9KB</td>
+</tr>
+<tr>
+<td>brotli 的坑</td>
+<td>运行时压缩让 TTFB 0.83ms → 564.32ms（785 倍压缩耗时）</td>
+</tr>
+<tr>
+<td>304 的真实代价</td>
+<td>省字节不省往返（实测 0.53ms 的 loopback 往返）</td>
+</tr>
+<tr>
+<td>最优的缓存</td>
+<td>强缓存——让请求根本不发出</td>
+</tr>
+<tr>
+<td>线上可直接观测的压缩率</td>
+<td><code>decodedBodySize / encodedBodySize</code></td>
+</tr>
+</tbody></table>
+<h2 id="六、解析阶段：字节变成-DOM-是流式推进的"><a href="#六、解析阶段：字节变成-DOM-是流式推进的" class="headerlink" title="六、解析阶段：字节变成 DOM 是流式推进的"></a>六、解析阶段：字节变成 DOM 是流式推进的</h2><h3 id="1-我怎么量「解析到哪里了」"><a href="#1-我怎么量「解析到哪里了」" class="headerlink" title="1. 我怎么量「解析到哪里了」"></a>1. 我怎么量「解析到哪里了」</h3><p><code>performance</code> 只给你几个粗粒度里程碑（<code>domInteractive</code>、<code>domComplete</code>），拿不到「解析到第几段」。所以我在文档中部埋了一个哨兵元素 <code>#endmark</code>，用 <code>MutationObserver</code> 盯着 body：</p>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">new</span> <span class="token class-name">MutationObserver</span><span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token punctuation">(</span>m<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">const</span> rec <span class="token keyword">of</span> m<span class="token punctuation">)</span>
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">const</span> n <span class="token keyword">of</span> rec<span class="token punctuation">.</span>addedNodes<span class="token punctuation">)</span>
+      <span class="token keyword">if</span> <span class="token punctuation">(</span>n<span class="token punctuation">.</span>id <span class="token operator">===</span> <span class="token string">'endmark'</span><span class="token punctuation">)</span> seq<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token string">'endmark'</span><span class="token punctuation">,</span> performance<span class="token punctuation">.</span><span class="token function">now</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">observe</span><span class="token punctuation">(</span>document<span class="token punctuation">.</span>body<span class="token punctuation">,</span> <span class="token punctuation">{</span> childList<span class="token punctuation">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span> subtree<span class="token punctuation">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p><code>MutationObserver</code> 是微任务级别的，比 <code>requestAnimationFrame</code> 轮询精确得多。<strong>这是排查「首屏白在哪一段」最实用的一招</strong>，值得记下来。</p>
+<h3 id="2-解析吞吐：每-MB-大约-80ms"><a href="#2-解析吞吐：每-MB-大约-80ms" class="headerlink" title="2. 解析吞吐：每 MB 大约 80ms"></a>2. 解析吞吐：每 MB 大约 80ms</h3><p>同一套页面，只改 HTML 里的段落数量：</p>
+<pre class=" language-bash"><code class="language-bash">B5 解析耗时（无脚本、无外部资源，loopback）
+文档大小      段落数   endmark 出现   domInteractive   load
+  2.7KB          —         —              10~15ms*      —
+202,890B        4000        25ms             27ms       33ms
+202,890B        4000        26ms             72ms       72ms   （第二次运行）
+1,028,890B     20000        86ms             86ms      109ms</code></pre>
+<p>* 第一行是从 <code>B1</code> 的 <code>domInteractive - responseEnd</code> 换算出来的。</p>
+<p>三条读数：</p>
+<p><strong>（1）解析量级是每 MB 80~100ms。</strong> 一台现代机器、本地链路、零外部资源，1MB 的 HTML 光解析就要 86ms。<strong>这就是 SSR 页面 HTML 体积不能超过几百 KB 的量化依据</strong>——不是「体积大浪费带宽」，是<strong>体积大直接烧你的解析时间</strong>，而且这段时间浏览器什么都画不出来。</p>
+<p><strong>（2）不是从 0 开始的线性。</strong> 200KB→1MB（×5.07），耗时 27ms→86ms（×3.2）。说明有一小段固定启动开销，但主要成本确实随体积线性增长。</p>
+<p><strong>（3）<code>load</code> 比 <code>domInteractive</code> 晚 7~23ms。</strong> 这个页面没有任何图片，晚的部分是解析器收尾和 <code>load</code> 事件本身的派发。<strong>有图片的页面，这段会拉长到几百毫秒甚至几秒。</strong></p>
+<h3 id="3-最硬的一条证据：绘制不等解析完成"><a href="#3-最硬的一条证据：绘制不等解析完成" class="headerlink" title="3. 最硬的一条证据：绘制不等解析完成"></a>3. 最硬的一条证据：绘制不等解析完成</h3><p>这是我在第七节那张表里最想让你看到的一组对照。<strong>同一份 202,890 字节的文档，内容完全一样，只有一个 1.2 秒的同步脚本的位置不同：</strong></p>
+<pre class=" language-bash"><code class="language-bash">B5 首屏绘制 vs 解析完成（脚本延迟 1200ms）
+脚本位置      endmark   FCP      domInteractive   load
+<span class="token function">head</span> 内         1227~1249  1332ms      1249ms        1254ms
+body 末尾          27~33    116ms      1220ms        1226ms
+没有脚本           25~26    108ms        27~72ms       33~72ms</code></pre>
+<p>看第二行：<strong>FCP 是 116ms，<code>domInteractive</code> 是 1220ms——内容在解析完成之前 1104 毫秒就已经画到屏幕上了。</strong></p>
+<p>这一行同时证明了三件事：</p>
+<ul>
+<li>解析是<strong>增量推进</strong>的，不是等整篇文档解析完才构建 DOM；</li>
+<li>渲染管线（样式 → 布局 → 绘制）是<strong>在解析过程中被反复触发</strong>的，不是解析完再统一跑一遍；</li>
+<li><strong><code>domInteractive</code> 和「用户看到东西」是两件完全不相干的事。</strong> 你把 <code>DOMContentLoaded</code> 当首屏指标，就是在量一个和用户体感无关的数字。</li>
+</ul>
+<p>再看第一行和第二行的对比：<strong>同样内容、同样延迟，白屏从 116ms 变成 1332ms，差 11.5 倍。</strong> 唯一的变量是 <code>&lt;script&gt;</code> 写在哪。这是整个「渲染阻塞」话题里最省钱的一条优化。</p>
+<h3 id="4-为什么-head-里的脚本能挡这么狠"><a href="#4-为什么-head-里的脚本能挡这么狠" class="headerlink" title="4. 为什么 head 里的脚本能挡这么狠"></a>4. 为什么 head 里的脚本能挡这么狠</h3><p>因为 HTML 解析器是<strong>单线程、遇脚本即停</strong>的：</p>
+<pre class=" language-text"><code class="language-text"><head>  <script src=sync.js>   <- 解析器停在这里，等资源、等资源执行完
+        </head>
+<body>   <p>你的首屏内容</p>     <- 解析器根本没走到这儿，DOM 里没有它</code></pre>
+<p>而放在 body 末尾时，解析器已经把整篇文档读完了，DOM 全在内存里，样式和布局也已经跑过一轮，<strong>屏幕上有东西了</strong>——脚本再慢，也只是挡住后面的 <code>load</code> 和你的交互逻辑。</p>
+<h3 id="5-本节速查-2"><a href="#5-本节速查-2" class="headerlink" title="5. 本节速查"></a>5. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>解析是等下载完吗</td>
+<td>不是，增量推进；实测绘制比 <code>domInteractive</code> 早 1104ms</td>
+</tr>
+<tr>
+<td>解析吞吐（本机实测）</td>
+<td>1MB HTML → 86ms，约每 MB 80~100ms</td>
+</tr>
+<tr>
+<td>怎么量解析进度</td>
+<td><code>MutationObserver</code> 盯文档中部的哨兵元素</td>
+</tr>
+<tr>
+<td><code>domInteractive</code> 能当首屏吗</td>
+<td>不能，它和 FCP 是两个独立时间</td>
+</tr>
+<tr>
+<td>为什么 head 脚本最伤</td>
+<td>解析器停在 head，body 一个节点都没建出来</td>
+</tr>
+<tr>
+<td><code>load</code> 为什么会晚</td>
+<td>要等所有子资源（图片、样式、框架），不只是解析</td>
+</tr>
+</tbody></table>
+<h2 id="七、阻塞：到底谁挡在首次绘制前面"><a href="#七、阻塞：到底谁挡在首次绘制前面" class="headerlink" title="七、阻塞：到底谁挡在首次绘制前面"></a>七、阻塞：到底谁挡在首次绘制前面</h2><p>这一节是全文最有操作价值的一节。我用一个测试页，只改「外部资源放在哪、用什么属性」，其余完全一致，外部脚本/样式的响应延迟固定 800ms。每行跑两遍：</p>
+<h3 id="1-完整实测矩阵"><a href="#1-完整实测矩阵" class="headerlink" title="1. 完整实测矩阵"></a>1. 完整实测矩阵</h3><table>
+<thead>
+<tr>
+<th>变体</th>
+<th>FCP</th>
+<th>first-paint</th>
+<th>domInteractive</th>
+<th>DOMContentLoaded</th>
+<th>load</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>无任何外部资源</td>
+<td><strong>40 / 24ms</strong></td>
+<td>40 / 24</td>
+<td>17 / 20</td>
+<td>17 / 20</td>
+<td>17 / 20</td>
+</tr>
+<tr>
+<td>head 内 <code>&lt;link rel=stylesheet&gt;</code>（800ms）</td>
+<td><strong>836 / 832</strong></td>
+<td>836 / 832</td>
+<td>814 / 810</td>
+<td>814 / 810</td>
+<td>815 / 811</td>
+</tr>
+<tr>
+<td>内联 <code>&lt;style&gt;</code>（无网络）</td>
+<td><strong>40 / 28</strong></td>
+<td>40 / 28</td>
+<td>17 / 20</td>
+<td>17 / 20</td>
+<td>17 / 20</td>
+</tr>
+<tr>
+<td>body 尾 <code>&lt;script&gt;</code>（800ms）</td>
+<td><strong>36 / 40</strong></td>
+<td>36 / 40</td>
+<td>823 / 822</td>
+<td>823 / 822</td>
+<td>823 / 822</td>
+</tr>
+<tr>
+<td>body 尾 <code>&lt;script defer&gt;</code></td>
+<td><strong>24 / 24</strong></td>
+<td>24 / 24</td>
+<td>15 / 20</td>
+<td><strong>813 / 812</strong></td>
+<td>813 / 812</td>
+</tr>
+<tr>
+<td>body 尾 <code>&lt;script async&gt;</code></td>
+<td><strong>36 / 40</strong></td>
+<td>36 / 40</td>
+<td>16 / 19</td>
+<td>16 / 19</td>
+<td><strong>814 / 815</strong></td>
+</tr>
+<tr>
+<td>head 内 <code>&lt;script&gt;</code>（800ms）</td>
+<td><strong>844 / 824</strong></td>
+<td>844 / 824</td>
+<td>822 / 813</td>
+<td>823 / 813</td>
+<td>823 / 813</td>
+</tr>
+</tbody></table>
+<p>七行里每一条的「异常值」都在告诉我一件事：</p>
+<p><strong>（1）<code>head</code> 里一个外链 CSS，把 FCP 从 40ms 顶到 836ms。</strong> 800ms 的网络延迟 + 36ms 的样式重算。浏览器不敢在没有 CSS 的情况下画任何东西，因为那必然导致一次可见的重排。这就是「CSS 阻塞渲染」的量化版本。</p>
+<p><strong>（2）同一份 CSS 内联进 <code>&lt;style&gt;</code>，FCP 回到 40ms。</strong> 阻塞的从来不是「CSS」，是「还没到手的 CSS」。<strong>这就是关键 CSS 内联（critical CSS）的全部原理</strong>——把首屏那几 KB 塞进 HTML，剩下的异步加载。</p>
+<p><strong>（3）<code>domInteractive</code> 也被 CSS 推迟到 814ms。</strong> 严格说，样式表挡的不是解析本身，而是<strong>挡在它后面的脚本执行</strong>：HTML 规范规定，存在未完成的样式表时，脚本执行必须等待，而解析器遇到脚本必须停。我的测试页 body 开头正好有一个内联脚本，所以两件事一起发生了。<strong>结论要这么表述才站得住：外链 CSS 一定会挡绘制；它会通过「阻塞后续脚本」间接挡解析。</strong></p>
+<p><strong>（4）body 尾的同步脚本：FCP 36ms——完全不挡绘制，但 <code>domInteractive</code> 从 17ms 变成 823ms。</strong> 这是那道经典追问的唯一正确答案：脚本挡住了 DOM 构建完成，但 DOM 在脚本之前已经画出来了，所以白屏不受影响。</p>
+<p><strong>（5）<code>defer</code>：FCP 24ms（最快），<code>domInteractive</code> 15ms（最快），但 DCL 813ms。</strong> <code>defer</code> 不挡解析也不挡绘制，它只把「DOMContentLoaded」往后推——<strong>因为规范定义 DCL 要等所有 defer 脚本跑完。</strong> 如果你的埋点、首屏统计写在 DCL 里，那你的数据就永远是 800ms 以后。</p>
+<p><strong>（6）<code>async</code>：FCP、<code>domInteractive</code>、DCL 全都不挡（36/16/16），只有 <code>load</code> 被推到 814ms。</strong> <code>async</code> 是这七行里对首屏最友好的——<strong>代价是它到达即执行，你完全不知道它什么时候跑。</strong></p>
+<h3 id="2-五种脚本属性的执行顺序（实测）"><a href="#2-五种脚本属性的执行顺序（实测）" class="headerlink" title="2. 五种脚本属性的执行顺序（实测）"></a>2. 五种脚本属性的执行顺序（实测）</h3><p>这才是面试里真正会被追问的部分。我在一个页面里放五个脚本：文档顺序为 ①<code>sync</code> ②<code>defer</code>(快) ③<code>defer</code>(慢) ④<code>async</code>(中) ⑤<code>module</code>：</p>
+<pre class=" language-bash"><code class="language-bash">B4 脚本执行顺序（同一页面，两次运行）
+                    第1次   第2次
+1-sync（阻塞）         64      68
+2-defer 快<span class="token punctuation">(</span>250ms<span class="token punctuation">)</span>     263     267
+4-async 中<span class="token punctuation">(</span>350ms<span class="token punctuation">)</span>     372     426   <span class="token operator">&lt;</span>- 插到 defer 前面了
+3-defer 慢<span class="token punctuation">(</span>600ms<span class="token punctuation">)</span>     671     672
+5-module<span class="token punctuation">(</span>600ms<span class="token punctuation">)</span>       671     672
+DOMContentLoaded      671     672
+load                  671     672</code></pre>
+<p>四个可以直接背走的规则：</p>
+<table>
+<thead>
+<tr>
+<th>规则</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>同步脚本最先，且挡住解析</td>
+<td><code>1-sync</code> 恒为最小值</td>
+</tr>
+<tr>
+<td><code>defer</code> 严格按文档顺序</td>
+<td><code>2</code> (263) 永远早于 <code>3</code> (671)，尽管 3 的请求更晚完成也没用</td>
+</tr>
+<tr>
+<td><code>async</code> 不保证顺序</td>
+<td><code>4-async</code> (372) 跑到了 <code>3-defer</code> (671) 前面</td>
+</tr>
+<tr>
+<td><code>type=module</code> 表现等同 <code>defer</code></td>
+<td><code>5-module</code> 与 <code>3-defer</code> 同一毫秒（都是 671）</td>
+</tr>
+</tbody></table>
+<p>还有一条藏在最后一行：<strong>DCL 和 <code>load</code> 都在 671ms——它们被最慢的那个 <code>defer</code> 钳死了。</strong> 这就是「defer 保序」的代价：<strong>它必须等最慢的那个才能交卷。</strong> 如果你的首屏逻辑写在 <code>defer</code> 脚本里，你的可交互时间就取决于你所有 <code>defer</code> 脚本里最慢的一个。</p>
+<p>而 <code>async</code> 虽然 372ms 就执行完了，却对 DCL 一点影响都没有——<strong>它不保序，所以任何「依赖 DOM 已就绪」的逻辑都不能放 <code>async</code>。</strong></p>
+<h3 id="3-一张可抄的属性选择表"><a href="#3-一张可抄的属性选择表" class="headerlink" title="3. 一张可抄的属性选择表"></a>3. 一张可抄的属性选择表</h3><table>
+<thead>
+<tr>
+<th>脚本作用</th>
+<th>应该用</th>
+<th>理由（对应上面的实测行）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>首屏渲染强依赖（比如同步 polyfill）</td>
+<td>极小的内联 <code>&lt;script&gt;</code></td>
+<td>唯一不产生网络往返的选项</td>
+</tr>
+<tr>
+<td>页面主逻辑（业务 bundle）</td>
+<td><code>defer</code></td>
+<td>不挡解析不挡绘制，且保序，DCL 时 DOM 已就绪</td>
+</tr>
+<tr>
+<td>完全独立的第三方（统计、客服、监控）</td>
+<td><code>async</code></td>
+<td>不挡 DCL，谁先到谁先跑</td>
+</tr>
+<tr>
+<td>现代打包产物（ESM）</td>
+<td><code>type=module</code></td>
+<td>天然 defer 语义，还自带作用域隔离</td>
+</tr>
+<tr>
+<td>首屏之外的组件</td>
+<td>动态 <code>import()</code></td>
+<td>连请求都不发，最省</td>
+</tr>
+<tr>
+<td>不该出现的</td>
+<td>head 里的裸 <code>&lt;script src&gt;</code></td>
+<td>FCP 844ms，一起挡</td>
+</tr>
+</tbody></table>
+<h3 id="4-为什么「CSS-放最后」是错误的"><a href="#4-为什么「CSS-放最后」是错误的" class="headerlink" title="4. 为什么「CSS 放最后」是错误的"></a>4. 为什么「CSS 放最后」是错误的</h3><p>流传很广的一个说法是「CSS 放 <code>&lt;body&gt;</code> 底部可以让 HTML 先解析」。错。原因就在实测矩阵第 3、4 行：<strong>绘制挡在 CSS 前面，CSS 晚到 = FCP 晚到，只是把一个阻塞换成另一个阻塞。</strong> 而且浏览器遇到 <code>&lt;body&gt;</code> 里的 <code>&lt;link rel=stylesheet&gt;</code> 通常会<strong>重新回到「白屏等待」状态</strong>，用户看到闪一下白板。</p>
+<p>正确的「晚加载 CSS」写法是让它不阻塞：</p>
+<pre class=" language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>link</span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>stylesheet<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>non-critical.css<span class="token punctuation">"</span></span> <span class="token attr-name">media</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>print<span class="token punctuation">"</span></span> <span class="token attr-name">onload</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>this.media<span class="token punctuation">=</span><span class="token punctuation">'</span>all<span class="token punctuation">'</span><span class="token punctuation">"</span></span><span class="token punctuation">></span></span></code></pre>
+<p><code>media="print"</code> 让它在加载期不参与首屏渲染树，<code>onload</code> 后再挂回来。这类异步加载思路和 <a href="/2022/022247417.html">网页图片加载优化方法总结</a> 里的图片懒加载是同一套逻辑：<strong>把「必须现在」的东西和「稍后也行」的东西分开。</strong></p>
+<h3 id="5-本节速查-3"><a href="#5-本节速查-3" class="headerlink" title="5. 本节速查"></a>5. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>最伤首屏的三件事</td>
+<td>head 内同步脚本（FCP 844ms）、外链 CSS 未内联（836ms）、大 HTML（每 MB 80ms）</td>
+</tr>
+<tr>
+<td>CSS 阻塞解析吗</td>
+<td>直接挡绘制；通过阻塞后续脚本间接挡解析</td>
+</tr>
+<tr>
+<td>body 尾同步脚本挡什么</td>
+<td>挡 <code>domInteractive</code>/DCL，不挡 FCP（实测 36ms vs 823ms）</td>
+</tr>
+<tr>
+<td><code>defer</code> 挡什么</td>
+<td>只挡 DOMContentLoaded（实测 813ms），保序</td>
+</tr>
+<tr>
+<td><code>async</code> 挡什么</td>
+<td>谁都不挡，只挡 <code>load</code>；不保序</td>
+</tr>
+<tr>
+<td><code>module</code> 是什么行为</td>
+<td>等同 <code>defer</code>（实测同毫秒）</td>
+</tr>
+<tr>
+<td>关键 CSS 内联为什么有效</td>
+<td>挡渲染的是「没到手的 CSS」，不是 CSS 本身</td>
+</tr>
+<tr>
+<td>CSS 能放 body 底部吗</td>
+<td>不能，会整体推迟 FCP 并造成闪烁</td>
+</tr>
+</tbody></table>
+<h2 id="八、样式与布局：这是一组同步-API，也是最容易自己踩的坑"><a href="#八、样式与布局：这是一组同步-API，也是最容易自己踩的坑" class="headerlink" title="八、样式与布局：这是一组同步 API，也是最容易自己踩的坑"></a>八、样式与布局：这是一组同步 API，也是最容易自己踩的坑</h2><h3 id="1-渲染树不是-DOM-树"><a href="#1-渲染树不是-DOM-树" class="headerlink" title="1. 渲染树不是 DOM 树"></a>1. 渲染树不是 DOM 树</h3><p>DOM + CSSOM 合并出<strong>渲染树（render tree）</strong>，它只包含会被画出来的东西：<code>display: none</code> 的节点根本不进渲染树（<code>visibility: hidden</code> 会进，因为它占布局）。然后渲染树走 <code>Layout</code>（算出每个盒子的几何位置）→ <code>Paint</code>(算出绘制指令) → <code>Composite</code>（分层、光栅化、合成）。</p>
+<p>关键性质只有一句：<strong>Layout 是同步的，而且它站在主线程上。</strong></p>
+<h3 id="2-布局抖动：一个-300-倍的坑"><a href="#2-布局抖动：一个-300-倍的坑" class="headerlink" title="2. 布局抖动：一个 300 倍的坑"></a>2. 布局抖动：一个 300 倍的坑</h3><p>「读一个会触发重排的属性（<code>offsetHeight</code>/<code>getBoundingClientRect</code>）→ 写一个样式 → 再读」，浏览器为了给你正确的值，必须<strong>立刻</strong>把布局重算一遍。循环里这么写，就是把一次布局变成 N 次。</p>
+<p>我用 1500 行 × 3 个 span（共 4500+ 节点）实测三种写法：</p>
+<pre class=" language-bash"><code class="language-bash">B6 布局抖动（1500 行元素，两次运行）
+读写交替（先读 offsetHeight 再改 class）    665ms / 679ms
+先批量读、再批量写                            5ms / 2ms</code></pre>
+<p><strong>665ms vs 2ms。差 300 倍。</strong> 而且这段代码在控制台<strong>不会有任何警告</strong>（除非你开了 Performance 面板的紫色强制重排提示）。真实项目里最常见的爆点就是「滚动事件里读 <code>offsetTop</code> 然后改样式」和「遍历表格行算高度再设置」这两类。</p>
+<p>修法只有一种，且非常机械：<strong>把读和写分成两批。</strong></p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 错：交替</span>
+rows<span class="token punctuation">.</span><span class="token function">forEach</span><span class="token punctuation">(</span>r <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span> <span class="token keyword">const</span> h <span class="token operator">=</span> r<span class="token punctuation">.</span>offsetHeight<span class="token punctuation">;</span> r<span class="token punctuation">.</span>style<span class="token punctuation">.</span>height <span class="token operator">=</span> h <span class="token operator">+</span> <span class="token number">10</span> <span class="token operator">+</span> <span class="token string">'px'</span><span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment" spellcheck="true">// 对：先全部读，再全部写</span>
+<span class="token keyword">const</span> hs <span class="token operator">=</span> rows<span class="token punctuation">.</span><span class="token function">map</span><span class="token punctuation">(</span>r <span class="token operator">=</span><span class="token operator">></span> r<span class="token punctuation">.</span>offsetHeight<span class="token punctuation">)</span><span class="token punctuation">;</span>
+rows<span class="token punctuation">.</span><span class="token function">forEach</span><span class="token punctuation">(</span><span class="token punctuation">(</span>r<span class="token punctuation">,</span> i<span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span> r<span class="token punctuation">.</span>style<span class="token punctuation">.</span>height <span class="token operator">=</span> hs<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">+</span> <span class="token number">10</span> <span class="token operator">+</span> <span class="token string">'px'</span><span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>如果必须跨帧做，读和写都放进 <code>requestAnimationFrame</code> 里，把<strong>读放在帧首、写放在帧尾</strong>——这是浏览器给出的「你这个任务想在下一帧之前完成布局计算」的信号位。我这一项没测准（两次跑出来 27ms 和 5842ms，抖动太大），所以<strong>不给结论</strong>，只提醒：rAF 内的读写顺序确实是这类问题的一种解法，但我的环境不足以证明。</p>
+<h3 id="3-offsetHeight-什么时候是免费的"><a href="#3-offsetHeight-什么时候是免费的" class="headerlink" title="3. offsetHeight 什么时候是免费的"></a>3. <code>offsetHeight</code> 什么时候是免费的</h3><p>在 <code>top</code> vs <code>transform</code> 那组实验里，我专门加了一个对照组：<strong>在所有样式都干净（无脏节点）的时候连续读 30 次 <code>offsetHeight</code>：</strong></p>
+<pre class=" language-bash"><code class="language-bash">B10 主线程成本（300 个绝对定位 div，各 30 轮）
+指标                                改 <span class="token function">top</span>     改 transform
+cleanRead（无脏节点时读 30 次）        1ms          1ms
+writeOnly（只写，不强制布局）         11ms          4ms
+singleFlushLayout（写完 flush 一次）   8ms          1ms
+thirtyWriteEachForcedLayout（写+flush x30）  71ms   34ms
+thirtyWritesOneLayout（写 x30 再 flush）     21ms    9ms</code></pre>
+<p>三条结论：</p>
+<p><strong>（1）没有脏节点时读取是免费的（1ms）。</strong> 布局结果有缓存。所以「<code>offsetHeight</code> 慢」这个说法是错的，准确说法是「<strong>在有未处理的样式变更后</strong>读布局属性会触发同步布局」。</p>
+<p><strong>（2）改 <code>top</code> 触发一次布局（8ms），改 <code>transform</code> 不触发（1ms）。</strong> 这是「动画只用 <code>transform</code>/<code>opacity</code>」最本质的原因——<strong>它们不进入 Layout 阶段</strong>。第八行的 71ms vs 34ms 就是这个差别在循环里的放大结果。</p>
+<p><strong>（3）30 次写 + 30 次强制布局（71ms）对比 30 次写 + 1 次布局（21ms）。</strong> 合并写入的收益是 3.4 倍，<strong>即使布局本身 unavoidable</strong>。这条和上一节的「读写分批」是同一个道理的不同侧面：<strong>批处理永远赢。</strong></p>
+<h3 id="4-DOM-规模不是线性的"><a href="#4-DOM-规模不是线性的" class="headerlink" title="4. DOM 规模不是线性的"></a>4. DOM 规模不是线性的</h3><p>我按 3000 / 30000 / 150000 三个节点规模分别测「插入耗时」和「强制布局耗时」：</p>
+<pre class=" language-bash"><code class="language-bash">B7 DOM 规模 vs 成本（每个条目 <span class="token operator">=</span> 1 个 div + 2 个子元素）
+节点数      insert    layout    总计      相对上一档
+  3,000         3ms      22ms      25ms      基准
+ 30,000        15ms     188ms     203ms      节点 x5，总耗时 x8.1
+150,000       110ms    1207ms    1317ms      节点 x5，总耗时 x6.5</code></pre>
+<p>三个观察：</p>
+<ul>
+<li><strong>布局占了 88%~92% 的成本</strong>，插入本身（<code>innerHTML</code> 解析 + DOM 构建）反而是小头。</li>
+<li><strong>超线性</strong>：节点数 ×5，布局耗时 ×8.5。因为布局的复杂度取决于盒子的<strong>嵌套深度和相互约束</strong>，不是节点数的简单累加。深层嵌套、<code>table</code> 布局、大量 <code>float</code> 都会加重这个非线性。</li>
+<li><strong>15 万节点的一次布局要 1.2 秒。</strong> 这就是一屏渲染超长列表必然掉帧的原因，也是虚拟列表存在的理由——<a href="/2026/120445140.html">虚拟列表</a> 那篇里有完整实现。</li>
+</ul>
+<h3 id="5-重排、重绘、合成：三档代价"><a href="#5-重排、重绘、合成：三档代价" class="headerlink" title="5. 重排、重绘、合成：三档代价"></a>5. 重排、重绘、合成：三档代价</h3><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>走到哪一步</th>
+<th>代价</th>
+<th>本文实测对应</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>改 <code>width</code>/<code>top</code>/<code>margin</code>/字体</td>
+<td>Layout → Paint → Composite</td>
+<td>最贵</td>
+<td><code>top</code> 单次 flush 8ms</td>
+</tr>
+<tr>
+<td>改 <code>color</code>/<code>background</code>（不改几何）</td>
+<td>Paint → Composite</td>
+<td>中等</td>
+<td>未单独测，机制确定</td>
+</tr>
+<tr>
+<td>改 <code>transform</code>/<code>opacity</code></td>
+<td>只 Composite</td>
+<td>最便宜</td>
+<td>单次 flush <strong>1ms</strong></td>
+</tr>
+<tr>
+<td>只读干净布局</td>
+<td>什么都不做</td>
+<td>≈0</td>
+<td>cleanRead 1ms</td>
+</tr>
+</tbody></table>
+<p><strong>面试标准答法：重排必然引起重绘，重绘不必重排；而最优的情况是两者都不发生——把变化交给合成线程。</strong></p>
+<h3 id="6-本节速查"><a href="#6-本节速查" class="headerlink" title="6. 本节速查"></a>6. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>布局抖动的实测代价</td>
+<td>1500 节点交替 665ms vs 批量 2ms（300 倍）</td>
+</tr>
+<tr>
+<td>会触发同步布局的读取</td>
+<td><code>offsetHeight</code>、<code>getBoundingClientRect</code>、<code>scrollTop</code>、<code>getComputedStyle</code></td>
+</tr>
+<tr>
+<td>读取什么时候免费</td>
+<td>没有脏节点时（实测 1ms/30 次）</td>
+</tr>
+<tr>
+<td>DOM 规模的规律</td>
+<td>超线性，节点 ×5 → 布局 ×8.5</td>
+</tr>
+<tr>
+<td>最便宜的动画属性</td>
+<td><code>transform</code>、<code>opacity</code>（不进 Layout）</td>
+</tr>
+<tr>
+<td>布局在总成本里的占比</td>
+<td>实测 88%~92%</td>
+</tr>
+</tbody></table>
+<h2 id="九、绘制与合成：像素是怎么被算出来的"><a href="#九、绘制与合成：像素是怎么被算出来的" class="headerlink" title="九、绘制与合成：像素是怎么被算出来的"></a>九、绘制与合成：像素是怎么被算出来的</h2><h3 id="1-三个阶段，各自的失败模式"><a href="#1-三个阶段，各自的失败模式" class="headerlink" title="1. 三个阶段，各自的失败模式"></a>1. 三个阶段，各自的失败模式</h3><pre class=" language-text"><code class="language-text">Layout     算几何：每个盒子在页面的位置和尺寸
+   |
+Paint      算绘制记录：这个矩形什么颜色、圆角多少、文字排成什么形状
+   |
+Composite  分图层 -> 光栅化（GPU 纹理）-> 合成器线程把它们叠起来送显</code></pre>
+<p>关键：<strong>只有 <code>Layout</code> 和 <code>Paint</code> 在主线程，<code>Composite</code> 在合成器线程。</strong> 这解释了那个经典现象——<strong>主线程被长任务卡死的时候，<code>transform</code> 动画照样在动。</strong> 因为它根本不需要主线程参与。</p>
+<p>反过来，主线程一旦有超过 16.7ms 的任务，任何需要重排的动画都会丢帧。</p>
+<h3 id="2-帧率这一项我测不出差别（诚实说明）"><a href="#2-帧率这一项我测不出差别（诚实说明）" class="headerlink" title="2. 帧率这一项我测不出差别（诚实说明）"></a>2. 帧率这一项我测不出差别（诚实说明）</h3><p>我本想用 rAF 统计动画期间的帧间隔来证明「<code>top</code> 会掉帧而 <code>transform</code> 不会」：</p>
+<pre class=" language-bash"><code class="language-bash">B10 帧数据（300 个盒子，rAF 驱动 1.2 秒，两次运行）
+指标          改 <span class="token function">top</span>        改 transform
+frames          72              72
+avgFrame      16.73ms         16.96ms
+maxFrame       40.40ms         37.40ms</code></pre>
+<p><strong>两者帧数完全一样（72 帧 = 1.2s × 60fps），平均帧时都在 16.7ms 左右。</strong> 也就是说：<strong>在这个规模（300 个小盒子）下，改 <code>top</code> 也没掉帧。</strong></p>
+<p>我不打算把这包装成「实测证明 top 和 transform 一样快」。正确的读法是：</p>
+<ul>
+<li>300 个简单盒子的重排<strong>足够便宜</strong>，塞得进一帧；</li>
+<li>差别出现在<strong>规模</strong>和<strong>复杂度</strong>上（第八节：15 万节点一次布局 1207ms，那时候 <code>transform</code> 是唯一还能动的选项）；</li>
+<li>真正的证据在 <code>singleFlushLayout</code> 那一行：<strong>8ms vs 1ms，8 倍的布局成本差别是确定的</strong>，只是这个规模下还没把帧 budget 吃穿。</li>
+</ul>
+<p><strong>「测不出差别」本身就是一个有用的结论：它告诉你优化要有量级门槛，300 个元素谈掉帧是自欺。</strong></p>
+<h3 id="3-分层不是免费的"><a href="#3-分层不是免费的" class="headerlink" title="3. 分层不是免费的"></a>3. 分层不是免费的</h3><p><code>will-change: transform</code> 会提示浏览器<strong>提前建层</strong>。建层意味着：这块内容在 GPU 显存里有一份独立纹理。层越多、层越大，显存占用越高，超预算时浏览器会丢层，然后主线程重新光栅化——<strong>表现为「加了 will-change 反而更卡」。</strong></p>
+<p>经验规则（<strong>这部分是通用共识，本文未实测</strong>）：</p>
+<table>
+<thead>
+<tr>
+<th>情况</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>会动的元素</td>
+<td>加 <code>will-change: transform</code>，动画结束后<strong>去掉</strong></td>
+</tr>
+<tr>
+<td>不动的元素</td>
+<td>不要用 <code>translateZ(0)</code> 强行提层</td>
+</tr>
+<tr>
+<td>长列表里几千项</td>
+<td>绝对不要逐项提层，显存会炸</td>
+</tr>
+<tr>
+<td>大面积元素</td>
+<td>提层前先看 DevTools 的 Layers 面板</td>
+</tr>
+</tbody></table>
+<h3 id="4-content-visibility：实测有-2-3-倍收益，也有一个反噬"><a href="#4-content-visibility：实测有-2-3-倍收益，也有一个反噬" class="headerlink" title="4. content-visibility：实测有 2.3 倍收益，也有一个反噬"></a>4. <code>content-visibility</code>：实测有 2.3 倍收益，也有一个反噬</h3><p><code>content-visibility: auto</code> 让屏幕外的子树跳过布局与绘制。这是我拿 5000 条列表项做的对照：</p>
+<pre class=" language-bash"><code class="language-bash">B9 content-visibility（5000 条，每项约 38px 高）
+指标                    CV<span class="token operator">=</span>off     CV<span class="token operator">=</span>on<span class="token punctuation">(</span>auto + contain-intrinsic-size: 0 37px<span class="token punctuation">)</span>
+插入 + 首次布局            66ms         29ms      <span class="token operator">&lt;</span>- 快 2.28 倍
+完整布局（读 scrollHeight）  3ms          3ms
+滚到底部                   1ms          0ms
+容器总高度             190,000px    270,000px     <span class="token operator">&lt;</span>- 高了 42%</code></pre>
+<p><strong>收益是真的：首屏布局 66ms → 29ms。</strong> 屏幕外的 4000 多项不参与布局。</p>
+<p><strong>反噬也是真的：总高度从 190,000px 变成 270,000px，多了 42%。</strong> 因为 <code>contain-intrinsic-size: 0 37px</code> 是我给每项声明的「占位高度」，而真实每项约 38px——<strong>0.15% 的单项估算误差，在 5000 项上被放大成 80,000px 的滚动条偏差。</strong></p>
+<p>这条太重要了，值得单独强调：<strong>用 <code>content-visibility</code> 就必须把 <code>contain-intrinsic-size</code> 估准，否则用户的滚动条位置和「滚动距离」全是错的，还会引发大面积布局位移。</strong> 这跟虚拟列表里「估算行高」是同一个问题——<a href="/2026/120445140.html">虚拟列表</a> 那篇里我专门写了动态测高的处理。</p>
+<h3 id="5-本节速查-4"><a href="#5-本节速查-4" class="headerlink" title="5. 本节速查"></a>5. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>哪几步在主线程</td>
+<td>Layout、Paint</td>
+</tr>
+<tr>
+<td>哪一步不在</td>
+<td>Composite（合成器线程），所以 <code>transform</code> 动画能扛住主线程卡顿</td>
+</tr>
+<tr>
+<td>一帧预算</td>
+<td>16.7ms（60Hz）</td>
+</tr>
+<tr>
+<td>300 个盒子改 top 掉帧吗</td>
+<td>本机实测不掉（72 帧，avg 16.73ms）——规模不够</td>
+</tr>
+<tr>
+<td>布局成本差别在哪</td>
+<td>强制 flush 8ms vs 1ms，8 倍，与规模无关</td>
+</tr>
+<tr>
+<td><code>content-visibility</code> 实测收益</td>
+<td>首屏布局 66ms → 29ms</td>
+</tr>
+<tr>
+<td>它的坑</td>
+<td><code>contain-intrinsic-size</code> 估算偏差被放大，总高度 +42%</td>
+</tr>
+</tbody></table>
+<h2 id="十、指标：什么时候才算「渲染完了」"><a href="#十、指标：什么时候才算「渲染完了」" class="headerlink" title="十、指标：什么时候才算「渲染完了」"></a>十、指标：什么时候才算「渲染完了」</h2><h3 id="1-五个里程碑，各自量的是不同的痛"><a href="#1-五个里程碑，各自量的是不同的痛" class="headerlink" title="1. 五个里程碑，各自量的是不同的痛"></a>1. 五个里程碑，各自量的是不同的痛</h3><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>量的是</th>
+<th>什么时候用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TTFB</td>
+<td>服务端 + 网络往返</td>
+<td>后端/CDN 慢</td>
+</tr>
+<tr>
+<td>FCP</td>
+<td>第一个像素出现（哪怕是个背景色）</td>
+<td>「白屏多久」</td>
+</tr>
+<tr>
+<td>LCP</td>
+<td>最大内容元素渲染完成的时刻</td>
+<td>「首屏内容出来多久」，最贴近用户体感</td>
+</tr>
+<tr>
+<td><code>domInteractive</code></td>
+<td>解析完成、样式跑完一轮</td>
+<td>内部诊断用，别对外报</td>
+</tr>
+<tr>
+<td>DCL</td>
+<td>解析 + defer 脚本完成</td>
+<td>框架挂载时机的参考</td>
+</tr>
+<tr>
+<td><code>load</code></td>
+<td>所有资源齐了</td>
+<td>图片/字体依赖型页面</td>
+</tr>
+<tr>
+<td>CLS</td>
+<td>布局位移的累计</td>
+<td>「内容乱跳」</td>
+</tr>
+<tr>
+<td>INP</td>
+<td>交互到下一次绘制的延迟</td>
+<td>「点了没反应」</td>
+</tr>
+</tbody></table>
+<p>用本文的数字串一遍（B4 轮，服务端延迟 250ms 的空页面）：</p>
+<pre class=" language-text"><code class="language-text">fetchStart 2 -> requestStart 4 -> responseStart 256 -> responseEnd 258
+   -> domInteractive 268 -> DCL 268 -> FCP/LCP 292 -> load 268</code></pre>
+<p><strong>注意 FCP(292) 晚于 load(268)</strong> —— 这不是 bug，是因为这个页面没有任何外部资源、<code>load</code> 来得极早，而首帧要等一次绘制周期。<strong>这恰恰说明「FCP 一定晚于 load」是错的直觉，两者不在同一条因果链上。</strong></p>
+<h3 id="2-图片不写宽高：一个肉眼可见、指标却不好看的坑"><a href="#2-图片不写宽高：一个肉眼可见、指标却不好看的坑" class="headerlink" title="2. 图片不写宽高：一个肉眼可见、指标却不好看的坑"></a>2. 图片不写宽高：一个肉眼可见、指标却不好看的坑</h3><p>这是我在实测台上重做过的一版——不看 <code>layout-shift</code> 计数，直接量位移像素：</p>
+<pre class=" language-bash"><code class="language-bash">B8 图片宽高对布局位移的影响（图片真实尺寸 400x300，延迟 800ms 加载）
+                     FCP    下方文字位置<span class="token punctuation">(</span>前 -<span class="token operator">></span> 后<span class="token punctuation">)</span>   位移
+无 width/height      144ms      90 -<span class="token operator">></span> 393          303px
+有 width/height      104ms      393 -<span class="token operator">></span> 393           0px
+（第二次运行）        80ms       393 -<span class="token operator">></span> 393           0px</code></pre>
+<p><strong>303 像素。</strong> 这是一段文字在你眼前凭空往下跳一整个手机屏的高度三分之一。</p>
+<p>有意思的是 <code>layout-shift</code> 报出来的数只有 <strong>0.0094</strong>——离「0.1 算差」的门槛远着呢。<strong>这就是 CLS 这个指标最骗人的地方：它按「位移面积 × 位移距离 ÷ 视口面积」计算，在超大视口下会被摊薄。</strong> 用户看到的是 303px 的跳动，报表上是个 0.0094 的好学生。</p>
+<p><strong>所以我给你的建议是：CLS 要报，但排查一定要落到「哪个元素在什么时候被推了多少像素」上。</strong> 用 <code>PerformanceObserver</code> 的 <code>entry.sources[i].node</code> 拿到具体节点，再用 <code>getBoundingClientRect</code> 量位移，比只盯一个聚合数字有用得多。</p>
+<p>而修法一行的成本都没有：</p>
+<pre class=" language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>img</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>cover.jpg<span class="token punctuation">"</span></span> <span class="token attr-name">width</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>400<span class="token punctuation">"</span></span> <span class="token attr-name">height</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>300<span class="token punctuation">"</span></span> <span class="token attr-name">alt</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span><span class="token punctuation">"</span></span><span class="token punctuation">></span></span></code></pre>
+<p>浏览器会按 <code>width/height</code> 推出宽高比，<strong>在图片加载之前就预留好这块盒子的空间</strong>。CSS 里用 <code>aspect-ratio</code> 同理。<strong>这条优化的性价比在我测过的所有项里排第一。</strong> 图片侧的完整方案在 <a href="/2022/022247417.html">网页图片加载优化方法总结</a>。</p>
+<h3 id="3-采集这些指标有三个坑，每一个都会让你测出-0"><a href="#3-采集这些指标有三个坑，每一个都会让你测出-0" class="headerlink" title="3. 采集这些指标有三个坑，每一个都会让你测出 0"></a>3. 采集这些指标有三个坑，每一个都会让你测出 0</h3><p><strong>坑一：<code>PerformanceObserver</code> 必须加 <code>buffered: true</code>。</strong></p>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">new</span> <span class="token class-name">PerformanceObserver</span><span class="token punctuation">(</span>list <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span> <span class="token comment" spellcheck="true">/* ... */</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">observe</span><span class="token punctuation">(</span><span class="token punctuation">{</span> type<span class="token punctuation">:</span> <span class="token string">'paint'</span><span class="token punctuation">,</span> buffered<span class="token punctuation">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>paint / LCP / layout-shift / longtask 全是<strong>已经发生的事件</strong>。不加 <code>buffered: true</code>，你的脚本（尤其在 <code>defer</code> 之后）注册时事件早就过去了，<strong>观察者一辈子不会触发</strong>。我第一版就踩了这个坑，测出来一片 0，差点写出「FCP 在本机测不到」这种错误结论。</p>
+<p><strong>坑二：<code>layout-shift</code> 只在有帧呈现时触发。</strong></p>
+<p>我在同环境里跑出过 <code>shifted: 393</code> 但 <code>cls: 0</code> 的组合——<strong>位移真实发生了，事件却没上报</strong>（这个内嵌视图的首帧饥饿严重时可见）。所以：<strong>指标类结论必须有第二种独立测法交叉验证</strong>，我最后是用 <code>getBoundingClientRect().top</code> 前后差来确认的。这也是 B8 那一版重做的由来。</p>
+<p><strong>坑三：跨域资源的分段字段全 0。</strong></p>
+<p>这个我专门做了对照页，同一个请求（服务端延迟 300ms），差别只有一行响应头：</p>
+<pre class=" language-bash"><code class="language-bash">B11 Timing-Allow-Origin 对照
+                                  缺失<span class="token punctuation">(</span>tao<span class="token operator">=</span>0<span class="token punctuation">)</span>      有<span class="token punctuation">(</span>tao<span class="token operator">=</span>1<span class="token punctuation">)</span>
+nextHopProtocol                    <span class="token punctuation">(</span>空字符串<span class="token punctuation">)</span>       http/1.1
+fetchStart                            39              27
+domainLookupEnd - domainLookupStart    0              0
+connectEnd - connectStart              0              0
+requestStart                           0              34
+responseStart                          0             337
+responseEnd                          660             339
+encodedBodySize                        0              27</code></pre>
+<p><strong>缺 <code>Timing-Allow-Origin</code> 时：<code>requestStart</code> 和 <code>responseStart</code> 是 0，<code>nextHopProtocol</code> 是空串，<code>encodedBodySize</code> 是 0，你只能拿到一个总 <code>duration</code>。</strong> 有 TAO 时：<code>responseStart - requestStart = 303ms</code>，和服务端设置的 300ms 延迟几乎完全吻合——<strong>这同时验证了 TAO 的有效性和我对字段的理解。</strong></p>
+<p>所以线上采集前，先把 <code>Timing-Allow-Origin: &lt;你的上报域名&gt;</code> 配到 CDN 和 API 网关上。<strong>没配这一行，你所有的跨域性能监控拿到的都是废数据。</strong></p>
+<h3 id="4-本节速查-2"><a href="#4-本节速查-2" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>最贴近首屏体感的指标</td>
+<td>LCP（不是 FCP，更不是 DCL/load）</td>
+</tr>
+<tr>
+<td>图片不写宽高的实测后果</td>
+<td>下方内容被推下 303px，CLS 却只有 0.0094</td>
+</tr>
+<tr>
+<td>为什么 CLS 会「好看」</td>
+<td>按面积×距离÷视口摊薄，大视口下尤其失真</td>
+</tr>
+<tr>
+<td>采集器必须写的参数</td>
+<td><code>buffered: true</code>，否则拿不到已发生的事件</td>
+</tr>
+<tr>
+<td>指标为 0 时该做什么</td>
+<td>换独立测法交叉验证（我用的是位移像素）</td>
+</tr>
+<tr>
+<td>跨域分段数据的开关</td>
+<td>服务端 <code>Timing-Allow-Origin</code></td>
+</tr>
+</tbody></table>
+<h2 id="十一、资源优先级：浏览器凭什么决定谁先下"><a href="#十一、资源优先级：浏览器凭什么决定谁先下" class="headerlink" title="十一、资源优先级：浏览器凭什么决定谁先下"></a>十一、资源优先级：浏览器凭什么决定谁先下</h2><h3 id="1-发现即下载，而发现时刻由你决定"><a href="#1-发现即下载，而发现时刻由你决定" class="headerlink" title="1. 发现即下载，而发现时刻由你决定"></a>1. 发现即下载，而发现时刻由你决定</h3><p>浏览器有固定的「预扫描器」（preload scanner），它会在解析 head 的时候就把 <code>&lt;img&gt;</code>、<code>&lt;script&gt;</code>、<code>&lt;link&gt;</code> 的 URL 抠出来提前发请求。但<strong>动态插入的资源不在预扫描范围内</strong>——比如你 <code>document.createElement('script')</code> 出来的那个。</p>
+<p>我用一个「首屏关键字体脚本」做了对照：页面里一个内联脚本在 DOM 就绪后才动态插入 <code>&lt;script src="/late.js"&gt;</code>（该脚本服务端延迟 60ms）：</p>
+<pre class=" language-bash"><code class="language-bash">B12 preload 对照（同一个 /late.js，服务端延迟 60ms）
+                          preload<span class="token operator">=</span>off    preload<span class="token operator">=</span>on
+资源的 fetchStart             189ms         36ms
+资源的 responseEnd            260ms        106ms
+请求本身耗时（duration）        71ms         71ms</code></pre>
+<p><strong>加上 <code>&lt;link rel="preload" as="script"&gt;</code> 之后，同一个资源的完成时刻从 260ms 提前到 106ms——早了 154 毫秒，而服务端耗时完全没变（都是 71ms）。</strong></p>
+<p>省下来的 154ms 全是「等浏览器发现它」的时间：<code>fetchStart</code> 从 189 降到 36。<strong>这就是 preload 的唯一作用：把「发现时刻」提前，不改变下载本身。</strong></p>
+<h3 id="2-那什么时候用-preload"><a href="#2-那什么时候用-preload" class="headerlink" title="2. 那什么时候用 preload"></a>2. 那什么时候用 preload</h3><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>用什么</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>关键字体（只有 CSS 引用它）</td>
+<td><code>preload as="font" crossorigin</code></td>
+<td>漏写 <code>crossorigin</code> = 下两遍字体</td>
+</tr>
+<tr>
+<td>首屏 Hero 大图</td>
+<td><code>preload as="image"</code> 或 <code>fetchpriority="high"</code></td>
+<td>别给首屏以下的图 preload</td>
+</tr>
+<tr>
+<td>动态插入的关键脚本</td>
+<td><code>preload as="script"</code></td>
+<td>实测提前 154ms</td>
+</tr>
+<tr>
+<td>下一跳页面</td>
+<td><code>prefetch</code></td>
+<td>优先级最低，只在空闲时执行</td>
+</tr>
+<tr>
+<td>已建立连接的第三方</td>
+<td><code>preconnect</code></td>
+<td>跨域要 <code>crossorigin</code></td>
+</tr>
+</tbody></table>
+<p><strong>preload 的滥用是真实存在的反效果</strong>：它以高优先级抢带宽，会把 LCP 需要的资源挤后面去。<strong>规则：只 preload「当前页面首屏必需、且浏览器无法及早发现」的资源，并且数量控制在个位数。</strong></p>
+<p>漏写 <code>crossorigin</code> 导致下载两次这条，和第三节 <code>preconnect</code> 的坑是同一个原理（凭证模式不同的请求不能复用同一条缓存条目）。</p>
+<h3 id="3-本节速查-1"><a href="#3-本节速查-1" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>preload</code> 到底改了什么</td>
+<td>只把发现时刻提前（实测 189ms → 36ms）</td>
+</tr>
+<tr>
+<td>请求本身变快了吗</td>
+<td>没有，duration 完全相同（71ms）</td>
+</tr>
+<tr>
+<td>最常见的失效写法</td>
+<td>字体 preload 漏 <code>crossorigin</code> → 下两遍</td>
+</tr>
+<tr>
+<td><code>preload</code> vs <code>prefetch</code></td>
+<td>前者当前页高优先级，后者下一页最低优先级</td>
+</tr>
+<tr>
+<td>什么时候反而有害</td>
+<td>抢了关键资源的带宽</td>
+</tr>
+</tbody></table>
+<h2 id="十二、把链路倒过来：一段自查代码和一张清单"><a href="#十二、把链路倒过来：一段自查代码和一张清单" class="headerlink" title="十二、把链路倒过来：一段自查代码和一张清单"></a>十二、把链路倒过来：一段自查代码和一张清单</h2><h3 id="1-先能看见，再谈优化"><a href="#1-先能看见，再谈优化" class="headerlink" title="1. 先能看见，再谈优化"></a>1. 先能看见，再谈优化</h3><p>把前面所有字段串成一段可以直接粘进控制台的东西。<strong>它在本文每一个实验页上都跑过</strong>：</p>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">function</span> <span class="token function">audit</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> n <span class="token operator">=</span> performance<span class="token punctuation">.</span><span class="token function">getEntriesByType</span><span class="token punctuation">(</span><span class="token string">'navigation'</span><span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>n<span class="token punctuation">)</span> <span class="token keyword">return</span> console<span class="token punctuation">.</span><span class="token function">warn</span><span class="token punctuation">(</span><span class="token string">'需要 Navigation Timing Level 2'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token keyword">const</span> paint <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+  performance<span class="token punctuation">.</span><span class="token function">getEntriesByType</span><span class="token punctuation">(</span><span class="token string">'paint'</span><span class="token punctuation">)</span>
+    <span class="token punctuation">.</span><span class="token function">forEach</span><span class="token punctuation">(</span>p <span class="token operator">=</span><span class="token operator">></span> paint<span class="token punctuation">[</span>p<span class="token punctuation">.</span>name<span class="token punctuation">]</span> <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">round</span><span class="token punctuation">(</span>p<span class="token punctuation">.</span>startTime<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token keyword">const</span> r <span class="token operator">=</span> v <span class="token operator">=</span><span class="token operator">></span> Math<span class="token punctuation">.</span><span class="token function">round</span><span class="token punctuation">(</span>v <span class="token operator">||</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> stage <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token string">'DNS   '</span><span class="token punctuation">:</span> <span class="token function">r</span><span class="token punctuation">(</span>n<span class="token punctuation">.</span>domainLookupEnd <span class="token operator">-</span> n<span class="token punctuation">.</span>domainLookupStart<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token string">'TCP   '</span><span class="token punctuation">:</span> <span class="token function">r</span><span class="token punctuation">(</span>n<span class="token punctuation">.</span>connectEnd <span class="token operator">-</span> n<span class="token punctuation">.</span>connectStart<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token string">'TLS   '</span><span class="token punctuation">:</span> n<span class="token punctuation">.</span>secureConnectionStart <span class="token operator">></span> <span class="token number">0</span> <span class="token operator">?</span> <span class="token function">r</span><span class="token punctuation">(</span>n<span class="token punctuation">.</span>connectEnd <span class="token operator">-</span> n<span class="token punctuation">.</span>secureConnectionStart<span class="token punctuation">)</span> <span class="token punctuation">:</span> <span class="token number">0</span><span class="token punctuation">,</span>
+    <span class="token string">'TTFB  '</span><span class="token punctuation">:</span> <span class="token function">r</span><span class="token punctuation">(</span>n<span class="token punctuation">.</span>responseStart <span class="token operator">-</span> n<span class="token punctuation">.</span>requestStart<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token string">'下载   '</span><span class="token punctuation">:</span> <span class="token function">r</span><span class="token punctuation">(</span>n<span class="token punctuation">.</span>responseEnd <span class="token operator">-</span> n<span class="token punctuation">.</span>responseStart<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token string">'解析   '</span><span class="token punctuation">:</span> <span class="token function">r</span><span class="token punctuation">(</span>n<span class="token punctuation">.</span>domInteractive <span class="token operator">-</span> n<span class="token punctuation">.</span>responseEnd<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token string">'DCL差 '</span><span class="token punctuation">:</span> <span class="token function">r</span><span class="token punctuation">(</span>n<span class="token punctuation">.</span>domContentLoadedEventStart <span class="token operator">-</span> n<span class="token punctuation">.</span>domInteractive<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token string">'FCP   '</span><span class="token punctuation">:</span> paint<span class="token punctuation">[</span><span class="token string">'first-contentful-paint'</span><span class="token punctuation">]</span> <span class="token operator">||</span> <span class="token number">0</span><span class="token punctuation">,</span>
+    <span class="token string">'load  '</span><span class="token punctuation">:</span> <span class="token function">r</span><span class="token punctuation">(</span>n<span class="token punctuation">.</span>loadEventStart<span class="token punctuation">)</span><span class="token punctuation">,</span>
+  <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+  <span class="token keyword">const</span> bad <span class="token operator">=</span> n<span class="token punctuation">.</span>loadEventStart <span class="token operator">-</span> n<span class="token punctuation">.</span>responseEnd<span class="token punctuation">;</span>
+  <span class="token keyword">const</span> res <span class="token operator">=</span> performance<span class="token punctuation">.</span><span class="token function">getEntriesByType</span><span class="token punctuation">(</span><span class="token string">'resource'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">map</span><span class="token punctuation">(</span>x <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">(</span><span class="token punctuation">{</span>
+    url<span class="token punctuation">:</span> x<span class="token punctuation">.</span>name<span class="token punctuation">.</span><span class="token function">replace</span><span class="token punctuation">(</span><span class="token regex">/^https?:\/\/[^/]+/</span><span class="token punctuation">,</span> <span class="token string">''</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">slice</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">44</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    proto<span class="token punctuation">:</span> x<span class="token punctuation">.</span>nextHopProtocol <span class="token operator">||</span> <span class="token string">'(缺TAO)'</span><span class="token punctuation">,</span>
+    wait<span class="token punctuation">:</span> <span class="token function">r</span><span class="token punctuation">(</span>x<span class="token punctuation">.</span>requestStart <span class="token operator">-</span> x<span class="token punctuation">.</span>fetchStart<span class="token punctuation">)</span><span class="token punctuation">,</span>     <span class="token comment" spellcheck="true">// 排队+建连：大 = 并发窗口不够</span>
+    srv<span class="token punctuation">:</span> <span class="token function">r</span><span class="token punctuation">(</span>x<span class="token punctuation">.</span>responseStart <span class="token operator">-</span> x<span class="token punctuation">.</span>requestStart<span class="token punctuation">)</span><span class="token punctuation">,</span>   <span class="token comment" spellcheck="true">// 服务端</span>
+    dl<span class="token punctuation">:</span> <span class="token function">r</span><span class="token punctuation">(</span>x<span class="token punctuation">.</span>responseEnd <span class="token operator">-</span> x<span class="token punctuation">.</span>responseStart<span class="token punctuation">)</span><span class="token punctuation">,</span>     <span class="token comment" spellcheck="true">// 传输</span>
+    enc<span class="token punctuation">:</span> x<span class="token punctuation">.</span>encodedBodySize<span class="token punctuation">,</span> dec<span class="token punctuation">:</span> x<span class="token punctuation">.</span>decodedBodySize<span class="token punctuation">,</span>
+  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  console<span class="token punctuation">.</span><span class="token function">table</span><span class="token punctuation">(</span>stage<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  console<span class="token punctuation">.</span><span class="token function">table</span><span class="token punctuation">(</span>res<span class="token punctuation">.</span><span class="token function">sort</span><span class="token punctuation">(</span><span class="token punctuation">(</span>a<span class="token punctuation">,</span> b<span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">(</span>b<span class="token punctuation">.</span>dl <span class="token operator">+</span> b<span class="token punctuation">.</span>srv <span class="token operator">+</span> b<span class="token punctuation">.</span>wait<span class="token punctuation">)</span> <span class="token operator">-</span> <span class="token punctuation">(</span>a<span class="token punctuation">.</span>dl <span class="token operator">+</span> a<span class="token punctuation">.</span>srv <span class="token operator">+</span> a<span class="token punctuation">.</span>wait<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'网络段之后总耗时:'</span><span class="token punctuation">,</span> bad<span class="token punctuation">,</span> <span class="token string">'ms'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">return</span> <span class="token punctuation">{</span> stage<span class="token punctuation">,</span> res <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p><strong>读法（对着本文的实测数字校准你的预期）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>看到什么</th>
+<th>说明什么</th>
+<th>本文对应实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>DNS</code> / <code>TCP</code> 为 0</td>
+<td>本机命中缓存，<strong>别在这里下结论</strong></td>
+<td>本地恒为 0</td>
+</tr>
+<tr>
+<td><code>TTFB</code> 大，<code>下载</code> 小</td>
+<td>服务端慢，不是带宽问题</td>
+<td>252ms vs 2ms</td>
+</tr>
+<tr>
+<td><code>TTFB</code> 大且资源是静态 JS</td>
+<td>运行时压缩在作怪</td>
+<td>brotli 现场压 → 564ms</td>
+</tr>
+<tr>
+<td><code>解析</code> 大</td>
+<td>HTML 太大或有同步脚本</td>
+<td>1MB → 86ms</td>
+</tr>
+<tr>
+<td><code>DCL差</code> 大</td>
+<td>有 <code>defer</code> 脚本在拖 DCL</td>
+<td>defer 变体 15ms → 813ms</td>
+</tr>
+<tr>
+<td><code>FCP - 解析</code> 很大</td>
+<td>渲染路径上有未就绪的 CSS</td>
+<td>外链 CSS：814 → 836</td>
+</tr>
+<tr>
+<td>资源的 <code>wait</code> 很大</td>
+<td>同域并发窗口满了</td>
+<td>见并发那篇</td>
+</tr>
+<tr>
+<td><code>proto</code> 空 + <code>dec</code> 0</td>
+<td>缺 <code>Timing-Allow-Origin</code></td>
+<td>实测：字段被抹平</td>
+</tr>
+</tbody></table>
+<h3 id="2-一张按性价比排序的清单"><a href="#2-一张按性价比排序的清单" class="headerlink" title="2. 一张按性价比排序的清单"></a>2. 一张按性价比排序的清单</h3><p>我把本文所有实测收益按「改动成本 ÷ 效果」重排：</p>
+<table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>动作</th>
+<th>实测依据</th>
+<th>本机量级</th>
+<th>成本</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P0</td>
+<td>同步脚本移出 <code>&lt;head&gt;</code></td>
+<td>B5 top vs bottom</td>
+<td>FCP 1332 → 116ms</td>
+<td>改一行</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>图片写 <code>width</code>/<code>height</code></td>
+<td>B8</td>
+<td>位移 303px → 0px</td>
+<td>改一行</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>静态资源配强缓存</td>
+<td>N3</td>
+<td>654615 字节 → 0 字节</td>
+<td>改配置</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>关键 CSS 内联，其余异步</td>
+<td>B2 ext vs inline</td>
+<td>FCP 836 → 40ms</td>
+<td>中</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>第三方脚本一律 <code>async</code></td>
+<td>B2 async</td>
+<td>DCL 823 → 16ms</td>
+<td>改属性</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>业务脚本改 <code>defer</code></td>
+<td>B2 defer</td>
+<td>解析/绘制都不挡</td>
+<td>改属性</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>brotli 放构建期，不放运行时</td>
+<td>N2</td>
+<td>TTFB 564 → 1.5ms</td>
+<td>改构建</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>修读写交替</td>
+<td>B6</td>
+<td>665ms → 2ms</td>
+<td>需排查</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>动画改 <code>transform</code></td>
+<td>B10</td>
+<td>单次 flush 8 → 1ms</td>
+<td>改样式</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>给 <code>preconnect</code>/<code>preload</code> 补 <code>crossorigin</code></td>
+<td>B11/B12</td>
+<td>资源完成提前 154ms</td>
+<td>改一行</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>长列表上 <code>content-visibility</code></td>
+<td>B9</td>
+<td>首屏布局 66 → 29ms</td>
+<td>需测准占位高</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>控制 DOM 规模</td>
+<td>B7</td>
+<td>15 万节点布局 1207ms</td>
+<td>改结构</td>
+</tr>
+</tbody></table>
+<p><strong>注意 P0 三条全是「改一行」级别，而其中第一条的收益是 1216ms。</strong> 这就是我反复说的：<strong>渲染优化里最值钱的往往不是算法，是排版习惯。</strong></p>
+<h3 id="3-本节速查-2"><a href="#3-本节速查-2" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第一件该做的事</td>
+<td>跑一次上面的 <code>audit()</code>，别猜</td>
+</tr>
+<tr>
+<td>性价比最高的三条</td>
+<td>脚本移出 head、图片写宽高、配强缓存</td>
+</tr>
+<tr>
+<td>本机测不出来的</td>
+<td>DNS、TLS、真实 RTT、真实带宽</td>
+</tr>
+<tr>
+<td><code>wait</code> 大该看哪篇</td>
+<td><a href="/2026/120448621.html">页面请求接口大规模并发白话拆解</a></td>
+</tr>
+<tr>
+<td>高频事件里的读写</td>
+<td>先节流再优化，节流写法见 <a href="/2021/120712612.html">JS 防抖和节流</a></td>
+</tr>
+</tbody></table>
+<h2 id="十三、高频追问-Q-amp-A"><a href="#十三、高频追问-Q-amp-A" class="headerlink" title="十三、高频追问 Q&amp;A"></a>十三、高频追问 Q&amp;A</h2><p><strong>Q1：从输入 URL 到页面展示，完整说一下？</strong></p>
+<p>按四段答，别按十九步答：<br>（1）<strong>导航段</strong>——URL 解析、安全策略、SW 匹配、进程分配、缓存查找；<br>（2）<strong>网络段</strong>——DNS → TCP → TLS → 请求 → TTFB → 接收响应体；<br>（3）<strong>流水线段</strong>——字节流式解析成 DOM，同时 CSS 建 CSSOM，合并渲染树，Layout → Paint → Composite；<br>（4）<strong>收尾段</strong>——<code>domInteractive</code> → DOMContentLoaded → 脚本 → <code>load</code>，之后进入交互期（重排/重绘/合成）。<br><strong>加分的那句话：</strong>「这四段不是接力的，下载、解析、布局、绘制是同时在流水线上跑的，我实测到内容比 <code>domInteractive</code> 早 1104 毫秒就画出来了。」</p>
+<p><strong>Q2：<code>DOMContentLoaded</code> 和 <code>load</code> 到底选哪个？</strong></p>
+<p><code>DOMContentLoaded</code> = 解析完 + defer 脚本跑完，不等图片；<code>load</code> = 所有资源齐。<strong>业务初始化用 <code>DOMContentLoaded</code> 或干脆用 <code>defer</code> 的隐式等待，图片相关的统计才用 <code>load</code>。</strong> 实测差异：同一个页面 <code>defer</code> 变体下 DCL 813ms、<code>async</code> 变体下 DCL 16ms 而 <code>load</code> 814ms——<strong>两个事件的时间能差 800ms，选错就是错 800ms。</strong></p>
+<p><strong>Q3：CSS 阻塞解析吗？</strong></p>
+<p><strong>直接挡绘制；间接挡解析。</strong> 机制是：存在未完成的样式表时脚本执行必须等待，而解析器遇到脚本必须停。实测把 CSS 换成内联 <code>&lt;style&gt;</code>（无网络）后 <code>domInteractive</code> 从 814ms 回到 17ms——<strong>挡解析的那只手其实是脚本。</strong></p>
+<p><strong>Q4：<code>defer</code> 和 <code>async</code> 除了顺序还有啥区别？</strong></p>
+<p>三点：<code>defer</code> 保序且在 DCL 前执行完，<code>async</code> 不保序到达即执行；<code>defer</code> 会把 DCL 往后推（实测 813ms），<code>async</code> 不会（实测 DCL 16ms）；两者都不挡 FCP（实测 24ms / 36ms，与基线 40ms 同量级）。<strong>另外，<code>type="module"</code> 的表现和 <code>defer</code> 一致，实测两者同一毫秒。</strong></p>
+<p><strong>Q5：重排和重绘的区别？</strong></p>
+<p>重排（Layout）算几何，重绘（Paint）算像素。<strong>几何变了必然重绘，只改颜色不触发重排。</strong> 最优是两者都不发生：<code>transform</code> / <code>opacity</code> 只走合成线程。实测代价：改 <code>top</code> 后强制布局 8ms，改 <code>transform</code> 1ms。</p>
+<p><strong>Q6：哪些操作会触发重排？</strong></p>
+<p>改几何类样式（宽高、边距、位置、字体、<code>display</code>）、增删 DOM、读布局属性（<code>offsetHeight</code>、<code>getBoundingClientRect</code>、<code>scrollTop</code>、<code>getComputedStyle</code>）、窗口 resize、激活 <code>:hover</code> 后样式变化。<strong>最后一条最容易被忽略：hover 改了 padding 就是重排。</strong></p>
+<p><strong>Q7：怎么避免布局抖动？</strong></p>
+<p><strong>读写分批。</strong> 实测 1500 节点交替 665ms vs 批量 2ms，300 倍。如果必须跨帧，把读集中到 <code>requestAnimationFrame</code> 回调开头、写集中在末尾。</p>
+<p><strong>Q8：<code>offsetHeight</code> 很慢吗？</strong></p>
+<p>不是。<strong>没有脏节点时读 30 次 <code>offsetHeight</code> 只要 1ms</strong>（实测），因为布局结果被缓存。它慢只在「样式刚被改脏、布局还没跑」的时候——这时读取会强制同步布局。<strong>所以问题从来不是读，是「读完又写、写完又读」。</strong></p>
+<p><strong>Q9：为什么 <code>transform</code> 动画流畅？</strong></p>
+<p>因为它不进 Layout 也不进主线程的 Paint——它只需要合成器把已有的层重新摆位置。<strong>主线程被长任务卡死时它照样动。</strong> 但要清楚两点边界：一是它会新建层、吃显存，别对上千个元素提层；二是<strong>元素规模不够时你看不到差别</strong>——我 300 个盒子实测两种写法的平均帧时都是 16.7ms 左右，都不掉帧。</p>
+<p><strong>Q10：白屏时间怎么定义、怎么测？</strong></p>
+<p>白屏 = 从导航到 <code>first-paint</code>；首屏内容 = <code>first-contentful-paint</code>；最有代表性的体感是 <strong>LCP</strong>。三者都要 <code>PerformanceObserver({type:'paint'|'largest-contentful-paint', buffered:true})</code>。<strong>采集器忘写 <code>buffered:true</code> 是这类数据全为 0 的第一大原因</strong>，我踩过。</p>
+<p><strong>Q11：FCP 和 LCP 什么时候会分得很开？</strong></p>
+<p>LCP 元素是慢资源时（首屏大图、Web 字体渲染完成的文本）。<strong>优化顺序也在这：先保证 LCP 资源被最早发现（<code>preload</code> + <code>fetchpriority="high"</code> + 写宽高），再谈别的。</strong> 实测 <code>preload</code> 能把一个资源的完成时刻提前 154ms。</p>
+<p><strong>Q12：为什么我的 CLS 很低但页面还是在跳？</strong></p>
+<p>CLS 是「位移面积 × 位移距离 ÷ 视口面积」的累计，<strong>视口越大数值越被摊薄</strong>。实测：图片不写宽高导致下方文字位移 <strong>303px</strong>，而 CLS 只有 <strong>0.0094</strong>——远低于 0.1 的「良好」线。<strong>所以排查要靠 <code>entry.sources</code> 定位节点 + 量位移像素，不能只看聚合值。</strong></p>
+<p><strong>Q13：跨域资源的性能数据为什么全是 0？</strong></p>
+<p>缺 <code>Timing-Allow-Origin</code>。实测对照非常干净：没有这个头时 <code>requestStart</code>、<code>responseStart</code> 是 0，<code>nextHopProtocol</code> 是空串，<code>encodedBodySize</code> 是 0，<strong>只剩一个总 <code>duration</code> 能用</strong>。加上之后 <code>responseStart - requestStart = 303ms</code>，与服务端设置的 300ms 吻合。<strong>上线采集前先确认 CDN 和网关都发了这个头。</strong></p>
+<p><strong>Q14：<code>preconnect</code>、<code>preload</code>、<code>prefetch</code> 分别什么时候用？</strong></p>
+<p><code>preconnect</code> 提前做完 DNS+TCP+TLS，给「确定要连的域」；<code>preload</code> 提前发现并下载<strong>当前页必需</strong>的资源，给「浏览器来不及发现的资源」；<code>prefetch</code> 给<strong>下一页</strong>，最低优先级。<strong>共同坑：跨域资源不写 <code>crossorigin</code> 就是白做（字体甚至会下载两次）。</strong></p>
+<p><strong>Q15：HTTP/2 了还要不要合并请求？</strong></p>
+<p>要合并，但重心变了。实测 h2 用 1 条连接跑完 200 个并发请求只要 42.88ms，所以「为了连接数而合并」意义下降；但<strong>每个资源仍有发现成本、仍抢带宽</strong>。真正要消灭的是<strong>瀑布流</strong>——我同样实测到 h2 上串行发 200 个请求仍需 5340ms，<strong>多路复用救不了你写的 <code>await</code> 循环。</strong></p>
+<p><strong>Q16：首屏 HTML 多大算大？</strong></p>
+<p>用本文的解析吞吐推：<strong>每 MB 约 80~100ms 的纯解析成本</strong>（实测 200KB → 27ms，1MB → 86ms）。所以 SSR 文档我建议控制在 100~200KB 内（压缩前），到 1MB 就已经明显了。注意这和「gzip 后传了多少字节」是两件事——<strong>gzip 省网络，不省解析。</strong></p>
+<p><strong>Q17：<code>requestIdleCallback</code> 和 <code>defer</code>/<code>async</code> 怎么配合？</strong></p>
+<p>帧预算是 16.7ms（实测：这台机器 1.2 秒拿到 72 帧，avg 16.73ms）。<strong>非关键工作（埋点上报、预计算、重渲染）应该丢给 <code>requestIdleCallback</code>，或者在 <code>async</code> 脚本里延迟到 idle 执行。</strong> 不支持的浏览器退化成 <code>setTimeout</code>，但要注意它会在主线程空闲前就抢跑。</p>
+<p><strong>Q18：怎么让「首屏之后的内容」不拖累首屏？</strong></p>
+<p>三件套：图片 <code>loading="lazy"</code>（原生懒加载，不挡任何里程碑，只挡 <code>load</code>）、长列表 <code>content-visibility: auto</code>（实测首屏布局 66 → 29ms）、超出视口的模块动态 <code>import()</code>。<strong>但都要记得测准占位尺寸</strong>——<code>content-visibility</code> 的 <code>contain-intrinsic-size</code> 估偏 0.15%，总高度就偏了 42%。</p>
+<h2 id="十四、30-秒速答与可背骨架"><a href="#十四、30-秒速答与可背骨架" class="headerlink" title="十四、30 秒速答与可背骨架"></a>十四、30 秒速答与可背骨架</h2><h3 id="1-30-秒版"><a href="#1-30-秒版" class="headerlink" title="1. 30 秒版"></a>1. 30 秒版</h3><p>「分四段。<strong>导航</strong>：解析 URL、过安全策略和 Service Worker、必要时新开渲染进程、查缓存。<strong>网络</strong>：DNS、TCP 三次握手、TLS，然后发请求，等服务端（TTFB），再流式接收响应。<strong>流水线</strong>：字节边下边解析成 DOM，CSS 建 CSSOM，两者合成渲染树，走 Layout → Paint → Composite 上屏——<strong>这四件事并行，不是串行</strong>。<strong>收尾</strong>：<code>domInteractive</code> → DOMContentLoaded（要等 defer）→ 所有资源齐 → <code>load</code>。真正值得记的是阻塞关系：<strong>只有内联的、已到手的东西不挡渲染；head 里的同步脚本挡一切；body 尾的同步脚本只挡 DCL 不挡首屏；<code>async</code> 谁都不挡但不保序。</strong>」</p>
+<h3 id="2-可背骨架表"><a href="#2-可背骨架表" class="headerlink" title="2. 可背骨架表"></a>2. 可背骨架表</h3><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>关键字段</th>
+<th>本文实测值</th>
+<th>阻塞谁</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>URL / 导航</td>
+<td><code>redirectCount</code>、<code>unloadEventStart</code></td>
+<td>0 / 262ms</td>
+<td>全流程</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td><code>domainLookupEnd - Start</code></td>
+<td>0ms（缓存，本机测不出）</td>
+<td>建连</td>
+</tr>
+<tr>
+<td>TCP</td>
+<td><code>connectEnd - connectStart</code></td>
+<td>0ms（复用）；独立握手 0.31ms</td>
+<td>请求</td>
+</tr>
+<tr>
+<td>TLS</td>
+<td><code>connectEnd - secureConnectionStart</code></td>
+<td>未启用（本机非 https）</td>
+<td>请求</td>
+</tr>
+<tr>
+<td>TTFB</td>
+<td><code>responseStart - requestStart</code></td>
+<td><strong>252ms</strong>（延迟设 250）</td>
+<td>解析</td>
+</tr>
+<tr>
+<td>下载</td>
+<td><code>responseEnd - responseStart</code></td>
+<td>0~2ms（2.7KB）</td>
+<td>解析完</td>
+</tr>
+<tr>
+<td>解析</td>
+<td><code>domInteractive - responseEnd</code></td>
+<td>15ms / 27ms / 86ms（对应 2.7KB/200KB/1MB）</td>
+<td>绘制、DCL</td>
+</tr>
+<tr>
+<td>样式</td>
+<td>—</td>
+<td>外链 CSS 800ms → FCP 836ms</td>
+<td>绘制 + 脚本</td>
+</tr>
+<tr>
+<td>脚本</td>
+<td><code>seq</code> 顺序</td>
+<td>sync → defer（保序）→ async（乱序）→ module</td>
+<td>见第七节</td>
+</tr>
+<tr>
+<td>Layout</td>
+<td><code>longtask</code></td>
+<td>交替 665ms vs 批量 2ms</td>
+<td>绘制</td>
+</tr>
+<tr>
+<td>Paint / Composite</td>
+<td><code>first-paint</code></td>
+<td>292ms</td>
+<td>—</td>
+</tr>
+<tr>
+<td>FCP / LCP</td>
+<td>paint / LCP entry</td>
+<td>292ms / 292ms</td>
+<td>—</td>
+</tr>
+<tr>
+<td>DCL</td>
+<td><code>domContentLoadedEventStart</code></td>
+<td>268ms（无外部资源）</td>
+<td>你的框架挂载</td>
+</tr>
+<tr>
+<td><code>load</code></td>
+<td><code>loadEventStart</code></td>
+<td>268ms；有 async 时 814ms</td>
+<td>图片型首屏</td>
+</tr>
+</tbody></table>
+<h3 id="3-三条「背了就加分」的冷知识"><a href="#3-三条「背了就加分」的冷知识" class="headerlink" title="3. 三条「背了就加分」的冷知识"></a>3. 三条「背了就加分」的冷知识</h3><table>
+<thead>
+<tr>
+<th>冷知识</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>内容可以在解析完成前一秒多就画出来</td>
+<td>B5 bottom：FCP 116ms，<code>domInteractive</code> 1220ms</td>
+</tr>
+<tr>
+<td><code>type="module"</code> 等价于 <code>defer</code></td>
+<td>B4：两者同一毫秒（671ms）</td>
+</tr>
+<tr>
+<td><code>preconnect</code> 漏 <code>crossorigin</code> 等于白连</td>
+<td>凭证模式不同的请求无法复用同一条连接/缓存条目</td>
+</tr>
+<tr>
+<td>gzip 省的是网络，不省解析</td>
+<td>1MB HTML 解压后仍要 86ms 解析</td>
+</tr>
+<tr>
+<td>跨域资源缺 TAO 时 <code>nextHopProtocol</code> 是空串</td>
+<td>B11 实测，不只是分段字段为 0</td>
+</tr>
+</tbody></table>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>这道题有四个层次，我用本文的数字给它们各配一把尺子：</p>
+<table>
+<thead>
+<tr>
+<th>层次</th>
+<th>你在说什么</th>
+<th>用什么证明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第一档</td>
+<td>背出十九步流程图</td>
+<td>谁都能，面试官也知道你能</td>
+</tr>
+<tr>
+<td>第二档</td>
+<td>说清「谁挡谁」：CSS 挡绘制、脚本挡解析、defer 挡 DCL、async 谁都不挡</td>
+<td>本文第七节的七行矩阵</td>
+</tr>
+<tr>
+<td>第三档</td>
+<td>能读 <code>PerformanceNavigationTiming</code> 的字段，知道 <code>0</code> 有两种含义、知道跨域要 <code>Timing-Allow-Origin</code></td>
+<td>第一、十一节</td>
+</tr>
+<tr>
+<td>第四档</td>
+<td>报得出量级：解析每 MB 80ms、握手成本在 RTT 不在算法、brotli 现场压能把 TTFB 推到 564ms、布局抖动 300 倍</td>
+<td>全文</td>
+</tr>
+</tbody></table>
+<p><strong>第四档最容易被误认为「你在背数字」，所以我把环境写清楚、把测不出来的东西标出来。</strong> 我给你的不是「你的页面会快 800ms」，而是<strong>一套量法</strong>：换一台机器、换一个网络，数字全变，但 <code>domainLookupStart === domainLookupEnd</code> 意味着缓存命中、<code>requestStart - fetchStart</code> 意味着排队、<code>decodedBodySize / encodedBodySize</code> 意味着压缩率——这些关系不变。</p>
+<p><strong>能背数字是本事，知道哪些数字不能背，是更大的本事。</strong></p>
+<p>顺着这条链路往下，还有两篇配套的：接口层怎么不发这么多请求，看 <a href="/2026/120448621.html">页面请求接口大规模并发白话拆解</a>；反向的「大字节怎么出去」，看 <a href="/2026/120437139.html">大文件上传白话拆解</a>。这两篇的实测台和本文是同一套工具搭的。</p>
+
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">BiLiang</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://liang996.github.io/2026/120411296.html">https://liang996.github.io/2026/120411296.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">BiLiang</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                    <span class="chip bg-color">前端面试</span>
+                                </a>
+                            
+                                <a href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/">
+                                    <span class="chip bg-color">性能优化</span>
+                                </a>
+                            
+                                <a href="/tags/%E6%B8%B2%E6%9F%93%E5%8E%9F%E7%90%86/">
+                                    <span class="chip bg-color">渲染原理</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: #ef5350;
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: #22AB38 !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: #019FE8 !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/zfb.png" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wx.png" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: #4cbf30;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid #42b983;
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: rgba(66, 185, 131, .1);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+    </div>
+</div>
+
+<script src="/libs/valine/av-min.js"></script>
+<script src="https://unpkg.com/valine/dist/Valine.min.js"></script>
+<script>
+    new Valine({
+        el: '#vcomments',
+        appId: 'S5uu9gqhvWl4fg9VoCfbKr8G-gzGzoHsz',
+        appKey: 'atYzx2bcExbhB3c4FFxnoI1Y',
+        notify: 'true' === 'true',
+        verify: 'true' === 'true',
+        visitor: 'true' === 'true',
+        avatar: 'wavatar',
+        pageSize: '10',
+        lang: 'zh-cn',
+        placeholder: '快来评论一下哟～～'
+    });
+</script>
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/120548727.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/18.jpg" class="responsive-img" alt="复杂表单状态管理组件设计拆解：三层状态、六种更新策略和三十九组实测数字">
+                        
+                        <span class="card-title">复杂表单状态管理组件设计拆解：三层状态、六种更新策略和三十九组实测数字</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            把「复杂表单」拆成值层、元数据层、UI 层三层来看，再用三十九组浏览器实测和十三组 Node 微基准把常见设计决策的代价量化出来：两千字段的整表浅拷贝一次键入约四百九十五微秒，而路径结构共享 只要四十八微秒；撤销栈存整张快照一千步驻留二十点九兆，存增量补丁是一百零四千字节；两千字段的整表 校验其实只要零点三毫秒，真正贵的是「每敲一个字就重渲染整个表单」。
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-05
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%8A%B6%E6%80%81%E7%AE%A1%E7%90%86/">
+                        <span class="chip bg-color">状态管理</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%BB%84%E4%BB%B6%E8%AE%BE%E8%AE%A1/">
+                        <span class="chip bg-color">组件设计</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/120448621.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/16.jpg" class="responsive-img" alt="页面请求接口大规模并发白话拆解：一条公式、六层治理和十组实测数字">
+                        
+                        <span class="card-title">页面请求接口大规模并发白话拆解：一条公式、六层治理和十组实测数字</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            并发问题不是「请求太多」，而是「同一时刻到达的请求太多」。 本文用一条被实测严格验证的公式（总耗时 = 请求数 ÷ 并发度 × 单请求时长）串起六层治理： 浏览器连接池、并发控制器、优先级、批量化、缓存、限流熔断。 所有数字都在本地起了真服务跑出来——包括「并发从 1 提到 200 时吞吐涨 97 倍但单请求 p95 从 54ms 恶化到 97ms」「3 个慢请求能把 20 个快请求卡到 p50=3133ms」「熔断把 300 次穿透压到 5 次」。
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-04
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/">
+                        <span class="chip bg-color">性能优化</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%BD%91%E7%BB%9C/">
+                        <span class="chip bg-color">网络</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+<!-- 代码块折行 -->
+
+<style type="text/css">
+code[class*="language-"], pre[class*="language-"] { white-space: pre !important; }
+</style>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+    <div class="container row center-align"
+        style="margin-bottom: 0px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            <span id="year">2019</span>
+            <a href="/about" target="_blank">BiLiang</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/liang996" target="_blank">Matery</a>
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">517.6k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/liang996" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:445143561@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=445143561" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 445143561" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
+
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
+
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
+
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+
+</body>
+
+</html>

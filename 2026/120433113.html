@@ -1,0 +1,1750 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="JS 作用域链找不到变量返回什么, HTML,CSS,JavaScript,React,node">
+    <meta name="description" content="专注于Web知识积累，热爱于每一份生活耕耘">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>JS 作用域链找不到变量返回什么 | 灯@塔</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+
+    <script src="/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 5.2.0">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">灯@塔</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/gallery" class="waves-effect waves-light">
+      
+      <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+  <div class="mobile-head bg-color">
+    
+    <img src="/medias/logo.png" class="logo-img circle responsive-img">
+    
+    <div class="logo-name">灯@塔</div>
+    <div class="logo-desc">
+      
+      专注于Web知识积累，热爱于每一份生活耕耘
+      
+    </div>
+  </div>
+
+  
+
+  <ul class="menu-list mobile-menu-list">
+    
+    <li class="m-nav-item">
+      
+      <a href="/" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-home"></i>
+        
+        首页
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/tags" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-tags"></i>
+        
+        标签
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/categories" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-bookmark"></i>
+        
+        分类
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/archives" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-archive"></i>
+        
+        归档
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/about" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-user-circle"></i>
+        
+        关于
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/contact" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-comments"></i>
+        
+        留言板
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/friends" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-address-book"></i>
+        
+        友情链接
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/gallery" class="waves-effect waves-light">
+        
+        <i class="fas fa-fw fa-link"></i>
+        
+        我的相册
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
+        
+        <li><div class=" divider">
+</div>
+</li>
+<li>
+  <a href="https://github.com/liang996" class="waves-effect waves-light" target="_blank">
+    <i class="fab fa-github-square fa-fw"></i>Fork Me
+  </a>
+</li>
+
+</ul>
+</div>
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/liang996" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/7.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">JS 作用域链找不到变量返回什么</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        height: calc(100vh - 250px);
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                <span class="chip bg-color">前端面试</span>
+                            </a>
+                        
+                            <a href="/tags/JavaScript/">
+                                <span class="chip bg-color">JavaScript</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%9F%BA%E7%A1%80%E5%8E%9F%E7%90%86/">
+                                <span class="chip bg-color">基础原理</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                前端面试
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-04
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-04
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    3.6k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    14 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p><strong>先给结论：作用域链查到顶端也没有，不是“返回”什么，而是直接抛 <code>ReferenceError: xxx is not defined</code>——引擎抛的是异常，不是一个值。而“属性找不到返回 <code>undefined</code>”说的是另一条链（原型链）。这两件事经常被混在一句话里回答，其实是三个不同的机制：标识符解析（作用域链）→ 抛 ReferenceError；属性查找（原型链）→ 返回 <code>undefined</code>；拿着这个 <code>undefined</code> 再访问一层 → 抛 TypeError。</strong></p>
+<p>这题面试官真正想考的不是那句结论，而是你有没有把<strong>词法环境、全局对象、原型链</strong>这三样东西分清楚。多数人的答案是背来的，追问一句“那 <code>obj.a.b</code> 呢”“严格模式和非严格有什么区别”就散了。</p>
+<a id="more"></a>
+
+<h2 id="一、三条链路，别混成一条"><a href="#一、三条链路，别混成一条" class="headerlink" title="一、三条链路，别混成一条"></a>一、三条链路，别混成一条</h2><pre><code>① 标识符解析（作用域链 / Scope Chain）
+   foo  →  当前词法环境 → outer → outer → … → 全局环境
+   命中：拿到绑定的值
+   落空：ReferenceError   ← 没有“返回 undefined”这回事
+
+② 属性查找（原型链 / Prototype Chain）
+   obj.foo  →  obj 自身 → [[Prototype]] → … → Object.prototype → null
+   命中：拿到属性值
+   落空：undefined        ← 是一条“求值”，一定有结果
+
+③ 拿到结果后继续运算
+   obj.foo.bar  →  foo 落空得 undefined  →  undefined.bar
+   抛：TypeError</code></pre>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>作用域链</th>
+<th>原型链</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>查的是什么</td>
+<td><strong>名字</strong>（标识符）有没有绑定</td>
+<td><strong>对象</strong>上（含继承）有没有这个键</td>
+</tr>
+<tr>
+<td>链的构成</td>
+<td>嵌套的词法环境（函数/块/module）</td>
+<td><code>[[Prototype]]</code> 指针串</td>
+</tr>
+<tr>
+<td>链的顶端</td>
+<td>全局环境（浏览器里对应 <code>Window</code> 对象，但不等于它）</td>
+<td><code>Object.prototype</code>，它的原型是 <code>null</code></td>
+</tr>
+<tr>
+<td>落空的结果</td>
+<td><code>ReferenceError</code>（异常，中断执行）</td>
+<td><code>undefined</code>（正常的求值结果）</td>
+</tr>
+<tr>
+<td>能否“探测”而不抛</td>
+<td><code>typeof foo</code>、<code>"foo" in globalThis</code></td>
+<td><code>in</code>、<code>hasOwnProperty</code>、<code>Object.hasOwn</code></td>
+</tr>
+<tr>
+<td>决定链的因素</td>
+<td><strong>代码书写位置</strong>（静态，词法作用域）</td>
+<td><strong>对象本身的构造关系</strong>（动态，<code>__proto__</code>）</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>一句话记法：<strong>变量是“查户口”，查不到就是黑户（报错）；属性是“翻抽屉”，翻不到就是空的（<code>undefined</code>）。</strong></p>
+</blockquote>
+<h2 id="二、作用域链查到顶端也没有：ReferenceError"><a href="#二、作用域链查到顶端也没有：ReferenceError" class="headerlink" title="二、作用域链查到顶端也没有：ReferenceError"></a>二、作用域链查到顶端也没有：ReferenceError</h2><pre class=" language-js"><code class="language-js">console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>notDeclared<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// ❌ ReferenceError: notDeclared is not defined</span></code></pre>
+<p>严格模式、非严格模式，<strong>读取</strong>一个不存在的变量结果完全一样，都是 <code>ReferenceError</code>。这一点很多教程写得含含糊糊，好像严格模式才会报错——不是的。</p>
+<p>真正有区别的是<strong>赋值</strong>，这是本题最容易被追问的地方：</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 非严格模式：隐式全局，悄悄写进 globalThis，不报错</span>
+<span class="token keyword">function</span> <span class="token function">bad</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> leakedVar <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token function">bad</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>globalThis<span class="token punctuation">.</span>leakedVar<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 1   ← 最坑的地方：函数里“忘了声明”会污染全局</span>
+
+<span class="token comment" spellcheck="true">// 严格模式：立刻炸</span>
+<span class="token keyword">function</span> <span class="token function">good</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token string">'use strict'</span><span class="token punctuation">;</span> strictLeak <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token function">good</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// ❌ ReferenceError: strictLeak is not defined</span></code></pre>
+<p>实测输出（Node 18，脚本化验证）：</p>
+<pre><code>读未声明变量（非严格）            =&gt; ❌ ReferenceError: noSuchVar1 is not defined
+读未声明变量（严格）              =&gt; ❌ ReferenceError，完全相同
+非严格 leakedVar = 1 后          =&gt; ✅ 不抛错，globalThis.leakedVar === 42
+严格 strictImplicit = 1          =&gt; ❌ ReferenceError: strictImplicit is not defined</code></pre>
+<h3 id="为什么抛错而不是返回-undefined"><a href="#为什么抛错而不是返回-undefined" class="headerlink" title="为什么抛错而不是返回 undefined"></a>为什么抛错而不是返回 undefined</h3><p>因为“这个名字属于哪个环境”在<strong>代码写的时候就定了</strong>（词法作用域），引擎没法替你猜。返回 <code>undefined</code> 会把拼写错误变成静默的逻辑错误——<code>cont</code> 和 <code>count</code> 到底哪个是笔误，运行时就再也查不出来了。语言设计者选择让名字解析“要么有、要么炸”，而让属性访问保持“总有值”，因为对象是动态的、缺键是常态。</p>
+<h3 id="例外-1：typeof-是唯一安全的探针"><a href="#例外-1：typeof-是唯一安全的探针" class="headerlink" title="例外 1：typeof 是唯一安全的探针"></a>例外 1：<code>typeof</code> 是唯一安全的探针</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">typeof</span> notDeclared        <span class="token comment" spellcheck="true">// "undefined"  ← 不抛！这是规范给的特权</span>
+<span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token keyword">typeof</span> X <span class="token operator">!==</span> <span class="token string">'undefined'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token comment" spellcheck="true">/* 检测某个库有没有加载 */</span> <span class="token punctuation">}</span></code></pre>
+<p><code>typeof</code> 对未声明标识符有特殊规则（<code>typeof</code> 的操作数不会被 <code>GetValue</code>），这是它可以安全探测的原因。</p>
+<p>而 <strong><code>void</code> 没有这个特权</strong>，亲测会抛：</p>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">void</span> notDeclared<span class="token punctuation">;</span>         <span class="token comment" spellcheck="true">// ❌ ReferenceError: notDeclared is not defined</span>
+notDeclared <span class="token keyword">in</span> globalThis<span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// ✅ false（in 不解析标识符，只查对象）</span></code></pre>
+<h3 id="例外-2：提升造成的“名字有、值没有”"><a href="#例外-2：提升造成的“名字有、值没有”" class="headerlink" title="例外 2：提升造成的“名字有、值没有”"></a>例外 2：提升造成的“名字有、值没有”</h3><p>这种情况下作用域链<strong>找到了绑定</strong>，所以不报 <code>ReferenceError</code>，而是给 <code>undefined</code>：</p>
+<pre class=" language-js"><code class="language-js">console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>a<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token keyword">var</span> a <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// undefined（var 提升并初始化为 undefined）</span>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>b<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token keyword">let</span> b <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// ❌ ReferenceError: Cannot access 'b' before initialization（TDZ）</span>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>c<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token keyword">function</span> <span class="token function">c</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span><span class="token punctuation">}</span>  <span class="token comment" spellcheck="true">// [Function: c]（函数声明整体提升）</span>
+<span class="token keyword">new</span> <span class="token class-name">D</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token keyword">class</span> <span class="token class-name">D</span> <span class="token punctuation">{</span><span class="token punctuation">}</span>          <span class="token comment" spellcheck="true">// ❌ ReferenceError（class 同 TDZ）</span></code></pre>
+<p>注意 TDZ 抛的 <code>ReferenceError</code> 文案是 <strong><code>Cannot access 'x' before initialization</code></strong>，和 <code>is not defined</code> 是两回事。面试里能把这两句错误信息区分开，比背十句定义都有用。</p>
+<h2 id="三、原型链找不到属性：undefined（这条链才谈“返回值”）"><a href="#三、原型链找不到属性：undefined（这条链才谈“返回值”）" class="headerlink" title="三、原型链找不到属性：undefined（这条链才谈“返回值”）"></a>三、原型链找不到属性：undefined（这条链才谈“返回值”）</h2><pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> child <span class="token operator">=</span> Object<span class="token punctuation">.</span><span class="token function">create</span><span class="token punctuation">(</span><span class="token punctuation">{</span> parentProp<span class="token punctuation">:</span> <span class="token string">'P'</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+child<span class="token punctuation">.</span>own <span class="token operator">=</span> <span class="token string">'O'</span><span class="token punctuation">;</span>
+
+child<span class="token punctuation">.</span>parentProp<span class="token punctuation">;</span>      <span class="token comment" spellcheck="true">// "P"        ← 沿原型链命中</span>
+child<span class="token punctuation">.</span>notExist<span class="token punctuation">;</span>        <span class="token comment" spellcheck="true">// undefined  ← 一路查到 Object.prototype 再往上 null，落空</span>
+<span class="token string">'notExist'</span> <span class="token keyword">in</span> child<span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// false      ← in 会查整条原型链</span>
+<span class="token keyword">delete</span> child<span class="token punctuation">.</span>notExist<span class="token punctuation">;</span> <span class="token comment" spellcheck="true">// true       ← 删一个不存在的东西算“成功”</span>
+child<span class="token punctuation">.</span><span class="token function">hasOwnProperty</span><span class="token punctuation">(</span><span class="token string">'parentProp'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// false ← 只看自身</span></code></pre>
+<p><strong>这里没有任何“严格模式”的差异</strong>：<code>obj.foo</code> 不存在就是 <code>undefined</code>，严格模式也一样。属性访问是求值，不是名字解析。</p>
+<h3 id="落空之后，下一步决定命运"><a href="#落空之后，下一步决定命运" class="headerlink" title="落空之后，下一步决定命运"></a>落空之后，下一步决定命运</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> o <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+o<span class="token punctuation">.</span>x<span class="token punctuation">;</span>          <span class="token comment" spellcheck="true">// undefined          正常</span>
+o<span class="token punctuation">.</span>x<span class="token punctuation">.</span>y<span class="token punctuation">;</span>        <span class="token comment" spellcheck="true">// ❌ TypeError: Cannot read properties of undefined (reading 'y')</span>
+o<span class="token punctuation">.</span><span class="token function">f</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>        <span class="token comment" spellcheck="true">// ❌ TypeError: o.f is not a function   ← 属性拿到 undefined，是“调用”炸了</span>
+o<span class="token operator">?</span><span class="token punctuation">.</span>f<span class="token operator">?</span><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment" spellcheck="true">// undefined          可选链救场</span></code></pre>
+<p><code>o.f()</code> 报的是 <strong>TypeError 而不是 ReferenceError</strong>——因为 <code>f</code> 是属性不是变量，属性查找已经成功结束（结果是 <code>undefined</code>），失败发生在“调用一个非函数”这一步。这个区分是本题真正的分水岭。</p>
+<h3 id="特殊情形"><a href="#特殊情形" class="headerlink" title="特殊情形"></a>特殊情形</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> bare <span class="token operator">=</span> Object<span class="token punctuation">.</span><span class="token function">create</span><span class="token punctuation">(</span><span class="token keyword">null</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 没有原型的“裸对象”</span>
+bare<span class="token punctuation">.</span>anything<span class="token punctuation">;</span>          <span class="token comment" spellcheck="true">// undefined</span>
+bare<span class="token punctuation">.</span><span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>        <span class="token comment" spellcheck="true">// ❌ TypeError: bare.toString is not a function</span>
+bare<span class="token punctuation">.</span><span class="token function">hasOwnProperty</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment" spellcheck="true">// ❌ TypeError —— 连 hasOwnProperty 都没有，用 Object.hasOwn(bare, k)</span></code></pre>
+<p>作为词法作用域对照，<code>__proto__</code> 也不是普通属性，它是 <code>Object.prototype</code> 上的一个 <strong>getter/setter</strong>：</p>
+<pre class=" language-js"><code class="language-js"><span class="token punctuation">(</span><span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">.</span>__proto__ <span class="token operator">===</span> Object<span class="token punctuation">.</span>prototype<span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// true</span></code></pre>
+<p>还有 <strong>Proxy</strong> 可以直接改写“找不到”的语义——<code>get</code> 陷阱拦不到键时可以自己决定返回什么，甚至抛错：</p>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> p <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Proxy</span><span class="token punctuation">(</span><span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">(</span>t<span class="token punctuation">,</span> k<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> k <span class="token operator">===</span> <span class="token string">'magic'</span> <span class="token operator">?</span> <span class="token string">'M'</span> <span class="token punctuation">:</span> undefined<span class="token punctuation">;</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+p<span class="token punctuation">.</span>magic<span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// "M"</span>
+p<span class="token punctuation">.</span>other<span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// undefined</span></code></pre>
+<h2 id="四、全局这一层最乱：全局作用域-≠-全局对象"><a href="#四、全局这一层最乱：全局作用域-≠-全局对象" class="headerlink" title="四、全局这一层最乱：全局作用域 ≠ 全局对象"></a>四、全局这一层最乱：全局作用域 ≠ 全局对象</h2><p>用户版答案里“全局对象上不存在某个属性，返回 <code>undefined</code>”这句是对的（<code>window.notExist</code> 就是 <code>undefined</code>），但很多人由此推出“所以作用域链顶端也没找到就返回 undefined”就错了。<strong>在浏览器里，全局词法环境和 <code>Window</code> 对象是两套绑定，只是 <code>var</code>/<code>function</code> 声明会同时挂到 <code>Window</code> 上，让人误以为它们是一回事。</strong></p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 浏览器控制台</span>
+<span class="token keyword">var</span> v <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>        window<span class="token punctuation">.</span>v<span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 1     ← var 挂全局对象</span>
+<span class="token keyword">function</span> <span class="token function">f</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span><span class="token punctuation">}</span>   window<span class="token punctuation">.</span>f<span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// f     ← function 声明挂全局对象</span>
+<span class="token keyword">let</span> l <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span>        window<span class="token punctuation">.</span>l<span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// undefined  ← 不挂！</span>
+<span class="token keyword">const</span> c <span class="token operator">=</span> <span class="token number">3</span><span class="token punctuation">;</span>      window<span class="token punctuation">.</span>c<span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// undefined  ← 不挂</span>
+<span class="token keyword">class</span> <span class="token class-name">K</span> <span class="token punctuation">{</span><span class="token punctuation">}</span>        window<span class="token punctuation">.</span>K<span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// undefined  ← 不挂</span></code></pre>
+<p><code>let</code>/<code>const</code>/<code>class</code> 进的是<strong>全局词法环境</strong>，不在 <code>Window</code> 对象上，所以：</p>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">let</span> l <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span>
+<span class="token string">'l'</span> <span class="token keyword">in</span> window<span class="token punctuation">;</span>      <span class="token comment" spellcheck="true">// false</span>
+<span class="token keyword">delete</span> window<span class="token punctuation">.</span>l<span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// true（删了个不存在的东西，依然“成功”）</span>
+l<span class="token punctuation">;</span>                  <span class="token comment" spellcheck="true">// 2 —— 名字照样能解析，它只是不在 window 上</span></code></pre>
+<blockquote>
+<p>这就是为什么 <code>var</code> 的重复声明不报错而 <code>let</code> 报错：<code>var</code> 是全局对象的属性（可覆盖），<code>let</code> 是词法环境的绑定（同环境禁止重名），规范层面就是两码事。</p>
+</blockquote>
+<h3 id="Node-里更彻底：根本没有全局作用域"><a href="#Node-里更彻底：根本没有全局作用域" class="headerlink" title="Node 里更彻底：根本没有全局作用域"></a>Node 里更彻底：根本没有全局作用域</h3><p>Node 每个文件都被包成一个函数，模块顶层是<strong>函数作用域</strong>，不是全局作用域：</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// a.js</span>
+<span class="token keyword">var</span> fromFile <span class="token operator">=</span> <span class="token number">7</span><span class="token punctuation">;</span>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>globalThis<span class="token punctuation">.</span>fromFile<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// undefined  ← 亲测</span></code></pre>
+<p>而 <code>eval</code> 会打破这层：</p>
+<pre class=" language-js"><code class="language-js"><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> eval<span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token string">'var viaEval = 9'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>       <span class="token comment" spellcheck="true">// 间接 eval → 真的挂到 globalThis</span>
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>globalThis<span class="token punctuation">.</span>viaEval<span class="token punctuation">)</span><span class="token punctuation">;</span>    <span class="token comment" spellcheck="true">// 9</span>
+<span class="token keyword">new</span> <span class="token class-name">Function</span><span class="token punctuation">(</span><span class="token string">'var viaFn = 10'</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// ❌ 不会泄漏，var 是函数作用域，执行完就没了</span>
+globalThis<span class="token punctuation">.</span>viaFn<span class="token punctuation">;</span>                    <span class="token comment" spellcheck="true">// undefined</span></code></pre>
+<p>最后这条我特意验证过——很多人以为 <code>new Function</code> 里的 <code>var</code> 会变成全局，其实那个 <code>var</code> 就声明在 <code>new Function</code> 造出来的那个函数体里，是局部的。</p>
+<h3 id="with-能把一条链临时变成另一条"><a href="#with-能把一条链临时变成另一条" class="headerlink" title="with 能把一条链临时变成另一条"></a><code>with</code> 能把一条链临时变成另一条</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> obj <span class="token operator">=</span> <span class="token punctuation">{</span> hit<span class="token punctuation">:</span> <span class="token number">0</span><span class="token punctuation">,</span> a<span class="token punctuation">:</span> <span class="token number">1</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token keyword">with</span> <span class="token punctuation">(</span>obj<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token keyword">typeof</span> b<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// "undefined" ← b 不在 obj 上，穿透到作用域链后面，走到全局</span>
+  hit <span class="token operator">=</span> <span class="token number">99</span><span class="token punctuation">;</span>                <span class="token comment" spellcheck="true">// ✅ 命中 obj.hit</span>
+  leaked <span class="token operator">=</span> <span class="token number">5</span><span class="token punctuation">;</span>              <span class="token comment" spellcheck="true">// ⚠️ obj 上没有 leaked → 变成隐式全局！实测 obj.leaked 仍是 undefined，globalThis.leaked === 5</span>
+<span class="token punctuation">}</span></code></pre>
+<p><code>with</code> 把对象<strong>插到作用域链最前面</strong>，于是“变量解析”和“属性查找”被搅在一起，上面的 <code>leaked = 5</code> 就是这么静默泄漏成全局的。严格模式直接禁用（<code>SyntaxError: Strict mode code may not include a with statement</code>），这也是现代代码不用它的核心理由。</p>
+<h2 id="五、报错类型对照表（背这张就够了）"><a href="#五、报错类型对照表（背这张就够了）" class="headerlink" title="五、报错类型对照表（背这张就够了）"></a>五、报错类型对照表（背这张就够了）</h2><table>
+<thead>
+<tr>
+<th>代码</th>
+<th>结果</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>notDeclared</code></td>
+<td><code>ReferenceError: ... is not defined</code></td>
+<td>作用域链落空</td>
+</tr>
+<tr>
+<td><code>notDeclared = 1</code>（严格）</td>
+<td><code>ReferenceError: ... is not defined</code></td>
+<td>赋值同样落空</td>
+</tr>
+<tr>
+<td><code>notDeclared = 1</code>（非严格）</td>
+<td>不报错，写入 <code>globalThis</code></td>
+<td>隐式全局</td>
+</tr>
+<tr>
+<td><code>typeof notDeclared</code></td>
+<td><code>"undefined"</code></td>
+<td>唯一安全的探针</td>
+</tr>
+<tr>
+<td><code>notDeclared in globalThis</code></td>
+<td><code>false</code></td>
+<td>查的是对象，不是名字</td>
+</tr>
+<tr>
+<td><code>console.log(a); var a=1</code></td>
+<td><code>undefined</code></td>
+<td>提升：绑定存在、值为 undefined</td>
+</tr>
+<tr>
+<td><code>console.log(b); let b=1</code></td>
+<td><code>ReferenceError: Cannot access 'b' before initialization</code></td>
+<td>TDZ</td>
+</tr>
+<tr>
+<td><code>let d=1; let d=2</code></td>
+<td><code>SyntaxError: Identifier 'd' has already been declared</code></td>
+<td>同环境重名，<strong>解析期</strong>就挂</td>
+</tr>
+<tr>
+<td><code>var e=1; var e=2</code></td>
+<td>不报错</td>
+<td>允许</td>
+</tr>
+<tr>
+<td><code>obj.notExist</code></td>
+<td><code>undefined</code></td>
+<td>原型链落空</td>
+</tr>
+<tr>
+<td><code>obj.notExist.deep</code></td>
+<td><code>TypeError: Cannot read properties of undefined</code></td>
+<td>拿着 undefined 继续点</td>
+</tr>
+<tr>
+<td><code>obj.notExist()</code></td>
+<td><code>TypeError: ... is not a function</code></td>
+<td>注意是 TypeError</td>
+</tr>
+<tr>
+<td><code>Object.create(null).toString()</code></td>
+<td><code>TypeError: ... is not a function</code></td>
+<td>裸对象无原型方法</td>
+</tr>
+<tr>
+<td><code>window.notExist</code></td>
+<td><code>undefined</code></td>
+<td>全局对象的属性查找</td>
+</tr>
+<tr>
+<td><code>let x=1; window.x</code>（浏览器）</td>
+<td><code>undefined</code></td>
+<td>全局词法环境 ≠ Window 对象</td>
+</tr>
+</tbody></table>
+<h2 id="六、高频追问（附答法）"><a href="#六、高频追问（附答法）" class="headerlink" title="六、高频追问（附答法）"></a>六、高频追问（附答法）</h2><p><strong>Q1：那到底有没有“作用域链最顶端”这个东西？</strong><br>A：有，是全局环境（Global Environment Record），它由对象环境记录（<code>var</code>/<code>function</code>，即 <code>Window</code>/<code>globalThis</code>）加上声明环境记录（<code>let</code>/<code>const</code>/<code>class</code>）组成。它的 <code>outer</code> 是 <code>null</code>，再往上就是“查无此人”，于是抛 <code>ReferenceError</code>。</p>
+<p><strong>Q2：<code>this</code> 找不到会报错吗？</strong><br>A：不会。<code>this</code> 不是变量，不参与作用域链查找——它是执行上下文的一个绑定。普通函数非严格模式下 <code>this</code> 是全局对象（严格模式是 <code>undefined</code>），箭头函数则<strong>沿作用域链</strong>找定义它的外层 <code>this</code>。所以“<code>this</code> 指向调用者”这句话只对普通函数成立，箭头函数那一层要看书写位置。</p>
+<p><strong>Q3：为什么不直接返回 <code>undefined</code>，非要抛错？</strong><br>A：因为标识符解析发生在“这个名字存不存在”的层面，而 <code>undefined</code> 本身在 JS 里是一个<strong>合法的、可赋的值</strong>（<code>let a = undefined</code> 和 <code>a</code> 未声明是两件事）。如果未声明也返回 <code>undefined</code>，<code>typo</code> 和 <code>undefined</code> 就再也分不开了。属性查找没这个问题：对象里没有某个键是正常状态。</p>
+<p><strong>Q4：<code>var</code> 声明在 <code>if</code> 块里，块外能访问吗？</strong><br>A：能。<code>var</code> 没有块级作用域，它会提升到最近的<strong>函数</strong>（没有函数就全局）作用域。<code>let</code>/<code>const</code>/<code>class</code>/<code>function</code>（严格模式下的块内函数）才受块限制。</p>
+<p><strong>Q5：<code>globalThis</code> 和 <code>window</code> 什么关系？</strong><br>A：<code>globalThis</code> 是 ES2020 统一的标准入口，指向当前环境的全局对象；在浏览器里 <code>globalThis === window</code>（严格说是 <code>Window</code> 对象，<code>window === this === globalThis</code> 都成立）。它存在的意义是让同一份代码在浏览器、Node、Worker 里都能拿到全局对象，不用再写 <code>typeof window !== 'undefined' ? window : global</code>。</p>
+<p><strong>Q6：模块（<code>import</code>）里顶层 <code>var</code> 会上全局吗？</strong><br>A：不会。ES Module 有自己的<strong>模块作用域</strong>（Module Record），顶层 <code>var</code> 也只属于这个模块。这一点和 Node 的 CommonJS 行为一致，是浏览器 <code>let</code> 不挂 <code>window</code> 之外另一个“全局 ≠ 全局对象”的证据。</p>
+<p><strong>Q7：<code>undeclaredVar</code> 在 <code>try/catch</code> 里能捕获吗？</strong><br>A：能。<code>ReferenceError</code> 是普通异常，<code>try { notHere } catch (e) { }</code> 完全有效。但 <strong><code>SyntaxError</code> 在同一个 <code>&lt;script&gt;</code>/函数内是捕获不到的</strong>，因为解析发生在执行之前——这也是“为什么 <code>let</code> 重复声明要单独测”的原因。</p>
+<p><strong>Q8：怎么判断一个变量是“未声明”还是“值为 undefined”？</strong><br>A：只有两种可靠方法：<code>typeof x === 'undefined'</code> 无法区分（两者都返回 <code>"undefined"</code>）；要区分得用 <code>'x' in globalThis</code>（仅对 <code>var</code>/<code>function</code> 声明的全局有效）或者 <code>Object.hasOwn(globalThis, 'x')</code>。对 <code>let</code>/<code>const</code> 声明的全局变量，这两个都会返回 <code>false</code>——所以严格说，<strong>JS 里没有通用办法探测一个词法绑定是否存在</strong>，这也是 <code>typeof</code> 探针在模块化时代越来越不够用的原因。</p>
+<h2 id="七、30-秒速答模板"><a href="#七、30-秒速答模板" class="headerlink" title="七、30 秒速答模板"></a>七、30 秒速答模板</h2><blockquote>
+<p>得分三层：<br>① <strong>变量</strong>沿作用域链查找，链的顶端是全局环境，它的 outer 是 <code>null</code>。全程没找到就<strong>抛 <code>ReferenceError: xxx is not defined</code></strong>，没有“返回 undefined”这种中间态；而且严格/非严格模式对<strong>读取</strong>是一样的，区别在<strong>赋值</strong>——非严格模式会静默创建一个隐式全局，严格模式才炸。唯一不抛的写法是 <code>typeof x</code>。<br>② <strong>属性</strong>沿原型链查找，顶端是 <code>Object.prototype</code>（再往上是 <code>null</code>），找不到<strong>返回 <code>undefined</code></strong>。这是求值不是解析，跟严格模式无关。但如果你拿着这个 <code>undefined</code> 继续点 <code>.y</code> 或调用 <code>()</code>，就升级成 <strong>TypeError</strong>——注意不是 ReferenceError。<br>③ <strong>全局对象</strong>上不存在同样返回 <code>undefined</code>，但要澄清一点：<strong>全局作用域 ≠ 全局对象</strong>。浏览器里 <code>var</code>/<code>function</code> 会挂到 <code>window</code>，<code>let</code>/<code>const</code>/<code>class</code> 不会；Node 的模块顶层和 ES Module 都有独立作用域，<code>var</code> 也不挂 <code>globalThis</code>。<br>再补一个易错点：<code>var</code> 提升导致“绑定存在、值为 <code>undefined</code>”，<code>let</code> 的 TDZ 抛的是 <code>Cannot access 'x' before initialization</code>——这两种 <code>ReferenceError</code> 的文案和成因都不一样。</p>
+</blockquote>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>这题的分层：</p>
+<ol>
+<li><strong>答出“变量报错、属性 undefined”</strong> —— 记住了结论。</li>
+<li><strong>能说清 <code>ReferenceError</code> 与 <code>TypeError</code> 的分工、<code>typeof</code> 的例外</strong> —— 知道结论的边界。</li>
+<li><strong>能区分“隐式全局”“提升成 undefined”“TDZ 报错”三种看起来都是 <code>ReferenceError</code> 的情况</strong> —— 理解机制。</li>
+<li><strong>能指出“全局作用域不等于全局对象”、<code>let</code> 不挂 <code>window</code>、Node/ESM 有独立作用域</strong> —— 说明你真读过规范层面的模型，而不是只在浏览器控制台里试过。</li>
+</ol>
+<p>我认为这道题真正的考点，是<strong>你有没有把“名字解析”和“属性访问”看成两件事</strong>。它们失败后果不同，一个抛异常一个给 <code>undefined</code>，恰恰反映了 JS 里两套独立的查找机制：静态的、由书写位置决定的<strong>词法环境链</strong>，和动态的、由对象关系决定的<strong>原型链</strong>。把这两条链在脑子里分开画出来，<code>var</code>/<code>let</code> 的差异、<code>this</code> 的指向、闭包为什么能“记住”变量、模块为什么天然私有——全都是它们的推论，不需要再单独背。</p>
+
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">BiLiang</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://liang996.github.io/2026/120433113.html">https://liang996.github.io/2026/120433113.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">BiLiang</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                    <span class="chip bg-color">前端面试</span>
+                                </a>
+                            
+                                <a href="/tags/JavaScript/">
+                                    <span class="chip bg-color">JavaScript</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%9F%BA%E7%A1%80%E5%8E%9F%E7%90%86/">
+                                    <span class="chip bg-color">基础原理</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: #ef5350;
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: #22AB38 !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: #019FE8 !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/zfb.png" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wx.png" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: #4cbf30;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid #42b983;
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: rgba(66, 185, 131, .1);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+    </div>
+</div>
+
+<script src="/libs/valine/av-min.js"></script>
+<script src="https://unpkg.com/valine/dist/Valine.min.js"></script>
+<script>
+    new Valine({
+        el: '#vcomments',
+        appId: 'S5uu9gqhvWl4fg9VoCfbKr8G-gzGzoHsz',
+        appKey: 'atYzx2bcExbhB3c4FFxnoI1Y',
+        notify: 'true' === 'true',
+        verify: 'true' === 'true',
+        visitor: 'true' === 'true',
+        avatar: 'wavatar',
+        pageSize: '10',
+        lang: 'zh-cn',
+        placeholder: '快来评论一下哟～～'
+    });
+</script>
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/120416877.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/10.jpg" class="responsive-img" alt="2026年春前端面试（一）">
+                        
+                        <span class="card-title">2026年春前端面试（一）</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            2026 年春招前端面试第一篇，覆盖开场软题、项目难点、JS 基础、CSS、网络与工程、Vue 与小程序、按钮级权限。 原笔记是答错之后的复盘记录，本文逐条纠正其中五处硬错误——iOS 不支持 fixed、模板字符串吃掉空格、 关闭 TCP 叫四次握手、匿名函数 this 指向 window、map 比 forEach 快——并把答得太薄的题补到能被追问的程度。
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-04
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/JavaScript/">
+                        <span class="chip bg-color">JavaScript</span>
+                    </a>
+                    
+                    <a href="/tags/CSS/">
+                        <span class="chip bg-color">CSS</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/120450649.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/6.jpg" class="responsive-img" alt="React setState 同步取值">
+                        
+                        <span class="card-title">React setState 同步取值</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            setState 之后为什么拿不到新值、它到底是不是“异步”的：从 React 17 与 18 批处理规则的差异讲起， 给出 4 种同步拿到最新数据的方法（setState 回调、flushSync、useEffect / 函数式更新、useRef 镜像）， 并说明对象式与函数式 setState 的区别、stale closure 的三种解法和高频追问。
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-04
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/JavaScript/">
+                        <span class="chip bg-color">JavaScript</span>
+                    </a>
+                    
+                    <a href="/tags/React/">
+                        <span class="chip bg-color">React</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+<!-- 代码块折行 -->
+
+<style type="text/css">
+code[class*="language-"], pre[class*="language-"] { white-space: pre !important; }
+</style>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+    <div class="container row center-align"
+        style="margin-bottom: 0px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            <span id="year">2019</span>
+            <a href="/about" target="_blank">BiLiang</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/liang996" target="_blank">Matery</a>
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">517.6k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/liang996" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:445143561@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=445143561" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 445143561" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
+
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
+
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
+
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+
+</body>
+
+</html>

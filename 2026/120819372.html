@@ -1,0 +1,2101 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="如何实现微信扫码登录：ticket 状态机、state 校验与轮询策略的实测, HTML,CSS,JavaScript,React,node">
+    <meta name="description" content="专注于Web知识积累，热爱于每一份生活耕耘">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>如何实现微信扫码登录：ticket 状态机、state 校验与轮询策略的实测 | 灯@塔</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+
+    <script src="/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 5.2.0">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">灯@塔</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/gallery" class="waves-effect waves-light">
+      
+      <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+  <div class="mobile-head bg-color">
+    
+    <img src="/medias/logo.png" class="logo-img circle responsive-img">
+    
+    <div class="logo-name">灯@塔</div>
+    <div class="logo-desc">
+      
+      专注于Web知识积累，热爱于每一份生活耕耘
+      
+    </div>
+  </div>
+
+  
+
+  <ul class="menu-list mobile-menu-list">
+    
+    <li class="m-nav-item">
+      
+      <a href="/" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-home"></i>
+        
+        首页
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/tags" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-tags"></i>
+        
+        标签
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/categories" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-bookmark"></i>
+        
+        分类
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/archives" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-archive"></i>
+        
+        归档
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/about" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-user-circle"></i>
+        
+        关于
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/contact" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-comments"></i>
+        
+        留言板
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/friends" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-address-book"></i>
+        
+        友情链接
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/gallery" class="waves-effect waves-light">
+        
+        <i class="fas fa-fw fa-link"></i>
+        
+        我的相册
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
+        
+        <li><div class=" divider">
+</div>
+</li>
+<li>
+  <a href="https://github.com/liang996" class="waves-effect waves-light" target="_blank">
+    <i class="fab fa-github-square fa-fw"></i>Fork Me
+  </a>
+</li>
+
+</ul>
+</div>
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/liang996" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/26.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">如何实现微信扫码登录：ticket 状态机、state 校验与轮询策略的实测</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        height: calc(100vh - 250px);
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                <span class="chip bg-color">前端面试</span>
+                            </a>
+                        
+                            <a href="/tags/%E7%99%BB%E5%BD%95%E9%89%B4%E6%9D%83/">
+                                <span class="chip bg-color">登录鉴权</span>
+                            </a>
+                        
+                            <a href="/tags/%E7%AC%AC%E4%B8%89%E6%96%B9%E7%99%BB%E5%BD%95/">
+                                <span class="chip bg-color">第三方登录</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                前端面试
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-08
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-08
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    6.3k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    23 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p><strong>先给结论</strong>：微信扫码登录本质是一个<strong>跨设备状态同步</strong>问题。浏览器和手机是两个互不相干的客户端，它们唯一的共同点是都连着你的服务端。所以整个方案就三块：浏览器申请一个一次性 <strong>ticket</strong> 并把含 ticket 的链接画成二维码；手机扫码后带着 ticket 和自己的登录态去「确认」；浏览器用 <strong>ticket</strong> 轮询（或者服务端推）等到 <code>confirmed</code>，再拿一次性 code 换自己的登录态。微信在这条链路里只承担一件事——<strong>证明扫码的人确实是微信用户</strong>，剩下的状态机全是你自己写的。多数候选人答这题只背了 <code>qrconnect</code> 那几个 URL，被追问「浏览器怎么知道用户扫了」就卡住，而这恰恰是这道题唯一有工程含量的地方。</p>
+<blockquote>
+<p>面试里最常见的答法是：「用 <code>WxLogin</code> 把二维码内嵌到页面，用户扫码后微信会带着 code 重定向到我的 <code>redirect_uri</code>，后端拿 code 换 access_token 和 openid，然后签发自己的 token。」<br>这段话在「用官方托管二维码」这条路线上是对的，但它有三个洞：一是它回避了<strong>内嵌模式下浏览器根本收不到重定向</strong>这件事——官方 iframe 方案里页面必须靠轮询或 postMessage 才知道扫码结果；二是没说<strong>二维码会过期</strong>，也没说过期后怎么恢复；三是把 <code>state</code> 当成一个可选参数，而它是这条链路上唯一防「登录账号串号」的东西。</p>
+</blockquote>
+<p>说明一下我搭了什么：本地写了一个 Node 脚本 <code>qr-lab.js</code>（监听 127.0.0.1:5460），实现了一个<strong>完整可跑的扫码状态机</strong>——<code>/api/qr/create</code> 发 ticket、<code>/api/qr/poll</code> 查状态、<code>/mock/scan</code> 和 <code>/mock/confirm</code> 模拟手机那两侧的两次动作、<code>/api/qr/exchange</code> 用 code 换 token。手机侧我用两个 HTTP 调用代替真实 App，<strong>服务端的状态机、一次性 code、TTL 过期、state 校验全是真代码</strong>；浏览器侧的轮询节奏和感知延迟由 headless Chrome 真实执行。运行环境 Node v18.19.0、Chrome 158。</p>
+<pre class=" language-bash"><code class="language-bash">【Q1 状态轨迹】waiting@51ms -<span class="token operator">></span> waiting@1065 -<span class="token operator">></span> waiting@2067 -<span class="token operator">></span> scanned@3069 -<span class="token operator">></span> scanned@4072 -<span class="token operator">></span> confirmed@5075
+【Q1 轮询次数】6 次拿到终态；服务端本轮计数 create<span class="token operator">=</span>1 poll<span class="token operator">=</span>6 scan<span class="token operator">=</span>1 confirm<span class="token operator">=</span>1 exchange<span class="token operator">=</span>2
+【Q1 感知延迟】服务端 5007ms 变 confirmed，浏览器 5075ms 看到 —— 晚了 68ms
+【Q1 换 token】exchange<span class="token operator">=</span>200 token<span class="token operator">=</span>AT-8d8<span class="token punctuation">..</span>.；同一 ticket+code 再提交 -<span class="token operator">></span> 400 ticket not found
+【Q2 state】   缺 state -<span class="token operator">></span> 400 state missing；state 不匹配 -<span class="token operator">></span> 403 state mismatch；正确 -<span class="token operator">></span> 200 带 token
+【Q3 过期】    TTL 调成 3s，4 次轮询 waiting@16 / waiting@1021 / waiting@2025 / expired@3028
+【Q3 迟到确认】过期后手机再点确认 -<span class="token operator">></span> 400 <span class="token string">"qrcode expired, confirm rejected"</span>
+【Q4 抢跑】    还没确认就拿 code 换 -<span class="token operator">></span> 400 <span class="token string">"not confirmed, status=waiting"</span>；确认后 200 -<span class="token operator">></span> 重放 400
+【Q5 频率】    1s 间隔 3.01s 内发 3 次；100ms 间隔 3.00s 内发 30 次，服务端 3 秒共收到 33 次 poll
+【Q5 无退避】  打不通的端口，固定 500ms 重试 -<span class="token operator">></span> 2201ms 内撞了 5 次，全部失败
+【Q6 长轮询】  lag<span class="token operator">=</span>10ms，请求 1 次，总耗时 2018ms
+【Q6 短轮询】  lag<span class="token operator">=</span>6ms，请求 3 次，总耗时 2012ms</code></pre>
+<p><strong>最反直觉的是</strong> Q6 那两个 lag 数字：长轮询 10ms、短轮询 6ms，看起来短轮询还更快。这是个陷阱——短轮询的感知延迟是 <strong>0 到轮询间隔之间的均匀分布</strong>，这次 6ms 纯属确认动作刚好落在轮询前一刻；同一份代码多跑几轮会看到它散在几十到上千毫秒。真正稳定的差异在<strong>请求数</strong>：同样等 2 秒，长轮询只发了 1 个请求，短轮询发了 3 个。把这个数字乘上线上的并发在线登录页数量，才是长轮询存在的理由。所以正确的结论不是「长轮询更快」，而是<strong>在用户量大的时候，长轮询用更少的请求换到一个稳定的延迟上界</strong>。</p>
+<blockquote>
+<p>本文范围：本地状态机上可验证的部分——ticket 流转、状态机边界、感知延迟、state 与 code 的校验行为、不同轮询策略的请求数与延迟计数。<br>本文未实测：真实 <code>open.weixin.qq.com</code> 的 <code>qrconnect</code> 页面行为、<code>snsapi_login</code> 的授权页交互、<code>oauth2/access_token</code> 与 <code>sns/userinfo</code> 的真实响应体、<br>开放平台的资质审核与回调域校验。这些我按官方接口约定讲参数和约束，不编具体返回值和耗时。</p>
+</blockquote>
+<a id="more"></a>
+
+<h2 id="一、先分清两种「微信扫码登录」"><a href="#一、先分清两种「微信扫码登录」" class="headerlink" title="一、先分清两种「微信扫码登录」"></a>一、先分清两种「微信扫码登录」</h2><p>这题最容易讲混的地方是：微信生态里至少有三套看着都叫「登录」的东西，走的是完全不同的域名和接口。</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>入口</th>
+<th>谁在扫码</th>
+<th>拿到什么</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>开放平台·网站应用</td>
+<td><code>connect/qrconnect</code></td>
+<td>手机微信扫 PC 屏幕上的码</td>
+<td><code>code</code> → <code>access_token</code> + <code>openid</code>（+<code>unionid</code>）</td>
+<td>网页版产品、后台系统、桌面客户端内嵌页</td>
+</tr>
+<tr>
+<td>公众号·网页授权</td>
+<td><code>connect/oauth2/authorize</code></td>
+<td>没人扫码，用户已在微信里</td>
+<td><code>code</code> → <code>access_token</code> + <code>openid</code></td>
+<td>微信内置浏览器里 H5 静默/显式授权</td>
+</tr>
+<tr>
+<td>小程序</td>
+<td><code>wx.login</code></td>
+<td>无</td>
+<td><code>code</code> → <code>openid</code> + <code>session_key</code></td>
+<td>小程序内，走的是另一套，见文末链接</td>
+</tr>
+</tbody></table>
+<p>只有第一种才叫「扫码登录」。第三种经常和它混在一起问，但链路完全不同。下面讨论的「自建二维码」和「官方二维码」都属于第一种。</p>
+<p>还有一件事必须提前说清楚：<strong>绝大多数公司自研的「扫码登录」并不走微信</strong>。App 自己的登录态、自己的二维码、自己的轮询接口，这套东西和微信毫无关系——只有当产品明确要求「用微信账号登录」时，才需要接 <code>qrconnect</code>。面试时先问一句「这个码是微信的码还是我们自己 App 的码」，能直接体现你想清楚了链路。</p>
+<h3 id="本节速查"><a href="#本节速查" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>qrconnect</code> 和 <code>oauth2/authorize</code> 区别</td>
+<td>前者网站应用扫码，后者公众号内 H5 授权</td>
+</tr>
+<tr>
+<td>自建扫码要不要微信资质</td>
+<td>不要，纯自己系统的状态机</td>
+</tr>
+<tr>
+<td>小程序登录算不算扫码登录</td>
+<td>不算，走 <code>wx.login</code> + <code>code2session</code></td>
+</tr>
+</tbody></table>
+<h2 id="二、整条链路：三个端各自在干什么"><a href="#二、整条链路：三个端各自在干什么" class="headerlink" title="二、整条链路：三个端各自在干什么"></a>二、整条链路：三个端各自在干什么</h2><p>先把自建方案的角色钉死，后面所有细节都挂在这张图上。</p>
+<pre class=" language-text"><code class="language-text">浏览器(PC)              你的服务端               App / 微信(手机)
+   |  1 申请 ticket  ->     |
+   |  <- {ticket,state}     |
+   |  本地画二维码          |
+   |  2 轮询 ticket    ->   |
+   |                        |  <- 3 扫码，拿到含 ticket 的链接
+   |                        |  <- 4 带 App 登录态确认
+   |                        |     status: waiting -> scanned -> confirmed
+   |  5 轮询命中 confirmed  |
+   |  <- {code}             |
+   |  6 code+state 换 token |
+   |  <- {token}            |</code></pre>
+<p>注意两个设计选择：</p>
+<p><strong>第一，二维码里放的是「一个 URL」，不是「状态」。</strong> 手机扫完之后要做的是打开这个 URL（或者在 App 内识别它），URL 里最关键的参数就是 ticket。这意味着二维码内容一旦生成就不能变——变了对手机端无效，必须整体作废。</p>
+<p><strong>第二，第 6 步换 token 的时候，浏览器交出去的是 code，不是 ticket。</strong> 这一步很多实现是省掉的（直接 ticket 换 token），但省掉之后你很难审计「这个 ticket 被换过几次」。加一层 code 的价值在第五节讲。</p>
+<h3 id="本节速查-1"><a href="#本节速查-1" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>失败会怎样</th>
+<th>谁负责兜</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 申请 ticket</td>
+<td>拿不到码，页面显示二维码加载失败</td>
+<td>前端提示 + 重试</td>
+</tr>
+<tr>
+<td>2/5 轮询</td>
+<td>网络抖动、页面切后台</td>
+<td>退避 + 可见性恢复</td>
+</tr>
+<tr>
+<td>3 扫码</td>
+<td>相机权限、非本 App</td>
+<td>App 侧提示</td>
+</tr>
+<tr>
+<td>4 确认</td>
+<td>用户取消、二维码已过期</td>
+<td>服务端拒绝，前端刷新码</td>
+</tr>
+<tr>
+<td>6 换 token</td>
+<td>code 已用、state 不符</td>
+<td>直接作废重来</td>
+</tr>
+</tbody></table>
+<h2 id="三、ticket-是个状态机，把边界测出来"><a href="#三、ticket-是个状态机，把边界测出来" class="headerlink" title="三、ticket 是个状态机，把边界测出来"></a>三、ticket 是个状态机，把边界测出来</h2><p>Q1 的轨迹是把状态变化打印出来的结果：</p>
+<pre class=" language-bash"><code class="language-bash">waiting@51ms -<span class="token operator">></span> waiting@1065 -<span class="token operator">></span> waiting@2067 -<span class="token operator">></span> scanned@3069 -<span class="token operator">></span> scanned@4072 -<span class="token operator">></span> confirmed@5075</code></pre>
+<p><code>scanned</code> 出现了两次，这是对的：<strong>轮询天然会重复看到同一个状态</strong>。所以前端处理状态时必须写成「状态发生变化才做事」，而不是「收到某个状态就做事」。最常见的 bug 是在 <code>scanned</code> 分支里弹了个 toast，结果弹两次。</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 错误：每次轮询命中 scanned 都会执行</span>
+<span class="token keyword">if</span> <span class="token punctuation">(</span>res<span class="token punctuation">.</span>status <span class="token operator">===</span> <span class="token string">'scanned'</span><span class="token punctuation">)</span> <span class="token function">showToast</span><span class="token punctuation">(</span><span class="token string">'已扫码，请在手机上确认'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment" spellcheck="true">// 正确：记录上次状态，只在跳变时执行</span>
+<span class="token keyword">let</span> last <span class="token operator">=</span> <span class="token string">''</span><span class="token punctuation">;</span>
+<span class="token keyword">function</span> <span class="token function">onStatus</span><span class="token punctuation">(</span>s<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>s <span class="token operator">===</span> last<span class="token punctuation">)</span> <span class="token keyword">return</span><span class="token punctuation">;</span>
+  last <span class="token operator">=</span> s<span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>s <span class="token operator">===</span> <span class="token string">'scanned'</span><span class="token punctuation">)</span> <span class="token function">showToast</span><span class="token punctuation">(</span><span class="token string">'已扫码，请在手机上确认'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>s <span class="token operator">===</span> <span class="token string">'confirmed'</span><span class="token punctuation">)</span> <span class="token function">exchange</span><span class="token punctuation">(</span>s<span class="token punctuation">.</span>code<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>s <span class="token operator">===</span> <span class="token string">'expired'</span><span class="token punctuation">)</span> <span class="token function">showRefresh</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>完整状态集合就四个，加上一个非法输入分支：</p>
+<pre class=" language-text"><code class="language-text">waiting ──扫码──> scanned ──确认──> confirmed ──换token──> (ticket 销毁)
+   │                  │
+   └────超时──────────┴──────────> expired</code></pre>
+<p>Q3 专门把 TTL 调到 3 秒去撞过期：</p>
+<pre class=" language-bash"><code class="language-bash">waiting@16 -<span class="token operator">></span> waiting@1021 -<span class="token operator">></span> waiting@2025 -<span class="token operator">></span> expired@3028</code></pre>
+<p>关键在<strong>过期是服务端判定的，不是前端计时器判定的</strong>。前端也知道自己该过期（<code>expires_in</code> 给的），但那个计时器只能用来做 UI 倒计时——真实裁决权在服务端。理由是前端时间不可信，而且用户在第 5 秒点确认时，服务端必须还能拒绝。Q3 顺手验了这一点：</p>
+<pre class=" language-bash"><code class="language-bash">过期后手机再点确认 -<span class="token operator">></span> 400 <span class="token string">"qrcode expired, confirm rejected"</span></code></pre>
+<h3 id="本节速查-2"><a href="#本节速查-2" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>前端该做什么</th>
+<th>服务端该做什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>waiting</td>
+<td>继续轮询、显示倒计时</td>
+<td>校验 TTL</td>
+</tr>
+<tr>
+<td>scanned</td>
+<td>换成「已扫码」蒙层，停止倒计时</td>
+<td>记录扫码时间</td>
+</tr>
+<tr>
+<td>confirmed</td>
+<td>停止轮询、立刻 exchange</td>
+<td>生成一次性 code</td>
+</tr>
+<tr>
+<td>expired</td>
+<td>显示「刷新二维码」按钮</td>
+<td>拒绝后续 scan/confirm</td>
+</tr>
+</tbody></table>
+<h2 id="四、state：这条链路上唯一防串号的东西"><a href="#四、state：这条链路上唯一防串号的东西" class="headerlink" title="四、state：这条链路上唯一防串号的东西"></a>四、state：这条链路上唯一防串号的东西</h2><p><code>state</code> 不是可选参数。它在两个地方起作用，而很多人只知道第二个。</p>
+<p><strong>作用一（浏览器侧防 CSRF）</strong>：浏览器申请 ticket 时服务端同时下发一个随机 <code>state</code>，浏览器存下来；最后 exchange 时必须把它带回来。服务端比对不一致就拒。Q2 把三种情况都跑了一遍：</p>
+<pre class=" language-bash"><code class="language-bash">缺 state    -<span class="token operator">></span> 400 <span class="token string">"state missing"</span>
+state 不匹配 -<span class="token operator">></span> 403 <span class="token string">"state mismatch"</span>
+state 正确   -<span class="token operator">></span> 200 返回 token</code></pre>
+<p>没有这道校验会发生什么：攻击者可以先自己走一遍流程拿到一个 <code>confirmed</code> 状态的 ticket 和 code，然后想办法让<strong>你的浏览器</strong>去 exchange 那个 ticket——你的浏览器就会登进攻击者的账号。这叫 login CSRF，后果是用户以为在自己账号下操作，实际把数据和密码交给了别人。<code>state</code> 把「发起轮询的浏览器」和「执行 exchange 的浏览器」绑定成同一个。</p>
+<p><strong>作用二（官方流程里防回调伪造）</strong>：走 <code>qrconnect</code> 时，<code>state</code> 会被微信原样拼在 <code>redirect_uri</code> 后面带回来。因为 <code>redirect_uri?code=xxx</code> 这个地址任何人手工都能访问，如果没有 <code>state</code> 比对，你的回调接口就无法区分「这是刚才那个用户被微信跳回来的」和「这是别人构造的一个链接」。微信文档里 <code>state</code> 是<strong>必填</strong>，就是为这个。</p>
+<h3 id="本节速查-3"><a href="#本节速查-3" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>疑问</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>state 放 sessionStorage 还是服务端</td>
+<td>两边都要：服务端存权威值，前端带回来比对</td>
+</tr>
+<tr>
+<td>用用户 ID 当 state 行不行</td>
+<td>不行，必须是不可预测的随机串</td>
+</tr>
+<tr>
+<td>state 能代替 code 一次性吗</td>
+<td>不能，两者防的是不同的攻击</td>
+</tr>
+</tbody></table>
+<h2 id="五、为什么还要一层一次性-code"><a href="#五、为什么还要一层一次性-code" class="headerlink" title="五、为什么还要一层一次性 code"></a>五、为什么还要一层一次性 code</h2><p>Q4 和 Q1 一起把这件事证明了：</p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># Q4：还没确认就抢跑</span>
+exchange<span class="token punctuation">(</span>code<span class="token operator">=</span><span class="token string">'guess-1234'</span><span class="token punctuation">)</span> -<span class="token operator">></span> 400 <span class="token string">"not confirmed, status=waiting"</span>
+<span class="token comment" spellcheck="true"># Q4：确认后</span>
+第一次 exchange -<span class="token operator">></span> 200 token<span class="token operator">=</span>AT-ef2<span class="token punctuation">..</span>.
+第二次同样请求  -<span class="token operator">></span> 400 <span class="token string">"ticket not found"</span>
+<span class="token comment" spellcheck="true"># Q1：另一条路径重复验证</span>
+同一 ticket+code 重放 -<span class="token operator">></span> 400 <span class="token string">"ticket not found"</span></code></pre>
+<p>「换完即销毁 ticket」带来三个好处：</p>
+<ol>
+<li><strong>重放无效</strong>。轮询响应会在网络里、在浏览器扩展里、在代理日志里留下痕迹，<code>confirmed</code> 状态如果被缓存住，就变成一张可反复领取登录态的票。销毁之后 ticket 的生命周期严格等于一次登录。</li>
+<li><strong>审计有唯一边界</strong>。日志里一次成功登录恰好对应一次 exchange 命中，不存在「同一个 ticket 换了 5 次 token」这种要排查的形态。</li>
+<li><strong>让「未确认」和「已使用」区分开</strong>。Q4 里未确认抢跑返回的是 <code>not confirmed, status=waiting</code>，用完之后是 <code>ticket not found</code>——两种失败在日志里一眼能分开，前者是攻击或者前端逻辑错，后者是重复提交。</li>
+</ol>
+<p>代价是<strong>多一次往返</strong>。如果你的产品对首屏登录延迟极度敏感，可以合并成 ticket 直接换 token，但必须保证 ticket 换完立即删除，且轮询响应里不返回任何可直接换 token 的东西。</p>
+<h3 id="本节速查-4"><a href="#本节速查-4" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>换 token 请求数</th>
+<th>重放风险</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ticket 直接换</td>
+<td>1</td>
+<td>中：ticket 暴露在轮询响应里</td>
+<td>必须换后即删</td>
+</tr>
+<tr>
+<td>confirmed 下发 code 再换</td>
+<td>2</td>
+<td>低：轮询只拿到 code</td>
+<td>本文实测做法</td>
+</tr>
+<tr>
+<td>服务端推送换好再通知</td>
+<td>1</td>
+<td>低</td>
+<td>需要 WebSocket/SSE</td>
+</tr>
+</tbody></table>
+<h2 id="六、轮询：把频率的代价量化出来"><a href="#六、轮询：把频率的代价量化出来" class="headerlink" title="六、轮询：把频率的代价量化出来"></a>六、轮询：把频率的代价量化出来</h2><p>这是整个方案里最容易被随手写歪的部分。Q5 直接测了两种频率：</p>
+<pre class=" language-bash"><code class="language-bash">1s   间隔 -<span class="token operator">></span> 3.01s 内发出 3 次
+100ms 间隔 -<span class="token operator">></span> 3.00s 内发出 30 次，服务端 3 秒共收到 33 次 poll</code></pre>
+<p>100ms 那档我写的时候本以为「反正就一个登录页，多打几次无所谓」，实际算下来：<strong>一次扫码登录平均要 15~20 秒（人掏手机、对准、点确认），100ms 意味着单个用户在这 20 秒里打 200 次请求</strong>。如果同时有 1000 个人在登录页上，就是每秒 1 万次纯轮询请求，全打在同一个接口上——而这个接口什么业务都不做。所以间隔不是玄学，是容量规划。</p>
+<p>推荐值：<strong>1.5s ~ 2s</strong>。它对应的人眼可感知延迟最坏是 2 秒（确认完到页面跳转），而用户在扫码这个动作里对 2 秒的等待是完全接受的。</p>
+<p>还有一个必须写的东西是<strong>失败退避</strong>。Q5 里我顺手测了「服务端挂了但没退避」的样子：</p>
+<pre class=" language-bash"><code class="language-bash">打不通的端口，固定 500ms 重试 -<span class="token operator">></span> 2201ms 内撞了 5 次，全部失败</code></pre>
+<p>固定间隔重试在服务端故障时会变成 DDOS。最小可用版本：</p>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">let</span> fail <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">,</span> timer<span class="token punctuation">;</span>
+<span class="token keyword">function</span> <span class="token function">poll</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">'/api/qr/poll?ticket='</span> <span class="token operator">+</span> ticket<span class="token punctuation">)</span>
+    <span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span>r <span class="token operator">=</span><span class="token operator">></span> r<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span>res <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span> fail <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> <span class="token function">onStatus</span><span class="token punctuation">(</span>res<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+    <span class="token punctuation">.</span><span class="token keyword">catch</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span> fail <span class="token operator">+</span><span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+    <span class="token punctuation">.</span><span class="token keyword">finally</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span>
+      <span class="token keyword">if</span> <span class="token punctuation">(</span>stopped<span class="token punctuation">)</span> <span class="token keyword">return</span><span class="token punctuation">;</span>
+      <span class="token comment" spellcheck="true">// 成功 1500ms；连续失败按 2 的幂放大，封顶 15s</span>
+      <span class="token keyword">const</span> wait <span class="token operator">=</span> fail <span class="token operator">===</span> <span class="token number">0</span> <span class="token operator">?</span> <span class="token number">1500</span> <span class="token punctuation">:</span> Math<span class="token punctuation">.</span><span class="token function">min</span><span class="token punctuation">(</span><span class="token number">1500</span> <span class="token operator">*</span> <span class="token number">2</span> <span class="token operator">**</span> fail<span class="token punctuation">,</span> <span class="token number">15000</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+      timer <span class="token operator">=</span> <span class="token function">setTimeout</span><span class="token punctuation">(</span>poll<span class="token punctuation">,</span> wait<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>注意这里 <code>fail</code> 是<strong>连续失败次数</strong>，一旦成功必须归零。</p>
+<h3 id="本节速查-5"><a href="#本节速查-5" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>事项</th>
+<th>取值</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>轮询间隔</td>
+<td>1500~2000ms</td>
+<td>单用户一次登录产生的请求数 × 在线人数</td>
+</tr>
+<tr>
+<td>失败退避</td>
+<td>指数放大，封顶 15s</td>
+<td>实测固定间隔 2.2s 撞 5 次</td>
+</tr>
+<tr>
+<td>超时上限</td>
+<td>与二维码 TTL 一致</td>
+<td>过期后继续轮询毫无意义</td>
+</tr>
+<tr>
+<td>重复状态</td>
+<td>必须去重</td>
+<td>Q1 里 scanned 出现 2 次</td>
+</tr>
+</tbody></table>
+<h2 id="七、长轮询-SSE-WebSocket：什么时候值得换"><a href="#七、长轮询-SSE-WebSocket：什么时候值得换" class="headerlink" title="七、长轮询 / SSE / WebSocket：什么时候值得换"></a>七、长轮询 / SSE / WebSocket：什么时候值得换</h2><p>Q6 把长轮询和短轮询放在同一台机器上各跑一遍，各自用独立 ticket：</p>
+<pre class=" language-bash"><code class="language-bash">长轮询 -<span class="token operator">></span> lag<span class="token operator">=</span>10ms, 请求 1 次, 总耗时 2018ms
+短轮询 -<span class="token operator">></span> lag<span class="token operator">=</span>6ms,  请求 3 次, 总耗时 2012ms</code></pre>
+<p>开头那个反直觉结论就在这里：lag 这一项<strong>这次</strong>短轮询反而更小，因为它落在间隔的幸运区间；但请求数 1 比 3 是稳定的。长轮询的实现是「服务端收到请求后不立刻返回，挂住连接直到状态变化或者超时」，我实测台里挂起上限设的 5 秒：</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 服务端：挂起直到状态变化或超时</span>
+<span class="token keyword">if</span> <span class="token punctuation">(</span>mode <span class="token operator">===</span> <span class="token string">'long'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> deadline <span class="token operator">=</span> Date<span class="token punctuation">.</span><span class="token function">now</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token number">5000</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> iv <span class="token operator">=</span> <span class="token function">setInterval</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>rec<span class="token punctuation">.</span>status <span class="token operator">!==</span> <span class="token string">'waiting'</span> <span class="token operator">||</span> Date<span class="token punctuation">.</span><span class="token function">now</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">></span> deadline<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      <span class="token function">clearInterval</span><span class="token punctuation">(</span>iv<span class="token punctuation">)</span><span class="token punctuation">;</span>
+      res<span class="token punctuation">.</span><span class="token function">end</span><span class="token punctuation">(</span>JSON<span class="token punctuation">.</span><span class="token function">stringify</span><span class="token punctuation">(</span><span class="token punctuation">{</span> status<span class="token punctuation">:</span> rec<span class="token punctuation">.</span>status<span class="token punctuation">,</span> code<span class="token punctuation">:</span> rec<span class="token punctuation">.</span>code<span class="token punctuation">,</span> state<span class="token punctuation">:</span> rec<span class="token punctuation">.</span>state <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token number">50</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">return</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>四种方式的选择：</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>服务端成本</th>
+<th>客户端复杂度</th>
+<th>什么时候用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>短轮询</td>
+<td>低（无状态连接）</td>
+<td>最低</td>
+<td>默认选择，登录页并发不大</td>
+</tr>
+<tr>
+<td>长轮询</td>
+<td>中（占用连接）</td>
+<td>低</td>
+<td>登录页并发高、想压请求数</td>
+</tr>
+<tr>
+<td>SSE</td>
+<td>中</td>
+<td>中（要处理重连）</td>
+<td>已有事件推送基础设施</td>
+</tr>
+<tr>
+<td>WebSocket</td>
+<td>高</td>
+<td>高</td>
+<td>产品本来就有长连接</td>
+</tr>
+</tbody></table>
+<p>我的判断很直接：<strong>登录这一个场景，短轮询就够，别为了技术好看上 WebSocket</strong>。理由是实现量差一个数量级，而收益（每秒省几百个请求）在你把间隔调到 1.5s 之后已经拿到了一大半。真要优化，先把登录页做成服务端小接口 + 独立域名，让它不抢主业务带宽，这个收益比换推送协议大得多。</p>
+<h3 id="本节速查-6"><a href="#本节速查-6" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>长轮询一定更快吗</td>
+<td>不一定，稳定的收益是请求数不是延迟</td>
+</tr>
+<tr>
+<td>长轮询挂多久</td>
+<td>5~30s，必须小于网关空闲超时</td>
+</tr>
+<tr>
+<td>用 WebSocket 值不值</td>
+<td>已有长连接才复用，否则别新增</td>
+</tr>
+</tbody></table>
+<h2 id="八、二维码是谁画的，里面装了什么"><a href="#八、二维码是谁画的，里面装了什么" class="headerlink" title="八、二维码是谁画的，里面装了什么"></a>八、二维码是谁画的，里面装了什么</h2><p>两条路线，差别比想象中大。</p>
+<p><strong>路线 A：官方托管。</strong> 直接拼 <code>qrconnect</code>：</p>
+<pre class=" language-text"><code class="language-text">https://open.weixin.qq.com/connect/qrconnect
+  ?appid=APPID
+  &redirect_uri=https%3A%2F%2Fexample.com%2Fcallback
+  &response_type=code
+  &scope=snsapi_login
+  &state=STATE
+  #wechat_redirect</code></pre>
+<p>官方还提供了 <code>wxLogin.js</code>，可以在页面里画出一个由微信控制的二维码区域。但这条路线有个坑，Q1 的整个实验其实就是为它准备的：<strong>iframe 里的二维码被扫描后，微信的重定向发生在 iframe 内部，你的顶层页面收不到任何事件</strong>。官方处理办法是 <code>redirect_uri</code> 指向一个页面，那个页面用 <code>postMessage</code> 把结果告诉父页面，同时要求两者<strong>同主域</strong>（否则得用官方提供的 <code>state</code> 中转方案）。这就是为什么很多人抱怨「官方内嵌方案接起来别扭」——不是接口难，是跨文档通信的边界麻烦。</p>
+<p><strong>路线 B：自建二维码。</strong> 二维码内容是一个指向<strong>你自己的域名</strong>的链接：</p>
+<pre class=" language-text"><code class="language-text">https://example.com/scan?ticket=tk-3f2a1b7&from=web</code></pre>
+<p>前端用一个库把它画出来（或者服务端生成 PNG）。手机微信扫码后落到这个 H5 页面，页面识别出用户已登录 App 就调 <code>/mock/confirm</code>（真实项目里是 <code>/api/qr/confirm</code>）。这条路线完全绕开微信，好处是链路全在自己手里、状态可见、调试方便；代价是<strong>这不是「微信登录」，只是「用微信扫一扫打开你的确认页」</strong>，账号体系还是你自己的。</p>
+<p>两条路线的共同前提：<strong>手机必须已经登录</strong>。扫码只是「把手机上的身份借给浏览器」，手机没登录，扫什么都白搭。这也是排查线上「扫码后提示要先登录」类工单的第一落点。</p>
+<h3 id="本节速查-7"><a href="#本节速查-7" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>疑问</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>官方内嵌怎么知道扫了</td>
+<td>iframe 内跳转 + postMessage，需同主域</td>
+</tr>
+<tr>
+<td>自建二维码内容放什么</td>
+<td>一个含 ticket 的自家 URL</td>
+</tr>
+<tr>
+<td>二维码内容能中途换吗</td>
+<td>不能，只能整体作废重新生成</td>
+</tr>
+<tr>
+<td>未登录手机能扫吗</td>
+<td>会先被要求登录，流程中断</td>
+</tr>
+</tbody></table>
+<h2 id="九、服务端拿到-code-之后（官方接口约定）"><a href="#九、服务端拿到-code-之后（官方接口约定）" class="headerlink" title="九、服务端拿到 code 之后（官方接口约定）"></a>九、服务端拿到 code 之后（官方接口约定）</h2><p>走微信路线时，<code>redirect_uri</code> 上会带回 <code>code</code> 和 <code>state</code>，服务端接着做三件事。按官方文档口径：</p>
+<pre class=" language-bash"><code class="language-bash"><span class="token comment" spellcheck="true"># 1 换 access_token（POST/GET，服务端调用，必须带 AppSecret）</span>
+GET https://api.weixin.qq.com/sns/oauth2/access_token
+    ?appid<span class="token operator">=</span>APPID<span class="token operator">&amp;</span>secret<span class="token operator">=</span>SECRET<span class="token operator">&amp;</span>code<span class="token operator">=</span>CODE<span class="token operator">&amp;</span>grant_type<span class="token operator">=</span>authorization_code
+  -<span class="token operator">></span> access_token, expires_in<span class="token operator">=</span>7200, refresh_token, openid, scope, unionid?
+
+<span class="token comment" spellcheck="true"># 2 拉用户资料</span>
+GET https://api.weixin.qq.com/sns/userinfo?access_token<span class="token operator">=</span><span class="token punctuation">..</span>.<span class="token operator">&amp;</span>openid<span class="token operator">=</span><span class="token punctuation">..</span>.
+  -<span class="token operator">></span> openid, nickname, headimgurl, privilege<span class="token punctuation">[</span><span class="token punctuation">]</span>, unionid?
+
+<span class="token comment" spellcheck="true"># 3 access_token 过期后用 refresh_token 续</span>
+GET https://api.weixin.qq.com/sns/oauth2/refresh_token
+    ?appid<span class="token operator">=</span>APPID<span class="token operator">&amp;</span>grant_type<span class="token operator">=</span>refresh_token<span class="token operator">&amp;</span>refresh_token<span class="token operator">=</span><span class="token punctuation">..</span>.</code></pre>
+<p>三条必须记住的约束：</p>
+<ol>
+<li><strong><code>code</code> 只能用一次，5 分钟内有效</strong>。这条和我实测台的行为一致（Q1/Q4 都验过重放被拒），区别只是「微信服务器」替你做了这件事。</li>
+<li><strong><code>AppSecret</code> 只能在服务端</strong>。一旦下发到前端，任何人都能拿任意 code 换任意用户身份。</li>
+<li><strong><code>redirect_uri</code> 必须在开放平台后台配好的「授权回调域」下</strong>，域名不匹配微信直接报错，这是接微信登录的第一道现实门槛（还包括企业资质和认证费用）。</li>
+</ol>
+<p>拿到 <code>openid</code> 之后才是自己系统的事：<strong>用 openid 做用户唯一键，不要用 unionid 之外的任何展示字段</strong>。<code>unionid</code> 只有在同一开放平台账号下绑定了多个应用时才会返回，用来打通 App / 小程序 / 公众号的同一个人。</p>
+<h3 id="本节速查-8"><a href="#本节速查-8" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>有效期</th>
+<th>敏感级别</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>code</code></td>
+<td>5 分钟、一次性</td>
+<td>高</td>
+</tr>
+<tr>
+<td><code>access_token</code></td>
+<td>文档口径 7200s</td>
+<td>高，不下发前端</td>
+</tr>
+<tr>
+<td><code>refresh_token</code></td>
+<td>较长，会滚动</td>
+<td>高，不下发前端</td>
+</tr>
+<tr>
+<td><code>openid</code></td>
+<td>永久、应用维度唯一</td>
+<td>内部主键</td>
+</tr>
+<tr>
+<td><code>unionid</code></td>
+<td>永久、主体维度唯一</td>
+<td>跨应用打通才需要</td>
+</tr>
+</tbody></table>
+<h2 id="十、浏览器端那些「不写就会出事」的细节"><a href="#十、浏览器端那些「不写就会出事」的细节" class="headerlink" title="十、浏览器端那些「不写就会出事」的细节"></a>十、浏览器端那些「不写就会出事」的细节</h2><p>这部分没有实测数据，全是我踩过的坑，按严重程度排。</p>
+<p><strong>一、页面切到后台必须停轮询。</strong> 用户扫到一半去回消息了，你的轮询在看不见的页面里继续打服务端。手机浏览器和桌面浏览器对后台标签的策略不一样（有的把 <code>setInterval</code> 节流到 1 次/分钟），这会让你的轮询节奏变成不可预测的。做法是显式接管：</p>
+<pre class=" language-js"><code class="language-js">document<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'visibilitychange'</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>document<span class="token punctuation">.</span>hidden<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token function">clearTimeout</span><span class="token punctuation">(</span>timer<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+  <span class="token keyword">else</span> <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>stopped<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token function">poll</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>   <span class="token comment" spellcheck="true">// 回到前台立刻补一次，不等下个间隔</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p><strong>二、离开页面要清掉计时器。</strong> 用户在二维码页面点了返回，轮询继续跑、ticket 继续占服务端内存，这是典型的资源泄漏。<code>beforeUnmount</code> / <code>componentWillUnmount</code> 里必须 <code>clearTimeout</code>。</p>
+<p><strong>三、过期不能只提示，要给按钮。</strong> <code>expired</code> 之后如果只弹一句「二维码已过期」，用户不知道下一步做什么。正确做法是在原位置盖一层「点击刷新」，点击后重新走 create，并且<strong>清掉上一轮的所有状态</strong>（包括 <code>last</code>，否则新的 <code>waiting</code> 会被去重逻辑吃掉）。</p>
+<p><strong>四、<code>confirmed</code> 之后要防重复 exchange。</strong> Q1 的重放返回 <code>ticket not found</code> 是服务端兜住了，但前端更该拦住：进入 <code>confirmed</code> 分支立刻 <code>stopped = true</code> 停掉轮询，并且给 exchange 加一个 <code>exchanging</code> 标志。否则双击、网络重试都会打出第二个无效请求，日志里全是「重放」告警，噪音盖过真实信号。</p>
+<p><strong>五、exchange 成功后先落 token 再跳转。</strong> 我见过先 <code>location.href</code> 再存 token 的代码，跳转把当前文档销毁，存储没写完，下个页面判定未登录——现象是「扫完码跳过去还是没登录」，非常难查。</p>
+<h3 id="本节速查-9"><a href="#本节速查-9" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>细节</th>
+<th>不做会怎样</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>后台暂停轮询</td>
+<td>无效请求 + 节奏不可控</td>
+</tr>
+<tr>
+<td>卸载清计时器</td>
+<td>泄漏，ticket 悬挂</td>
+</tr>
+<tr>
+<td>过期给刷新按钮</td>
+<td>用户卡住，只能整页刷新</td>
+</tr>
+<tr>
+<td>exchange 加锁</td>
+<td>大量重放告警淹没日志</td>
+</tr>
+<tr>
+<td>先存 token 再跳转</td>
+<td>登录后仍显示未登录</td>
+</tr>
+</tbody></table>
+<h2 id="十一、线上问题排查路径"><a href="#十一、线上问题排查路径" class="headerlink" title="十一、线上问题排查路径"></a>十一、线上问题排查路径</h2><p>按现象定位，不要一上来就翻服务端日志。</p>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>第一落点</th>
+<th>验证方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>二维码不显示</td>
+<td>create 接口 / 域名被拦</td>
+<td>Network 看 create 是否 200</td>
+</tr>
+<tr>
+<td>扫了没反应</td>
+<td>手机打开的不是你的域名</td>
+<td>服务端有没有 scan 日志</td>
+</tr>
+<tr>
+<td>确认后页面不跳</td>
+<td>轮询断了（切后台被节流）</td>
+<td>前端有没有 poll 在跑</td>
+</tr>
+<tr>
+<td>一直转圈不报错</td>
+<td>状态停在 scanned，用户在手机上没点确认</td>
+<td>查 ticket 当前状态</td>
+</tr>
+<tr>
+<td>提示已过期太快</td>
+<td>服务端 TTL 和前端倒计时不一致</td>
+<td>比对两边时钟与配置</td>
+</tr>
+<tr>
+<td>登录后是别人的账号</td>
+<td>state 校验缺失或复用</td>
+<td>查 exchange 的 state 比对日志</td>
+</tr>
+<tr>
+<td>间歇性要重扫</td>
+<td>多实例部署 ticket 存本地内存</td>
+<td>换 Redis / 会话粘滞</td>
+</tr>
+</tbody></table>
+<p>最后一条值得展开：<strong>ticket 存进程内存是最常见的线上事故</strong>。本地跑得好好的，上线后「十次有三次要重扫」，因为 create 打在实例 A、confirm 打在实例 B、poll 打在实例 C，三台机器各自持有一份状态。ticket、state、code 这些跨请求共享的状态必须放 Redis（或者带过期策略的集中存储），这是「本地能跑线上不行」的老剧本，和白屏那篇里的环境差异是同一类问题。</p>
+<h3 id="本节速查-10"><a href="#本节速查-10" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>排查顺序</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>看 Network：create / poll 有没有在跑、返回什么</td>
+</tr>
+<tr>
+<td>2</td>
+<td>看服务端：这个 ticket 的状态轨迹日志</td>
+</tr>
+<tr>
+<td>3</td>
+<td>看部署：状态是不是存在多实例共享存储里</td>
+</tr>
+<tr>
+<td>4</td>
+<td>看时钟：过期判定依赖服务端还是两端各自算</td>
+</tr>
+</tbody></table>
+<h2 id="十二、一页纸总结"><a href="#十二、一页纸总结" class="headerlink" title="十二、一页纸总结"></a>十二、一页纸总结</h2><pre class=" language-text"><code class="language-text">浏览器：create -> 画码 -> 轮询(1.5s, 退避, 后台暂停) -> confirmed -> exchange(code+state) -> 存 token -> 跳转
+服务端：ticket 状态机存 Redis；scan/confirm 校验 TTL；confirmed 才发 code；exchange 校验 state + 一次性 + 用完即删
+手机侧：扫码 -> 打开自家确认页/App -> 带自己的登录态确认
+接微信：qrconnect(state 必填) -> redirect_uri 带 code -> 服务端 access_token -> userinfo -> 按 openid 建账号</code></pre>
+<p>四个必须守住的边界，缺一个就是事故：</p>
+<ol>
+<li><code>state</code> 一定要校验（防登录串号）</li>
+<li><code>code</code> 一定要一次性 + 用完即销毁（防重放）</li>
+<li>状态一定要集中存储（防多实例丢状态）</li>
+<li>过期一定要服务端判定（防前端时钟不可信）</li>
+</ol>
+<h2 id="收尾"><a href="#收尾" class="headerlink" title="收尾"></a>收尾</h2><p>这题答得好的标志，是能主动把「微信的接口」和「自己的状态机」切开。前者是一堆文档里查得到的 URL 和参数，面试时背出来只说明你看过文档；后者才是真实的工程量——<strong>ticket 怎么设计、状态怎么去重、过期怎么恢复、轮询频率怎么定、多实例怎么共享状态</strong>。我能验证的部分（状态流转、感知延迟、state 与 code 的拒绝行为、轮询频率的请求数代价）全部给了真实计数；涉及真实微信服务器和开放平台资质的部分只给了接口约定和约束，没有编造响应字段和耗时。</p>
+<p>相关：</p>
+<ul>
+<li><a href="/2026/120848971.html">小程序登录流程拆解</a>——同样是 code 一次性，但链路里没有轮询</li>
+<li><a href="/2026/120732295.html">前端线上白屏问题排查方法</a>——「本地能跑线上不行」的通用排查思路</li>
+<li><a href="/2026/120828037.html">批量请求失败只弹一个Toast</a>——轮询失败时的提示收敛</li>
+<li><a href="/2026/120756965.html">前端发布新版本后页面不更新与刷新问题</a>——二维码页面的缓存策略</li>
+</ul>
+
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">BiLiang</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://liang996.github.io/2026/120819372.html">https://liang996.github.io/2026/120819372.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">BiLiang</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                    <span class="chip bg-color">前端面试</span>
+                                </a>
+                            
+                                <a href="/tags/%E7%99%BB%E5%BD%95%E9%89%B4%E6%9D%83/">
+                                    <span class="chip bg-color">登录鉴权</span>
+                                </a>
+                            
+                                <a href="/tags/%E7%AC%AC%E4%B8%89%E6%96%B9%E7%99%BB%E5%BD%95/">
+                                    <span class="chip bg-color">第三方登录</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: #ef5350;
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: #22AB38 !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: #019FE8 !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/zfb.png" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wx.png" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: #4cbf30;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid #42b983;
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: rgba(66, 185, 131, .1);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+    </div>
+</div>
+
+<script src="/libs/valine/av-min.js"></script>
+<script src="https://unpkg.com/valine/dist/Valine.min.js"></script>
+<script>
+    new Valine({
+        el: '#vcomments',
+        appId: 'S5uu9gqhvWl4fg9VoCfbKr8G-gzGzoHsz',
+        appKey: 'atYzx2bcExbhB3c4FFxnoI1Y',
+        notify: 'true' === 'true',
+        verify: 'true' === 'true',
+        visitor: 'true' === 'true',
+        avatar: 'wavatar',
+        pageSize: '10',
+        lang: 'zh-cn',
+        placeholder: '快来评论一下哟～～'
+    });
+</script>
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/120829517.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/36.jpg" class="responsive-img" alt="头部固定、中间自适应白话拆解：六种布局写法与它们各自的坑">
+                        
+                        <span class="card-title">头部固定、中间自适应白话拆解：六种布局写法与它们各自的坑</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            「头部固定、中间自适应」看着是最基础的布局题，但六种写法各有各的失效场景：calc 依赖固定高度、absolute 会让中间区域的滚动变得别扭、 sticky 会被祖先的 overflow 悄悄干掉、flex 忘了 min-height:0 就永远滚不动。 这篇把六种写法拆开讲清各自的原理、适用场景和踩坑点，并给一张「按需求选写法」的决策表。
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-08
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/CSS/">
+                        <span class="chip bg-color">CSS</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%B8%83%E5%B1%80/">
+                        <span class="chip bg-color">布局</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%A7%BB%E5%8A%A8%E7%AB%AF/">
+                        <span class="chip bg-color">移动端</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/120884620.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/35.jpg" class="responsive-img" alt="打包优化白话拆解：一个包到底大在哪，怎么一层层把它瘦下来">
+                        
+                        <span class="card-title">打包优化白话拆解：一个包到底大在哪，怎么一层层把它瘦下来</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            「打包体积大」不是一个问题，而是四个问题的叠加：业务代码、第三方依赖、静态资源、构建产物自己带的东西。 这篇用白话把整条链路拆开：先量出大在哪，再按依赖、tree-shaking、代码分割、压缩传输、图片字体、polyfill、 缓存头、CI 体积预算一层层处理，最后给一份「改了配置但包没变小」的排查清单。
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-08
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/Webpack/">
+                        <span class="chip bg-color">Webpack</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%9E%84%E5%BB%BA%E5%B7%A5%E5%85%B7/">
+                        <span class="chip bg-color">构建工具</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E6%80%A7%E8%83%BD/">
+                        <span class="chip bg-color">前端性能</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+<!-- 代码块折行 -->
+
+<style type="text/css">
+code[class*="language-"], pre[class*="language-"] { white-space: pre !important; }
+</style>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+    <div class="container row center-align"
+        style="margin-bottom: 0px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            <span id="year">2019</span>
+            <a href="/about" target="_blank">BiLiang</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/liang996" target="_blank">Matery</a>
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">517.6k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/liang996" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:445143561@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=445143561" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 445143561" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
+
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
+
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
+
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+
+</body>
+
+</html>

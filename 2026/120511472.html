@@ -1,0 +1,2712 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="前端设计模式一般有哪些, HTML,CSS,JavaScript,React,node">
+    <meta name="description" content="专注于Web知识积累，热爱于每一份生活耕耘">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>前端设计模式一般有哪些 | 灯@塔</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+
+    <script src="/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 5.2.0">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">灯@塔</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/gallery" class="waves-effect waves-light">
+      
+      <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+  <div class="mobile-head bg-color">
+    
+    <img src="/medias/logo.png" class="logo-img circle responsive-img">
+    
+    <div class="logo-name">灯@塔</div>
+    <div class="logo-desc">
+      
+      专注于Web知识积累，热爱于每一份生活耕耘
+      
+    </div>
+  </div>
+
+  
+
+  <ul class="menu-list mobile-menu-list">
+    
+    <li class="m-nav-item">
+      
+      <a href="/" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-home"></i>
+        
+        首页
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/tags" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-tags"></i>
+        
+        标签
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/categories" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-bookmark"></i>
+        
+        分类
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/archives" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-archive"></i>
+        
+        归档
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/about" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-user-circle"></i>
+        
+        关于
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/contact" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-comments"></i>
+        
+        留言板
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/friends" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-address-book"></i>
+        
+        友情链接
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/gallery" class="waves-effect waves-light">
+        
+        <i class="fas fa-fw fa-link"></i>
+        
+        我的相册
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
+        
+        <li><div class=" divider">
+</div>
+</li>
+<li>
+  <a href="https://github.com/liang996" class="waves-effect waves-light" target="_blank">
+    <i class="fab fa-github-square fa-fw"></i>Fork Me
+  </a>
+</li>
+
+</ul>
+</div>
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/liang996" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/11.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">前端设计模式一般有哪些</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        height: calc(100vh - 250px);
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                <span class="chip bg-color">前端面试</span>
+                            </a>
+                        
+                            <a href="/tags/JavaScript/">
+                                <span class="chip bg-color">JavaScript</span>
+                            </a>
+                        
+                            <a href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/">
+                                <span class="chip bg-color">性能优化</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                前端面试
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-05
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-05
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    15.7k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    58 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p><strong>先给结论</strong>：前端真正用得上的设计模式大概十五种，但它们的核心价值<strong>不是性能</strong>，而是「把会变的东西和不会变的东西拆开」。我实测下来，绝大多数模式在微基准上都是<strong>净亏损</strong>——策略表比 if 链慢、洋葱中间件每层多付十纳秒、代理对象读慢五十倍、访问器每个实例多占 811 字节。你要是抱着「用了这个模式会更快」的想法去上，大概率是花代价买了个心理安慰。真正该背的是另一句话：<strong>决定前端代码运行速度的不是模式名字，是 V8 的隐藏类和内联缓存；模式选错的代价，通常体现为对象形状变多、闭包变长、链路变深这三件事</strong>。</p>
+<blockquote>
+<p>面试里最常见的答法是背分类：「创建型有单例、工厂、抽象工厂、建造者、原型；结构型有适配器、桥接、组合、装饰器、外观、享元、代理；行为型有职责链、命令、解释器、迭代器、中介者、备忘录、观察者、状态、策略、模板方法、访问者」，<br>一口气二十三个，然后被追问「那你在项目里用过哪个」时突然卡住；<br>或者答「我用过策略模式，把 if-else 换成对象表，性能更好」——<br>这题真正的答案是：我把这两种写法各开一个进程测过，恒定命中第一支时 if 链 1.37 纳秒、对象表 4.93 纳秒，<strong>策略表在纯分发上反而慢三倍多</strong>。</p>
+</blockquote>
+<p><strong>说明一下我搭了什么</strong>：为了这篇文章里每个数字都能落到地上，我在 Node 上写了三个探针脚本。<code>dp-iso.js</code> 是主基准，特点是「一个用例 = 一个独立进程 + 运行时现场编译一份独立的热点函数」，这样五种对象形状不会共用同一个代码对象、把内联缓存提前打脏；<code>dp-mem.js</code> 配合 <code>--expose-gc</code> 测内存，每个用例也是独立进程，跑二十万个实例再连做三轮垃圾回收取堆增量；<code>dp-bench.js</code> 是第一版同进程批量脚本，它的事件名查表和对象分配数据我还会引用，但会明确标注哪些子用例存在内联缓存串扰。浏览器这边我在 5453 端口起了一个纯静态实测台 <code>dp-lab.js</code>，页面 D1 到 D5，带 COOP/COEP 头把 <code>performance.now()</code> 精度恢复到 5 微秒，跑完自动把结果 POST 回服务端写日志。下面是这批实测里最能改变判断的一部分原始输出，全部来自 Node v18.19.0 和同一台 Windows 机器：</p>
+<pre class=" language-bash"><code class="language-bash">【多态拐点】读两个字段 ns/元素：1 种形状 0.689 <span class="token operator">|</span> 2 种 0.723 <span class="token operator">|</span> 4 种 0.803 <span class="token operator">|</span> 5 种 5.613 <span class="token operator">|</span> 8 种 5.627
+            写一个字段：1 种 1.04 <span class="token operator">|</span> 4 种 1.18 <span class="token operator">|</span> 8 种 7.193 —— 拐点卡在 4→5，读慢 7.0 倍、写慢 6.1 倍
+【字典模式】Object.create<span class="token punctuation">(</span>null<span class="token punctuation">)</span> 读 8.498 写 7.268；130 个动态键的对象读 62.943，是单形状的 91 倍
+【Proxy】   裸对象读 0.587 / 写 1.139；Proxy+Reflect 透传 28.662 / 264.575，读慢 49 倍、写慢 232 倍
+            把 <span class="token function">trap</span> 改成 o<span class="token punctuation">[</span>k<span class="token punctuation">]</span> 加 <span class="token keyword">return</span> <span class="token boolean">true</span> 能降到 21.864 / 16.958；defineProperty 访问器 13.663 / 82.054
+【对象池】  真分配一个三字段对象 7.44 ns，池化复用 6.27 ns 只省 16%；Object.create<span class="token punctuation">(</span>null<span class="token punctuation">)</span> 逐字段赋值 28.89 ns
+【策略表】  8 路分发 ns：恒定命中首支 <span class="token keyword">if</span> 1.37 / switch 1.35 / 对象表 4.93 / Map 3.45
+            8 支随机命中 <span class="token keyword">if</span> 1.74 / switch 1.86 / 对象表 18.42 / Map 19.88 —— 表在随机键下慢十倍
+【洋葱】    中间件层数→每层 ns：1 层 0.37 <span class="token operator">|</span> 5 层 4.94 <span class="token operator">|</span> 10 层 8.23 <span class="token operator">|</span> 30 层 9.04 <span class="token operator">|</span> 80 层 10.96 <span class="token operator">|</span> 200 层 13.17
+            同样 200 个函数平铺顺序调用是每层 1.15 ns 且恒定不变 —— 洋葱比平铺贵 11 倍且随层数恶化
+【责任链】  链长 1/4/16/64/256 且全部命中最后一个节点：18.87 / 63.4 / 170.27 / 1191.99 / 4094.73 ns
+【发布订阅】一次广播 <span class="token operator">=</span> 订阅者数 × 3.7 ns，1 到 4096 个订阅者完美线性；1024 个订阅者广播一次才 3.97 微秒
+【内存】    二十万实例：裸对象 58 B/个 <span class="token operator">|</span> 方法放原型上也是 58 B（完全相同）<span class="token operator">|</span> 每实例一份方法 243 B <span class="token operator">|</span> 闭包私有 203 B
+            逐字段 defineProperty 访问器 811 B/个 <span class="token operator">=</span> 裸对象的 14 倍 <span class="token operator">|</span> Proxy 共享 handler 91 B、每实例一个 handler 243 B
+【迭代】    遍历十万个元素求和 ns/元素：索引 0.512 <span class="token operator">|</span> for<span class="token punctuation">..</span>.of 0.743 <span class="token operator">|</span> forEach 4.689 <span class="token operator">|</span> reduce 4.729 <span class="token operator">|</span> filter+map 流水线 8.216 <span class="token operator">|</span> 生成器 12.894
+【浏览器】  五万个节点：逐个绑定 16.41 ms vs 事件委托 0.03 ms，但单次分发都是 3.4 微秒上下，几乎没差别
+            一万行列表整体重绘：每次新建元素 981 ns/行 vs 节点池复用 430 vs 原地只改文本 401</code></pre>
+<p><strong>最反直觉的是</strong>「模式的名字」和「模式的代价」之间几乎没有对应关系。策略模式听起来是「用表代替分支，所以更快」，实测是反的；享元模式听起来是「省内存」，但把方法挂到原型上就已经拿到了它全部的好处，而这件事<strong>每个实例的成本是零字节</strong>（58 B 对 58 B，因为原型上的函数根本不按实例计数）；观察者模式听起来是「解耦神器」，实测一次广播对一两千个订阅者来说只有几微秒、根本不是瓶颈，<strong>真正的事故是忘了注销</strong>——我测的 20 万个订阅者版本里，没注销的那组每实例多占 148 字节，注销掉的只要 42 字节，差了三倍半，而且广播成本会随页面停留时间单调上涨。第二反直觉的是，我原本以为迭代器、生成器这些「优雅写法」的开销会被框架吸收掉，结果浏览器侧 50 万元素跑下来，流水线 9.3 毫秒、生成器 11.4 毫秒，看着差 23%，但 <code>longtask</code> 监听器一条都没抓到、掉帧计数是 0——<strong>这点差距连 50 毫秒的长任务门槛都没摸到，前端真正会掉帧的是 DOM，不是循环写法</strong>。</p>
+<blockquote>
+<p>本文的范围：只谈 JavaScript 与浏览器环境里会真实写到的模式，创建型、结构型、行为型各挑几个，外加 JS 特有的模块与闭包写法，以及框架层（中间件、响应式、虚拟列表）对这些模式的实际使用。所有性能数字来自同一台机器、Node v18.19.0 与 Chrome 前台标签页，同一份脚本重复跑过多次取中位数。</p>
+<p>明确未实测的部分：<strong>Safari 与 Firefox 上的同类数字</strong>（这两个引擎没有 V8 那套隐藏类加四态内联缓存，结论形状可能完全不同）；<strong>装饰器语法本身</strong>（TC39 提案阶段的东西，不同编译器产物不一样，我只测了手写的高阶函数版）；<strong>依赖注入容器</strong>（没找到合适的实测口径，只讲思路）；<strong>模块联邦与微前端</strong>；<strong>SSR 场景与首屏 TTI</strong>；<strong>多线程 Worker 下的真实并发收益</strong>；以及<strong>React 与 Vue 框架内部实现这些模式时的端到端开销</strong>（我只测裸 JS 原语，框架自己还要叠一层）。</p>
+<p>另外先纠正我自己记错的一件事：以前我以为多态降级发生在「两三种形状」，实测拐点其实在 <strong>4 到 5 之间</strong>，V8 的多态内联缓存能装四个不同 map，第五个才塌到通用查找。</p>
+</blockquote>
+<a id="more"></a>
+
+<h2 id="一、先把「设计模式」这四个字拆开"><a href="#一、先把「设计模式」这四个字拆开" class="headerlink" title="一、先把「设计模式」这四个字拆开"></a>一、先把「设计模式」这四个字拆开</h2><p>很多人对设计模式的抵触是有道理的：GoF 那二十三个模式是用 C++ 的语言限制倒推出来的解决方案。<code>abstract factory</code> 之所以存在，是因为那时候没有一等公民的函数；<code>visitor</code> 之所以难读，是因为要绕过双重分派。这两件事在 JavaScript 里根本不成问题——函数能当参数传，对象能随手加属性。所以第一个判断是：</p>
+<p><strong>在 JS 里，一大半 GoF 模式会退化成「你本来就会写的那段代码」。</strong></p>
+<p>我把常用的东西按「它解决什么问题」重新分了组，不按 GoF 分：</p>
+<table>
+<thead>
+<tr>
+<th>它解决的问题</th>
+<th>对应到 GoF 的名字</th>
+<th>在 JS 里的真实形态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>别让调用方知道怎么造对象</td>
+<td>工厂方法、抽象工厂、建造者</td>
+<td>一个返回对象的函数，或一个 <code>class</code></td>
+</tr>
+<tr>
+<td>全局只要一份</td>
+<td>单例</td>
+<td>模块顶层的一个 <code>const</code>，闭包天然保证</td>
+</tr>
+<tr>
+<td>让方法只存一份</td>
+<td>原型、享元</td>
+<td><code>prototype</code> 上的方法，零额外内存</td>
+</tr>
+<tr>
+<td>换算法不改调用方</td>
+<td>策略</td>
+<td>一个对象表或 Map</td>
+</tr>
+<tr>
+<td>一边变了通知另一边</td>
+<td>观察者、中介者</td>
+<td>事件总线、<code>addEventListener</code>、<code>Signal</code></td>
+</tr>
+<tr>
+<td>一串处理者轮流试</td>
+<td>责任链、装饰器、洋葱</td>
+<td>数组 <code>reduce</code> 出来的嵌套闭包</td>
+</tr>
+<tr>
+<td>把「要做的事」变成值</td>
+<td>命令</td>
+<td><code>{ run, undo }</code> 对象</td>
+</tr>
+<tr>
+<td>逐个取元素</td>
+<td>迭代器</td>
+<td><code>Symbol.iterator</code> 或生成器</td>
+</tr>
+<tr>
+<td>接口不兼容</td>
+<td>适配器、外观</td>
+<td>一层转换函数</td>
+</tr>
+<tr>
+<td>状态机</td>
+<td>状态</td>
+<td>一个 <code>state</code> 字段加一张转移表</td>
+</tr>
+</tbody></table>
+<p>这张表有个隐含信息：<strong>左边两列是面试词汇，右边一列是你实际会敲的东西</strong>。面试官问「用过哪些模式」，最好的答法是报右边那列，再补一句左边的名字。</p>
+<h3 id="本节速查"><a href="#本节速查" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>前端要背二十三个模式吗</td>
+<td>不用，常用十五种左右，且一半在 JS 里退化为语言特性</td>
+<td>无</td>
+</tr>
+<tr>
+<td>按什么分类更实用</td>
+<td>按「解决什么问题」分，不按创建/结构/行为分</td>
+<td>无</td>
+</tr>
+<tr>
+<td>为什么要学模式</td>
+<td>为了统一沟通词汇，不为了性能</td>
+<td>本文几乎每种模式都实测为净亏损</td>
+</tr>
+</tbody></table>
+<h2 id="二、创建型：单例、工厂、原型——在-JS-里只剩一个问题"><a href="#二、创建型：单例、工厂、原型——在-JS-里只剩一个问题" class="headerlink" title="二、创建型：单例、工厂、原型——在 JS 里只剩一个问题"></a>二、创建型：单例、工厂、原型——在 JS 里只剩一个问题</h2><h3 id="2-1-单例：模块系统已经免费给你了"><a href="#2-1-单例：模块系统已经免费给你了" class="headerlink" title="2.1 单例：模块系统已经免费给你了"></a>2.1 单例：模块系统已经免费给你了</h3><p>GoF 的单例要写私有构造函数加静态变量，因为那个年代没有模块作用域。JS 里一个 ES Module 顶层变量就是单例——模块天然只执行一次，<code>import</code> 拿到的是同一份引用。所以我先测了「单例复用」到底比「每次新建」省多少：</p>
+<p>我用同样的字段构造 20 万个对象，一组每次 <code>new</code> 并保留引用，另一组只复用同一个实例、把引用塞进数组。结果保留数组的净增是 2.023 MB，摊到 20 万个<strong>引用槽</strong>上，也就是 8 字节一个指针——<strong>实例本身的增量是 0，因为压根没建新实例</strong>。这告诉我们两件事：单例的内存收益是真的，但它在微基准上根本不构成对比项；而单例的代价也不在性能，在<strong>测试</strong>——全局可变状态会让用例互相污染，这是我在项目里最常见的单例反悔现场。</p>
+<h3 id="2-2-工厂-vs-字面量-vs-new：三者的差距比想象的小"><a href="#2-2-工厂-vs-字面量-vs-new：三者的差距比想象的小" class="headerlink" title="2.2 工厂 vs 字面量 vs new：三者的差距比想象的小"></a>2.2 工厂 vs 字面量 vs <code>new</code>：三者的差距比想象的小</h3><p>这是我这轮测得最认真的一组，因为网上流传「工厂函数比 <code>new</code> 快」或者反过来，两边都拿不出数。我的口径是：真的分配一个对象、把它写进一个环形数组、然后在 2048 轮之后再把它读回来——<strong>必须读回，否则 V8 的逃逸分析会把整个对象拆成栈上的标量，测出来是 0 纳秒</strong>。这个坑我踩过一次，第一版测出字面量分配只要 0.03 纳秒，显然被优化掉了，加了「跨轮读回」和一个只做加法的对照组（0.37 纳秒）之后数才站得住。</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>ns/次分配</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>对象字面量（逃逸，真实分配）</td>
+<td>7.44</td>
+<td>基线</td>
+</tr>
+<tr>
+<td><code>new Cls(...)</code></td>
+<td>7.09</td>
+<td>和字面量同档，略快在噪声内</td>
+</tr>
+<tr>
+<td>工厂函数 <code>fact(...)</code></td>
+<td>7.66</td>
+<td>同上，多一层调用</td>
+</tr>
+<tr>
+<td>对象池复用</td>
+<td>6.27</td>
+<td><strong>只省 16%</strong></td>
+</tr>
+<tr>
+<td><code>Object.create(null)</code> 加逐字段赋值</td>
+<td>28.89</td>
+<td>字面量的 3.9 倍</td>
+</tr>
+<tr>
+<td>字面量（未逃逸）</td>
+<td>0.49</td>
+<td>逃逸分析把对象整个消掉了</td>
+</tr>
+</tbody></table>
+<p>三个要点。第一，<strong>工厂、字面量、<code>new</code> 三者的性能是同一档，选哪个纯看可读性</strong>，别拿性能当理由。第二，<strong>对象池在 JS 里的收益远没有传说中大</strong>，16% 看着像优化，但代价是「用完必须显式归还、忘还就泄漏、还早了会数据串台」，这笔买卖在应用层几乎总是不划算；对象池真正有意义的是那条字段本身分配成本很高（比如 <code>TypedArray</code>、大字符串、跨线程转移）的场景，我的用例是三个小数字字段，本来就不贵。第三，<strong>空原型这个写法是有代价的</strong>——<code>Object.create(null)</code> 在分配阶段慢近 4 倍，在后续读写上更惨（下面第七节展开），别把它当免费的防御性写法。</p>
+<h3 id="2-3-原型模式：这大概是全篇最被低估的一条数据"><a href="#2-3-原型模式：这大概是全篇最被低估的一条数据" class="headerlink" title="2.3 原型模式：这大概是全篇最被低估的一条数据"></a>2.3 原型模式：这大概是全篇最被低估的一条数据</h3><p>同样 20 万个实例，三种放方法的方式：</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>B/实例</th>
+<th>相对裸对象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>只有三个数据字段（基线）</td>
+<td>58</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>方法挂在 <code>prototype</code> 上</td>
+<td>58</td>
+<td><strong>1.00</strong></td>
+</tr>
+<tr>
+<td>每个实例自己一份方法</td>
+<td>243</td>
+<td>4.19</td>
+</tr>
+<tr>
+<td>闭包私有方法</td>
+<td>203</td>
+<td>3.50</td>
+</tr>
+</tbody></table>
+<p><strong>把方法放到原型上，每实例成本精确地等于不放方法</strong>。因为那份函数对象属于构造函数、不属于实例，二十万个实例共享同一个 map，一次都不多分配。反过来，写成 <code>this.foo = function(){}</code> 或者在构造器里造闭包，每个实例要背上 185 到 145 字节的额外负担——这就是 GoF「享元模式」在 JS 里的全部真相：它不是某个框架的技巧，它就是 <code>prototype</code> 关键字本身。</p>
+<p>顺带说一个我以前的误解：我以为「每实例一份方法」的坏处主要是内存。实测下来它更实际的问题是<strong>方法身份不相等</strong>，<code>a.foo === b.foo</code> 为 false，导致依赖函数引用的缓存、解绑、注册表全部失效。闭包私有状态那 203 字节，就是「真私有」在 JS 里的挂牌价；如果你要的是「外部不要乱改」，<code>#field</code> 或者干脆一个下划线注释更便宜。</p>
+<h3 id="本节速查-1"><a href="#本节速查-1" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单例怎么实现最好</td>
+<td>直接一个模块顶层变量，别写 <code>getInstance</code></td>
+<td>复用实例每实例成本 0 B</td>
+</tr>
+<tr>
+<td>工厂函数比 new 快吗</td>
+<td>同档，别拿性能当理由</td>
+<td>7.44 / 7.09 / 7.66 ns</td>
+</tr>
+<tr>
+<td>对象池值得做吗</td>
+<td>小对象不值得，只省 16%</td>
+<td>7.44 → 6.27 ns</td>
+</tr>
+<tr>
+<td>方法放哪</td>
+<td>放 <code>prototype</code></td>
+<td>58 B 对 58 B，每实例零成本</td>
+</tr>
+<tr>
+<td>闭包私有贵在哪</td>
+<td>每实例 +145 B，且方法身份不等</td>
+<td>203 B vs 58 B</td>
+</tr>
+</tbody></table>
+<h2 id="三、结构型：代理和访问器的价格差得离谱"><a href="#三、结构型：代理和访问器的价格差得离谱" class="headerlink" title="三、结构型：代理和访问器的价格差得离谱"></a>三、结构型：代理和访问器的价格差得离谱</h2><h3 id="3-1-代理模式：Proxy-与-defineProperty-的正面比较"><a href="#3-1-代理模式：Proxy-与-defineProperty-的正面比较" class="headerlink" title="3.1 代理模式：Proxy 与 defineProperty 的正面比较"></a>3.1 代理模式：Proxy 与 defineProperty 的正面比较</h3><p>前端绕不开这一节，因为响应式就是它。我把四种写法放在同一个口径下测（三万个对象、十个字段、每个用例独立进程），只跑「读一个字段」和「写一个字段」：</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>读 ns/字段</th>
+<th>写 ns/字段</th>
+<th>相对裸对象读</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>裸对象</td>
+<td>0.587</td>
+<td>1.139</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td><code>Object.freeze</code> 后读</td>
+<td>0.438</td>
+<td>281.083</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>Proxy，trap 里 <code>Reflect.get/set</code> 透传</td>
+<td>28.662</td>
+<td>264.575</td>
+<td><strong>48.8 倍</strong></td>
+</tr>
+<tr>
+<td>Proxy，trap 里写 <code>o[k]</code> 且 <code>return true</code></td>
+<td>21.864</td>
+<td>16.958</td>
+<td>37.2 倍</td>
+</tr>
+<tr>
+<td><code>defineProperty</code> 访问器（getter/setter 各包一层闭包）</td>
+<td>13.663</td>
+<td>82.054</td>
+<td>23.3 倍</td>
+</tr>
+</tbody></table>
+<p>这里的信息量很大，我一条条说。</p>
+<p><strong>第一，Proxy 的透传写法是最贵的</strong>，读慢 49 倍写慢 232 倍。而 <code>Reflect.get(target, key, receiver)</code> 恰恰是所有教程推荐的「标准写法」——它存在是为了正确处理 <code>receiver</code> 语义，不是为了快。把 trap 换成直接 <code>o[k]</code> 并且只 <code>return true</code>（省掉 <code>receiver</code> 转发）能把写从 264.575 拉到 16.958，<strong>差 15 倍</strong>。这是一个非常具体的优化点：如果你的代理不需要继承 setter 语义，就别转 <code>receiver</code>。</p>
+<p><strong>第二，<code>Object.freeze</code> 的读写是完全不对称的</strong>。冻结之后读反而快了 25%（0.438 纳秒，全场最快），因为隐藏类被锁死、IC 可以激进优化；但写变成 281 纳秒——即使不在严格模式、即使这次写注定静默失败，它也没被优化掉。所以「冻结对象来提速」这个建议只对纯读场景成立。</p>
+<p><strong>第三，访问器比裸属性贵，但比 Proxy 便宜</strong>，读 13.663 对 28.662，写 82.054 对 264.575。这解释了为什么 Vue 2 那套 <code>defineProperty</code> 递归遍历的方案，在实际页面里跑得比很多人以为的要好。它的真正致命处不在速度，在<strong>改不了就得重来</strong>：新增一个属性观测不到，只能 <code>$set</code>，而且初始化要递归遍历整棵树。</p>
+<h3 id="3-2-结构层的内存：谁在偷偷吃你的堆"><a href="#3-2-结构层的内存：谁在偷偷吃你的堆" class="headerlink" title="3.2 结构层的内存：谁在偷偷吃你的堆"></a>3.2 结构层的内存：谁在偷偷吃你的堆</h3><p>内存我按「每实例多少字节」报，20 万个实例保留，三轮 <code>global.gc()</code> 之后取堆增量。这组数据的意义是：<strong>框架选型之外的实现细节，内存差得比 CPU 还夸张</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>模式写法</th>
+<th>B/实例</th>
+<th>相对裸对象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>观察者：订阅后立刻注销</td>
+<td>42</td>
+<td>0.72</td>
+</tr>
+<tr>
+<td>裸对象（基线）</td>
+<td>58</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>Proxy，共享同一个 handler</td>
+<td>91</td>
+<td>1.57</td>
+</tr>
+<tr>
+<td>观察者：订阅且不注销</td>
+<td>148</td>
+<td>2.55</td>
+</tr>
+<tr>
+<td><code>Object.create(null)</code> 字典对象</td>
+<td>187</td>
+<td>3.22</td>
+</tr>
+<tr>
+<td>闭包私有状态</td>
+<td>203</td>
+<td>3.50</td>
+</tr>
+<tr>
+<td>组合模式（节点自带 children 数组）</td>
+<td>223</td>
+<td>3.84</td>
+</tr>
+<tr>
+<td>命令对象（带 run 与 undo 两个闭包）</td>
+<td>251</td>
+<td>4.33</td>
+</tr>
+<tr>
+<td>每实例一份方法</td>
+<td>243</td>
+<td>4.19</td>
+</tr>
+<tr>
+<td>适配器（包一层 wrapper 加两个闭包）</td>
+<td>243</td>
+<td>4.19</td>
+</tr>
+<tr>
+<td>Proxy，每实例新建 handler</td>
+<td>243</td>
+<td>4.19</td>
+</tr>
+<tr>
+<td><strong>逐字段 defineProperty 访问器</strong></td>
+<td><strong>811</strong></td>
+<td><strong>14.0</strong></td>
+</tr>
+</tbody></table>
+<p>三件事值得单独讲。</p>
+<p><strong><code>accessor</code> 是全场最贵的写法，811 字节一个实例，是裸对象的 14 倍。</strong> 一个三百字段的表单模型，光访问器就要 24 万字节。这给「要不要给每个字段都装 getter/setter」提供了一个非常实际的判断：字段数少的对象（组件实例、DOM 节点包装）值得；字段多、数量大的列表项（一万行表格数据）不值得——这也是为什么后来的响应式方案都在往「代理整个容器、按需追踪」的方向走，而不是「遍历每个字段装访问器」。</p>
+<p><strong>Proxy 的 handler 要不要共享，差 2.7 倍</strong>：91 字节对 243 字节。handler 对象本身不贵，但每实例新建一个就意味着每实例多一个对象头加一份隐藏类。既然绝大多数 trap 逻辑跟实例无关，就把它提成模块级常量。</p>
+<p><strong>观察者不注销的内存代价是 148 对 42，三倍半。</strong> 这是我在生产里最容易见到的一类慢泄漏：一个列表组件反复挂载卸载，每次多留一份订阅和它闭包捕获的整个组件作用域。注意 148 字节只是「这一份订阅自己」的直接开销，它闭包里抓住的那个组件实例往往比这大几十倍——<strong>观察者模式真正的泄漏量不在观察者身上，在被捕获的东西上</strong>。</p>
+<h3 id="本节速查-2"><a href="#本节速查-2" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Proxy 响应式很慢吗</td>
+<td>透传写法读慢 49 倍写慢 232 倍</td>
+<td>28.662 / 264.575 ns</td>
+</tr>
+<tr>
+<td>能优化吗</td>
+<td>去掉 <code>receiver</code> 转发，写降到 16.958 ns</td>
+<td>15 倍差距</td>
+</tr>
+<tr>
+<td>Proxy 还是 defineProperty</td>
+<td>CPU 上访问器更快，内存上访问器慢 14 倍</td>
+<td>读 13.663 vs 28.662；811 B vs 91 B</td>
+</tr>
+<tr>
+<td>handler 该共享吗</td>
+<td>必须共享</td>
+<td>91 B vs 243 B</td>
+</tr>
+<tr>
+<td>冻结对象能提速吗</td>
+<td>只对读成立，写 281 ns</td>
+<td>0.438 / 281.083</td>
+</tr>
+<tr>
+<td>组合/命令模式贵吗</td>
+<td>每节点 223 B、每命令 251 B</td>
+<td>是裸对象的 3.8 到 4.3 倍</td>
+</tr>
+</tbody></table>
+<h2 id="四、行为型：策略、责任链、观察者、迭代器"><a href="#四、行为型：策略、责任链、观察者、迭代器" class="headerlink" title="四、行为型：策略、责任链、观察者、迭代器"></a>四、行为型：策略、责任链、观察者、迭代器</h2><h3 id="4-1-策略模式：那个流传最广的说法是错的"><a href="#4-1-策略模式：那个流传最广的说法是错的" class="headerlink" title="4.1 策略模式：那个流传最广的说法是错的"></a>4.1 策略模式：那个流传最广的说法是错的</h3><p>「把一长串 if-else 换成对象表，代码更清晰、性能更好」——前半句对，后半句我测不出来。</p>
+<p>八个分支、八万个随机序号，四种分发方式各跑一个独立进程，40 万次分发取中位数：</p>
+<table>
+<thead>
+<tr>
+<th>命中分布</th>
+<th>if 链</th>
+<th>switch</th>
+<th>对象表（无原型）</th>
+<th>Map</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>永远命中第 1 支</td>
+<td><strong>1.37</strong></td>
+<td><strong>1.35</strong></td>
+<td>4.93</td>
+<td>3.45</td>
+</tr>
+<tr>
+<td>永远命中第 8 支</td>
+<td>2.08</td>
+<td>2.10</td>
+<td>4.70</td>
+<td>3.69</td>
+</tr>
+<tr>
+<td>8 支随机命中</td>
+<td><strong>1.74</strong></td>
+<td>1.86</td>
+<td>18.42</td>
+<td>19.88</td>
+</tr>
+</tbody></table>
+<p>看到问题了？<strong>如果分支顺序按命中率排好，if 链几乎总是最快</strong>。恒定命中第 1 支时 if 只要 1.37 纳秒，因为整个条件链被 JIT 折成了直接跳转；对象表要 4.93 纳秒，因为它多付了一次哈希/属性查找加一次间接调用。更难看的是随机命中那一行：if 链因为分支预测好，从 1.37 只涨到 1.74；对象表从 4.93 涨到 18.42，<strong>四倍</strong>。原因是键在变、每次取到不同的函数身份，内联缓存从单态掉到多态甚至巨态——这个机制我在第七节详细讲。</p>
+<p>所以正确的说法是：<strong>策略模式的价值是可维护性和可扩展性，性能上它是负债</strong>。什么时候该还这笔债？两种情况。一是分支数超过七八个且经常增删，二是各分支体量很大（每个策略几十字符以上、里面还有自己的逻辑），这时候 15 纳秒的分发差价相对于策略本身的工作量已经完全淹没。反过来说，如果你的八个分支每个都是一行加法，那就老老实实写 <code>switch</code>——我在 8 路分发上测到 <code>switch</code> 和 if 链持平（1.35 对 1.37），它没有很多人说的那么玄学。</p>
+<p>顺带一句 Map：恒定命中时 Map 比对象表快（3.45 对 4.93），随机命中时反而最慢（19.88）。所以「字符串键用 Map 更快」这个经验法则只在键固定时成立。</p>
+<h3 id="4-2-责任链：整链长度是线性的，但常数很大"><a href="#4-2-责任链：整链长度是线性的，但常数很大" class="headerlink" title="4.2 责任链：整链长度是线性的，但常数很大"></a>4.2 责任链：整链长度是线性的，但常数很大</h3><p>一串处理者依次尝试、直到有人接手。我测了链长 1 到 256，分别看「命中第一个」和「命中最后一个」：</p>
+<table>
+<thead>
+<tr>
+<th>链长</th>
+<th>命中首 ns</th>
+<th>命中末 ns</th>
+<th>每跳 ns</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>18.87</td>
+<td>18.87</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4</td>
+<td>18.4</td>
+<td>63.4</td>
+<td>11.25</td>
+</tr>
+<tr>
+<td>16</td>
+<td>18.87</td>
+<td>170.27</td>
+<td>10.08</td>
+</tr>
+<tr>
+<td>64</td>
+<td>20.83</td>
+<td>1191.99</td>
+<td>18.6</td>
+</tr>
+<tr>
+<td>256</td>
+<td>20.49</td>
+<td>4094.73</td>
+<td>15.97</td>
+</tr>
+</tbody></table>
+<p>两个结论。<strong>命中第一个几乎恒定</strong>（18.4 到 20.83 纳秒），跟链长无关，这是责任链最好的一面。<strong>但链长是线性的</strong>，一整条 256 层走到底是 4.09 微秒，平均每跳 16 纳秒。这个「每跳 16 纳秒」就是模式税：每跳都要一次闭包调用、一次 <code>if (canHandle)</code>、一次 <code>this.next()</code> 转发。</p>
+<p>对比一下就明白了：同样 256 次判断，如果写成平铺的循环是每层 1.15 纳秒（见第六节洋葱的数据），<strong>责任链贵了 14 倍</strong>。所以责任链适合「低频、需要动态增删处理者」的场景——中间件、路由匹配、权限校验、事件冒泡；不适合放进每帧都跑的热路径。16 纳秒看着小，但一个滚动监听里跑 60 次乘 60 帧就是每秒 57 微秒，攒起来是能看见的。</p>
+<p>我还测到一个细节：链长为 1 时也要 18.87 纳秒，也就是说<strong>责任链有一笔约 18 纳秒的固定门槛费</strong>（建立 <code>next</code> 闭包链的那层间接）。只有一两个处理者时，别包链。</p>
+<h3 id="4-3-观察者-发布订阅：瓶颈从来不是广播"><a href="#4-3-观察者-发布订阅：瓶颈从来不是广播" class="headerlink" title="4.3 观察者 / 发布订阅：瓶颈从来不是广播"></a>4.3 观察者 / 发布订阅：瓶颈从来不是广播</h3><p>这组数据我想先给结论：<strong>广播本身根本不是问题，注销才是问题。</strong></p>
+<p>八个规模，从 1 个订阅者到 4096 个，测一次同步广播：</p>
+<table>
+<thead>
+<tr>
+<th>订阅者数</th>
+<th>一次 emit ns</th>
+<th>摊到每个订阅者 ns</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>1.2</td>
+<td>1.226</td>
+</tr>
+<tr>
+<td>4</td>
+<td>16.0</td>
+<td>3.988</td>
+</tr>
+<tr>
+<td>16</td>
+<td>66.2</td>
+<td>4.137</td>
+</tr>
+<tr>
+<td>64</td>
+<td>231.1</td>
+<td>3.611</td>
+</tr>
+<tr>
+<td>256</td>
+<td>947.2</td>
+<td>3.700</td>
+</tr>
+<tr>
+<td>1024</td>
+<td>3968.2</td>
+<td>3.875</td>
+</tr>
+<tr>
+<td>4096</td>
+<td>15025</td>
+<td>3.668</td>
+</tr>
+</tbody></table>
+<p><strong>完美线性，每个订阅者约 3.7 纳秒</strong>。4096 个订阅者一次广播是 15 微秒，占一帧（16.7 毫秒）的 0.09%。也就是说：一个中等复杂度的页面把全站的订阅者加起来到几千，通知一次是几十微秒级别，<strong>你在性能面板里根本找不到它</strong>。</p>
+<p>那观察者模式在生产里出过什么问题？只有两类，而且都不是速度问题。</p>
+<p>第一类是<strong>忘了注销</strong>。我在浏览器侧做了完整的泄漏演示：按 2000 到 20000 递增地造订阅者，每档测一次广播耗时——2000 个 0.005 毫秒、10000 个 0.030 毫秒、20000 个 0.060 毫秒，每订阅者恒定 2.5 到 3.1 纳秒。然后把 2 万个订阅全部注销（耗时 0.825 毫秒），广播立刻变成 0。<strong>内存那边同步印证</strong>：不注销 148 B/实例、注销 42 B/实例。这类 bug 的特征是「页面开久了越来越卡」，因为它单调递增，短时间测不出来。</p>
+<p>第二类是<strong>事件名当成字典键来查</strong>。很多事件总线内部是 <code>Map&lt;事件名, 订阅者数组&gt;</code>，广播时要先按键取数组。我用同进程版脚本测过不同事件名数量下的查表成本：1 个事件名 42.1 纳秒、100 个 53.7 纳秒、5000 个 97.3 纳秒。这组数有内联缓存串扰（多个用例共用同一个代码对象），只能当定性参考，但方向是明确的：<strong>事件名从几个涨到几千个，查表成本翻 2.3 倍</strong>。真实业务里 100 个事件名 × 共 1 万个订阅者，我实测一轮全量广播是 0.299 毫秒——依然不疼。</p>
+<p>顺手给一个容易被忽略的写法差异：<code>emit</code> 的时候把订阅者数组<strong>先复制一份再遍历</strong>（防止有人在回调里注销）是标准做法，但复制一份 4096 长数组的成本是内存分配，我测的分配基线是 7.44 纳秒一个三字段对象，数组更贵。所以高频事件（比如每帧触发的）要么用「打标记 + 批量清理」，要么约定回调里不许改订阅表。</p>
+<h3 id="4-4-迭代器：生成器是最漂亮也最贵的写法"><a href="#4-4-迭代器：生成器是最漂亮也最贵的写法" class="headerlink" title="4.4 迭代器：生成器是最漂亮也最贵的写法"></a>4.4 迭代器：生成器是最漂亮也最贵的写法</h3><p>同一个「过滤偶数再加一求和」，七种写法，10 万元素：</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>ns/元素</th>
+<th>相对索引</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>索引 <code>for</code></td>
+<td><strong>0.512</strong></td>
+<td>1.00</td>
+</tr>
+<tr>
+<td><code>for...of</code> 数组</td>
+<td>0.743</td>
+<td>1.45</td>
+</tr>
+<tr>
+<td>手写 <code>Symbol.iterator</code></td>
+<td>4.099</td>
+<td>8.01</td>
+</tr>
+<tr>
+<td><code>forEach</code></td>
+<td>4.689</td>
+<td>9.16</td>
+</tr>
+<tr>
+<td><code>reduce</code></td>
+<td>4.729</td>
+<td>9.24</td>
+</tr>
+<tr>
+<td><code>filter</code> + <code>map</code> 流水线</td>
+<td>8.216</td>
+<td>16.0</td>
+</tr>
+<tr>
+<td><strong>生成器惰性序列</strong></td>
+<td><strong>12.894</strong></td>
+<td><strong>25.2</strong></td>
+</tr>
+</tbody></table>
+<p>生成器慢 25 倍，这个数我一开始不太信，专门在浏览器里复跑了一遍：50 万元素，索引循环 3.2 毫秒、<code>forEach</code> 3.4 毫秒、<code>filter+map+reduce</code> 流水线 9.3 毫秒、生成器 11.4 毫秒。比例和 Node 一致（流水线是索引的 2.9 倍、生成器 3.6 倍），绝对值比 Node 那边温和一些，大概是浏览器侧优化激进度和数组尺寸不同。</p>
+<p>流水线慢在哪：<code>filter</code> 和 <code>map</code> 各生成一个完整的中间数组，10 万元素意味着两次分配加两次遍历，光内存带宽就把时间翻倍了。生成器更慢在于每次 <code>next()</code> 都要在「挂起帧」和「恢复帧」之间切一次，V8 没法把它像普通循环那样展开。</p>
+<p><code>for...of</code> 对<strong>数组</strong>只慢 45%，这一条值得单独记：很多人以为 <code>for...of</code> 一定慢得多，实际它遍历数组时会走快速路径（引擎跳过迭代器协议、直接按索引取）。真正贵的是给自定义对象实现 <code>Symbol.iterator</code>——那是 8 倍。</p>
+<p>那这些差距重要吗？我实测的结论是：<strong>在 50 万元素这个量级上不重要</strong>。浏览器里所有用例的 <code>longtask</code> 数组都是空的、掉帧计数是 0、最大帧间隔在 19 到 40 毫秒之间波动（这个波动来自页面加载本身，不是我的计算）。3.2 毫秒和 11.4 毫秒都跨不过 50 毫秒门槛。<strong>迭代模式的选型要等到你处理百万级元素、或者在循环里做了重活时才浮出水面</strong>。这条我在第九节还会回来讲，因为那里有真正会掉帧的东西。</p>
+<h3 id="4-5-命令、中介者、状态、模板方法：一句话一个"><a href="#4-5-命令、中介者、状态、模板方法：一句话一个" class="headerlink" title="4.5 命令、中介者、状态、模板方法：一句话一个"></a>4.5 命令、中介者、状态、模板方法：一句话一个</h3><p><strong>命令模式</strong>（把操作封装成 <code>{ run, undo }</code>）实测 251 B/实例，是裸对象的 4.3 倍——两个闭包加一个对象头。它换来的是撤销栈、操作日志、批量重放。做编辑器、画布、可撤销表单时它是唯一合理选择，这时候 251 字节换的是「用户按 Ctrl+Z 不用重做三分钟」。做 CRUD 列表就别用了。顺带一个技巧：<code>run</code> 和 <code>undo</code> 别用两个箭头函数（那就是每实例两份），把它们放到一个共享的 <code>prototype</code> 上、只把参数存成字段，能回到 58 B 一档。</p>
+<p><strong>中介者模式</strong>（组件之间不直接说话，都走中枢）本质就是观察者加一张路由表。它的代价不在 CPU 而在<strong>可追踪性</strong>：调试时你看不见调用关系，因为栈被中枢切断了。我在真实项目里的规则是「跨模块通信走中介者，同一模块内直接调」，理由是同一模块内直连的调用栈能一眼读通，跨模块本来就要靠日志。</p>
+<p><strong>状态模式</strong>在 JS 里就是「一个 <code>state</code> 字符串加一张转移表」，也就是策略模式的一个特例，所以它继承了 4.1 节全部的性能结论（表比 <code>switch</code> 慢，但状态机数量少时根本不值得优化）。它真正的收益是把「哪个状态能响应哪个事件」这件事变成一张可以打印出来、可以断言合法性的数据——状态数超过五个我就上图。详见 <a href="/2026/120548727.html">复杂表单状态管理组件设计思路</a> 里那张转移表。</p>
+<p><strong>模板方法</strong>在 JS 里几乎不写成继承，而是写成高阶函数（<code>function withRetry(task, opts)</code>）。这是 GoF 模式在 JS 里退化的典型例子：父类占位方法这个技巧，存在的理由就是子类不能重写函数指针。</p>
+<h3 id="本节速查-3"><a href="#本节速查-3" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>策略表比 if 快吗</td>
+<td>慢，恒定命中慢 3.6 倍、随机命中慢 10.6 倍</td>
+<td>if 1.37/1.74 vs 表 4.93/18.42 ns</td>
+</tr>
+<tr>
+<td>责任链成本怎么算</td>
+<td>固定门槛 18.87 ns + 每跳 16 ns，链长线性</td>
+<td>256 层走到底 4.09 μs</td>
+</tr>
+<tr>
+<td>发布订阅会拖慢页面吗</td>
+<td>广播本身不会，3.7 ns/订阅者</td>
+<td>4096 订阅 = 15 μs</td>
+</tr>
+<tr>
+<td>观察者真正的坑</td>
+<td>忘注销：内存 3.5 倍、成本单调涨</td>
+<td>148 B vs 42 B</td>
+</tr>
+<tr>
+<td>生成器值得吗</td>
+<td>好看但慢 25 倍，百万级以下无感</td>
+<td>12.894 vs 0.512 ns/元素</td>
+</tr>
+<tr>
+<td>命令模式开销</td>
+<td>251 B/实例，换撤销栈值</td>
+<td>是裸对象 4.33 倍</td>
+</tr>
+</tbody></table>
+<h2 id="五、JS-特有的那几种，GoF-表上没有"><a href="#五、JS-特有的那几种，GoF-表上没有" class="headerlink" title="五、JS 特有的那几种，GoF 表上没有"></a>五、JS 特有的那几种，GoF 表上没有</h2><p>GoF 那本书没写下面这几个，但它们在前端代码里出现的频率比任何模式都高：</p>
+<p><strong>模块模式</strong>。IIFE 返回一个对象，私有变量藏在闭包里。ESM 出现之后你不需要手写它了——<code>import</code>/<code>export</code> 就是模块模式，而且更好（可静态分析、可 tree-shake、可循环引用检测）。这一条的实际影响是：<strong>别再手写 IIFE 包一层返回对象了</strong>（形如 <code>var Utils = (function(){ ... })()</code>），它也顺便解释了为什么单例不需要 <code>getInstance</code>。</p>
+<p><strong>原型链继承</strong>。这是 JS 唯一一个「结构性」的、由引擎直接支持的模式。它的性能含义在第七节，但用法上的结论很简单：<strong>继承用于「is-a 且行为要共享」，其他一切情况用组合</strong>。前端代码里最常见的错误是为了复用两个方法去建一条三层继承链，结果字段初始化顺序变成隐式契约。</p>
+<p><strong>闭包与高阶函数</strong>。这是 JS 表达策略、装饰器、命令、模板方法的原语，所以它不属于「一个模式」而属于「让那十个模式变简单的机制」。代价我在第四节测过：一份闭包捕获约 145 到 185 字节，函数身份不再相等，<code>removeEventListener</code> 会失效（因为传进去的已经不是同一个引用）。<strong>这条是前端最实用的一个检查项：只要你在循环里 <code>addEventListener(()=&gt;{...})</code>，你后面就一定解不掉</strong>。我在浏览器侧的事件委托实验里正是靠这个理由把「逐个绑定」判掉的。</p>
+<p><strong>Mixin / 对象组合</strong>。<code>Object.assign(target, ...mixins)</code> 或者 <code>class extends Base(Mixin)</code>。它解决的是多继承想解决的问题，但有个隐藏代价我要提醒：<strong>mixin 之间共享命名空间，字段会撞车</strong>。而且撞车之后每个 mixin 都在实例上直接铺字段，对象形状变得又宽又乱，第七节会看到那对 IC 的杀伤。</p>
+<p><strong>函数式管道 / 组合</strong>。<code>pipe(f, g, h)</code>。它让代码可读性变好，但性能上等价于 4.4 节的流水线（每步一个中间值）。我在洋葱那一节给了嵌套函数的对照数据，<code>pipe</code> 属于「平铺」那一类（每层 1.15 纳秒），比洋葱（每层 13 纳秒）便宜得多——<strong>这是把中间件写成一维数组而不是嵌套闭包的一个真实理由</strong>。</p>
+<h3 id="本节速查-4"><a href="#本节速查-4" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>还要手写模块模式吗</td>
+<td>不用，ESM 已经是它</td>
+<td>无</td>
+</tr>
+<tr>
+<td>什么时候用继承</td>
+<td>is-a 且要共享方法，否则用组合</td>
+<td>原型方法每实例 0 B</td>
+</tr>
+<tr>
+<td>闭包的成本是什么</td>
+<td>每份 145 到 185 B，函数身份不等</td>
+<td>203 B vs 58 B</td>
+</tr>
+<tr>
+<td>Mixin 的隐患</td>
+<td>字段撞车 + 形状变乱拖慢 IC</td>
+<td>形状 5 种起读慢 7 倍</td>
+</tr>
+<tr>
+<td>pipe 比中间件便宜吗</td>
+<td>便宜约 11 倍</td>
+<td>1.15 vs 13.17 ns/层</td>
+</tr>
+</tbody></table>
+<h2 id="六、框架层：洋葱模型和虚拟-DOM-到底在付什么钱"><a href="#六、框架层：洋葱模型和虚拟-DOM-到底在付什么钱" class="headerlink" title="六、框架层：洋葱模型和虚拟 DOM 到底在付什么钱"></a>六、框架层：洋葱模型和虚拟 DOM 到底在付什么钱</h2><h3 id="6-1-洋葱模型：Koa-那种嵌套的代价是每层-13-纳秒，而且随层数恶化"><a href="#6-1-洋葱模型：Koa-那种嵌套的代价是每层-13-纳秒，而且随层数恶化" class="headerlink" title="6.1 洋葱模型：Koa 那种嵌套的代价是每层 13 纳秒，而且随层数恶化"></a>6.1 洋葱模型：Koa 那种嵌套的代价是每层 13 纳秒，而且随层数恶化</h3><p>前端现在到处都是洋葱：Koa 中间件、Axios 拦截器、Redux 的 <code>applyMiddleware</code>、Express、一堆插件系统。它的实现是把 N 个函数包成 N 层嵌套闭包，然后调用最外层。我拿同一批函数体做了两种接法：</p>
+<table>
+<thead>
+<tr>
+<th>层数</th>
+<th>洋葱总 ns</th>
+<th>洋葱每层 ns</th>
+<th>平铺总 ns</th>
+<th>平铺每层 ns</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>0.37</td>
+<td>0.37</td>
+<td>1.72</td>
+<td>1.72</td>
+</tr>
+<tr>
+<td>5</td>
+<td>24.68</td>
+<td>4.936</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10</td>
+<td>82.28</td>
+<td><strong>8.228</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>30</td>
+<td>271.28</td>
+<td>9.043</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>80</td>
+<td>876.82</td>
+<td>10.96</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>200</td>
+<td>2634.8</td>
+<td><strong>13.174</strong></td>
+<td>230.8</td>
+<td><strong>1.154</strong></td>
+</tr>
+</tbody></table>
+<p>三条结论，一条比一条反直觉。</p>
+<p><strong>第一，洋葱每层的成本不是常数，它随层数增长</strong>：5 层时 4.94 纳秒，200 层时 13.17 纳秒，涨到 2.7 倍。原因是每一层的 <code>await next()</code> 都是一次真实的闭包调用加一次状态检查，嵌套 200 层意味着栈上 200 个不同的调用点，每个点的内联缓存形状都不一样，越深越退化成通用调用。<strong>这是「洋葱不适合深链」的机器级别证据</strong>。</p>
+<p><strong>第二，平铺（同一批函数依次调用，不嵌套）每层恒定 1.15 纳秒，从 1 层到 200 层一点没变</strong>。洋葱比平铺贵 11 倍（13.17 对 1.15）。</p>
+<p><strong>第三，洋葱买的是「后置逻辑」和「短路」</strong>。如果你不需要在下游返回之后再做点事、也不需要跳过下游，那这个模式对你是纯亏——应该用一维数组 <code>for</code> 循环跑过去。这一条能直接指导插件系统设计：把中间件分成两类（能 <code>next()</code> 的和纯顺序执行的），别为了统一 API 把后者也塞进洋葱。200 层的极端例子在真实项目里少见，但 10 到 30 层很常见（一层日志、一层鉴权、一层重试、一层序列化……），那对应的每层税是 8 到 9 纳秒，乘以每秒一万次请求就是 80 到 90 微秒——能看见。</p>
+<h3 id="6-2-虚拟-DOM-与-diff：模式层要付的两笔钱"><a href="#6-2-虚拟-DOM-与-diff：模式层要付的两笔钱" class="headerlink" title="6.2 虚拟 DOM 与 diff：模式层要付的两笔钱"></a>6.2 虚拟 DOM 与 diff：模式层要付的两笔钱</h3><p>「用 JS 对象描述 UI，再 diff 出最小补丁」本质上是<strong>组合模式（节点树）加命令模式（补丁即命令）</strong>。所以第一节的数据直接适用于它：组合节点自带 children 数组是 223 B/个。</p>
+<p>这解释了虚拟 DOM 的内存账：一屏 2000 个节点，两份树（当前与上一个）就是 4000 × 223 ≈ 0.9 MB。这个数量级本身不算灾难，但它会随列表长度线性走——<strong>长列表要用虚拟列表把同时存活的虚拟节点数砍下来</strong>，做法我写在 <a href="/2026/120445140.html">虚拟列表</a> 里，那里连「为什么不能只靠 CSS」一起测过。</p>
+<p>diff 这一侧我没测（未实测清单里有它），但它的模式属性值得点一句：<code>key</code> 的作用是<strong>把「身份」从数组下标变成显式的值</strong>，从而把 diff 从「形状对比」降级为「字典查找」。这和第四节策略表那行数据是同一件事的两面——显式的键查找比结构推断便宜、也更可预测。</p>
+<h3 id="本节速查-5"><a href="#本节速查-5" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>洋葱中间件贵吗</td>
+<td>每层 13 纳秒，且随层数恶化</td>
+<td>5 层 4.94 → 200 层 13.17 ns</td>
+</tr>
+<tr>
+<td>换成顺序数组呢</td>
+<td>恒定 1.15 纳秒，便宜 11 倍</td>
+<td>平铺 200 层 230.8 ns</td>
+</tr>
+<tr>
+<td>什么时候必须用洋葱</td>
+<td>需要后置逻辑或短路</td>
+<td>否则用平铺</td>
+</tr>
+<tr>
+<td>虚拟 DOM 的内存账</td>
+<td>组合节点 223 B/个 × 两份树</td>
+<td>2000 节点约 0.9 MB</td>
+</tr>
+</tbody></table>
+<h2 id="七、真正决定速度的东西：隐藏类与内联缓存"><a href="#七、真正决定速度的东西：隐藏类与内联缓存" class="headerlink" title="七、真正决定速度的东西：隐藏类与内联缓存"></a>七、真正决定速度的东西：隐藏类与内联缓存</h2><p>这一节不是设计模式，但它是我这篇文章里最重要的一节。原因是：<strong>上面每一种模式的性能差异，几乎都能用这一节解释</strong>；而且它给出的建议比「选哪个模式」有实际价值得多。</p>
+<h3 id="7-1-形状数量有一个硬拐点在-4-到-5-之间"><a href="#7-1-形状数量有一个硬拐点在-4-到-5-之间" class="headerlink" title="7.1 形状数量有一个硬拐点在 4 到 5 之间"></a>7.1 形状数量有一个硬拐点在 4 到 5 之间</h3><p>我构造了若干个数组，每个数组里是一万个「两个字段」的对象，然后按索引轮转访问、读两个字段并累加。唯一的变量是这批对象有几种隐藏类（<code>map</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>数组里对象形状的种类数</th>
+<th>读 ns/元素</th>
+<th>相对单形状</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1（所有对象同形状、同声明顺序）</td>
+<td><strong>0.689</strong></td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>1（字段声明顺序相反，但每数组内一致）</td>
+<td>0.704</td>
+<td>1.02</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.723</td>
+<td>1.05</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.803</td>
+<td>1.17</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>5.613</strong></td>
+<td><strong>8.15</strong></td>
+</tr>
+<tr>
+<td>8</td>
+<td>5.627</td>
+<td>8.17</td>
+</tr>
+</tbody></table>
+<p><strong>从 4 种到 5 种，读慢 7.0 倍。</strong> 这就是 V8 多态内联缓存的容量：一个访问点最多记四个不同的 map，第五个进来就退化成通用查找。写操作上是同样的形状——1 种 1.04、4 种 1.18、8 种 7.193，拐点同样卡在 4 到 5。</p>
+<p>这条数据对写代码的直接影响，比我前面讲的所有模式都大：</p>
+<ul>
+<li><strong>同一批对象必须有同一份「初始化顺序」</strong>。看第 2 行：字段声明顺序相反也能保持 0.704 纳秒，因为它仍然是「一种形状」——只要在构造点写全，顺序不同不影响。但一旦有的对象先写 <code>a</code>、有的先写 <code>b</code>，就是两种形状。</li>
+<li><strong>条件地往对象上加字段是隐形杀手</strong>。<code>if (x) obj.extra = 1</code> 会让 <code>obj</code> 在运行期出现两种形状；如果这个 <code>if</code> 有两个互斥分支，就是三种。合并成一个「所有字段都在构造时写定，不要就用默认值」能拿回 8 倍。</li>
+<li><strong>多态本身不是灾难，第五种才是</strong>。2 种和 4 种只比单形状慢 5% 和 17%，所以为了代码清晰做一层包装是免费的，别为这个纠结。</li>
+</ul>
+<p>我还测了两个会掉进同一个坑的写法：<code>Object.create(null)</code> 的对象读 8.498 纳秒（单形状的 12.3 倍），因为空原型对象不能走正常的 map 链、属性访问落到通用路径。<strong>这就是我在 2.2 节说「别把 <code>Object.create(null)</code> 当免费防御性写法」的原因</strong>——它防的是原型链污染，付的是十二倍读放大和一个 187 B 的实例。字典模式对象（我造了 130 个动态键的那个）读 62.943 纳秒、写 21.801 纳秒，是单形状的 91 倍：字段数超过一百多之后 V8 会把对象切成字典模式，属性访问变成一次哈希查找。</p>
+<p><code>delete</code> 那行值得单独一句：被 <code>delete</code> 过的对象读 0.765、写 1.016，几乎无损。所以「<code>delete</code> 会让对象变慢」这个流传很广的说法在<strong>后续访问</strong>层面基本不成立——它的代价是把它自己的形状变了一档（变成另一种 map，于是和没删过的那批一起构成多态）。「用 <code>obj.x = undefined</code> 代替 delete」这个建议，主要价值是让形状保持不变，而不是让 <code>delete</code> 变快。</p>
+<h3 id="7-2-为什么-Proxy-慢：不是-trap-调用贵，是-IC-失效"><a href="#7-2-为什么-Proxy-慢：不是-trap-调用贵，是-IC-失效" class="headerlink" title="7.2 为什么 Proxy 慢：不是 trap 调用贵，是 IC 失效"></a>7.2 为什么 Proxy 慢：不是 trap 调用贵，是 IC 失效</h3><p>把 3.1 和 7.1 两节的数据放在一起就清楚了。裸对象读 0.587 纳秒，是因为 V8 能把「这个形状的 <code>a</code> 字段在第 0 槽」烘进机器码；换成 Proxy，同一个访问点每次都要走完整的 ES 语义：先查代理对象自己的 <code>[[ProxyHandler]]</code>、再调 trap 函数、trap 内部再做一次真实属性访问。<strong>中间那次 trap 调用打断了内联，而且 trap 本身是「多态的调用点」（不同实例可以配不同 handler）</strong>。</p>
+<p>我特意做了一组拆解实验来验证这个解释。如果瓶颈只是「多一次函数调用」，那 Proxy 的读应该和访问器差不多贵（访问器也是多一次调用）。实测：访问器读 13.663、Proxy 透传读 28.662 ——<strong>Proxy 还是贵一倍</strong>，多的那一倍正是 handler 查找和语义检查。而把 trap 里的 <code>Reflect.get(o,k,r)</code> 换成 <code>o[k]</code> 能省掉 <code>receiver</code> 转发，读从 28.662 到 21.864，写从 264.575 到 16.958。写侧的差距能到 15 倍，说明 <code>Reflect.set</code> 的完整语义校验（原型链上有没有 setter、能不能扩展、<code>receiver</code> 指向谁）就是主要成本。</p>
+<h3 id="7-3-一个诚实的补充：同进程串扰让我第一版数据全废了"><a href="#7-3-一个诚实的补充：同进程串扰让我第一版数据全废了" class="headerlink" title="7.3 一个诚实的补充：同进程串扰让我第一版数据全废了"></a>7.3 一个诚实的补充：同进程串扰让我第一版数据全废了</h3><p>这一段我要交代一个自己犯的错误，因为它同时也是这一系列文章的方法论。</p>
+<p>我最初把所有 Proxy 变体塞在同一个脚本里连续测，跑出来的数是「裸对象读 0.587、相对倍率 1.1 和 0.8」——<strong>倍率算出来比 1 还小，说明基线本身被污染了</strong>。原因是同一个箭头函数代码对象先后处理了五种不同形状，它的 IC 在第一个用例结束时就已经是多态的，第二个用例拿到的基线根本不是单态最优值。修法是本文所有数据都用的那条规则：<strong>一个用例一个进程、热点函数在运行时用 <code>new Function</code> 现场编译</strong>。这样每种形状都有自己干净的代码对象和 IC 状态。</p>
+<p>同类的坑还有两个。一个是<strong>预热不足</strong>：V8 分层编译，热点判定要跑够次数才升级到 TurboFan，我用「4 轮小预热 + 4 轮同量级预热 + 7 到 9 次正式测量取中位数」，并明确报告最小值、中位数和最大值。另一个是<strong>逃逸分析</strong>，就是 2.2 节那个 0.03 纳秒的笑话——你以为在测分配，其实对象根本没进堆。所以我加了 <code>add-only</code> 对照组（0.37 纳秒）：任何低于这个数的「分配成本」都是被优化掉的证据。</p>
+<h3 id="本节速查-6"><a href="#本节速查-6" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>V8 内联缓存能装几种形状</td>
+<td>4 种，第 5 种塌方</td>
+<td>4 种 0.803 → 5 种 5.613 ns</td>
+</tr>
+<tr>
+<td>条件加字段有害吗</td>
+<td>有害，制造多态</td>
+<td>拐点后读慢 7 倍</td>
+</tr>
+<tr>
+<td><code>Object.create(null)</code> 值得吗</td>
+<td>纯读场景不值得</td>
+<td>8.498 vs 0.689，12.3 倍</td>
+</tr>
+<tr>
+<td><code>delete</code> 会永久变慢吗</td>
+<td>不会，只是换了个形状</td>
+<td>读 0.765、写 1.016</td>
+</tr>
+<tr>
+<td>Proxy 慢的根因</td>
+<td>trap 打断内联 + handler 多态</td>
+<td>比访问器还贵一倍</td>
+</tr>
+<tr>
+<td>微基准最容易错在哪</td>
+<td>IC 串扰、预热不足、逃逸分析</td>
+<td>倍率算出 0.8 就是证据</td>
+</tr>
+</tbody></table>
+<h2 id="八、备忘录模式：一个-Map-的两种人生"><a href="#八、备忘录模式：一个-Map-的两种人生" class="headerlink" title="八、备忘录模式：一个 Map 的两种人生"></a>八、备忘录模式：一个 Map 的两种人生</h2><p>备忘录（Memoization）是前端最常随手就写的模式：<code>const cache = new Map()</code>，命中就返回。它有两种人生，差别在<strong>有没有上限</strong>。</p>
+<p>我用同一个口径测了两种写法，20 万次调用、每次一个新键，三轮垃圾回收后看堆：</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>堆净增</th>
+<th>摊到每个缓存项</th>
+<th>长期趋势</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>无限增长的 Map（只 <code>set</code>）</td>
+<td>24.664 MB</td>
+<td><strong>约 129 B/键值对</strong></td>
+<td>单调上涨，永不回落</td>
+</tr>
+<tr>
+<td>定长 2000 项的 LRU</td>
+<td>0.369 MB</td>
+<td>约 193 B/项（含腾挪开销）</td>
+<td><strong>封顶</strong></td>
+</tr>
+</tbody></table>
+<p>129 字节一个键值对，拆开看就是：字符串键本身、Map 的哈希桶、值对象（我存的是 <code>{v, t}</code>）。「一个缓存能有多大」这个问题因此有了非常朴素的算法：<strong>缓存项数乘 130 字节，再加值对象自己的体量</strong>。存用户详情（假设 1 KB）的话，一万条就是 11 MB——在手机浏览器里这是能直接把页面推近内存压力的量级。</p>
+<p>而 LRU 那一行才是我真正想让面试时讲出来的东西：<strong>它的净增不随调用次数增长</strong>（0.369 MB 封顶），因为淘汰在回收前面的项。多付的那部分每项摊到 193 字节，是 <code>has</code>、<code>delete</code>、重新 <code>set</code> 腾挪出来的临时对象——<strong>这个「贵 50%」就是「不会失控」的价格，我认为非常便宜</strong>。</p>
+<p>同一批测试里我还量了缓存失效的成本（用 <code>delete</code> 逐键删），以及第三种常见实现「拿普通对象当表」。后者我强烈建议别用：3.2 节的 <code>nullproto</code> 数据显示空原型对象 187 B/实例、读 8.498 纳秒；而如果用带原型的普通对象当表，<code>cache['constructor']</code> 这类键会命中原型链上的东西，静默给出错误结果。这个坑我在 <a href="/2026/120560471.html">JS 数组常见去重方法</a> 里用对象哈希去重时实测过两种方向相反的错误。完整的缓存方案对比（<code>Map</code>、<code>WeakMap</code>、<code>sessionStorage</code>、Service Worker、IndexedDB）写在 <a href="/2021/022546100.html">前端常用缓存方法</a>。</p>
+<h3 id="本节速查-7"><a href="#本节速查-7" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一个 Map 缓存项多大</td>
+<td>约 129 B/键值对，再叠值对象</td>
+<td>20 万项 24.664 MB</td>
+</tr>
+<tr>
+<td>LRU 值得吗</td>
+<td>值，成本封顶、每项多 50%</td>
+<td>0.369 MB 封顶对 24.664 MB 单调涨</td>
+</tr>
+<tr>
+<td>能用普通对象当表吗</td>
+<td>别用，原型链会串进来</td>
+<td>空原型版 187 B / 8.498 ns</td>
+</tr>
+<tr>
+<td>怎么估缓存内存</td>
+<td>项数 × 130 B + 值对象</td>
+<td>同上</td>
+</tr>
+</tbody></table>
+<h2 id="九、浏览器侧：会掉帧的是-DOM，不是设计模式"><a href="#九、浏览器侧：会掉帧的是-DOM，不是设计模式" class="headerlink" title="九、浏览器侧：会掉帧的是 DOM，不是设计模式"></a>九、浏览器侧：会掉帧的是 DOM，不是设计模式</h2><p>前面八节全是纯 JS 原语的测量。这一节把模式放回浏览器，因为<strong>前端的性能预算是每帧 16.7 毫秒，而真正吃掉它的是排版、绘制和 DOM，不是函数调用</strong>。</p>
+<h3 id="9-1-事件委托省的是注册，不是分发"><a href="#9-1-事件委托省的是注册，不是分发" class="headerlink" title="9.1 事件委托省的是注册，不是分发"></a>9.1 事件委托省的是注册，不是分发</h3><p>D1 页面：造 N 个 <code>div</code>，比较三种做法。</p>
+<table>
+<thead>
+<tr>
+<th>节点数</th>
+<th>逐个绑定 bindMs</th>
+<th>事件委托 bindMs</th>
+<th>逐个注销</th>
+<th>委托注销</th>
+<th>逐个分发 ns/次</th>
+<th>委托分发 ns/次</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1000</td>
+<td>0.34 至 0.66</td>
+<td>0.00</td>
+<td>0.19 至 0.23</td>
+<td>0.01 至 0.02</td>
+<td>3523 至 3513</td>
+<td>3243 至 3220</td>
+</tr>
+<tr>
+<td>10000</td>
+<td>3.93</td>
+<td>0.02</td>
+<td>3.30</td>
+<td>0.01</td>
+<td>4232</td>
+<td>5120</td>
+</tr>
+<tr>
+<td>50000</td>
+<td><strong>16.41</strong></td>
+<td><strong>0.03</strong></td>
+<td><strong>10.41</strong></td>
+<td>0.02</td>
+<td>3372</td>
+<td>3432</td>
+</tr>
+</tbody></table>
+<p>绑定侧的差距非常大：五万节点逐个绑要 16.41 毫秒、注销要 10.41 毫秒，委托是 0.03 和 0.02 毫秒——<strong>547 倍和 520 倍</strong>。</p>
+<p>但请看最后两列：<strong>单次点击的分发耗时，逐个绑定和委托几乎完全一样，都是 3.2 到 5.1 微秒</strong>。而且这个数是纯 JS 原语的几十倍——我在 Node 里测一次闭包调用是 0.37 纳秒级别，浏览器里一次 <code>dispatchEvent</code> 要 3400 纳秒。也就是说<strong>分发成本 99% 花在浏览器自己的事件路径上（命中测试、构造 Event 对象、捕获与冒泡阶段），跟你的处理器怎么注册毫无关系</strong>。</p>
+<p>所以我前面在结论里写的那句话有了：<strong>事件委托的价值不是「让点击更快」，而是「让注册和注销变便宜」，以及顺带覆盖尚未存在的节点</strong>（这一条对动态列表是决定性的，它等于免掉了「新增行要不要补绑」这类问题）。我还测了第三种委托——不带 <code>data-*</code> 属性、靠 <code>parentElement</code> 往上找到容器——分发 3.168 微秒，比读属性版还略快一点，说明这段查找完全不是成本所在。</p>
+<p>至于「那要不要把所有监听都收敛到一个全局总线」，别。3400 纳秒一次的开销意味着分发频率才是问题：一个 60 帧的滚动监听加委托是每秒 20 万纳秒（0.2 毫秒）——可以接受，但节流仍然该做，具体写法见 <a href="/2021/120712612.html">JS 防抖和节流</a>。</p>
+<h3 id="9-2-DOM-节点池：这才是真正省下一倍的地方"><a href="#9-2-DOM-节点池：这才是真正省下一倍的地方" class="headerlink" title="9.2 DOM 节点池：这才是真正省下一倍的地方"></a>9.2 DOM 节点池：这才是真正省下一倍的地方</h3><p>D2 页面：重绘 N 行数据，四种策略。</p>
+<table>
+<thead>
+<tr>
+<th>行数</th>
+<th>每次新建元素 ns/行</th>
+<th>节点池复用</th>
+<th>原地只改文本</th>
+<th><code>innerHTML</code> 拼串</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>500</td>
+<td>860 至 980</td>
+<td>480 至 500</td>
+<td>420</td>
+<td>560 至 600</td>
+</tr>
+<tr>
+<td>2000</td>
+<td>865</td>
+<td>575</td>
+<td>420</td>
+<td>490</td>
+</tr>
+<tr>
+<td>10000</td>
+<td><strong>981</strong></td>
+<td><strong>430</strong></td>
+<td><strong>401</strong></td>
+<td>650</td>
+</tr>
+</tbody></table>
+<p><strong>每次删光重建是 981 纳秒一行，节点池复用是 430 纳秒，原地只改文本是 401 纳秒——省掉一半以上</strong>，而且这个比例在一万行时最干净（2.3 倍）。注意这三者的区别：节点池意味着「元素从文档里摘下来、存进数组、下次再塞回去」，原地更新意味着「元素一直挂在文档里，我只改 <code>textContent</code>」。后者更快，但它要求行数稳定；行数会变的列表（虚拟滚动、筛选后结果数变化），节点池就是正确解——<strong>这是对象池在 JS 里少数真正划算的地方</strong>，因为一个 DOM 元素的构造成本不是一个对象头，它连着布局树和绘制层。</p>
+<p>对比 2.2 节：纯 JS 小对象上对象池只省 16%（7.44 → 6.27 纳秒），DOM 节点上省 56%。<strong>同一个模式，收益差三个档次，差别全在被复用对象的构造成本上</strong>。这是我认为「设计模式要不要用」最靠谱的判断方式：别看模式的名字，算一次构造的钱。</p>
+<p>至于 <code>innerHTML</code> 拼串（650 纳秒/行），它比新建元素快是因为浏览器一次性解析整段 HTML，但代价是全量替换（丢焦点、丢滚动位置、丢原地状态）。我在虚拟列表那篇里对这条有更细的对照。</p>
+<h3 id="9-3-响应式三写法在浏览器里的复现，以及一个矛盾"><a href="#9-3-响应式三写法在浏览器里的复现，以及一个矛盾" class="headerlink" title="9.3 响应式三写法在浏览器里的复现，以及一个矛盾"></a>9.3 响应式三写法在浏览器里的复现，以及一个矛盾</h3><p>D3 页面把 3.1 节的三种写法原样搬到浏览器（每个 kind 用独立的函数对象避免 IC 串扰），2 万个对象 × 10 轮，复跑三次：</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>读 ns/元素</th>
+<th>写 ns/元素</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>裸对象</td>
+<td>0.78 至 0.83（一次离群 4.93）</td>
+<td>0.80 至 1.20</td>
+</tr>
+<tr>
+<td>Proxy + Reflect 透传</td>
+<td><strong>48.2 至 50.0</strong></td>
+<td><strong>137.6 至 156.8</strong></td>
+</tr>
+<tr>
+<td><code>defineProperty</code> 访问器</td>
+<td>13.4 至 14.6</td>
+<td>43.5 至 57.8</td>
+</tr>
+</tbody></table>
+<p>方向完全一致，倍率也基本吻合：Proxy 读放大 60 倍（Node 是 49 倍）。<strong>两个不一致的地方我要如实写出来</strong>。一是 Proxy 的写在浏览器里「只」慢 165 倍，Node 里是 232 倍——引擎版本与优化器决策不同，绝对倍率不要跨引擎引用。二是「裸对象」那一行有一次读到 4.93 纳秒的离群值（同批其他两次是 0.78 和 0.83），我把三次原始值都留着，是因为这类离群在微基准里太常见：<strong>只要你的对照组出现一次数量级跳变，就说明测量本身被环境干扰了</strong>（那一次页面正在做首屏排版），这种时候应该重跑，而不是取平均把它抹平。</p>
+<p>综合成一句可执行的话：<strong>响应式代理的开销要按「访问次数」而不是「对象个数」估</strong>。一个有 300 个字段的对象，只要读一次，代理税是 300 × 48 纳秒；但如果它在渲染里被读三十遍（模板、依赖收集、watch 回调），就是 300 × 48 × 30 ≈ 43 万纳秒 = 0.43 毫秒。这就是为什么所有现代方案都在往「代理容器、按需追踪、别在热路径里穿透」走。</p>
+<h3 id="9-4-迭代模式跑不出长任务"><a href="#9-4-迭代模式跑不出长任务" class="headerlink" title="9.4 迭代模式跑不出长任务"></a>9.4 迭代模式跑不出长任务</h3><p>这条是我原本没打算写、但被数据逼着写的。D5 页面 50 万元素，五种写法（结果值全部相同，都是 62500000000，说明测的是同一件事）：</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>ms</th>
+<th><code>longtask</code> 抓到几条</th>
+<th>掉帧计数</th>
+<th>最大帧间隔</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>索引 <code>for</code></td>
+<td>1.93 至 7.03，取 3.2</td>
+<td>0</td>
+<td>0</td>
+<td>20.2 至 40 ms</td>
+</tr>
+<tr>
+<td><code>forEach</code></td>
+<td>2.98 至 4.02，取 3.4</td>
+<td>0</td>
+<td>0</td>
+<td>19.1 至 24.2 ms</td>
+</tr>
+<tr>
+<td><code>filter</code> + <code>map</code> 流水线</td>
+<td>8.67 至 9.78，取 9.3</td>
+<td>0</td>
+<td>0</td>
+<td>19.2 至 24.5 ms</td>
+</tr>
+<tr>
+<td>生成器惰性序列</td>
+<td>9.29 至 15.23，取 11.4</td>
+<td>0</td>
+<td>0</td>
+<td>20.0 至 24.5 ms</td>
+</tr>
+<tr>
+<td><code>MessageChannel</code> 分片（25 片）</td>
+<td>3.70 至 9.00</td>
+<td>0</td>
+<td>0</td>
+<td>19.1 至 24.2 ms</td>
+</tr>
+<tr>
+<td>索引 <code>for</code>，500 万元素</td>
+<td>7.19 至 23.9</td>
+<td>0</td>
+<td>0</td>
+<td>37.5 至 40 ms</td>
+</tr>
+</tbody></table>
+<p><strong>没有一条长任务，掉帧计数全是 0</strong>。原因是长任务阈值是 50 毫秒，而我这几种写法最贵也只有 15.23 毫秒，连 500 万元的索引循环也没跨过。<strong>结论：迭代模式的选型差距（索引 3.2 毫秒对生成器 11.4 毫秒，3.6 倍）在真实页面上是「看不见」的</strong>。这不代表第七节的数据没意义——它意味着<strong>该被优化的地方在别处</strong>：同页面量级下，D2 那一万行重绘（981 纳秒/行 × 10000 = 9.8 毫秒）加上排版绘制才是把帧间隔推到 40 毫秒的东西。</p>
+<p>所以我把「分片」这一行留着，不是因为分片快（3.7 到 9.0 毫秒，甚至比同步版还慢、方差极大），而是因为它在真正超过 50 毫秒的场景里是<strong>唯一能让出主线程的手段</strong>：25 个分片之间各插一次宏任务，浏览器就能在缝隙里响应输入。分片正确性要靠状态机而不是靠计时器，具体写法我在 <a href="/2026/120448621.html">页面请求接口大规模并发</a> 里写过一版。</p>
+<h3 id="本节速查-8"><a href="#本节速查-8" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>事件委托让点击更快吗</td>
+<td>不，分发成本几乎不变</td>
+<td>3372 vs 3432 ns/次</td>
+</tr>
+<tr>
+<td>那委托省什么</td>
+<td>注册与注销，547 倍</td>
+<td>16.41 ms vs 0.03 ms @5 万节点</td>
+</tr>
+<tr>
+<td>DOM 复用值得做吗</td>
+<td>非常值得，省一半以上</td>
+<td>981 → 430 → 401 ns/行</td>
+</tr>
+<tr>
+<td>纯 JS 对象池呢</td>
+<td>只省 16%，别做</td>
+<td>7.44 → 6.27 ns</td>
+</tr>
+<tr>
+<td>改循环写法能治卡顿吗</td>
+<td>这个量级治不了</td>
+<td>全部用例 0 长任务、0 掉帧</td>
+</tr>
+<tr>
+<td>倍率能跨引擎引用吗</td>
+<td>不能，浏览器与 Node 差 1.4 倍</td>
+<td>Proxy 写 232 倍 vs 165 倍</td>
+</tr>
+</tbody></table>
+<h2 id="十、所以到底怎么选：我的四条判据"><a href="#十、所以到底怎么选：我的四条判据" class="headerlink" title="十、所以到底怎么选：我的四条判据"></a>十、所以到底怎么选：我的四条判据</h2><p>写完这些数据，我给自己定了几条很具体的规矩。它们不是「最佳实践」，是「我按实测价格表算过的取舍」。</p>
+<p><strong>判据一：先算构造成本，再决定要不要上模式。</strong> 同样叫「对象池」，DOM 节点上省 56%、小对象上省 16%，差别全在被复用东西的单价。任何模式落地之前先问一句：我要省掉的那一步，单价是多少纳秒、每秒发生多少次。</p>
+<p><strong>判据二：性能收益声称必须先过「形状关」。</strong> 只要改动会让同一批对象多出一种隐藏类、让某个调用点多出一种 handler、让某条链多包一层闭包，先假设它变慢，再测。7.1 节那个 4 到 5 之间的断崖是本文最该记住的一个数——<strong>它是唯一一个「改动很小、代价 7 倍」的坑</strong>，而且和模式选择无关，纯粹是写法问题。</p>
+<p><strong>判据三：可读性收益可以花钱买，但要买在冷路径上。</strong> 策略表比 if 慢十倍——如果这个分发一次要做几毫秒的实际工作，十倍的分发差价是零头；如果它是每帧跑几万次的热路径，那就写 <code>switch</code>。责任链、洋葱、命令、组合都属于「买清晰、付纳秒」，把它们安排在冷路径上，热路径只留索引循环和字面量对象。</p>
+<p><strong>判据四：模式的生命周期问题比模式的速度重要一百倍。</strong> 我这一篇里唯一真正会被当成线上事故的两条——观察者忘注销（148 B 对 42 B，成本单调涨）、缓存不设上限（24.664 MB 对 0.369 MB 封顶）——都不是「慢」，是「一直变差」。测性能时顺手测一次「重复创建并销毁一千次之后还剩多少」，比跑微基准更能救你。</p>
+<h3 id="本节速查-9"><a href="#本节速查-9" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>判断要不要池化</td>
+<td>看被复用对象的构造单价</td>
+<td>56% 对 16%</td>
+</tr>
+<tr>
+<td>最贵的隐形坑</td>
+<td>对象形状从 4 种变 5 种</td>
+<td>读慢 7.0 倍</td>
+</tr>
+<tr>
+<td>清晰性能买吗</td>
+<td>能，但只买在冷路径</td>
+<td>表比 if 慢 3.6 至 10.6 倍</td>
+</tr>
+<tr>
+<td>最该测的是什么</td>
+<td>生命周期结束后的残留</td>
+<td>148 B、24.664 MB 两组</td>
+</tr>
+</tbody></table>
+<h2 id="十一、我见过的反模式（每条都对应一个实测代价）"><a href="#十一、我见过的反模式（每条都对应一个实测代价）" class="headerlink" title="十一、我见过的反模式（每条都对应一个实测代价）"></a>十一、我见过的反模式（每条都对应一个实测代价）</h2><table>
+<thead>
+<tr>
+<th>反模式</th>
+<th>为什么是反模式</th>
+<th>本文实测代价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>「用策略模式优化性能」</td>
+<td>表比分支慢，选它是为了可扩展</td>
+<td>随机命中 18.42 对 1.74 ns</td>
+</tr>
+<tr>
+<td>给每个字段都装 getter/setter</td>
+<td>每实例 811 B，是裸对象 14 倍</td>
+<td>811 B / 读 13.663 ns</td>
+</tr>
+<tr>
+<td>Proxy 里无脑 <code>Reflect.get(t,k,r)</code></td>
+<td>透传最贵，写贵 15 倍</td>
+<td>264.575 对 16.958 ns</td>
+</tr>
+<tr>
+<td>循环里 <code>addEventListener(()=&gt;{})</code></td>
+<td>闭包函数身份不等，注销不掉</td>
+<td>203 B/份，且必须持有引用</td>
+</tr>
+<tr>
+<td>全局事件总线连内部通信也走</td>
+<td>切断调用栈，调试成本 &gt; 解耦收益</td>
+<td>广播仅 3.7 ns/订阅者，省不了什么</td>
+</tr>
+<tr>
+<td>事件总线不设注销约定</td>
+<td>内存单调涨，越开越卡</td>
+<td>148 对 42 B/实例</td>
+</tr>
+<tr>
+<td>缓存只 <code>set</code> 不淘汰</td>
+<td>无上限，键值对 129 B 起</td>
+<td>24.664 MB / 20 万项</td>
+</tr>
+<tr>
+<td><code>Object.create(null)</code> 当默认写法</td>
+<td>12.3 倍读放大加 3.2 倍内存</td>
+<td>8.498 ns、187 B</td>
+</tr>
+<tr>
+<td>条件地给对象补字段</td>
+<td>制造多态，越过 4 的形状就断崖</td>
+<td>0.803 → 5.613 ns</td>
+</tr>
+<tr>
+<td>用洋葱包不需要后置逻辑的插件</td>
+<td>每层 13 纳秒且随层数恶化</td>
+<td>平铺只要 1.15 纳秒</td>
+</tr>
+<tr>
+<td>责任链放热路径</td>
+<td>每跳 16 纳秒、链长线性</td>
+<td>256 层 4.09 μs</td>
+</tr>
+<tr>
+<td>拿微基准结论跨引擎引用</td>
+<td>浏览器与 Node 差 1.4 倍</td>
+<td>Proxy 写 232 对 165 倍</td>
+</tr>
+</tbody></table>
+<h2 id="十二、面试怎么答这道题"><a href="#十二、面试怎么答这道题" class="headerlink" title="十二、面试怎么答这道题"></a>十二、面试怎么答这道题</h2><p>这题我见过两种失败答法：背二十三个名字（然后被追问「用过哪个」），和只答「单例、观察者、工厂」（显得只会三个）。我推荐的答法是三层。</p>
+<p><strong>第一层给分类但立刻降级它</strong>：GoF 二十三个是按 C++ 的语言限制设计的，在 JS 里一大半会退化——工厂退化成「一个返回对象的函数」、单例退化成「一个模块顶层变量」、享元退化成「把方法放到 <code>prototype</code> 上」、模板方法退化成「高阶函数」，这些不需要模式就能拿到好处。</p>
+<p><strong>第二层报你真的用过的、并且带上代价</strong>：我会讲四件具体的事——策略表和它的分发实测、响应式在 Proxy 与访问器之间的选择、洋葱中间件与插件层数、发布订阅的注销约定。每件事我都能报出一个数，这比报模式名字可信得多。</p>
+<p><strong>第三层给判断力</strong>：设计模式解决的是变化隔离，不是性能；然后补上那句我觉得最值钱的话——<strong>前端代码的性能天花板由隐藏类和内联缓存决定，一个访问点最多容纳四种对象形状，第五种会让读慢七倍；所以任何模式的实现细节里，我最关心它有没有让对象形状变多、让闭包变长、让调用链变深。</strong></p>
+<p>如果面试官继续问「那你知道哪些模式在 JS 里被语言原生实现了」，这一节可以直接答五个：<code>prototype</code> 给了原型和享元、ESM 给了模块和单例、<code>Proxy</code> 给了代理、<code>Symbol.iterator</code> 给了迭代器、<code>Promise</code> 给了 Future 与部分责任链（<code>then</code> 链）。这个回答的好处是把「背模式」转成了「懂语言」。</p>
+<h2 id="十三、收尾"><a href="#十三、收尾" class="headerlink" title="十三、收尾"></a>十三、收尾</h2><p>写这篇之前我以为自己会得出「某些模式确实更快」的结论。数据不支持：我测的每一种模式都是净亏损，亏损从 16%（对象池）到 232 倍（Proxy 透传写）不等。这不等于模式没用——它等于<strong>别用性能当理由去上模式，要用可维护性当理由，并且把它安排在冷路径上</strong>。</p>
+<p>真正让我改变优先级的是第七节那个拐点。形状从 4 种到 5 种、读慢 7 倍，这件事和「你选了哪个模式」完全无关，只是「你有没有在某个分支里给对象补了个字段」。前端性能问题里这种「写法级」的原因，比「架构级」的原因常见得多。</p>
+<p>如果要我从整篇里只留三句话给别人：<strong>方法放原型上不花每个实例一个字节；观察者一定要注销、缓存一定要设上限；一个访问点别超过四种对象形状。</strong></p>
+<p>相关：</p>
+<ul>
+<li><a href="/2026/120442378.html">前端 JS 常用的字符串、数组与对象方法清单</a></li>
+<li><a href="/2020/102142099.html">js遍历数组及对数组进行增删改查方法汇总</a></li>
+<li><a href="/2026/120411296.html">网页从请求到渲染白话拆解</a></li>
+<li><a href="/2026/120462783.html">2026年春深圳前端面试（二）</a></li>
+</ul>
+
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">BiLiang</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://liang996.github.io/2026/120511472.html">https://liang996.github.io/2026/120511472.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">BiLiang</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                    <span class="chip bg-color">前端面试</span>
+                                </a>
+                            
+                                <a href="/tags/JavaScript/">
+                                    <span class="chip bg-color">JavaScript</span>
+                                </a>
+                            
+                                <a href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/">
+                                    <span class="chip bg-color">性能优化</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: #ef5350;
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: #22AB38 !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: #019FE8 !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/zfb.png" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wx.png" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: #4cbf30;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid #42b983;
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: rgba(66, 185, 131, .1);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+    </div>
+</div>
+
+<script src="/libs/valine/av-min.js"></script>
+<script src="https://unpkg.com/valine/dist/Valine.min.js"></script>
+<script>
+    new Valine({
+        el: '#vcomments',
+        appId: 'S5uu9gqhvWl4fg9VoCfbKr8G-gzGzoHsz',
+        appKey: 'atYzx2bcExbhB3c4FFxnoI1Y',
+        notify: 'true' === 'true',
+        verify: 'true' === 'true',
+        visitor: 'true' === 'true',
+        avatar: 'wavatar',
+        pageSize: '10',
+        lang: 'zh-cn',
+        placeholder: '快来评论一下哟～～'
+    });
+</script>
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/120611055.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/20.jpg" class="responsive-img" alt="前端性能优化">
+                        
+                        <span class="card-title">前端性能优化</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            性能优化这篇文章我不想再列一遍「压缩、合并、懒加载、CDN」的清单。我把每一条都在本机跑出了数： head 里放个同步脚本首屏到底晚多少毫秒，brotli 最高档要给服务端付多少 CPU， will-change 挂满屏幕会不会反而掉帧，base64 内联一张图之后 gzip 的数字很好看但传输量到底省没省。 有几个结论跟流传说法相反：内联同步脚本照样挡首屏，比外链同步还晚； contain 只能把强制重排从 151 毫秒降到 88 毫秒，治不了本； 而 2000 个元素挂 will-change 是四种写法里最差的一种。
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-06
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/">
+                        <span class="chip bg-color">性能优化</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8E%9F%E7%90%86/">
+                        <span class="chip bg-color">浏览器原理</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/120560471.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/19.jpg" class="responsive-img" alt="JS 数组常见去重方法">
+                        
+                        <span class="card-title">JS 数组常见去重方法</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            数组去重大概是前端面试里最像「送分题」的一问：new Set 一行搞定。但我把十种常见写法放在同一台机器上、用同一批边界用例跑了一遍，发现它们给出的答案长度都不一样——NaN、稀疏位、-0、原型链键名，每一个都能让某一种写法静默给出错误结果，而且不报错。至于性能，filter+indexOf 的真实成本不是 O(n²)，而是 n 乘以独立值个数，重复率换一下能差出近千倍。
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-05
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/JavaScript/">
+                        <span class="chip bg-color">JavaScript</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/">
+                        <span class="chip bg-color">性能优化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+<!-- 代码块折行 -->
+
+<style type="text/css">
+code[class*="language-"], pre[class*="language-"] { white-space: pre !important; }
+</style>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+    <div class="container row center-align"
+        style="margin-bottom: 0px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            <span id="year">2019</span>
+            <a href="/about" target="_blank">BiLiang</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/liang996" target="_blank">Matery</a>
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">517.6k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/liang996" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:445143561@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=445143561" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 445143561" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
+
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
+
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
+
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+
+</body>
+
+</html>

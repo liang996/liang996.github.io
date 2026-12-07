@@ -1,0 +1,2044 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="移动端浏览器兼容性问题与破解办法：100vh、安全区、350ms 与幽灵滚动的实测, HTML,CSS,JavaScript,React,node">
+    <meta name="description" content="专注于Web知识积累，热爱于每一份生活耕耘">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>移动端浏览器兼容性问题与破解办法：100vh、安全区、350ms 与幽灵滚动的实测 | 灯@塔</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+
+    <script src="/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 5.2.0">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">灯@塔</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/gallery" class="waves-effect waves-light">
+      
+      <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+  <div class="mobile-head bg-color">
+    
+    <img src="/medias/logo.png" class="logo-img circle responsive-img">
+    
+    <div class="logo-name">灯@塔</div>
+    <div class="logo-desc">
+      
+      专注于Web知识积累，热爱于每一份生活耕耘
+      
+    </div>
+  </div>
+
+  
+
+  <ul class="menu-list mobile-menu-list">
+    
+    <li class="m-nav-item">
+      
+      <a href="/" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-home"></i>
+        
+        首页
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/tags" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-tags"></i>
+        
+        标签
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/categories" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-bookmark"></i>
+        
+        分类
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/archives" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-archive"></i>
+        
+        归档
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/about" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-user-circle"></i>
+        
+        关于
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/contact" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-comments"></i>
+        
+        留言板
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/friends" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-address-book"></i>
+        
+        友情链接
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/gallery" class="waves-effect waves-light">
+        
+        <i class="fas fa-fw fa-link"></i>
+        
+        我的相册
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
+        
+        <li><div class=" divider">
+</div>
+</li>
+<li>
+  <a href="https://github.com/liang996" class="waves-effect waves-light" target="_blank">
+    <i class="fab fa-github-square fa-fw"></i>Fork Me
+  </a>
+</li>
+
+</ul>
+</div>
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/liang996" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/28.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">移动端浏览器兼容性问题与破解办法：100vh、安全区、350ms 与幽灵滚动的实测</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        height: calc(100vh - 250px);
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                <span class="chip bg-color">前端面试</span>
+                            </a>
+                        
+                            <a href="/tags/CSS/">
+                                <span class="chip bg-color">CSS</span>
+                            </a>
+                        
+                            <a href="/tags/%E7%A7%BB%E5%8A%A8%E7%AB%AF/">
+                                <span class="chip bg-color">移动端</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                前端面试
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-09
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-09
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    7.4k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    30 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p><strong>先给结论</strong>：移动端的兼容性问题基本不是「某个浏览器不支持某个属性」，而是<strong>你写的高度、边框、点击和滚动，参照的不是同一套坐标系</strong>。100vh 参照布局视口而不是屏幕，env 的 0px 参照的是没刘海的模拟器，passive 参照的是「你挂在谁身上」，0.5px 参照的是 dpr。所以破解办法也不是背一堆 hack，而是每次出问题先问一句：这个数值是拿哪个视口、哪个像素算的？想清楚参照物，八成的兼容性写法自己就能推出来。</p>
+<blockquote>
+<p>面试里最常见的答法是：「加 viewport meta，高度用 100vh，1 像素问题用 transform 缩放，<br>点击延迟上 fastclick，底部留白用 env(safe-area-inset-bottom)。」<br>每一句单看都对，连起来就露馅：100vh 在有横向滚动条时会比可视区高 15 像素；<br>fastclick 依赖的 preventDefault 在 window 上的 touchstart 里早就被 passive 掉了；<br>而 env 里写的第二个参数不是「拿不到就用它」，本机实测 env(safe-area-inset-bottom, 8px) 照样是 0px。</p>
+</blockquote>
+<p>说明一下我搭了什么：Node 脚本 <code>mobile-lab.js</code>（监听 127.0.0.1:5461）提供 17 个页面 <code>m1.html</code> 到 <code>m17.html</code>，每页在 <code>&lt;head&gt;</code> 里放不同的 viewport meta 或不同的 CSS，页面末尾用 <code>fetch</code> 把结果回传，服务端原样追加写进 <code>mobile-report.log</code>。驱动脚本 <code>mobile-run.js</code> 是纯 Node，spawn headless Chrome 并通过 DevTools 协议下发 <code>Emulation.setDeviceMetricsOverride</code>（带 <code>mobile</code> 开关）和真实的触摸、滚轮输入。每页跑五种模式：<code>desk</code>（390×844，mobile 关）、<code>mob3</code>（390×844，dpr 3，mobile 开）、<code>mob1</code>（同上 dpr 1）、<code>raw</code>（只给启动参数，不做仿真）、<code>deskTouch</code>（加 <code>--touch-events=enabled</code>）。运行环境 Node v18.19.0、Chrome 158.0.8127.38，注意 UA 里回传的是 <code>HeadlessChrome/158.0.0.0</code>。</p>
+<pre class=" language-bash"><code class="language-bash">【无 meta m1  】模拟 390x844/dpr3 -<span class="token operator">></span> innerWidth 980、innerHeight 2121、visualViewport.scale 0.398
+【raw 对照 m3】只给 --window-size<span class="token operator">=</span>390,844 -<span class="token operator">></span> innerWidth 500、innerHeight 749，viewport meta 完全没被读
+【desk 对照 m2】同一份 width<span class="token operator">=</span>device-width 的 meta，在 mobile 关着的内核里 innerWidth 也是 390 —— 它被忽略了
+【scale m5   】initial-scale<span class="token operator">=</span>0.5 -<span class="token operator">></span> mob3 下 innerWidth 780 + scale 0.5；desk 下 innerWidth 390 + scale 1
+【宽内容 m17 】页面里出现 3000px 宽的块 -<span class="token operator">></span> mob1 的 innerWidth 变 1560、vvWidth 仍 390、scrollWidth 3000
+【100vh m7  】桌面模式出现横向滚动条后：100vh 还是 844，documentElement.clientHeight 掉到 829，差 15px
+【100% m7   】html 没写 height -<span class="token operator">></span> body<span class="token punctuation">{</span>height:100%<span class="token punctuation">}</span> 实测 0；补上高度后桌面 829、移动 844
+【dvh m7    】vh / dvh / svh / lvh 四种单位全支持，本机四种都报 844，一个都没分叉
+【pinch m15 】双指放大到 scale 5 -<span class="token operator">></span> vvHeight 844 变 168.8，四种视口单位纹丝不动仍是 844，fixed 底栏 <span class="token function">top</span> 停在 804
+【no-scale  】user-scalable<span class="token operator">=</span>no -<span class="token operator">></span> 双指缩放后 scale 停在 1，连用协议强行设成 2.5 也被按回 1
+【safe-area 】cover 下 env<span class="token punctuation">(</span>safe-area-inset-bottom<span class="token punctuation">)</span><span class="token operator">=</span>0px，写 env<span class="token punctuation">(</span>x, 8px<span class="token punctuation">)</span> 依旧 0px，未知常量才回 11px
+【passive m8】window/document/body 上的 touchstart/touchmove/wheel/mousewheel 默认就是 passive，div 上默认不是
+【click m12 】一次 tap 顺序：pointerdown、touchstart、pointerup、touchend、mousedown、mouseup、click 共 7 个
+【click m12 】touchend 到 click 五个样本落在 0.7~11.8ms，本机复现不出 350ms
+【hairline  】dpr<span class="token operator">=</span>1 时 border 写 0.25px / 0.5px / 1px，计算值全是 1px，光栅各占 1 行，三者完全一样
+【scroll m10】内层滚到底继续滚轮：没加 contain 外层滚了 1200px，加了 overscroll-behavior:contain 外层 0px
+【detect m11】触摸屏桌面模式：ontouchstart 是 true，但 maxTouchPoints 0、anyCoarse <span class="token boolean">false</span> —— 单用它必误判</code></pre>
+<p><strong>最反直觉的是</strong> m15 这一条：我把页面双指放大到 <code>scale</code> 为 5，视觉视口高度从 844 缩到 168.8，此时 <code>100vh</code>、<code>100dvh</code>、<code>100svh</code>、<code>100lvh</code> 四种单位量出来的还是 844，<code>innerHeight</code> 也是 844，连 <code>position: fixed</code> 底栏的 <code>top</code> 都钉在 804 不动。也就是说<strong>缩放这件事对 CSS 的视口单位完全不可见</strong>，它只活在 <code>visualViewport</code> 这一层。这个结论直接决定了「放大后底栏跑到屏幕中间」这种 bug 没法靠换单位修好，只能监听 <code>visualViewport</code> 的 resize 事件去改 CSS 变量。反过来也说明：那些说「换成 dvh 就没有兼容性问题了」的回答，只是把一个坑换成了另一个坑。</p>
+<blockquote>
+<p>本文范围：headless Chrome 158 在本机能复现的视口、安全区、passive、点击时序、细线、滚动链、特性检测行为。<br>本文未实测（一律不当结论用）：真机 iOS Safari 与安卓各厂商 WebView 的差异；微信 X5 内核的行为；<br>300<del>350ms 点击延迟的真实值（本机只能测出事件顺序和 0.7</del>11.8ms 的派发耗时）；<br>软键盘真实弹起对页面的顶起（m13 里 focus 后 innerHeight 保持 844，只观察到页面被自动滚到 1479）；<br>工具栏收缩造成的 svh / lvh 分叉（本机四种单位全为 844，压根没分叉）；<br>iOS 的 auto-zoomable 改写 user-scalable=no（m4 里 3 秒后 meta 原文没变，metaChangedByUA 为 false）；<br>真机刘海的 safe-area 非 0 数值；以及 input type=date 原生选择器的 UI 表现。<br>所有毫秒与像素数是本机回环下的量级，只说明相对关系，不能当线上参考值。</p>
+</blockquote>
+<a id="more"></a>
+
+<h2 id="一、先把三套「宽高」分清"><a href="#一、先把三套「宽高」分清" class="headerlink" title="一、先把三套「宽高」分清"></a>一、先把三套「宽高」分清</h2><p>移动端所有兼容性问题，最后都能翻译成「你量的和被量的不是同一个东西」。三套坐标系：</p>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>谁来量</th>
+<th>谁在用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>布局视口</td>
+<td><code>documentElement.clientWidth</code></td>
+<td>页面布局、<code>px</code> 换算、<code>100vh</code></td>
+</tr>
+<tr>
+<td>视觉视口</td>
+<td><code>visualViewport.width / height</code></td>
+<td>用户眼睛当前看到的范围</td>
+</tr>
+<tr>
+<td>理想视口</td>
+<td>厂商给定（本机模拟 390）</td>
+<td><code>width=device-width</code> 取的就是它</td>
+</tr>
+</tbody></table>
+<p>不写 viewport meta 的页面最能说明问题。我在 <code>mob3</code> 模式（模拟 390×844、dpr 3）下打开 <code>m1.html</code>，回传：</p>
+<pre class=" language-text"><code class="language-text">innerWidth  980      innerHeight 2121     clientHeight 2120
+vvWidth     980      vvHeight    2120.82  vvScale 0.398
+screen      390x844  dpr 3        metaCount 0</code></pre>
+<p><code>980</code> 是桌面时代遗留的默认布局宽度，浏览器猜你是没做适配的 PC 站，于是造一个 980 宽的布局视口，再用 <code>0.398</code> 的缩放把它塞进 390 的物理宽度里（390 ÷ 980 ≈ 0.398，正好对上）。注意 <code>screen.width</code> 报的是 390，而 <code>innerWidth</code> 报 980——<strong>这两个数永远不是一回事，任何拿 screen 去推算布局的代码都是错的</strong>。</p>
+<p>同一页在 <code>desk</code> 模式（mobile 开关关掉）下是 <code>390 / 844 / scale 1</code>，因为这时它是「桌面窗口 390 宽」，不参与移动适配。一个 meta 标签，把同一份 CSS 的量级差出 2.5 倍。</p>
+<h3 id="本节速查"><a href="#本节速查" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>无 viewport 会怎样</td>
+<td>布局视口退到 980</td>
+<td>innerWidth 980，scale 0.398</td>
+</tr>
+<tr>
+<td>screen.width 可信吗</td>
+<td>只反映理想视口</td>
+<td>390 vs innerWidth 980</td>
+</tr>
+<tr>
+<td>100vh 按谁算</td>
+<td>布局视口</td>
+<td>无 meta 时 innerHeight 2121</td>
+</tr>
+</tbody></table>
+<h2 id="二、你的-meta-到底生效没有，桌面内核会骗你"><a href="#二、你的-meta-到底生效没有，桌面内核会骗你" class="headerlink" title="二、你的 meta 到底生效没有，桌面内核会骗你"></a>二、你的 meta 到底生效没有，桌面内核会骗你</h2><p>写进 <code>&lt;head&gt;</code> 不等于生效。我把同一份 <code>width=device-width, initial-scale=1</code> 在两种内核下跑：</p>
+<pre class=" language-text"><code class="language-text">m2  width=device-width
+  desk（mobile:false） -> innerWidth 390  innerHeight 844  dpr 1  vvScale 1
+  mob3（mobile:true ） -> innerWidth 390  innerHeight 844  dpr 3  vvScale 1</code></pre>
+<p>数值一样，看起来 meta 生效了，其实<strong>桌面内核根本没读它</strong>——390 是我用协议设的窗口宽度，把 meta 删掉也是这个数。要证明这一点，得看第三节那个只有 meta 才会变形的实验。</p>
+<p>这直接解释了 DevTools 手机模拟的一个常见误判。我特意留了 <code>raw</code> 模式：只用 <code>--window-size=390,844</code> 启动 Chrome，不做任何仿真，打开写了 <code>width=device-width, initial-scale=1</code> 的 <code>m3.html</code>：</p>
+<pre class=" language-text"><code class="language-text">m3/raw -> innerWidth 500  innerHeight 749  vvScale 1</code></pre>
+<p><strong>窗口设成 390 得到的是 500</strong>。因为没走移动端路径，浏览器按桌面最小宽度 500 出图，meta 被忽略。这就是「我在开发者工具里看着正常」的第一层不可信来源。真正的移动仿真必须带 <code>mobile: true</code>，我实测台里 <code>desk / mob1 / mob3 / raw</code> 四种组合就是为了把这个差异显式暴露出来，而不是藏起来。</p>
+<h3 id="本节速查-1"><a href="#本节速查-1" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>窗口 390 量到 500</td>
+<td>未走移动端路径</td>
+<td>m3/raw = 500×749</td>
+</tr>
+<tr>
+<td>desk 与 mob 数值相同</td>
+<td>桌面内核忽略 meta</td>
+<td>m2 两模式都 390</td>
+</tr>
+<tr>
+<td>怎么确认 meta 生效</td>
+<td>看 dpr 或宽度是否被改写</td>
+<td>m1 无 meta 变 980</td>
+</tr>
+</tbody></table>
+<h2 id="三、布局视口被撑宽的两种情况"><a href="#三、布局视口被撑宽的两种情况" class="headerlink" title="三、布局视口被撑宽的两种情况"></a>三、布局视口被撑宽的两种情况</h2><p>让 <code>innerWidth</code> 不等于理想视口，有两条完全独立的路径。第一条是缩放值：</p>
+<pre class=" language-html"><code class="language-html"><span class="token comment" spellcheck="true">&lt;!-- m5：故意把 initial-scale 设成 0.5 --></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>viewport<span class="token punctuation">"</span></span> <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>width<span class="token punctuation">=</span>device-width, initial-scale<span class="token punctuation">=</span>0.5<span class="token punctuation">"</span></span><span class="token punctuation">></span></span></code></pre>
+<pre class=" language-text"><code class="language-text">m5/mob3 -> innerWidth 780   vvScale 0.5   vvWidth 780
+m5/desk -> innerWidth 390   vvScale 1     vvWidth 390</code></pre>
+<p><code>initial-scale</code> 是「视觉视口 ÷ 布局视口」的比值，0.5 意味着一屏要看两个屏宽的内容，于是 <code>390 ÷ 0.5 = 780</code>。<strong>同理，<code>initial-scale=2</code> 会让布局宽度变成 195，字全被挤爆。</strong> 第二条路径是内容溢出，<code>m17</code> 里我把一个 <code>display:none</code> 的 3000px 宽块改成 <code>block</code>：</p>
+<pre class=" language-text"><code class="language-text">m17/mob1  beforeWide -> innerWidth 390   vvWidth 390   scrollWidth 390
+m17/mob1  afterWide  -> innerWidth 1560  vvWidth 390   scrollWidth 3000
+m17/desk  afterWide  -> innerWidth 390   vvWidth 375   scrollWidth 3000</code></pre>
+<p><code>innerWidth</code> 从 390 涨到 1560（正好 390×4），而 <code>visualViewport.width</code> 仍是 390，<code>scrollWidth</code> 是 3000。含义很直白：<strong>页面里任何一处横向溢出，都会让整个布局视口变宽，然后你所有的 <code>100vh</code>、<code>vw</code> 全跟着错</strong>。这条在实际项目里极常见，比如一个 <code>width: 100vw</code> 的绝对定位元素加上滚动条宽度，或者表格没设 <code>table-layout: fixed</code>。</p>
+<p>排查口诀是：<strong>先比 <code>documentElement.scrollWidth</code> 和 <code>clientWidth</code>，不相等就先修溢出，再谈视口单位。</strong></p>
+<h3 id="本节速查-2"><a href="#本节速查-2" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>谁撑宽了布局视口</th>
+<th>怎么量</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>initial-scale 不等于 1</td>
+<td><code>visualViewport.scale</code></td>
+<td>0.5 -&gt; innerWidth 780</td>
+</tr>
+<tr>
+<td>内容横向溢出</td>
+<td><code>scrollWidth</code> 对比 <code>clientWidth</code></td>
+<td>3000 -&gt; innerWidth 1560</td>
+</tr>
+</tbody></table>
+<h2 id="四、user-scalable-no-这件事别再加"><a href="#四、user-scalable-no-这件事别再加" class="headerlink" title="四、user-scalable=no 这件事别再加"></a>四、user-scalable=no 这件事别再加</h2><p><code>m15</code>（正常可缩放）与 <code>m16</code>（带 <code>maximum-scale=1, user-scalable=no</code>）都跑同一段双指手势，我用协议下发真实的 <code>touchstart</code> / <code>touchmove</code> 两点缩放：</p>
+<pre class=" language-text"><code class="language-text">m15/mob1  放大后  -> scale 5     vvHeight 168.8  vvOffsetTop 160
+m15/mob1  强制缩放 -> scale 2.5   vvHeight 337.6
+m16/mob1  放大后  -> scale 1     vvHeight 844
+m16/mob1  强制缩放 -> scale 1     vvHeight 844</code></pre>
+<p><strong>本机上它是有效的，连协议强制设 2.5 都被按回 1。</strong> 但工程上我仍然建议不要写，两个理由：一是 Safari 从 iOS 10 起就忽略它，写了只挡住安卓和微信；二是它挡掉的正是低视力用户最需要的能力。真要防「双击缩布局」这种难看效果，用 CSS 而不是 meta，<code>m12</code> 与 <code>m14</code> 我做了对照：</p>
+<pre class=" language-html"><code class="language-html"><span class="token comment" spellcheck="true">&lt;!-- 只关双击缩放，保留双指缩放，实测两次点击 clicks=2 且 vvScale 停在 1 --></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>style</span><span class="token punctuation">></span></span><span class="token style language-css">
+  <span class="token selector"><span class="token class">.btn</span> </span><span class="token punctuation">{</span> <span class="token property">touch-action</span><span class="token punctuation">:</span> manipulation<span class="token punctuation">;</span> <span class="token punctuation">}</span>
+</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>style</span><span class="token punctuation">></span></span></code></pre>
+<p><code>m14</code> 页面带了 <code>user-scalable=no</code>、<code>m12</code> 没带但按钮写了 <code>touch-action: manipulation</code>，两者的双击结果都是 <code>clicks: 2</code>、<code>dblTapZoomed: false</code>、<code>vvScaleAfterDouble: 1</code>。<strong>也就是说 <code>touch-action</code> 单独就够，代价小得多。</strong></p>
+<p>还有一条我没测出来的必须说清：iOS 的 auto-zoomable 会在加载后改写页面的 viewport meta，这个说法很流行，但我在 <code>m4</code> 上等 3 秒重读属性，<code>metaChangedByUA</code> 是 <code>false</code>，字符串一字未改。所以<strong>这一条本文只算「未复现」，不算「不存在」</strong>，它需要真机才能验证。</p>
+<h3 id="本节速查-3"><a href="#本节速查-3" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>想要什么</th>
+<th>用什么</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>别禁双指缩放</td>
+<td>不写 user-scalable=no</td>
+<td>m16 scale 被钉在 1</td>
+</tr>
+<tr>
+<td>只禁双击缩布局</td>
+<td>touch-action: manipulation</td>
+<td>dblTapZoomed false</td>
+</tr>
+<tr>
+<td>UA 改写 meta</td>
+<td>本机未复现</td>
+<td>metaChangedByUA false</td>
+</tr>
+</tbody></table>
+<h2 id="五、100vh-为什么比可视区域高-15-像素"><a href="#五、100vh-为什么比可视区域高-15-像素" class="headerlink" title="五、100vh 为什么比可视区域高 15 像素"></a>五、100vh 为什么比可视区域高 15 像素</h2><p><code>m7</code> 里我把 <code>overflow-x</code> 从 <code>hidden</code> 改成 <code>scroll</code>，逼出横向滚动条，然后同时量四种高度：</p>
+<pre class=" language-text"><code class="language-text">m7/desk  clean       -> 100vh 844  clientHeight 844  vvHeight 844  innerHeight 844
+m7/desk  afterHScroll -> 100vh 844  clientHeight 829  vvHeight 829  innerHeight 844
+m7/mob3  afterHScroll -> 100vh 844  clientHeight 844  vvHeight 844  innerHeight 844</code></pre>
+<p>差值正好 15，就是那条经典滚动条的宽度。要点在于：<code>100vh</code> <strong>不理会滚动条</strong>，它按最初的布局视口算死；<code>clientHeight</code> 和 <code>visualViewport.height</code> 都会扣掉滚动条，<code>innerHeight</code> 又比它们多算 15。三个数在同一个页面里同时出现，谁也别信谁。移动端没有滚动条，所以这条差异不会在真机复现，但它在<strong>移动端网页的桌面调试、以及内嵌 WebView 的 PC 端</strong>上一模一样地发生。</p>
+<p>第二个坑是百分比。<code>body { height: 100% }</code> 我在两种条件下量：</p>
+<pre class=" language-text"><code class="language-text">hPct_noHtmlHeight    -> 0     （html 没写 height:100%）
+hPct_afterHtmlHeight -> 829（desk） / 844（mob）</code></pre>
+<p><strong>html 没设高度时，<code>height:100%</code> 实测是 0，不是 844。</strong> 百分比继承的是父元素的高度而不是视口，这是 <code>100vh</code> 和 <code>100%</code> 最本质的区别，也是很多「弹层高度为 0」的原因。要让两者对齐，就得老老实实写 <code>html, body { height: 100% }</code>，然后接受它跟 <code>clientHeight</code> 而不是 <code>innerHeight</code>。</p>
+<h3 id="本节速查-4"><a href="#本节速查-4" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>写法</th>
+<th>参照物</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>100vh</code></td>
+<td>布局视口，不扣滚动条</td>
+<td>恒定 844</td>
+</tr>
+<tr>
+<td><code>clientHeight</code></td>
+<td>扣掉滚动条</td>
+<td>829（差 15）</td>
+</tr>
+<tr>
+<td><code>height: 100%</code></td>
+<td>父元素高度</td>
+<td>html 未设时为 0</td>
+</tr>
+</tbody></table>
+<h2 id="六、dvh-svh-lvh-在本机全是一个数，这正是要小心的地方"><a href="#六、dvh-svh-lvh-在本机全是一个数，这正是要小心的地方" class="headerlink" title="六、dvh / svh / lvh 在本机全是一个数，这正是要小心的地方"></a>六、dvh / svh / lvh 在本机全是一个数，这正是要小心的地方</h2><p><code>m7</code> 先确认支持面，四种单位 <code>CSS.supports</code> 全为 <code>true</code>，且实测高度<strong>全等于 844</strong>：</p>
+<pre class=" language-text"><code class="language-text">m7/mob3 clean -> hVh 844  hDvh 844  hSvh 844  hLvh 844</code></pre>
+<p>一个都没分叉。原因是 dvh 的分叉来自<strong>浏览器工具栏的动态收缩</strong>，headless Chrome 没有地址栏，所以本机永远测不出 <code>svh &lt; dvh &lt; lvh</code>。我把这一点写进「未实测」，但 <code>m15</code> 给了一个能测到的替代证据——缩放同样不能让视口单位动一下：</p>
+<pre class=" language-text"><code class="language-text">m15 放大到 scale 5 -> vvHeight 168.8，而 hVh / hDvh / hSvh / hLvh 仍是 844，innerHeight 844</code></pre>
+<p>结论是：<strong>视口单位描述的是「布局能用的最大区域」，不是「用户此刻看到的区域」</strong>。软键盘弹起属于后者，所以弹层用 <code>dvh</code> 也照样会被键盘盖住；缩放也属于后者，所以固定底栏用 <code>dvh</code> 也照样漂移。真正能覆盖这两类场景的写法只有一个——把 <code>visualViewport</code> 桥接成 CSS 变量：</p>
+<pre class=" language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span><span class="token punctuation">></span></span><span class="token script language-javascript">
+  <span class="token comment" spellcheck="true">// 用视觉视口高度生成一个可信的 --app-height，100vh 只当兜底初值</span>
+  <span class="token keyword">function</span> <span class="token function">syncAppHeight</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> vv <span class="token operator">=</span> window<span class="token punctuation">.</span>visualViewport<span class="token punctuation">;</span>
+    <span class="token keyword">var</span> h <span class="token operator">=</span> vv <span class="token operator">?</span> vv<span class="token punctuation">.</span>height <span class="token punctuation">:</span> window<span class="token punctuation">.</span>innerHeight<span class="token punctuation">;</span>
+    document<span class="token punctuation">.</span>documentElement<span class="token punctuation">.</span>style<span class="token punctuation">.</span><span class="token function">setProperty</span><span class="token punctuation">(</span><span class="token string">'--app-height'</span><span class="token punctuation">,</span> h <span class="token operator">+</span> <span class="token string">'px'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+  <span class="token function">syncAppHeight</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  window<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'resize'</span><span class="token punctuation">,</span> syncAppHeight<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">var</span> vv <span class="token operator">=</span> window<span class="token punctuation">.</span>visualViewport<span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>vv<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    vv<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'resize'</span><span class="token punctuation">,</span> syncAppHeight<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 键盘弹起、双指缩放都触发它</span>
+    vv<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'scroll'</span><span class="token punctuation">,</span> syncAppHeight<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 缩放后平移也会改变 offsetTop</span>
+  <span class="token punctuation">}</span>
+</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>style</span><span class="token punctuation">></span></span><span class="token style language-css">
+  <span class="token selector"><span class="token class">.sheet</span> </span><span class="token punctuation">{</span> <span class="token property">height</span><span class="token punctuation">:</span> <span class="token function">var</span><span class="token punctuation">(</span>--app-height, <span class="token number">100</span>vh<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>     <span class="token comment" spellcheck="true">/* 单位用 px，别 ×100 反算 vh */</span>
+</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>style</span><span class="token punctuation">></span></span></code></pre>
+<p><code>dvh</code> 该用在哪？我的判断是：<strong>纯装饰的全屏背景、以及不需要跟随键盘变化的整屏容器</strong>，用 <code>100dvh</code> 比 <code>100vh</code> 稳（不会被工具栏吃掉一条白边）；表单弹层、底部操作栏这类必须贴住键盘顶部的，走上面的 CSS 变量。别指望单位替你解决键盘问题。</p>
+<h3 id="本节速查-5"><a href="#本节速查-5" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>需求</th>
+<th>方案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>全屏背景不被工具栏切</td>
+<td><code>100dvh</code></td>
+<td>支持性 true，本机四值同 844</td>
+</tr>
+<tr>
+<td>弹层跟住键盘/缩放</td>
+<td><code>visualViewport</code> 写 CSS 变量</td>
+<td>scale 5 时 vv 168.8</td>
+</tr>
+</tbody></table>
+<h2 id="七、env-safe-area-inset-bottom-拿到-0px，且-fallback-不生效"><a href="#七、env-safe-area-inset-bottom-拿到-0px，且-fallback-不生效" class="headerlink" title="七、env(safe-area-inset-bottom) 拿到 0px，且 fallback 不生效"></a>七、env(safe-area-inset-bottom) 拿到 0px，且 fallback 不生效</h2><p><code>m6</code> 写了 <code>viewport-fit=cover</code>，页面里放四个探测元素，桌面与移动两种模式数字完全一致：</p>
+<pre class=" language-text"><code class="language-text">supportsEnv          true
+env(safe-area-inset-bottom)          -> 0px
+calc(env(safe-area-inset-bottom) + 24px) -> 24px
+env(safe-area-inset-top)             -> 0px
+calc(env(safe-area-inset-left) + 7px)    -> 7px
+env(safe-area-inset-bottom, 8px)     -> 0px      ← 关键
+env(nonexistent-var, 11px)           -> 11px
+constant(safe-area-inset-bottom)     -> 11px     ← 保留了上一条的值</code></pre>
+<p>三件事一次说清。第一，<strong>0 是合法值而不是失败</strong>。<code>viewport-fit=cover</code> 只是允许内容伸进圆角区域，模拟器没有刘海，所以 inset 就是 0；<code>calc(0 + 24px) = 24px</code> 说明 <code>env</code> 被正常解析了。所以判断「safe-area 有没有生效」不能看像素，得看 <code>supportsEnv</code>。</p>
+<p>第二，<strong>fallback 只在常量未定义时才走，不在值为 0 时兜底</strong>。<code>env(nonexistent-var, 11px)</code> 返回 <code>11px</code>，而 <code>env(safe-area-inset-bottom, 8px)</code> 返回 <code>0px</code>——很多人以为第二个参数是「没有刘海时用这个」，其实它是「浏览器不认识这个常量时用这个」，语义完全不同。想给无刘海设备留白边，得自己写 <code>max()</code> 或两条声明：</p>
+<pre class=" language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>style</span><span class="token punctuation">></span></span><span class="token style language-css">
+  <span class="token selector"><span class="token class">.tabbar</span> </span><span class="token punctuation">{</span>
+    <span class="token property">padding-bottom</span><span class="token punctuation">:</span> <span class="token function">constant</span><span class="token punctuation">(</span>safe-area-inset-bottom<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">/* 老语法，新浏览器判为无效 */</span>
+    <span class="token property">padding-bottom</span><span class="token punctuation">:</span> <span class="token function">env</span><span class="token punctuation">(</span>safe-area-inset-bottom<span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment" spellcheck="true">/* 支持就覆盖上一条 */</span>
+    <span class="token property">padding-bottom</span><span class="token punctuation">:</span> <span class="token number">16</span>px<span class="token punctuation">;</span>                             <span class="token comment" spellcheck="true">/* 若两条都无效则被这条覆盖 */</span>
+  <span class="token punctuation">}</span>
+</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>style</span><span class="token punctuation">></span></span></code></pre>
+<p>等等，第三条会把前两条也盖掉——正确顺序是把兜底放最前、<code>env</code> 放最后：</p>
+<pre class=" language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>style</span><span class="token punctuation">></span></span><span class="token style language-css">
+  <span class="token selector"><span class="token class">.tabbar</span> </span><span class="token punctuation">{</span>
+    <span class="token property">padding-bottom</span><span class="token punctuation">:</span> <span class="token number">16</span>px<span class="token punctuation">;</span>                             <span class="token comment" spellcheck="true">/* 兜底先写 */</span>
+    <span class="token property">padding-bottom</span><span class="token punctuation">:</span> <span class="token function">calc</span><span class="token punctuation">(</span><span class="token number">16</span>px + <span class="token function">constant</span><span class="token punctuation">(</span>safe-area-inset-bottom<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token property">padding-bottom</span><span class="token punctuation">:</span> <span class="token function">calc</span><span class="token punctuation">(</span><span class="token number">16</span>px + <span class="token function">env</span><span class="token punctuation">(</span>safe-area-inset-bottom<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment" spellcheck="true">/* 最后一条胜出 */</span>
+  <span class="token punctuation">}</span>
+</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>style</span><span class="token punctuation">></span></span></code></pre>
+<p>第三，<strong>constant 这种旧写法在 Chrome 里是整条声明被丢弃</strong>。证据是探测元素在读到 <code>constant(...)</code> 之后计算值还是上一条 <code>env(nonexistent-var, 11px)</code> 留下的 <code>11px</code>，而不是 0。所以老语法的兼容是靠「写了也没用但不报错」，只给需要兼容 iOS 11.0–11.2 的历史项目留着，新项目只写 <code>env</code> 即可。</p>
+<h3 id="本节速查-6"><a href="#本节速查-6" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>疑问</th>
+<th>结论</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0px 是失败吗</td>
+<td>不是，是无刘海的合法值</td>
+<td>calc(0+24)=24px</td>
+</tr>
+<tr>
+<td>第二个参数是兜底吗</td>
+<td>只兜「未知常量」</td>
+<td>env(x,8px)=0，env(未知,11px)=11</td>
+</tr>
+<tr>
+<td>constant 怎么办</td>
+<td>声明被丢弃</td>
+<td>仍保留上一条 11px</td>
+</tr>
+</tbody></table>
+<h2 id="八、passive-默认值：四个事件、三个目标，多一个都没有"><a href="#八、passive-默认值：四个事件、三个目标，多一个都没有" class="headerlink" title="八、passive 默认值：四个事件、三个目标，多一个都没有"></a>八、passive 默认值：四个事件、三个目标，多一个都没有</h2><p><code>m8</code> 是一张 72 组探针的矩阵：4 个挂载目标（<code>document</code>、<code>window</code>、<code>body</code>、一个普通 <code>div</code>）× 6 个事件（touchstart、touchmove、touchend、wheel、mousewheel、mousedown）× 3 种参数（不传、<code>passive: true</code>、<code>passive: false</code>），每组现场派发一次事件再回读 <code>defaultPrevented</code>。</p>
+<pre class=" language-bash"><code class="language-bash">node mobile-run.js m8 mob3   <span class="token comment" spellcheck="true"># 390x844 dpr3 mobile:true</span>
+node mobile-run.js m8 desk   <span class="token comment" spellcheck="true"># 390x844 mobile:false</span></code></pre>
+<p>两种模式输出<strong>一模一样</strong>，规律只有三条：</p>
+<table>
+<thead>
+<tr>
+<th>挂载目标</th>
+<th>四个干预事件默认</th>
+<th>其它事件默认</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>window / document / body</td>
+<td>passive（preventDefault 无效）</td>
+<td>非 passive</td>
+</tr>
+<tr>
+<td>普通元素（div）</td>
+<td>非 passive</td>
+<td>非 passive</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>干预集只有四个</strong>：<code>touchstart</code>、<code>touchmove</code>、<code>wheel</code>、<code>mousewheel</code>。<code>touchend</code> 和 <code>mousedown</code> 即使在 <code>document</code> 上默认也是可取消的（实测 <code>defaultPrevented: true</code>）。</li>
+<li><strong>target 只有三个</strong>：<code>window</code>、<code>document</code>、<code>body</code>。同一个 <code>touchstart</code> 挂在 div 上默认不是 passive，实测能成功 preventDefault。</li>
+<li>显式写 <code>{passive:false}</code> 时永远可以取消，写 <code>{passive:true}</code> 时永远不行。</li>
+</ul>
+<p>配套的 console 输出我也顺手抓了，一页跑下来 <strong>24 条同文案的 error</strong>，原文是：</p>
+<pre class=" language-text"><code class="language-text">Unable to preventDefault inside passive event listener invocation.</code></pre>
+<p>注意级别是 <code>error</code> 而不是 warning，如果你的错误监控按 console.error 采集就会稳定刷屏。这里我还量到一个对不上的账：72 组探针里实际被吃掉 <code>preventDefault</code> 的是 <strong>36 组</strong>（默认 passive 的 12 组 + 显式 <code>passive: true</code> 的 24 组），可 console 只回了 24 条。说明<strong>同一行代码抛出的重复告警被浏览器合并了，别拿告警条数去数漏网的监听器个数</strong>——这个差异是我自己的数据里抓出来的，只能说明本机 Chrome 158 的合并行为，别外推。顺带一条实用结论：<strong>少刷一条告警比修一条告警省事，做法是别在 window 上写 preventDefault</strong>。</p>
+<h3 id="本节速查-7"><a href="#本节速查-7" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>默认</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>window 上 touchmove 里 preventDefault</td>
+<td>无效</td>
+<td>defaultPrevented false</td>
+</tr>
+<tr>
+<td>div 上 touchstart 里 preventDefault</td>
+<td>有效</td>
+<td>defaultPrevented true</td>
+</tr>
+<tr>
+<td>强行取消的告警</td>
+<td>error 级，条数会被合并</td>
+<td>36 组被拦只回 24 条</td>
+</tr>
+</tbody></table>
+<h2 id="九、350ms-我测不出来，但事件顺序是硬的"><a href="#九、350ms-我测不出来，但事件顺序是硬的" class="headerlink" title="九、350ms 我测不出来，但事件顺序是硬的"></a>九、350ms 我测不出来，但事件顺序是硬的</h2><p>先给能测的部分。<code>m12</code> 用一个真实 tap（<code>Input.dispatchTouchEvent</code> 的 touchStart + touchEnd）打在按钮上，回传完整事件序列：</p>
+<pre class=" language-text"><code class="language-text">bDefault:pointerdown -> bDefault:touchstart -> bDefault:pointerup -> bDefault:touchend
+-> bDefault:mousedown -> bDefault:mouseup -> bDefault:click        （eventCount = 7）</code></pre>
+<ul>
+<li><strong>一次点击产生 7 个事件</strong>，<code>click</code> 排在最后，中间夹着 <code>mousedown / mouseup</code>。所以「监听 touchstart 来加速点击」的写法，必须自己处理「点击后被补发的 mouse 事件」，这就是过去那些重复触发 bug 的来源。</li>
+<li>五个样本的 <code>touchend → click</code> 间隔是 <strong>0.7、1.0、2.5、11.8、1.3 毫秒</strong>（分别来自 <code>m12</code> 三个按钮与 <code>m14</code> 两个按钮）。最快 0.7ms，最慢 11.8ms，没有一个是几百毫秒。</li>
+<li>双击的第二下间隔 0.3~0.7ms，<code>clicks: 2</code>、<code>dblTapZoomed: false</code>、<code>vvScaleAfterDouble: 1</code>。</li>
+</ul>
+<p>然后是必须诚实的部分：<strong>300~350ms 延迟我本机测不出来</strong>。那个延迟的历史来源是旧 iOS Safari 为了判断「这是不是一次双击缩放」而推迟派发 click，现代 Chrome 与 Safari 在你写了 <code>width=device-width</code> 或 <code>touch-action: manipulation</code> 后都已经取消。我这台 headless 环境既没有真机的双击判定路径，也没有移动端网络的额外延迟，<strong>测出的 0.7~11.8ms 只能说明「本机派发链路不慢」，不能用来反驳真机上确实存在的延迟</strong>。所以我的建议是：</p>
+<ul>
+<li>不要引 fastclick。它靠监听 <code>touchend</code> 再手工派发合成 click，而第八节刚说了 <code>touchstart / touchmove</code> 在 window 上已经是 passive，且现代浏览器点击本身就没有延迟——引入它只剩下副作用（比如表单控件聚焦异常）。</li>
+<li>要治双击缩放，用 CSS：<code>touch-action: manipulation</code>，实测够。</li>
+<li>要治「点击反馈慢」，那是另一件事——用 <code>:active</code> 或 <code>pointerdown</code> 做视觉反馈，把业务动作留在 <code>click</code> 上。</li>
+</ul>
+<h3 id="本节速查-8"><a href="#本节速查-8" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>结论</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一次 tap 几个事件</td>
+<td>7 个，click 最后</td>
+<td>eventCount 7</td>
+</tr>
+<tr>
+<td>touchend 到 click</td>
+<td>本机 0.7~11.8ms</td>
+<td>5 个样本</td>
+</tr>
+<tr>
+<td>350ms 延迟</td>
+<td>本文未实测</td>
+<td>headless 复现不出</td>
+</tr>
+</tbody></table>
+<h2 id="十、0-5px-细线：border-会被向上取整，transform-才真的细"><a href="#十、0-5px-细线：border-会被向上取整，transform-才真的细" class="headerlink" title="十、0.5px 细线：border 会被向上取整，transform 才真的细"></a>十、0.5px 细线：border 会被向上取整，transform 才真的细</h2><p><code>m9</code> 放七种写法，每种外面包一个 60px 高的隔离带，然后用 <code>Page.captureScreenshot</code> 拿到 PNG，在 Node 侧手写 <code>zlib.inflateSync</code> 解出像素，数每条线占了几行设备像素。</p>
+<pre class=" language-text"><code class="language-text">dpr = 1
+  border-top: 0.25px -> 计算 1px，rect 1，光栅 1 行全暗
+  border-top: 0.5px  -> 计算 1px，rect 1，光栅 1 行全暗
+  border-top: 1px    -> 计算 1px，rect 1，光栅 1 行全暗
+  transform scaleY(.5) -> rect 0.5，光栅 1 行半暗（灰度 128）
+
+dpr = 3
+  border-top: 0.25px / 0.5px / 1px -> 三者各占 3 行全暗（等于一个完整 CSS 像素）
+  transform scaleY(.5)    -> 2 行（1 全暗 + 1 半暗，profile 0,127）
+  box-shadow inset -0.5px -> 2 行（半暗在前，profile 127,0）
+  ::after + scaleY(.5)    -> 2 行（profile 0,127）
+  scaleY(1/dpr)           -> rect 0.5，computed 仍是 1px，profile 52,153</code></pre>
+<ul>
+<li><strong>半像素边框的计算值被向上取整成一像素</strong>：写 <code>border-top: 0.5px</code> 时 <code>borderTopWidth</code> 回读是 <code>1px</code>，<code>0.25px</code> 也是 <code>1px</code>。Chrome 对边框宽度做了下限取整，所以在 dpr 1 上三种写法渲染出来一模一样（各 1 行全暗），所谓「半个像素的边框」在 CSS 里根本不存在。</li>
+<li>dpr 3 时更离谱：<code>0.25px</code>、<code>0.5px</code>、<code>1px</code> 三种边框在光栅上<strong>都是整整 3 行全暗</strong>，也就是都占满一个 CSS 像素，写小数值等于没写。只有走 transform 的几种落到了 2 行（一行实、一行半）。所以<strong>只有缩放这条路能真正把线做细</strong>，而它在 dpr 1 上只能做「淡」不能做「细」（1 行灰度 128）。</li>
+<li>还有一条反直觉的：<code>scaleY(1/dpr)</code> 这种「动态算比例」的写法，<code>getBoundingClientRect().height</code> 是 0.5，但 <code>getComputedStyle</code> 回读仍是 <code>1px</code>，profile 是 <code>52,153</code>——<strong>计算值和几何值在缩放下会互相矛盾，最终只能以像素为准</strong>。</li>
+</ul>
+<p>顺带交代一个我自己写错的探针：我想用 <code>CSS.supports('(min--device-pixel-ratio...)')</code> 判断设备像素比，回传 <code>false</code>。这不代表浏览器不支持，而是 <code>CSS.supports</code> 不接受媒体查询字符串，是我 API 用错了。<strong>测设备像素比请直接用 devicePixelRatio，或者用 matchMedia 去问 min-resolution</strong>，后者实测在 dpr3 下为 true、dpr1 下为 false。</p>
+<p>可用的写法，只保留真有效的两条：</p>
+<pre class=" language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>style</span><span class="token punctuation">></span></span><span class="token style language-css">
+  <span class="token selector"><span class="token class">.hair</span> </span><span class="token punctuation">{</span> <span class="token property">height</span><span class="token punctuation">:</span> <span class="token number">1</span>px<span class="token punctuation">;</span> <span class="token property">background</span><span class="token punctuation">:</span> <span class="token hexcode">#e5e5e5</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+  <span class="token atrule"><span class="token rule">@media</span> <span class="token punctuation">(</span><span class="token property">min-resolution</span><span class="token punctuation">:</span> 2dppx<span class="token punctuation">)</span></span> <span class="token punctuation">{</span>
+    <span class="token selector"><span class="token class">.hair</span> </span><span class="token punctuation">{</span> <span class="token property">transform</span><span class="token punctuation">:</span> <span class="token function">scaleY</span><span class="token punctuation">(</span><span class="token number">.5</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token property">transform-origin</span><span class="token punctuation">:</span> <span class="token number">0</span> <span class="token number">100%</span><span class="token punctuation">;</span> <span class="token punctuation">}</span> <span class="token comment" spellcheck="true">/* 真变细 */</span>
+  <span class="token punctuation">}</span>
+  <span class="token atrule"><span class="token rule">@media</span> <span class="token punctuation">(</span><span class="token property">min-resolution</span><span class="token punctuation">:</span> 3dppx<span class="token punctuation">)</span></span> <span class="token punctuation">{</span>
+    <span class="token selector"><span class="token class">.hair</span> </span><span class="token punctuation">{</span> <span class="token property">transform</span><span class="token punctuation">:</span> <span class="token function">scaleY</span><span class="token punctuation">(</span><span class="token number">.3333</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token property">transform-origin</span><span class="token punctuation">:</span> <span class="token number">0</span> <span class="token number">100%</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span>
+</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>style</span><span class="token punctuation">></span></span></code></pre>
+<h3 id="本节速查-9"><a href="#本节速查-9" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>写法</th>
+<th>dpr1 光栅</th>
+<th>dpr3 光栅</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>border 写 0.25 / 0.5 / 1px</td>
+<td>各 1 行全暗（三者相同）</td>
+<td>各 3 行全暗（三者相同）</td>
+</tr>
+<tr>
+<td>transform scaleY(.5)</td>
+<td>1 行半暗，只是变淡</td>
+<td>2 行（1 实 1 半），真的变细</td>
+</tr>
+<tr>
+<td>getComputedStyle 回读</td>
+<td>一律 1px</td>
+<td>一律 1px，不可信</td>
+</tr>
+</tbody></table>
+<h2 id="十一、弹层三件套：幽灵滚动、fixed-底栏、键盘顶页面"><a href="#十一、弹层三件套：幽灵滚动、fixed-底栏、键盘顶页面" class="headerlink" title="十一、弹层三件套：幽灵滚动、fixed 底栏、键盘顶页面"></a>十一、弹层三件套：幽灵滚动、fixed 底栏、键盘顶页面</h2><p><strong>幽灵滚动（滚动链）</strong>。<code>m10</code> 是外层长页面套两个内层滚动容器，我先用脚本把内层滚到底（<code>AScrollMax</code> 是 740，说明已经到底），然后派发 5 次各 240 像素的真实滚轮：</p>
+<pre class=" language-text"><code class="language-text">colA  没写 contain -> 外层 scrollTop 0 -> 1200（outerDelta 1200）
+colB  overscroll-behavior:contain -> 外层 0 -> 0（outerDelta 0）
+m10/desk 与 m10/mob1 数字一致</code></pre>
+<p>1200 正好等于 5×240，说明内层到底之后的滚动量<strong>一点没浪费地全传给了外层</strong>。这就是移动端弹层里「列表滑到底，背景页面跟着跑」的成因，滚完关掉弹窗位置全乱。加上 <code>overscroll-behavior: contain</code> 后外层纹丝不动，这是最省事的修法。支持性我也量了：<code>contain</code> 和 <code>none</code> 都 true，而 <code>CSS.supports</code> 对 <code>-webkit-overflow-scrolling</code> 是 <strong>false</strong>——这个老 iOS 惯性滚动属性在 Chrome 里已经不存在了，写了不报错也没用。</p>
+<p><strong>fixed 底栏会不会漂</strong>。<code>m13</code> 里我同时放一个 <code>position: fixed</code> 底栏和一个绝对定位底栏，然后分别滚外层、滚内层：</p>
+<pre class=" language-text"><code class="language-text">fixedBar.top  -> 796 / 796 / 796（外层 0、外层 500、内层 300 三种状态下都不变）
+absBar.top    -> 2252 / 1752 / 1452</code></pre>
+<p><strong>fixed 的几何在布局层面是稳定的</strong>，<code>top</code> 恒为 796。所以「fixed 底栏抖动」不是布局 bug，而是合成器层的问题：滚动时 fixed 元素被推迟到新帧绘制。真机上常见的「fixed 元素跟着抖」通常是触发了 <code>will-change</code> 缺失或键盘导致的 viewport resize，不是 <code>position: fixed</code> 本身不可靠。但第六节已经证明：<strong>缩放会让 fixed 元素跑到看不见的地方</strong>（<code>barTop</code> 停在 804 而 <code>vvHeight</code> 只剩 168.8），这才是 fixed 真正的坑。</p>
+<p><strong>键盘顶页面</strong>。<code>m13</code> 对一个靠页面底部的 input 调 <code>focus()</code>：</p>
+<pre class=" language-text"><code class="language-text">focus 前 -> innerHeight 844  vv 844  scrollTop 500
+focus 后 -> innerHeight 844  vv 844  scrollTop 1479   vvOffsetTop 0
+hasVirtualKeyboardApi: true</code></pre>
+<p><strong>高度一点没变，页面被自动向下滚了 979 像素。</strong> 因为 headless 环境没有真正的虚拟键盘，浏览器只做了「把焦点元素滚进视野」这一步。真机上 Android 会压缩布局视口（<code>innerHeight</code> 变小、触发 resize），iOS 只平移视觉视口（<code>offsetTop</code> 变化、<code>innerHeight</code> 不变）——这个分叉本文未实测。能确定的是应对方式：<strong>输入框永远不要压在 <code>position: fixed</code> 的底栏上，页面留出底部空间，并监听 <code>visualViewport</code> 而不是 window 的 resize。</strong></p>
+<h3 id="本节速查-10"><a href="#本节速查-10" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>根因</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>弹层滚到底带动背景</td>
+<td>滚动链</td>
+<td>外层 delta 1200 / 加 contain 为 0</td>
+</tr>
+<tr>
+<td>缩放后底栏不见了</td>
+<td>fixed 参照布局视口</td>
+<td>barTop 804，vvHeight 168.8</td>
+</tr>
+<tr>
+<td>聚焦后页面跳动</td>
+<td>自动滚入视野</td>
+<td>scrollTop 500 -&gt; 1479</td>
+</tr>
+</tbody></table>
+<h2 id="十二、特性检测：别再用-ontouchstart-判移动端"><a href="#十二、特性检测：别再用-ontouchstart-判移动端" class="headerlink" title="十二、特性检测：别再用 ontouchstart 判移动端"></a>十二、特性检测：别再用 ontouchstart 判移动端</h2><p><code>m11</code> 一次跑 12 项能力检测。最有杀伤力的是这三个模式的对比——<code>deskTouch</code> 就是带触摸屏的 Windows 笔记本上开着 touch 事件的桌面 Chrome：</p>
+<pre class=" language-text"><code class="language-text">desk       -> ontouchstart false  maxTouchPoints 0  anyCoarse false  primaryCoarse false  fine true
+deskTouch  -> ontouchstart TRUE   maxTouchPoints 0  anyCoarse false  primaryCoarse false  fine true
+mob3       -> ontouchstart true   maxTouchPoints 5  anyCoarse TRUE   primaryCoarse TRUE   fine false</code></pre>
+<p><code>--touch-events=enabled</code> 一开，<code>'ontouchstart' in window</code> 立刻变成 <code>true</code>，但 <code>navigator.maxTouchPoints</code> 还是 0、媒体查询 <code>pointer: coarse</code> 还是 false。<strong>所以用 <code>ontouchstart</code> 判移动端，在触摸屏笔记本上百分之百误判</strong>，这也是很多项目「桌面端也走了 mobile 分支，菜单点不开」的根因。正确的判定优先级是：</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 1) 优先用媒体查询问输入设备，别问对象是否存在</span>
+<span class="token keyword">var</span> isCoarse <span class="token operator">=</span> window<span class="token punctuation">.</span><span class="token function">matchMedia</span><span class="token punctuation">(</span><span class="token string">'(pointer: coarse)'</span><span class="token punctuation">)</span><span class="token punctuation">.</span>matches<span class="token punctuation">;</span>
+<span class="token comment" spellcheck="true">// 2) 需要具体点数时用 IDL 属性，它不会被 touch-events 开关污染</span>
+<span class="token keyword">var</span> points <span class="token operator">=</span> navigator<span class="token punctuation">.</span>maxTouchPoints <span class="token operator">||</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token comment" spellcheck="true">// 3) 判「能不能触摸」要两个条件同时成立，缺一个就会误判</span>
+<span class="token keyword">var</span> touchy <span class="token operator">=</span> isCoarse <span class="token operator">||</span> points <span class="token operator">></span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token comment" spellcheck="true">// 4) 能力本身单独问，不要拿设备类型当能力</span>
+<span class="token keyword">var</span> canHover <span class="token operator">=</span> window<span class="token punctuation">.</span><span class="token function">matchMedia</span><span class="token punctuation">(</span><span class="token string">'(hover: hover)'</span><span class="token punctuation">)</span><span class="token punctuation">.</span>matches<span class="token punctuation">;</span></code></pre>
+<p>其它几项顺手记录：<code>ongesturestart</code> 在三种模式下全是 <code>false</code>（Chrome 从来不支持，那是 Safari 专属）；<code>onorientationchange</code> 桌面 false、移动 true；<code>DeviceOrientationEvent</code> 与 <code>ondevicemotion</code> 在桌面也是 <code>true</code>——<strong>存在不等于有数据</strong>。<code>Touch</code> / <code>TouchEvent</code> / <code>PointerEvent</code> / <code>visualViewport</code> 四种对象在三种模式下都存在，所以 <code>'ontouchstart' in window</code> 之类的 <code>in</code> 检测在现代 Chrome 上已经完全没有区分度了。表单侧的 12 种 <code>input type</code>（date、datetime-local、time、month、week、color、range、search、tel、url、email、file）在 <code>m11</code> 里<strong>全部返回 true</strong>，即浏览器都把值当字符串或合法类型接收，没有退化成 text。但「能解析值」和「有原生选择器 UI」是两件事，date 控件在旧 WebView 里退化成纯文本框这一条本文未实测。另外 <code>inputMode</code> 的 attribute 与 property 都正确回读到 <code>numeric</code>，说明 IDL 反射没问题；<code>appearance</code>、<code>backdrop-filter</code>、<code>:focus-visible</code>、<code>position: sticky</code> 在 <code>CSS.supports</code> 下也全为 true。</p>
+<h3 id="本节速查-11"><a href="#本节速查-11" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>检测项</th>
+<th>可靠性</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>'ontouchstart' in window</code></td>
+<td>触摸屏桌面误判</td>
+<td>deskTouch 下为 true 但 points 0</td>
+</tr>
+<tr>
+<td><code>matchMedia('(pointer: coarse)')</code></td>
+<td>可靠</td>
+<td>desk false / mob3 true</td>
+</tr>
+<tr>
+<td><code>navigator.maxTouchPoints</code></td>
+<td>可靠</td>
+<td>0 / 0 / 5 三档分明</td>
+</tr>
+</tbody></table>
+<h2 id="收尾"><a href="#收尾" class="headerlink" title="收尾"></a>收尾</h2><p>把十二节压成一句话：<strong>移动端没有「兼容性」，只有「参照物」</strong>。<code>innerWidth</code> 参照布局视口，<code>visualViewport</code> 参照你眼睛看到的，<code>100vh</code> 参照布局视口且不扣滚动条，<code>env</code> 的 0 是真 0 不是失败，passive 只在你挂到 window / document / body 上时才默认生效，<code>0.5px</code> 边框会被取整回 1px，<code>overscroll-behavior</code> 的 1200 与 0 差一条声明，<code>ontouchstart</code> 在触摸屏桌面上永远骗你。面试里被问到这个话题，能报出「哪个 API 参照哪个视口」比背二十条 hack 有用得多；线上真出问题，先量三个数（<code>innerWidth</code>、<code>clientWidth</code>、<code>visualViewport.width</code>）再改代码，比直接堆 <code>-webkit-</code> 前缀快得多。也提醒一句：本文所有数字出自本机 headless Chrome 仿真，真机上仍然要拿设备复测——我连自己的 <code>CSS.supports</code> 探针都写错了一次。</p>
+<p>相关：</p>
+<ul>
+<li><a href="/2026/120732295.html">前端线上白屏问题排查方法</a></li>
+<li><a href="/2026/120611055.html">前端性能优化</a></li>
+<li><a href="/2026/120411296.html">网页从请求到渲染白话拆解</a></li>
+<li><a href="/2026/120445140.html">虚拟列表</a></li>
+</ul>
+
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">BiLiang</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://liang996.github.io/2026/120958532.html">https://liang996.github.io/2026/120958532.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">BiLiang</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                    <span class="chip bg-color">前端面试</span>
+                                </a>
+                            
+                                <a href="/tags/CSS/">
+                                    <span class="chip bg-color">CSS</span>
+                                </a>
+                            
+                                <a href="/tags/%E7%A7%BB%E5%8A%A8%E7%AB%AF/">
+                                    <span class="chip bg-color">移动端</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: #ef5350;
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: #22AB38 !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: #019FE8 !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/zfb.png" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wx.png" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: #4cbf30;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid #42b983;
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: rgba(66, 185, 131, .1);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+    </div>
+</div>
+
+<script src="/libs/valine/av-min.js"></script>
+<script src="https://unpkg.com/valine/dist/Valine.min.js"></script>
+<script>
+    new Valine({
+        el: '#vcomments',
+        appId: 'S5uu9gqhvWl4fg9VoCfbKr8G-gzGzoHsz',
+        appKey: 'atYzx2bcExbhB3c4FFxnoI1Y',
+        notify: 'true' === 'true',
+        verify: 'true' === 'true',
+        visitor: 'true' === 'true',
+        avatar: 'wavatar',
+        pageSize: '10',
+        lang: 'zh-cn',
+        placeholder: '快来评论一下哟～～'
+    });
+</script>
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/120933623.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/29.jpg" class="responsive-img" alt="TypeScript 泛型实测：约束、推断、逆变报错与三个手写工具类型">
+                        
+                        <span class="card-title">TypeScript 泛型实测：约束、推断、逆变报错与三个手写工具类型</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            把泛型的约束、推断、分布律、可变性全部丢给本机 tsc 5.9.3 跑一遍，用四种自研探针把编译器推断出的真实类型印出来， 再用 typescript 7.0.2 全量交叉复跑。最反直觉的是：约束到索引签名这种「看起来很稳」的写法，会让普通 interface 直接调不动函数； 而朴素版 Paths 类型留下的洞，能让任意 retry 开头的错误路径字符串蒙混过关。
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-09
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/TypeScript/">
+                        <span class="chip bg-color">TypeScript</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%B1%BB%E5%9E%8B%E7%B3%BB%E7%BB%9F/">
+                        <span class="chip bg-color">类型系统</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/120871426.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/40.jpg" class="responsive-img" alt="AI 流式输出白话拆解：一个分片不等于一行、不等于一个字符、也不等于一段完整的 Markdown">
+                        
+                        <span class="card-title">AI 流式输出白话拆解：一个分片不等于一行、不等于一个字符、也不等于一段完整的 Markdown</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            流式输出的难点从来不是「怎么读」，而是三个错位：一个网络分片不等于一行，一个分片不等于一个完整字符， 一个分片更不等于一段完整的 Markdown。本文用可控分块的本地探针把这六个坑逐个跑出真实输出， 再给出带缓冲、流式解码、取消、错误分类和增量渲染的完整实现。
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-08
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/JavaScript/">
+                        <span class="chip bg-color">JavaScript</span>
+                    </a>
+                    
+                    <a href="/tags/AI/">
+                        <span class="chip bg-color">AI</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%BD%91%E7%BB%9C%E8%AF%B7%E6%B1%82/">
+                        <span class="chip bg-color">网络请求</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+<!-- 代码块折行 -->
+
+<style type="text/css">
+code[class*="language-"], pre[class*="language-"] { white-space: pre !important; }
+</style>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+    <div class="container row center-align"
+        style="margin-bottom: 0px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            <span id="year">2019</span>
+            <a href="/about" target="_blank">BiLiang</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/liang996" target="_blank">Matery</a>
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">517.6k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/liang996" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:445143561@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=445143561" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 445143561" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
+
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
+
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
+
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+
+</body>
+
+</html>

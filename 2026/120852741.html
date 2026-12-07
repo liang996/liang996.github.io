@@ -1,0 +1,2129 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="请求竞态白话拆解：为什么搜索框会显示上一次的结果，Vue 和 React 该怎么治, HTML,CSS,JavaScript,React,node">
+    <meta name="description" content="专注于Web知识积累，热爱于每一份生活耕耘">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>请求竞态白话拆解：为什么搜索框会显示上一次的结果，Vue 和 React 该怎么治 | 灯@塔</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+
+    <script src="/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 5.2.0">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">灯@塔</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/gallery" class="waves-effect waves-light">
+      
+      <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+  <div class="mobile-head bg-color">
+    
+    <img src="/medias/logo.png" class="logo-img circle responsive-img">
+    
+    <div class="logo-name">灯@塔</div>
+    <div class="logo-desc">
+      
+      专注于Web知识积累，热爱于每一份生活耕耘
+      
+    </div>
+  </div>
+
+  
+
+  <ul class="menu-list mobile-menu-list">
+    
+    <li class="m-nav-item">
+      
+      <a href="/" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-home"></i>
+        
+        首页
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/tags" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-tags"></i>
+        
+        标签
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/categories" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-bookmark"></i>
+        
+        分类
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/archives" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-archive"></i>
+        
+        归档
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/about" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-user-circle"></i>
+        
+        关于
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/contact" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-comments"></i>
+        
+        留言板
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/friends" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-address-book"></i>
+        
+        友情链接
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/gallery" class="waves-effect waves-light">
+        
+        <i class="fas fa-fw fa-link"></i>
+        
+        我的相册
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
+        
+        <li><div class=" divider">
+</div>
+</li>
+<li>
+  <a href="https://github.com/liang996" class="waves-effect waves-light" target="_blank">
+    <i class="fab fa-github-square fa-fw"></i>Fork Me
+  </a>
+</li>
+
+</ul>
+</div>
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/liang996" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/38.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">请求竞态白话拆解：为什么搜索框会显示上一次的结果，Vue 和 React 该怎么治</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        height: calc(100vh - 250px);
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                <span class="chip bg-color">前端面试</span>
+                            </a>
+                        
+                            <a href="/tags/Vue/">
+                                <span class="chip bg-color">Vue</span>
+                            </a>
+                        
+                            <a href="/tags/JavaScript/">
+                                <span class="chip bg-color">JavaScript</span>
+                            </a>
+                        
+                            <a href="/tags/%E7%BD%91%E7%BB%9C%E8%AF%B7%E6%B1%82/">
+                                <span class="chip bg-color">网络请求</span>
+                            </a>
+                        
+                            <a href="/tags/React/">
+                                <span class="chip bg-color">React</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                前端面试
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-08
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-08
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    4.7k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    17 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p><strong>一句话结论：请求竞态的本质不是你并发发了多个请求，而是你默认了「先发出的请求一定先回来」。真实网络里这不成立——旧请求完全可能比新请求晚到，于是它覆盖了新结果。治法只有四条路：取消旧的（AbortController）、给响应打令牌丢弃过期的、把它们包成 takeLatest 调度器、或者干脆少发（防抖）。</strong></p>
+<p>先看这个几乎每个项目里都出现过的写法：</p>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token function">search</span><span class="token punctuation">(</span>keyword<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> res <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">'/api/search?kw='</span> <span class="token operator">+</span> keyword<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> data <span class="token operator">=</span> <span class="token keyword">await</span> res<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">this</span><span class="token punctuation">.</span>list <span class="token operator">=</span> data<span class="token punctuation">.</span>list<span class="token punctuation">;</span>      <span class="token comment" spellcheck="true">// 谁后回来谁覆盖</span>
+<span class="token punctuation">}</span>
+
+input<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'input'</span><span class="token punctuation">,</span> e <span class="token operator">=</span><span class="token operator">></span> <span class="token function">search</span><span class="token punctuation">(</span>e<span class="token punctuation">.</span>target<span class="token punctuation">.</span>value<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>它错在哪？不是错在「没加防抖」，也不是错在「没用 async/await」，而是错在<strong>把「发出顺序」当成了「到达顺序」</strong>。用户输入 <code>a</code> 时发出请求 1，输入 <code>ab</code> 时发出请求 2；如果请求 1 慢、请求 2 快，界面最终显示的是 <code>a</code> 的结果——用户看到的是<strong>上一个词</strong>的搜索结果，而且不会报错。</p>
+<p>为了不把结论写成口号，我写了一个探针脚本 <code>race-lab.js</code>：用一个可控延迟的假 <code>fetch</code>（支持 <code>AbortSignal</code>）把八种场景各跑一遍，全部输出真实结果。关键几行先摆在这里：</p>
+<pre class=" language-bash"><code class="language-bash">R1 朴素       <span class="token operator">|</span> 发出 a<span class="token punctuation">(</span>120ms<span class="token punctuation">)</span> 与 ab<span class="token punctuation">(</span>40ms<span class="token punctuation">)</span> → 界面最终显示 DATA:a（应为 DATA:ab）
+R2 Abort      <span class="token operator">|</span> 请求 a 被取消：AbortError；取消次数<span class="token operator">=</span>1 界面最终显示 DATA:ab
+R3 令牌       <span class="token operator">|</span> 发出 2 个请求，丢弃过期响应 1 个，界面最终显示 DATA:ab
+R4 takeLatest <span class="token operator">|</span> 过期请求抛错 1 次，界面最终显示 DATA:ab
+R5 卸载       <span class="token operator">|</span> 卸载后仍触发更新 1 次，界面值保持 null
+R6 防抖+取消  <span class="token operator">|</span> 实际发出请求 1 个（abc），界面最终显示 DATA:abc
+R7 去重       <span class="token operator">|</span> 3 次并发调用同一 key → 实际请求 1 次，结果 D:k1
+R8 Promise.all<span class="token operator">|</span> 整体 reject: boom（ok1/ok2 的结果全部丢失）</code></pre>
+<p>第一行就是问题本身：两个请求，一个 120ms、一个 40ms，<strong>界面最终显示的是慢的那个</strong>。后面几行是四种治法和三个变种的真实表现。</p>
+<blockquote>
+<p>本文范围：只讲「同一个页面里多个请求互相覆盖」这一类竞态，以及它的四个变种（组件卸载、并发去重、<code>Promise.all</code> 一失败全丢、防抖）。<br>不讲后端分布式竞态（超卖、幂等）、数据库隔离级别，也不讲 WebSocket 消息乱序。<br>另外要提醒一句：<strong>前端取消请求不等于服务端没执行</strong>，涉及写操作时仍然要靠服务端幂等。</p>
+</blockquote>
+<a id="more"></a>
+
+<h2 id="一、先把竞态说白"><a href="#一、先把竞态说白" class="headerlink" title="一、先把竞态说白"></a>一、先把竞态说白</h2><h3 id="1-一个快递的类比"><a href="#1-一个快递的类比" class="headerlink" title="1. 一个快递的类比"></a>1. 一个快递的类比</h3><p>你在网上下了两单：上午一单、下午一单，快递公司不保证送达顺序。如果两单是「修改同一个收货地址」，而你按送达顺序处理最后一条，那最终生效的可能是<strong>上午那条旧地址</strong>。</p>
+<p>请求竞态就是这件事：<strong>发出有先后，到达没保证，而你的代码按到达顺序覆盖状态。</strong></p>
+<h3 id="2-什么情况下会真的发生"><a href="#2-什么情况下会真的发生" class="headerlink" title="2. 什么情况下会真的发生"></a>2. 什么情况下会真的发生</h3><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>为什么会乱序</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>搜索框连续输入</td>
+<td>每个字符都发请求，响应时间各不相同</td>
+</tr>
+<tr>
+<td>列表筛选条件快速切换</td>
+<td>多次点击之间请求还在途</td>
+</tr>
+<tr>
+<td>Tab 切换加载详情</td>
+<td>先点的 Tab 可能数据更大、更慢</td>
+</tr>
+<tr>
+<td>分页快速翻页</td>
+<td>上一页的响应晚于下一页</td>
+</tr>
+<tr>
+<td>路由跳转</td>
+<td>上一页面的请求晚于新页面</td>
+</tr>
+</tbody></table>
+<p>共同点：<strong>同一个状态被多次写入，而写入顺序不由你控制。</strong></p>
+<h3 id="3-竞态和「并发」不是一回事"><a href="#3-竞态和「并发」不是一回事" class="headerlink" title="3. 竞态和「并发」不是一回事"></a>3. 竞态和「并发」不是一回事</h3><p>并发本身没问题——<code>Promise.all</code> 并发三个互不相干的请求是安全的。竞态只在<strong>多个请求写同一个状态</strong>时出现。所以判断标准是：<strong>这些响应会不会互相覆盖？</strong>会，就要处理；不会，就不用管。</p>
+<h3 id="4-本节速查"><a href="#4-本节速查" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>竞态的根因</td>
+<td>假设了到达顺序等于发出顺序</td>
+</tr>
+<tr>
+<td>什么时候会乱序</td>
+<td>同一个状态被多次写入时</td>
+</tr>
+<tr>
+<td>并发就一定危险吗</td>
+<td>不，只有写同一状态才危险</td>
+</tr>
+<tr>
+<td>怎么快速判断</td>
+<td>看这些响应会不会互相覆盖</td>
+</tr>
+</tbody></table>
+<h2 id="二、复现：先把问题跑出来"><a href="#二、复现：先把问题跑出来" class="headerlink" title="二、复现：先把问题跑出来"></a>二、复现：先把问题跑出来</h2><pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// race-lab.js 节选：可控延迟的假 fetch</span>
+<span class="token keyword">function</span> <span class="token function">makeFetch</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> started <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> fetcher <span class="token operator">=</span> <span class="token punctuation">(</span>q<span class="token punctuation">,</span> delay<span class="token punctuation">,</span> signal<span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token keyword">new</span> <span class="token class-name">Promise</span><span class="token punctuation">(</span><span class="token punctuation">(</span>resolve<span class="token punctuation">,</span> reject<span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span>
+    started<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span>q<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">const</span> t <span class="token operator">=</span> <span class="token function">setTimeout</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token function">resolve</span><span class="token punctuation">(</span><span class="token punctuation">{</span> q<span class="token punctuation">,</span> data<span class="token punctuation">:</span> <span class="token string">'DATA:'</span> <span class="token operator">+</span> q <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">,</span> delay<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>signal<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      signal<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'abort'</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span>
+        <span class="token function">clearTimeout</span><span class="token punctuation">(</span>t<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token function">reject</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">DOMException</span><span class="token punctuation">(</span><span class="token string">'Aborted'</span><span class="token punctuation">,</span> <span class="token string">'AbortError'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+      <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">return</span> <span class="token punctuation">{</span> fetcher<span class="token punctuation">,</span> started <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment" spellcheck="true">// 朴素写法</span>
+<span class="token keyword">let</span> ui <span class="token operator">=</span> <span class="token keyword">null</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> search <span class="token operator">=</span> <span class="token keyword">async</span> <span class="token punctuation">(</span>q<span class="token punctuation">,</span> delay<span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> res <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fetcher</span><span class="token punctuation">(</span>q<span class="token punctuation">,</span> delay<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  ui <span class="token operator">=</span> res<span class="token punctuation">.</span>data<span class="token punctuation">;</span>               <span class="token comment" spellcheck="true">// 谁后返回谁覆盖</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token keyword">await</span> Promise<span class="token punctuation">.</span><span class="token function">all</span><span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token function">search</span><span class="token punctuation">(</span><span class="token string">'a'</span><span class="token punctuation">,</span> <span class="token number">120</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token function">search</span><span class="token punctuation">(</span><span class="token string">'ab'</span><span class="token punctuation">,</span> <span class="token number">40</span><span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>真实输出：</p>
+<pre class=" language-bash"><code class="language-bash">R1 朴素 <span class="token operator">|</span> 发出 a<span class="token punctuation">(</span>120ms<span class="token punctuation">)</span> 与 ab<span class="token punctuation">(</span>40ms<span class="token punctuation">)</span> → 界面最终显示 DATA:a（应为 DATA:ab）</code></pre>
+<p><strong>旧请求赢了。</strong>而且整个过程没有任何报错：请求都成功了、状态都是合法值、只是内容是错的。这就是竞态最难查的地方——它不抛异常，只会让你「看到上一条数据」。</p>
+<h2 id="三、治法一：AbortController-取消旧请求"><a href="#三、治法一：AbortController-取消旧请求" class="headerlink" title="三、治法一：AbortController 取消旧请求"></a>三、治法一：AbortController 取消旧请求</h2><h3 id="1-写法"><a href="#1-写法" class="headerlink" title="1. 写法"></a>1. 写法</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">let</span> lastAc <span class="token operator">=</span> <span class="token keyword">null</span><span class="token punctuation">;</span>
+<span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token function">search</span><span class="token punctuation">(</span>keyword<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>lastAc<span class="token punctuation">)</span> lastAc<span class="token punctuation">.</span><span class="token function">abort</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>          <span class="token comment" spellcheck="true">// 取消上一次</span>
+  <span class="token keyword">const</span> ac <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">AbortController</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  lastAc <span class="token operator">=</span> ac<span class="token punctuation">;</span>
+  <span class="token keyword">try</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> res <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">'/api/search?kw='</span> <span class="token operator">+</span> keyword<span class="token punctuation">,</span> <span class="token punctuation">{</span> signal<span class="token punctuation">:</span> ac<span class="token punctuation">.</span>signal <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">const</span> data <span class="token operator">=</span> <span class="token keyword">await</span> res<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">this</span><span class="token punctuation">.</span>list <span class="token operator">=</span> data<span class="token punctuation">.</span>list<span class="token punctuation">;</span>
+  <span class="token punctuation">}</span> <span class="token keyword">catch</span> <span class="token punctuation">(</span><span class="token class-name">e</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>e<span class="token punctuation">.</span>name <span class="token operator">!==</span> <span class="token string">'AbortError'</span><span class="token punctuation">)</span> <span class="token keyword">throw</span> e<span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 被取消的请求不算错误</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<h3 id="2-真实输出"><a href="#2-真实输出" class="headerlink" title="2. 真实输出"></a>2. 真实输出</h3><pre class=" language-bash"><code class="language-bash">R2 Abort <span class="token operator">|</span> 请求 a 被取消：AbortError
+R2 Abort <span class="token operator">|</span> 取消次数<span class="token operator">=</span>1 界面最终显示 DATA:ab（应为 DATA:ab）</code></pre>
+<h3 id="3-两个必须知道的点"><a href="#3-两个必须知道的点" class="headerlink" title="3. 两个必须知道的点"></a>3. 两个必须知道的点</h3><p>第一，<strong>取消会抛 <code>AbortError</code>，必须单独放行</strong>，否则你的错误提示会把「正常取消」当成「请求失败」弹给用户。</p>
+<p>第二，<strong>取消只影响还在途的请求</strong>。已经到达服务端并执行完的请求是取消不掉的，所以写操作仍然要靠服务端幂等。</p>
+<h3 id="4-本节速查-1"><a href="#4-本节速查-1" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>取消抛什么错</td>
+<td><code>AbortError</code>，要单独判断</td>
+</tr>
+<tr>
+<td>取消能省流量吗</td>
+<td>能省掉未完成的传输与服务端处理</td>
+</tr>
+<tr>
+<td>取消能让服务端不执行吗</td>
+<td>不能，服务端可能已经执行完</td>
+</tr>
+<tr>
+<td>每次都要新建吗</td>
+<td>是，每次请求新建一个 controller</td>
+</tr>
+</tbody></table>
+<h2 id="四、治法二：版本号令牌，丢弃过期响应"><a href="#四、治法二：版本号令牌，丢弃过期响应" class="headerlink" title="四、治法二：版本号令牌，丢弃过期响应"></a>四、治法二：版本号令牌，丢弃过期响应</h2><h3 id="1-写法-1"><a href="#1-写法-1" class="headerlink" title="1. 写法"></a>1. 写法</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">let</span> seq <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token function">search</span><span class="token punctuation">(</span>keyword<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> my <span class="token operator">=</span> <span class="token operator">++</span>seq<span class="token punctuation">;</span>                    <span class="token comment" spellcheck="true">// 这次请求的令牌</span>
+  <span class="token keyword">const</span> res <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">'/api/search?kw='</span> <span class="token operator">+</span> keyword<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> data <span class="token operator">=</span> <span class="token keyword">await</span> res<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>my <span class="token operator">!==</span> seq<span class="token punctuation">)</span> <span class="token keyword">return</span><span class="token punctuation">;</span>              <span class="token comment" spellcheck="true">// 已经有更新的请求了，丢弃</span>
+  <span class="token keyword">this</span><span class="token punctuation">.</span>list <span class="token operator">=</span> data<span class="token punctuation">.</span>list<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<h3 id="2-真实输出-1"><a href="#2-真实输出-1" class="headerlink" title="2. 真实输出"></a>2. 真实输出</h3><pre class=" language-bash"><code class="language-bash">R3 令牌 <span class="token operator">|</span> 发出 2 个请求，丢弃过期响应 1 个，界面最终显示 DATA:ab（应为 DATA:ab）</code></pre>
+<h3 id="3-它和取消的区别"><a href="#3-它和取消的区别" class="headerlink" title="3. 它和取消的区别"></a>3. 它和取消的区别</h3><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>AbortController</th>
+<th>版本号令牌</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>请求是否真的停了</td>
+<td>是（在途的会被掐断）</td>
+<td>否，只是丢弃结果</td>
+</tr>
+<tr>
+<td>省不省流量</td>
+<td>省</td>
+<td>不省</td>
+</tr>
+<tr>
+<td>实现复杂度</td>
+<td>需要管理 controller</td>
+<td>一个自增变量</td>
+</tr>
+<tr>
+<td>适用</td>
+<td>搜索、筛选、分页</td>
+<td>任何「只认最后一次」的写入</td>
+</tr>
+</tbody></table>
+<p>**令牌法的最大优点是不依赖 <code>fetch</code> 支持 <code>signal</code>**——老接口、第三方 SDK、封装过度的请求库都能用。缺点是请求照样发、照样浪费。</p>
+<h3 id="4-本节速查-2"><a href="#4-本节速查-2" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>令牌法的核心</td>
+<td>每次请求拿一个自增序号，回来先比对</td>
+</tr>
+<tr>
+<td>优点</td>
+<td>不依赖 fetch 的 signal，通用</td>
+</tr>
+<tr>
+<td>缺点</td>
+<td>请求没省，流量照花</td>
+</tr>
+<tr>
+<td>什么时候选它</td>
+<td>请求库不支持取消，或只想兜底</td>
+</tr>
+</tbody></table>
+<h2 id="五、治法三：takeLatest-调度器"><a href="#五、治法三：takeLatest-调度器" class="headerlink" title="五、治法三：takeLatest 调度器"></a>五、治法三：takeLatest 调度器</h2><h3 id="1-一个可复用的封装"><a href="#1-一个可复用的封装" class="headerlink" title="1. 一个可复用的封装"></a>1. 一个可复用的封装</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">function</span> <span class="token function">takeLatest</span><span class="token punctuation">(</span>fn<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">let</span> token <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+  <span class="token keyword">return</span> <span class="token keyword">async</span> <span class="token punctuation">(</span><span class="token operator">...</span>args<span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> my <span class="token operator">=</span> <span class="token operator">++</span>token<span class="token punctuation">;</span>
+    <span class="token keyword">const</span> res <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fn</span><span class="token punctuation">(</span><span class="token operator">...</span>args<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>my <span class="token operator">!==</span> token<span class="token punctuation">)</span> <span class="token keyword">throw</span> <span class="token keyword">new</span> <span class="token class-name">DOMException</span><span class="token punctuation">(</span><span class="token string">'Stale'</span><span class="token punctuation">,</span> <span class="token string">'AbortError'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">return</span> res<span class="token punctuation">;</span>
+  <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">const</span> run <span class="token operator">=</span> <span class="token function">takeLatest</span><span class="token punctuation">(</span><span class="token punctuation">(</span>kw<span class="token punctuation">,</span> d<span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">'/api/search?kw='</span> <span class="token operator">+</span> kw<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span>r <span class="token operator">=</span><span class="token operator">></span> r<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token function">run</span><span class="token punctuation">(</span><span class="token string">'a'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token keyword">catch</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>       <span class="token comment" spellcheck="true">// 过期会被丢弃</span>
+<span class="token function">run</span><span class="token punctuation">(</span><span class="token string">'ab'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span>d <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span> <span class="token keyword">this</span><span class="token punctuation">.</span>list <span class="token operator">=</span> d<span class="token punctuation">.</span>list<span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<h3 id="2-真实输出-2"><a href="#2-真实输出-2" class="headerlink" title="2. 真实输出"></a>2. 真实输出</h3><pre class=" language-bash"><code class="language-bash">R4 takeLatest <span class="token operator">|</span> 过期请求抛错 1 次，界面最终显示 DATA:ab（应为 DATA:ab）</code></pre>
+<p>它本质是令牌法的封装，<strong>好处是把「过期」变成一个统一的错误类型</strong>（这里故意抛 <code>AbortError</code>，这样和取消逻辑可以共用一套 catch 处理）。</p>
+<p>如果再加上取消，就变成最完整的组合：<strong>旧请求直接掐断，新请求照常发，过期响应仍然兜底丢弃。</strong></p>
+<h3 id="3-本节速查"><a href="#3-本节速查" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>takeLatest 是什么</td>
+<td>令牌法的函数封装</td>
+</tr>
+<tr>
+<td>好处</td>
+<td>过期变成统一错误类型，逻辑可复用</td>
+</tr>
+<tr>
+<td>最佳实践</td>
+<td>取消 + 令牌兜底，两层都做</td>
+</tr>
+</tbody></table>
+<h2 id="六、治法四：防抖-取消（少发比乱发好）"><a href="#六、治法四：防抖-取消（少发比乱发好）" class="headerlink" title="六、治法四：防抖 + 取消（少发比乱发好）"></a>六、治法四：防抖 + 取消（少发比乱发好）</h2><h3 id="1-写法与真实输出"><a href="#1-写法与真实输出" class="headerlink" title="1. 写法与真实输出"></a>1. 写法与真实输出</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">let</span> timer <span class="token operator">=</span> <span class="token keyword">null</span><span class="token punctuation">,</span> lastAc <span class="token operator">=</span> <span class="token keyword">null</span><span class="token punctuation">;</span>
+<span class="token keyword">function</span> <span class="token function">onInput</span><span class="token punctuation">(</span>q<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token function">clearTimeout</span><span class="token punctuation">(</span>timer<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  timer <span class="token operator">=</span> <span class="token function">setTimeout</span><span class="token punctuation">(</span><span class="token keyword">async</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>lastAc<span class="token punctuation">)</span> lastAc<span class="token punctuation">.</span><span class="token function">abort</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">const</span> ac <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">AbortController</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    lastAc <span class="token operator">=</span> ac<span class="token punctuation">;</span>
+    <span class="token keyword">try</span> <span class="token punctuation">{</span>
+      <span class="token keyword">const</span> res <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">'/api/search?kw='</span> <span class="token operator">+</span> q<span class="token punctuation">,</span> <span class="token punctuation">{</span> signal<span class="token punctuation">:</span> ac<span class="token punctuation">.</span>signal <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+      <span class="token keyword">this</span><span class="token punctuation">.</span>list <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">await</span> res<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span>list<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span> <span class="token keyword">catch</span> <span class="token punctuation">(</span><span class="token class-name">e</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>e<span class="token punctuation">.</span>name <span class="token operator">!==</span> <span class="token string">'AbortError'</span><span class="token punctuation">)</span> <span class="token keyword">throw</span> e<span class="token punctuation">;</span> <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token number">300</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<pre class=" language-bash"><code class="language-bash">R6 防抖+取消 <span class="token operator">|</span> 实际发出请求 1 个（abc），界面最终显示 DATA:abc（应为 DATA:abc）</code></pre>
+<p>连续输入三次，只发出一个请求。<strong>防抖解决的是「发太多」，取消解决的是「乱序」——两件事，要一起做。</strong></p>
+<h3 id="2-本节速查"><a href="#2-本节速查" class="headerlink" title="2. 本节速查"></a>2. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>防抖能解决竞态吗</td>
+<td>不能，但它让竞态更少发生</td>
+</tr>
+<tr>
+<td>正确组合</td>
+<td>防抖减少请求 + 取消/令牌兜底顺序</td>
+</tr>
+<tr>
+<td>只做防抖的后果</td>
+<td>两次输入间隔大于防抖时间时仍会乱序</td>
+</tr>
+</tbody></table>
+<h2 id="七、四种治法怎么选"><a href="#七、四种治法怎么选" class="headerlink" title="七、四种治法怎么选"></a>七、四种治法怎么选</h2><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>推荐</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>搜索框、筛选、分页</td>
+<td>防抖 + AbortController</td>
+<td>请求少、顺序对、体验好</td>
+</tr>
+<tr>
+<td>请求库不支持 signal</td>
+<td>版本号令牌</td>
+<td>通用，不依赖 fetch 能力</td>
+</tr>
+<tr>
+<td>多处重复逻辑</td>
+<td>takeLatest 封装</td>
+<td>统一处理过期</td>
+</tr>
+<tr>
+<td>写操作（提交、支付）</td>
+<td>令牌兜底 + 服务端幂等</td>
+<td>前端取消救不了已到达的请求</td>
+</tr>
+<tr>
+<td>纯展示、请求很慢</td>
+<td>取消 + 骨架屏</td>
+<td>避免旧数据闪现</td>
+</tr>
+</tbody></table>
+<p><strong>一条通用判断：只要「同一个状态会被多个在途请求写入」，就必须选一种治法。</strong>漏掉它，线上表现就是「偶发显示旧数据」，而且没法稳定复现。</p>
+<h2 id="八、React-里的两个变种"><a href="#八、React-里的两个变种" class="headerlink" title="八、React 里的两个变种"></a>八、React 里的两个变种</h2><h3 id="1-组件卸载后-setState"><a href="#1-组件卸载后-setState" class="headerlink" title="1. 组件卸载后 setState"></a>1. 组件卸载后 setState</h3><pre class=" language-bash"><code class="language-bash">R5 卸载 <span class="token operator">|</span> 卸载后仍触发更新 1 次，界面值保持 null</code></pre>
+<p>用户切走页面，组件卸载了，但请求还在途，回来后照样 <code>setState</code>。React 会告警（新版已不再告警但仍然是无效更新），Vue 里对应的是「更新已销毁组件」和内存泄漏。</p>
+<p><strong>React 的标准写法是把清理函数写在 <code>useEffect</code> 返回值里：</strong></p>
+<pre class=" language-jsx"><code class="language-jsx"><span class="token function">useEffect</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> ac <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">AbortController</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">'/api/detail?id='</span> <span class="token operator">+</span> id<span class="token punctuation">,</span> <span class="token punctuation">{</span> signal<span class="token punctuation">:</span> ac<span class="token punctuation">.</span>signal <span class="token punctuation">}</span><span class="token punctuation">)</span>
+    <span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span>r <span class="token operator">=</span><span class="token operator">></span> r<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span>setDetail<span class="token punctuation">)</span>
+    <span class="token punctuation">.</span><span class="token keyword">catch</span><span class="token punctuation">(</span>e <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>e<span class="token punctuation">.</span>name <span class="token operator">!==</span> <span class="token string">'AbortError'</span><span class="token punctuation">)</span> <span class="token function">setError</span><span class="token punctuation">(</span>e<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">return</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> ac<span class="token punctuation">.</span><span class="token function">abort</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>        <span class="token comment" spellcheck="true">// 卸载或依赖变化时取消</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>id<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>依赖数组里的 <code>id</code> 变化时，React 会先执行上一次的清理函数再执行新的 effect——<strong>这正好就是「取消旧请求」的语义</strong>，不需要额外维护 controller。</p>
+<h3 id="2-StrictMode-的双调用"><a href="#2-StrictMode-的双调用" class="headerlink" title="2. StrictMode 的双调用"></a>2. StrictMode 的双调用</h3><p>React 18 的 StrictMode 在开发环境会把 effect 跑两次（挂载 → 卸载 → 再挂载），用来暴露没有清理的副作用。<strong>如果你的 effect 里没有 <code>return () =&gt; ac.abort()</code>，开发环境就会看到两次请求。</strong>这不是 bug，是提示你补清理函数。</p>
+<h3 id="3-本节速查-1"><a href="#3-本节速查-1" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>卸载后更新怎么治</td>
+<td>effect 返回清理函数</td>
+</tr>
+<tr>
+<td>依赖变化会自动取消吗</td>
+<td>会，React 先跑上一次的清理</td>
+</tr>
+<tr>
+<td>StrictMode 报两次请求</td>
+<td>说明缺清理函数</td>
+</tr>
+<tr>
+<td>setState 前要不要判空</td>
+<td>不需要，靠取消即可</td>
+</tr>
+</tbody></table>
+<h2 id="九、Vue-里的对应写法"><a href="#九、Vue-里的对应写法" class="headerlink" title="九、Vue 里的对应写法"></a>九、Vue 里的对应写法</h2><h3 id="1-watch-的第三个参数-onCleanup"><a href="#1-watch-的第三个参数-onCleanup" class="headerlink" title="1. watch 的第三个参数 onCleanup"></a>1. watch 的第三个参数 onCleanup</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">import</span> <span class="token punctuation">{</span> ref<span class="token punctuation">,</span> watch <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'vue'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> keyword <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token string">''</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> list <span class="token operator">=</span> <span class="token function">ref</span><span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token function">watch</span><span class="token punctuation">(</span>keyword<span class="token punctuation">,</span> <span class="token punctuation">(</span>kw<span class="token punctuation">,</span> _old<span class="token punctuation">,</span> onCleanup<span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> ac <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">AbortController</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">onCleanup</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> ac<span class="token punctuation">.</span><span class="token function">abort</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>        <span class="token comment" spellcheck="true">// 下次变化或停止监听时调用</span>
+  <span class="token function">fetch</span><span class="token punctuation">(</span><span class="token string">'/api/search?kw='</span> <span class="token operator">+</span> kw<span class="token punctuation">,</span> <span class="token punctuation">{</span> signal<span class="token punctuation">:</span> ac<span class="token punctuation">.</span>signal <span class="token punctuation">}</span><span class="token punctuation">)</span>
+    <span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span>r <span class="token operator">=</span><span class="token operator">></span> r<span class="token punctuation">.</span><span class="token function">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token punctuation">.</span><span class="token function">then</span><span class="token punctuation">(</span>d <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span> list<span class="token punctuation">.</span>value <span class="token operator">=</span> d<span class="token punctuation">.</span>list<span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+    <span class="token punctuation">.</span><span class="token keyword">catch</span><span class="token punctuation">(</span>e <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>e<span class="token punctuation">.</span>name <span class="token operator">!==</span> <span class="token string">'AbortError'</span><span class="token punctuation">)</span> <span class="token keyword">throw</span> e<span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p><code>onCleanup</code> 的调用时机和 React 的 effect 清理一致：<strong>监听源再次变化之前、以及监听被停止时</strong>。这是 Vue 3 处理竞态最省事的入口。</p>
+<h3 id="2-watchEffect-的停止句柄"><a href="#2-watchEffect-的停止句柄" class="headerlink" title="2. watchEffect 的停止句柄"></a>2. watchEffect 的停止句柄</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> stop <span class="token operator">=</span> <span class="token function">watchEffect</span><span class="token punctuation">(</span>onCleanup <span class="token operator">=</span><span class="token operator">></span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> ac <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">AbortController</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">onCleanup</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> ac<span class="token punctuation">.</span><span class="token function">abort</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token comment" spellcheck="true">// ...同上的请求</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment" spellcheck="true">// 组件卸载时（或 onBeforeUnmount 里）调用 stop()</span></code></pre>
+<h3 id="3-本节速查-2"><a href="#3-本节速查-2" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Vue 怎么取消旧请求</td>
+<td><code>watch</code> 回调第三个参数 <code>onCleanup</code></td>
+</tr>
+<tr>
+<td>卸载时怎么收尾</td>
+<td>停止 watch（<code>stop()</code>）或 <code>onBeforeUnmount</code> 里取消</td>
+</tr>
+<tr>
+<td>和 React 的对应关系</td>
+<td>onCleanup ≈ effect 的清理函数</td>
+</tr>
+</tbody></table>
+<h2 id="十、变种：并发去重与-Promise-all"><a href="#十、变种：并发去重与-Promise-all" class="headerlink" title="十、变种：并发去重与 Promise.all"></a>十、变种：并发去重与 Promise.all</h2><h3 id="1-同一个-key-只发一次"><a href="#1-同一个-key-只发一次" class="headerlink" title="1. 同一个 key 只发一次"></a>1. 同一个 key 只发一次</h3><pre class=" language-js"><code class="language-js"><span class="token keyword">const</span> cache <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Map</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">function</span> <span class="token keyword">get</span><span class="token punctuation">(</span>key<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>cache<span class="token punctuation">.</span><span class="token function">has</span><span class="token punctuation">(</span>key<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token keyword">return</span> cache<span class="token punctuation">.</span><span class="token keyword">get</span><span class="token punctuation">(</span>key<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> p <span class="token operator">=</span> <span class="token function">request</span><span class="token punctuation">(</span>key<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  cache<span class="token punctuation">.</span><span class="token keyword">set</span><span class="token punctuation">(</span>key<span class="token punctuation">,</span> p<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">return</span> p<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<pre class=" language-bash"><code class="language-bash">R7 去重 <span class="token operator">|</span> 3 次并发调用同一 key → 实际请求 1 次，结果 D:k1</code></pre>
+<p>注意缓存的是 <strong>Promise 而不是结果</strong>：这样三个并发调用拿到的是同一个 Promise，去重才成立。代价是失败时也要清理缓存，否则一次失败会一直返回同一个 rejected Promise。</p>
+<h3 id="2-Promise-all-的「一失败全丢」"><a href="#2-Promise-all-的「一失败全丢」" class="headerlink" title="2. Promise.all 的「一失败全丢」"></a>2. Promise.all 的「一失败全丢」</h3><pre class=" language-bash"><code class="language-bash">R8 Promise.all <span class="token operator">|</span> 整体 reject: boom（ok1/ok2 的结果全部丢失）</code></pre>
+<p>三个请求里一个失败，另外两个成功的结果也拿不到——这和竞态是同一类问题：<strong>你把「全部成功」当成了前提</strong>。需要部分成功时用 <code>Promise.allSettled</code>，自己按 <code>status</code> 分流。</p>
+<h3 id="3-本节速查-3"><a href="#3-本节速查-3" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>去重该缓存什么</td>
+<td>Promise，不是结果</td>
+</tr>
+<tr>
+<td>去重的坑</td>
+<td>失败要清缓存</td>
+</tr>
+<tr>
+<td>Promise.all 的问题</td>
+<td>一个失败整体 reject，其余结果丢失</td>
+</tr>
+<tr>
+<td>想要部分成功</td>
+<td>用 <code>Promise.allSettled</code></td>
+</tr>
+</tbody></table>
+<h2 id="十一、常见误区"><a href="#十一、常见误区" class="headerlink" title="十一、常见误区"></a>十一、常见误区</h2><table>
+<thead>
+<tr>
+<th>误区</th>
+<th>为什么没用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加个 loading 就够了</td>
+<td>loading 只遮住旧数据闪现，不解决覆盖</td>
+</tr>
+<tr>
+<td>把请求改成串行 <code>await</code></td>
+<td>慢的请求会阻塞后面的输入，体验更差</td>
+</tr>
+<tr>
+<td>每次都 <code>return</code> 最新的那个</td>
+<td>你分不清哪个是最新——到达顺序不可信</td>
+</tr>
+<tr>
+<td>只做防抖不做取消</td>
+<td>间隔大于防抖时间时照样乱序</td>
+</tr>
+<tr>
+<td>取消后不判 <code>AbortError</code></td>
+<td>会把正常取消当错误弹给用户</td>
+</tr>
+<tr>
+<td>以为取消 = 服务端没执行</td>
+<td>写操作仍需服务端幂等</td>
+</tr>
+</tbody></table>
+<h2 id="十二、落地清单"><a href="#十二、落地清单" class="headerlink" title="十二、落地清单"></a>十二、落地清单</h2><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>检查项</th>
+<th>通过标准</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>这个状态会被几个在途请求写入</td>
+<td>只有一个就不需要处理</td>
+</tr>
+<tr>
+<td>2</td>
+<td>搜索/筛选/分页有没有取消或令牌</td>
+<td>有</td>
+</tr>
+<tr>
+<td>3</td>
+<td>取消后有没有放行 <code>AbortError</code></td>
+<td>有</td>
+</tr>
+<tr>
+<td>4</td>
+<td>React effect 有没有返回清理函数</td>
+<td>有</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Vue watch 有没有用 <code>onCleanup</code></td>
+<td>有</td>
+</tr>
+<tr>
+<td>6</td>
+<td>防抖和取消是不是都做了</td>
+<td>两个都有</td>
+</tr>
+<tr>
+<td>7</td>
+<td>并发去重缓存的是不是 Promise</td>
+<td>是</td>
+</tr>
+<tr>
+<td>8</td>
+<td>需要部分成功的地方用没用 <code>allSettled</code></td>
+<td>用了</td>
+</tr>
+<tr>
+<td>9</td>
+<td>写操作有没有服务端幂等</td>
+<td>有</td>
+</tr>
+<tr>
+<td>10</td>
+<td>怎么验证</td>
+<td>人工制造慢请求，看是否显示旧数据</td>
+</tr>
+</tbody></table>
+<p>第 10 条最实用：<strong>把某个请求人为拖慢（后端加延迟或前端 mock），然后快速触发两次输入</strong>，就能稳定复现并验证修复是否生效。</p>
+<h2 id="十三、高频追问"><a href="#十三、高频追问" class="headerlink" title="十三、高频追问"></a>十三、高频追问</h2><p><strong>Q1：什么是请求竞态？</strong></p>
+<p>多个请求写同一个状态时，先发出的请求可能后到达，于是旧结果覆盖了新结果。根因是假设了到达顺序等于发出顺序。它不报错，表现为偶发显示旧数据。</p>
+<p><strong>Q2：怎么解决？</strong></p>
+<p>四条路：AbortController 取消旧请求、版本号令牌丢弃过期响应、takeLatest 封装、防抖减少请求。实践中常用「防抖 + 取消 + 令牌兜底」的组合。</p>
+<p><strong>Q3：取消和令牌有什么区别？</strong></p>
+<p>取消真正掐断在途请求，省流量；令牌只是丢弃过期响应，请求照样发。令牌不依赖 fetch 的 signal，通用性更好。两者可以叠加。</p>
+<p><strong>Q4：为什么取消之后要判断 <code>AbortError</code>？</strong></p>
+<p>因为 <code>abort()</code> 会让请求以 <code>AbortError</code> reject。不判断的话，你的错误处理会把「正常取消」当成「请求失败」提示给用户。</p>
+<p><strong>Q5：React 里怎么写？</strong></p>
+<p><code>useEffect</code> 里建 <code>AbortController</code>，<code>fetch</code> 传 <code>signal</code>，<code>return () =&gt; ac.abort()</code>。依赖变化或卸载时 React 会先跑清理函数，正好是取消旧请求的时机。</p>
+<p><strong>Q6：Vue 里怎么写？</strong></p>
+<p><code>watch(source, (val, old, onCleanup) =&gt; { const ac = new AbortController(); onCleanup(() =&gt; ac.abort()); ... })</code>。<code>onCleanup</code> 在下次变化前和监听停止时调用。</p>
+<p><strong>Q7：防抖能解决竞态吗？</strong></p>
+<p>不能完全解决。防抖减少请求数量，降低乱序概率，但两次输入间隔大于防抖时间时仍然会乱序。所以防抖和取消要一起做。</p>
+<p><strong>Q8：Promise.all 有什么问题？</strong></p>
+<p>一个失败就整体 reject，另外两个成功的结果全部丢失。竞态场景里如果需要「部分成功」，应该用 <code>Promise.allSettled</code> 按 <code>status</code> 分流。</p>
+<p><strong>Q9：前端取消请求后，服务端还会执行吗？</strong></p>
+<p>可能已经执行完。<code>abort()</code> 只能掐断传输中途的请求，已经到达服务端的请求照样处理。所以写操作必须靠服务端幂等（唯一流水号、去重表）。</p>
+<p><strong>Q10：怎么验证修复是否生效？</strong></p>
+<p>人为把某个请求拖慢，然后快速触发两次输入或两次切换，看界面最终显示的是不是最新那次的结果。这个场景能稳定复现，也能稳定验证。</p>
+<h2 id="十四、30-秒速答模板"><a href="#十四、30-秒速答模板" class="headerlink" title="十四、30 秒速答模板"></a>十四、30 秒速答模板</h2><p><strong>「请求竞态怎么解决？」</strong></p>
+<blockquote>
+<p>根因是到达顺序不等于发出顺序，旧响应覆盖了新结果，而且不报错。解法四条：AbortController 取消旧请求、版本号令牌丢弃过期响应、takeLatest 封装、防抖减少请求。实践里常用防抖 + 取消 + 令牌兜底。React 用 <code>useEffect</code> 返回 <code>ac.abort()</code>，Vue 用 <code>watch</code> 的 <code>onCleanup</code>；取消后的 <code>AbortError</code> 要单独放行；并发去重要缓存 Promise 而不是结果；<code>Promise.all</code> 一失败全丢，需要部分成功时用 <code>allSettled</code>；写操作仍然要靠服务端幂等。</p>
+</blockquote>
+<p><strong>如果只能说一句话：</strong> 先问「这个状态会不会被多个在途请求写入」，会就加取消或令牌，不会就不用管。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>按你现在处在哪个阶段，建议不一样：</p>
+<table>
+<thead>
+<tr>
+<th>你的情况</th>
+<th>先做什么</th>
+<th>暂时别管</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>还没遇到但想预防</td>
+<td>给搜索/筛选/分页统一加取消</td>
+<td>takeLatest 封装</td>
+</tr>
+<tr>
+<td>已经偶发显示旧数据</td>
+<td>人为拖慢请求复现，再加取消</td>
+<td>换请求库</td>
+</tr>
+<tr>
+<td>React 项目</td>
+<td>先补 <code>useEffect</code> 的清理函数</td>
+<td>令牌法</td>
+</tr>
+<tr>
+<td>Vue 项目</td>
+<td>先把 <code>watch</code> 改成带 <code>onCleanup</code> 的写法</td>
+<td>令牌法</td>
+</tr>
+<tr>
+<td>要在团队推</td>
+<td>封装一个带取消的请求 hook / 组合式函数</td>
+<td>让每个人手写</td>
+</tr>
+</tbody></table>
+<p>两个值得带走的习惯：</p>
+<table>
+<thead>
+<tr>
+<th>习惯</th>
+<th>它救过我什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>写「谁会覆盖这个状态」</td>
+<td>一句话就能判断要不要处理竞态</td>
+</tr>
+<tr>
+<td>人为拖慢请求验证</td>
+<td>竞态平时不可复现，只有制造延迟才能稳定验证</td>
+</tr>
+</tbody></table>
+<p>最后一句：<strong>竞态不会报错，所以它不会自己暴露。</strong>主动把请求拖慢一次，比读十篇原理文章有用。</p>
+<p>相关：</p>
+<ul>
+<li><a href="/2026/120828037.html">批量请求失败只弹一个 Toast：聚合、去重与重试的实测拆解</a>——并发请求的另一个经典问题</li>
+<li><a href="/2026/120448621.html">页面请求接口大规模并发白话拆解</a>——并发控制与调度</li>
+<li><a href="/2021/120712612.html">JS 防抖和节流</a>——防抖的正确实现</li>
+<li><a href="/2021/03047468.html">巩固基础之 Promise</a>——Promise.all / allSettled 的语义</li>
+<li><a href="/2026/120450649.html">React setState 同步取值</a>——状态更新的时序细节</li>
+</ul>
+
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">BiLiang</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://liang996.github.io/2026/120852741.html">https://liang996.github.io/2026/120852741.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">BiLiang</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                    <span class="chip bg-color">前端面试</span>
+                                </a>
+                            
+                                <a href="/tags/Vue/">
+                                    <span class="chip bg-color">Vue</span>
+                                </a>
+                            
+                                <a href="/tags/JavaScript/">
+                                    <span class="chip bg-color">JavaScript</span>
+                                </a>
+                            
+                                <a href="/tags/%E7%BD%91%E7%BB%9C%E8%AF%B7%E6%B1%82/">
+                                    <span class="chip bg-color">网络请求</span>
+                                </a>
+                            
+                                <a href="/tags/React/">
+                                    <span class="chip bg-color">React</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: #ef5350;
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: #22AB38 !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: #019FE8 !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/zfb.png" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wx.png" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: #4cbf30;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid #42b983;
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: rgba(66, 185, 131, .1);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+    </div>
+</div>
+
+<script src="/libs/valine/av-min.js"></script>
+<script src="https://unpkg.com/valine/dist/Valine.min.js"></script>
+<script>
+    new Valine({
+        el: '#vcomments',
+        appId: 'S5uu9gqhvWl4fg9VoCfbKr8G-gzGzoHsz',
+        appKey: 'atYzx2bcExbhB3c4FFxnoI1Y',
+        notify: 'true' === 'true',
+        verify: 'true' === 'true',
+        visitor: 'true' === 'true',
+        avatar: 'wavatar',
+        pageSize: '10',
+        lang: 'zh-cn',
+        placeholder: '快来评论一下哟～～'
+    });
+</script>
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/120863924.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/39.jpg" class="responsive-img" alt="常见网络攻击白话拆解：它们到底在攻什么，前端和后端分别怎么防">
+                        
+                        <span class="card-title">常见网络攻击白话拆解：它们到底在攻什么，前端和后端分别怎么防</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            网络攻击听起来有很多名词，但思路只有五种：骗人点、骗系统信、塞爆它、偷数据、拦路劫持。 这篇用白话把这五类攻击讲清楚——它们各自在攻什么、为什么能成功、以及对应的防御手段， 并单独拎出前端最该关心的 XSS、CSRF、依赖投毒和敏感信息泄漏。
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-08
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                        <span class="chip bg-color">工程实践</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/">
+                        <span class="chip bg-color">网络安全</span>
+                    </a>
+                    
+                    <a href="/tags/HTTP/">
+                        <span class="chip bg-color">HTTP</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/120847318.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/37.jpg" class="responsive-img" alt="UniApp 打包上架白话拆解：从证书签名到应用商店审核的完整链路">
+                        
+                        <span class="card-title">UniApp 打包上架白话拆解：从证书签名到应用商店审核的完整链路</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            「点一下打包，然后上传商店」是绝大多数人对 UniApp 上架的全部想象。 本文把这条链路拆成十二件小事：证书与签名、包名与 Bundle ID、两种打包方式、Android 侧配置、iOS 侧账号与描述文件、上架前合规项、国内安卓商店、Google Play、App Store、uni-app 特有的坑、版本更新与灰度、以及一张翻车清单。 需要先说清楚：这一篇不跑实测、不给具体数字，各应用商店的政策每年都在变，凡是政策类内容一律以各平台最新政策为准。
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-08
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/UniApp/">
+                        <span class="chip bg-color">UniApp</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%A7%BB%E5%8A%A8%E7%AB%AF/">
+                        <span class="chip bg-color">移动端</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+<!-- 代码块折行 -->
+
+<style type="text/css">
+code[class*="language-"], pre[class*="language-"] { white-space: pre !important; }
+</style>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+    <div class="container row center-align"
+        style="margin-bottom: 0px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            <span id="year">2019</span>
+            <a href="/about" target="_blank">BiLiang</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/liang996" target="_blank">Matery</a>
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">517.6k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/liang996" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:445143561@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=445143561" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 445143561" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
+
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
+
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
+
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+
+</body>
+
+</html>

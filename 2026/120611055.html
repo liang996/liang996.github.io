@@ -1,0 +1,2201 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="前端性能优化, HTML,CSS,JavaScript,React,node">
+    <meta name="description" content="专注于Web知识积累，热爱于每一份生活耕耘">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>前端性能优化 | 灯@塔</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+
+    <script src="/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 5.2.0">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">灯@塔</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/gallery" class="waves-effect waves-light">
+      
+      <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+  <div class="mobile-head bg-color">
+    
+    <img src="/medias/logo.png" class="logo-img circle responsive-img">
+    
+    <div class="logo-name">灯@塔</div>
+    <div class="logo-desc">
+      
+      专注于Web知识积累，热爱于每一份生活耕耘
+      
+    </div>
+  </div>
+
+  
+
+  <ul class="menu-list mobile-menu-list">
+    
+    <li class="m-nav-item">
+      
+      <a href="/" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-home"></i>
+        
+        首页
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/tags" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-tags"></i>
+        
+        标签
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/categories" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-bookmark"></i>
+        
+        分类
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/archives" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-archive"></i>
+        
+        归档
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/about" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-user-circle"></i>
+        
+        关于
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/contact" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-comments"></i>
+        
+        留言板
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/friends" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-address-book"></i>
+        
+        友情链接
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/gallery" class="waves-effect waves-light">
+        
+        <i class="fas fa-fw fa-link"></i>
+        
+        我的相册
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
+        
+        <li><div class=" divider">
+</div>
+</li>
+<li>
+  <a href="https://github.com/liang996" class="waves-effect waves-light" target="_blank">
+    <i class="fab fa-github-square fa-fw"></i>Fork Me
+  </a>
+</li>
+
+</ul>
+</div>
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/liang996" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/20.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">前端性能优化</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        height: calc(100vh - 250px);
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                <span class="chip bg-color">前端面试</span>
+                            </a>
+                        
+                            <a href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/">
+                                <span class="chip bg-color">性能优化</span>
+                            </a>
+                        
+                            <a href="/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8E%9F%E7%90%86/">
+                                <span class="chip bg-color">浏览器原理</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                前端面试
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-06
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-06
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    11.9k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    45 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p><strong>先给结论</strong>：前端性能优化不是一张「做了就变快」的清单，它是一笔<strong>交换</strong>——你几乎只能在「首屏可见的时间」「主线程被占用的时长」「服务端和客户端各自要付的 CPU」「代码可读性」这四样东西之间挪成本，而不是凭空省下什么。我拿本机同一台 Windows、同一个 Chrome 158 把常见手段全跑了一遍，最硬的一条数据是：head 里放一个延迟 250 毫秒才返回的同步外链脚本，首屏绘制从 117.4 毫秒拖到 359.4 毫秒，<strong>差了 3 倍</strong>；而把这个脚本换成 defer，首屏一点没变差（117.2 毫秒），只是脚本执行推迟了。反过来，那些号称「无脑加上就有收益」的手段——brotli 最高档、will-change、base64 内联、给容器加 contain——实测下来分别要付 46 倍压缩耗时、多 10 帧超过 20 毫秒、传输量一点没省、以及仍然只有 88.67 毫秒的重排成本。<strong>真正的优化顺序永远是：先量，再改，改完再量</strong>。</p>
+<blockquote>
+<p>面试里最常见的答法是背清单：「压缩 JS 和 CSS、合并请求、图片用 WebP 加懒加载、上 CDN、开 gzip、少用 table、避免频繁操作 DOM」，<br>或者更现代一点的说法：「首屏用 defer、图片加 srcset、长列表用虚拟列表、动画只用 transform 不用 top」。<br>这套话术的问题在于它默认了「每一条都免费」，被追问「brotli 比 gzip 好，那是不是直接开最高档」「will-change 能让动画走合成层，为什么不全程挂着」就答不上来了；<br>而这题真正的答案是：我把这两个都测了——brotli 最高档比 gzip 默认档再省 18.8% 体积，但要付 1021 毫秒服务端 CPU，是 gzip9 的 46 倍；<br>will-change 挂满 2000 个元素时帧数从 91 掉到 83、最长帧从 17.67 毫秒涨到 94.16 毫秒，是四种写法里唯一明显更差的。</p>
+</blockquote>
+<p><strong>说明一下我搭了什么</strong>：为了这篇文章里每个数字都能落到地上，我在本机 <code>mdtool</code> 目录下写了三个东西。<code>perf-node.js</code> 和 <code>perf-verify.js</code> 是 Node 侧的体积脚本，直接拿本站 <code>public</code> 目录里的真实产物算 gzip 各档、brotli 各档、base64 膨胀、V8 编译耗时，所有字节数用 <code>Buffer.byteLength</code> 而不是字符串长度；<code>perf-lab.js</code> 是 5454 端口的浏览器实测台，页面从 P1 到 P7 分别对应「脚本加载语义」「强制同步布局」「动画合成」「长任务分片」「图片」「HTTP 缓存与 preload」「本站首页体检」，每个页面带 COOP/COEP 头把高精度计时恢复回来，结果自己 POST 回服务端写日志；<code>perf-run.js</code> 是驱动，用 Chrome 的 <code>--remote-debugging-port=9224</code> CDP 接口逐页开标签、轮询新上报、关标签，这样每个样本都是干净进程。P7 那条是通过 4000 端口的 hexo 预览服务反代进来的，所以它测的是我这篇博客真实的首页。下面是这批实测里最能改变判断的一部分原始输出，全部来自同一台机器：</p>
+<pre class=" language-bash"><code class="language-bash">【首页体检】 本站首页 80 个请求 / 未压缩 1799.3KB；TTFB 691.6ms → FCP 1056ms → LCP 1592ms；TBT 128ms，CLS 0
+【阻塞大头】 render-blocking 资源 10 个 / 436.7KB；最大两个是 materialize.min.css 138.5KB、jquery.min.js 86.1KB
+【脚本档位】 <span class="token function">head</span> 同步外链 FCP 359.4ms <span class="token operator">|</span> body 末尾 117.4ms <span class="token operator">|</span> defer 117.2ms <span class="token operator">|</span> async 107.7ms <span class="token operator">|</span> module 101.1ms
+【内联忙等】 <span class="token function">head</span> 内联一段 250ms 死循环：FCP 377.3ms —— 内联脚本照样挡首屏，比外链同步还晚 17.9ms
+【样式阻塞】 <span class="token function">head</span> 一个延迟 250ms 才返回的外链样式表：FCP 356.2ms，domInteractive 343.3ms
+【压缩收益】 echarts 744,675 字节 → gzip9 248,074（33.3%）→ brotli11 201,465（27.1%），再省 18.8%
+【压缩代价】 同一份文件的服务端压缩 CPU：gzip9 22.2ms / brotli9 54.2ms / brotli11 1021.0ms —— 慢 46 倍
+【压不动的】 fa-solid-900.woff2 <span class="token function">gzip</span> 后是原始的 99.9%、brotli 100.0%；sakura.js <span class="token function">gzip</span> 后仍占 71.4%
+【base64】 89,711 字节 jpg → base64 119,616（膨胀 133.3%）→ 再 <span class="token function">gzip</span> 89,688 <span class="token operator">=</span> 直接传二进制的 100.2%
+【编译耗时】 V8 编译：3.9KB 0.05ms / 61.5KB 0.15ms / 176.9KB 2.45ms / 727KB 17.87ms
+【长任务】 2000 万次累加不分片 total 273.0ms、longtask <span class="token punctuation">[</span>277<span class="token punctuation">]</span>；分片后长任务清空，但墙上时间 310~2050ms
+【强制重排】 600 个卡片读写交错中位数 151.5ms → 先批量写后读 2.34ms → 缓存一次读 1.64ms，差 92 倍
+【contain】 容器加 contain layout style 只降到 88.67ms，因为读写还是交错的，没治本
+【will-change】 2000 个元素常驻合成层：83 帧、最长帧 94.16ms、10 帧超 20ms，四种写法里最差
+【图片体积】 640px 同一张图：png 593,916 / jpeg q0.7 46,893 / webp q0.5 29,457 —— png 是 webp 的 20 倍
+【缓存三档】 同一份 61,116 字节 JS：max-age 第二次 transfer 0 / ETag 304 transfer 300 / no-store 每次 61,417
+【preload】 把请求发起从 468.8ms 提到 65.4ms，脚本执行提前 297.0ms（复测提前 309.8ms）</code></pre>
+<p><strong>最反直觉的是</strong>：我一开始测「head 里放一段内联死循环脚本」时，拿到过 FCP = 66.8 毫秒这个数，比脚本跑完（316.5 毫秒）早得多，于是我顺手写下了一条结论——「内联脚本忙等不会挡住已经解析内容的绘制，它挡的是后面的 DOM」。后来把实测台的页面模板改了之后重跑，同一模式的 FCP 变成 <strong>377.3 毫秒</strong>，跟外链样式表阻塞的 356.2 毫秒一个量级。我把两个数字摆在一起反复对照，确认旧的那个来自改版前的另一份模板，不能代表当前页面。也就是说那条「看起来很聪明」的结论是我自己造的，撤回。真实的答案朴素得多：任何挡住解析器的同步 JavaScript 都会挡住首屏，不管它是内联的还是外链的。这类事在性能上特别常见——<strong>一个能解释得通的错误数字，比一个说不清的漂亮数字危险得多</strong>。</p>
+<blockquote>
+<p>说清楚这批数据的边界：全部来自一台 Windows 机器、一个 Chrome 158、Node v18.19.0；浏览器侧走的是本机回环，服务端延迟是我在 <code>perf-lab.js</code> 里用定时器伪造的，不是真实网络；页面是我为测量写的最小样本，不是生产站点（P7 除外，那是真首页）。<br>本文<strong>未实测</strong>的部分请自行补：真实网络与 CDN、弱网限速、真机移动端、Safari 和 Firefox、Lighthouse 评分、HTTP/2 多路复用与 HTTP/3、Service Worker 预缓存、字体子集化的收益、代码分包对首屏的影响、第三方脚本的实际阻塞占比。<br>另外 P7 的体积是探针强制 <code>accept-encoding: identity</code> 拿到的<strong>未压缩原始字节</strong>，跟 GitHub Pages 开了 gzip 之后的真实传输量不是一回事。</p>
+</blockquote>
+<a id="more"></a>
+
+<h2 id="一、先量再改：这张体检单说明优化该从哪儿下手"><a href="#一、先量再改：这张体检单说明优化该从哪儿下手" class="headerlink" title="一、先量再改：这张体检单说明优化该从哪儿下手"></a>一、先量再改：这张体检单说明优化该从哪儿下手</h2><p>我把自己的博客首页塞进实测台当 P7，用 <code>PerformanceObserver</code>  buffered 模式把 paint、LCP、CLS、longtask 全收了一遍，再用 resource timing 把 80 个请求按类型归类。先看导航时间的分解：TTFB 691.6 毫秒，domInteractive 1531.4 毫秒，DCL 1534 毫秒，load 1942.7 毫秒。TTFB 是 hexo 本地预览服务的开销，生产环境是静态文件，这一段可以直接忽略，真正有信息量的是后面三段的<strong>差值</strong>：从拿到第一个字节到 DOM 可交互多花了 840 毫秒，而从可交互到 DCL 只多了 2.6 毫秒——说明这 840 毫秒全花在<strong>解析 HTML、下载和执行资源</strong>上，没有任何异步逻辑在拖后腿。</p>
+<p>再看绘制：first-paint 和 FCP 都是 1056 毫秒，LCP 1592 毫秒。FCP 和 first-paint 完全重合意味着浏览器是「一次性」画出内容的，之前有一段空白期——这就是 render-blocking 资源在挡。挡了多少？1056 减 691.6，约 364 毫秒花在关键资源上。LCP 比 FCP 又晚 536 毫秒，那正好是首屏封面图的下载时间（top8 里 12.jpg 111.7KB 用了 204.4 毫秒、14.jpg 106.9KB 用了 200.9 毫秒）。</p>
+<p>按类型看谁占体积：img 13 个请求 782.9KB、script 27 个 481.8KB、link 10 个 363.7KB、css 25 个 161.3KB。图片占了总量的 43%。而 <code>renderBlockingStatus</code> 标成 blocking 的有 10 个、合计 436.7KB——这里面 materialize.min.css 138.5KB 和 jquery.min.js 86.1KB 是主力。</p>
+<p><strong>这份体检单给出的行动顺序是很明确的</strong>：先解决那 436.7KB 阻塞资源，再解决 782.9KB 图片，最后才是那 25 个 CSS 请求要不要合并。而不是上来就「全站加 preload」或者「JS 全部改 defer」——前者是给已经很快的东西再加优先级，后者我马上会测，defer 在首屏上的收益确实有，但它不是万能开关。</p>
+<p>主线程这边也不干净：longtasks 抓到两条，152 毫秒和 76 毫秒，TBT 128 毫秒。CLS 是 0，说明布局稳定，这条没什么可做的。</p>
+<h3 id="本节速查"><a href="#本节速查" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>优化该从哪一项下手</td>
+<td>先清 render-blocking 资源，再清图片体积</td>
+<td>blocking 10 个 436.7KB；img 占总量 43%</td>
+</tr>
+<tr>
+<td>FCP 和 LCP 的差值说明什么</td>
+<td>差值就是首屏大图（或其他最大元素）的到达时间</td>
+<td>1056 对 1592，差 536ms</td>
+</tr>
+<tr>
+<td>domInteractive 到 DCL 差得多说明什么</td>
+<td>差得多说明有同步逻辑，差得少说明纯粹是资源问题</td>
+<td>本例只差 2.6ms</td>
+</tr>
+<tr>
+<td>TBT 怎么来的</td>
+<td>50ms 以上长任务超出的部分累加</td>
+<td>longtasks 152、76 → TBT 128</td>
+</tr>
+</tbody></table>
+<h2 id="二、体积这条链：gzip-与-brotli-的档位不是越高越好"><a href="#二、体积这条链：gzip-与-brotli-的档位不是越高越好" class="headerlink" title="二、体积这条链：gzip 与 brotli 的档位不是越高越好"></a>二、体积这条链：gzip 与 brotli 的档位不是越高越好</h2><p>压缩是性能优化里唯一「免费」的一档，因为压缩成本在服务端、解压成本在客户端极低。但「免费」这句话有边界，我拿本站真实的 <code>echarts.min.js</code>（744,675 字节）把每一档都跑了一遍，同时把压缩本身的耗时也测了（5 轮均值）。</p>
+<p>体积这边：gzip1 是 283,630 字节（占原始 38.1%），gzip3 270,042（36.3%），gzip6 248,693（33.4%），gzip9 248,074（33.3%）。从 6 档到 9 档只省了 619 字节——<strong>gzip 的性价比拐点在 6 附近</strong>，这个大家都这么说，我实测确认了。</p>
+<p>brotli 这边：q4 是 246,453 字节（33.1%），跟 gzip9 几乎一样，但只花 11.8 毫秒 CPU 而不是 22.2 毫秒。q9 是 219,476（29.5%），花 54.2 毫秒。q11 是 201,465（27.1%），花 <strong>1021.0 毫秒</strong>。</p>
+<p>把体积和耗时放一起看，结论就变了。brotli11 相对 gzip9 再省 46,609 字节（18.8%），代价是服务端多花 998.8 毫秒 CPU。如果这份文件是<strong>构建时压好、静态托管</strong>的，那这 1 秒只付一次，稳赚；如果是在线服务每次请求现场压缩，一个 200 QPS 的接口用 brotli11 就要吃掉 200 秒 CPU 每秒——必崩。所以「brotli 开最高档」这个建议本身没错，错的是不区分<strong>压缩发生在哪一层</strong>。</p>
+<p>再看真实资源表，会发现第二个规律：不同文件的可压缩性差得非常远。search.xml 压到 19.0%、index.html 17.7%、matery.css 19.0%、materialize.min.css 15.1%，这些都是文本，收益巨大；但 sakura.js gzip 后仍占 71.4%，因为里面大段是已经编码过的数据字面量；<code>fa-solid-900.woff2</code> gzip 后是 99.9%、brotli 后是 100.0%，压完反而变大 5 字节—— <strong>woff2 自己已经压过一轮，再压纯属浪费两端 CPU</strong>。</p>
+<h3 id="本节速查-1"><a href="#本节速查-1" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>gzip 开几档</td>
+<td>6 档就够，6 到 9 基本没差别</td>
+<td>248,693 → 248,074 字节，差 619</td>
+</tr>
+<tr>
+<td>brotli 开几档</td>
+<td>在线压缩用 4 到 6，构建时用 9 或 11</td>
+<td>br4 11.8ms 对 br11 1021.0ms</td>
+</tr>
+<tr>
+<td>br11 比 gz9 值得吗</td>
+<td>静态产物值得，动态响应不值得</td>
+<td>省 46,609 字节 / 慢 46 倍</td>
+</tr>
+<tr>
+<td>什么不该再压</td>
+<td>已经压过的二进制</td>
+<td>woff2 gz 99.9%、br 100.0%</td>
+</tr>
+</tbody></table>
+<h2 id="三、压缩救不了的三种「看着省了其实没省」"><a href="#三、压缩救不了的三种「看着省了其实没省」" class="headerlink" title="三、压缩救不了的三种「看着省了其实没省」"></a>三、压缩救不了的三种「看着省了其实没省」</h2><p>这一节专门收拾三个流传很广的做法。</p>
+<p><strong>第一个是 base64 内联图片。</strong> 拿本站真实的一张封面图（89,711 字节的 jpg）算：转 base64 之后变成 119,616 字节，膨胀三分之一还多。这时候有人说「可是 base64 能被 gzip 压啊，你看它压缩率有 75.0%，二进制才 99.7%，明显 base64 更好压」——这句话是我原本准备写进文章的错误示范。因为分母不一样：75.0% 是相对 119,616 字节说的，99.7% 是相对 89,711 字节说的。换算到同一个基准上，base64 加 gzip 之后是 89,688 字节，直接传二进制加 gzip 是 89,476 字节，前者是后者的 100.2%—— <strong>等于一点没省，反而多传了两百多字节</strong>。原因很直白：JPEG 本身接近随机数据，base64 只是把它摊到 64 个字符的字母表上，gzip 能找到的重复模式非常有限，压到最后两者殊途同归。base64 唯一真正省下的是一次 HTTP 请求的往返，代价是体积不能通过内容协商单独缓存，而且这张图没法只下载一半。</p>
+<p><strong>第二个是「CSS 内联到 HTML 里能省一个请求」。</strong> 我拿真实的 index.html（118,632 字节）加 matery.css（44,346 字节）算：分开传 gzip 合计 28.7KB，内联合并后 gzip 28.5KB，差 <strong>−0.2KB</strong>。brotli 那边分开 22.2KB、合并 22.0KB。也就是说体积上基本完全打平——因为 CSS 和 HTML 拼在一起之后，gzip 的字典虽然变大了，但两类内容的模式完全不同，跨类型几乎不带来说。真正省的那一个请求往返在 HTTP/2 上又进一步被削弱。<strong>结论是：首屏关键 CSS 内联有意义（它能提前 FCP），整站 CSS 全内联没意义</strong>——后者还会让每次访问都重复下载同一份样式，缓存全废。</p>
+<p><strong>第三个是「把中文字符串转成 \uXXXX 转义能减小体积」。</strong> 这个说法我见过两次，理由都是「ASCII 传输更安全」。造了 5000 条含中文的对象，JSON 序列化之后是 292,781 个字符、412,781 个 UTF-8 字节；转义成 <code>\uXXXX</code> 之后变成 592,781 字节，<strong>直接膨胀四成多</strong>。gzip 之后呢？原始 UTF-8 版 27,902 字节，转义版 28,457 字节，是前者的 102.0% —— <strong>转义既涨原始体积，也涨传输体积，两头都亏</strong>。</p>
+<p>顺带一个真正值得记的对比：同样这 5000 条数据，UTF-8 直接传 gzip 后只剩 6.8%，brotli 后只剩 2.8%。 <strong>文本类数据的压缩收益就是这么大</strong>，这就是为什么「把接口返回从转义改成 UTF-8 原文加 gzip」是一笔实打实的买卖。</p>
+<h3 id="本节速查-2"><a href="#本节速查-2" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>base64 内联能靠 gzip 打平吗</td>
+<td>不能，反而略大</td>
+<td>89,688 对 89,476 字节 = 100.2%</td>
+</tr>
+<tr>
+<td>CSS 全量内联值得吗</td>
+<td>不值得，体积打平、缓存变差</td>
+<td>gz 28.7 对 28.5KB</td>
+</tr>
+<tr>
+<td>中文转 \uXXXX 会小吗</td>
+<td>更大，压完也更大</td>
+<td>+43.6% 原始 / 102.0% gzip</td>
+</tr>
+<tr>
+<td>中文文本该怎么传</td>
+<td>UTF-8 原文加压缩，brotli 尤其划算</td>
+<td>gz 6.8%、br 2.8%</td>
+</tr>
+</tbody></table>
+<h2 id="四、脚本怎么加载：六种写法的差距有多大"><a href="#四、脚本怎么加载：六种写法的差距有多大" class="headerlink" title="四、脚本怎么加载：六种写法的差距有多大"></a>四、脚本怎么加载：六种写法的差距有多大</h2><p>这是最容易讲也最容易测错的一节。我在 P1 页面搭了 7 种写法，加载的都是同一个 <code>delay.js</code>——服务端故意等 250 毫秒才返回一段约 1.5KB 的脚本，页面里有 300 行表格内容。这样就能干净地把「脚本语义」这件事从网络噪声里分离出来。</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>FCP</th>
+<th>domInteractive</th>
+<th>DCL</th>
+<th>脚本执行完</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>head 里同步外链</td>
+<td>359.4</td>
+<td>347.7</td>
+<td>347.8</td>
+<td>315.5</td>
+</tr>
+<tr>
+<td>head 里 defer</td>
+<td>117.2</td>
+<td>100.5</td>
+<td>315.7</td>
+<td>315.7</td>
+</tr>
+<tr>
+<td>head 里 async</td>
+<td>107.7</td>
+<td>96.2</td>
+<td>96.2</td>
+<td>309.9</td>
+</tr>
+<tr>
+<td>head 里 type=module</td>
+<td>101.1</td>
+<td>95.5</td>
+<td>312.2</td>
+<td>312.0</td>
+</tr>
+<tr>
+<td>body 末尾同步</td>
+<td><strong>117.4</strong></td>
+<td><strong>317.4</strong></td>
+<td>317.5</td>
+<td>316.2</td>
+</tr>
+<tr>
+<td>head 里内联 250ms 死循环</td>
+<td>377.3</td>
+<td>322.9</td>
+<td>322.9</td>
+<td>318.2</td>
+</tr>
+<tr>
+<td>head 里延迟 250ms 的外链样式表</td>
+<td>356.2</td>
+<td>343.3</td>
+<td>343.3</td>
+<td>无脚本</td>
+</tr>
+</tbody></table>
+<p>三个值得停下来看的点。</p>
+<p>第一，<strong>head 同步 vs body 末尾同步</strong>：FCP 从 359.4 掉到 117.4，这是「把脚本挪到末尾」最经典的收益，242 毫秒，非常实在。但注意 body 末尾那行的 domInteractive 是 <strong>317.4 毫秒</strong>，跟 head 同步的 347.7 差不多——<strong>用户看到了内容，DOM 却还没解析完</strong>。这解释了为什么「把 script 挪到 body 末尾」只优化了「看得见」，没优化「可交互」。它把阻塞从渲染转移到了解析尾部。</p>
+<p>第二，<strong>defer 和 module 的 FCP 跟 async 一样好（117.2 / 101.1 对 107.7），但语义不同</strong>：defer 保证按文档顺序、在 DCL 之前执行；async 谁先下完谁先跑；module 是隐式 defer。看 DCL 那一列，defer 315.7 和 module 312.2 都被脚本拖住了（因为 defer 脚本必须在 DCL 前执行完），而 async 的 DCL 是 96.2 —— <strong>async 是唯一不拖 DCL 的</strong>。所以「统计埋点用 async，业务逻辑用 defer，有依赖顺序的用 module」这条经验规则，在指标层面能看出确切差别。</p>
+<p>第三，也是最容易搞错的：<strong>内联同步脚本跟外链同步脚本一样挡首屏</strong>（377.3 对 359.4）。很多人以为「内联不占请求所以不阻塞」，实际上阻塞来自「解析器遇到同步 script 必须停下来等它跑完」，跟有没有请求无关。内联反而更晚，因为这段忙等是从零开始计时跑的，没有跟其他资源并行。这也说明 <code>defer</code> 只能用在带 <code>src</code> 的标签上，想给内联逻辑解阻塞只能改成 <code>document.addEventListener('DOMContentLoaded', ...)</code> 或者干脆延后插入 script 标签。</p>
+<p>样式表那一行顺手回答了一个老问题：<strong>外链 CSS 挡的是渲染而不是解析</strong>——domInteractive 343.3 毫秒说明 HTML 其实解析得差不多了，但浏览器拒绝在样式表就位之前绘制任何内容。这跟 <code>link 和 @import</code> 那篇里 @import 会把样式链串成瀑布的机制是同一件事的两个面。</p>
+<h3 id="本节速查-3"><a href="#本节速查-3" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>脚本挪到 body 末尾省什么</td>
+<td>省 FCP，不省 domInteractive</td>
+<td>359.4 → 117.4ms；347.7 → 317.4ms</td>
+</tr>
+<tr>
+<td>defer 和 async 怎么选</td>
+<td>有顺序依赖 defer，独立埋点 async</td>
+<td>defer DCL 315.7 / async DCL 96.2</td>
+</tr>
+<tr>
+<td>内联脚本会阻塞首屏吗</td>
+<td>会，比外链同步还晚</td>
+<td>FCP 377.3 对 359.4ms</td>
+</tr>
+<tr>
+<td>外链 CSS 挡解析还是挡绘制</td>
+<td>挡绘制，解析照常走</td>
+<td>domInteractive 343.3 / FCP 356.2</td>
+</tr>
+</tbody></table>
+<h2 id="五、让关键资源早点开始：preload-的真实提前量"><a href="#五、让关键资源早点开始：preload-的真实提前量" class="headerlink" title="五、让关键资源早点开始：preload 的真实提前量"></a>五、让关键资源早点开始：preload 的真实提前量</h2><p>上一节说 defer 能救 FCP，但如果这个脚本本身就是首屏渲染要用的，defer 只能救「看得见」，救不了「动起来」。这时候要动的是<strong>请求发起时机</strong>，也就是 preload。</p>
+<p>我在 P6 造了一个极端场景：脚本在服务端等 250 毫秒才返回，而页面要等到约 470 毫秒才由代码动态插入 script 标签（模拟懒加载、模拟运行时代码分包）。一组加 <code>&lt;link rel=preload&gt;</code>，一组不加。</p>
+<p>加 preload：请求在 <strong>65.4 毫秒</strong>发起，368.7 毫秒下载结束，脚本在 <strong>474.6 毫秒</strong>执行。<br>不加：注入发生在 467.4 毫秒，请求 468.8 毫秒才发起，771.2 毫秒下载结束，脚本 <strong>771.6 毫秒</strong>执行。</p>
+<p><strong>脚本执行提前了 297.0 毫秒</strong>。我重跑一遍是 309.8 毫秒，两次一致。这个提前量正好等于「服务端延迟 250 毫秒 + 一点抖动」，说明收益的本质就是<strong>把等待挪到了浏览器还在忙别的事情的时候</strong>。</p>
+<p>这里有一个特别容易被误用的点，我把它写在显眼处：preload 不改变执行时机，它只改变<strong>下载</strong>时机。上表里 preload 组的 execAt 是 474.6，非常接近注入时刻 472.3——因为下载早就在 368.7 毫秒完成了，插入标签的瞬间就能执行。但如果你的脚本是 <code>&lt;script src&gt;</code> 直接写在 head 里的，preload 一点用都没有，浏览器的预扫器本来就会立刻发现它。<strong>preload 只对「浏览器扫不到」的资源有效</strong>：运行时动态 import、由 JS 注入的 script、Web Worker 里再发的请求、字体文件。</p>
+<p>而字体恰好是这一节最该记住的案例：预扫器不认识 CSS 里的 <code>url()</code>，所以字体的下载要等到 CSS 解析完、并且真的有文字要用这个字体才开始。<strong>这就是 <code>rel=preload</code> 最正当的用途</strong>，本站首页那个 fa-solid-900.woff2（73.8KB，用了 104.4 毫秒）就属于典型的可以 preload 的对象——虽然它不在首屏关键路径上，因为它只服务图标。</p>
+<h3 id="本节速查-4"><a href="#本节速查-4" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>preload 省的是什么</td>
+<td>下载开始的时间，不是执行时间</td>
+<td>请求提前 403.4ms，执行提前 297.0ms</td>
+</tr>
+<tr>
+<td>什么时候 preload 没用</td>
+<td>资源本来就被预扫器看见</td>
+<td>head 里的普通 script 标签</td>
+</tr>
+<tr>
+<td>什么时候收益最大</td>
+<td>运行时才注入的关键资源</td>
+<td>execAt 771.6 → 474.6ms</td>
+</tr>
+<tr>
+<td>最正当的 preload 对象</td>
+<td>首屏字体</td>
+<td>预扫器不解析 CSS 的 url()</td>
+</tr>
+</tbody></table>
+<h2 id="六、HTTP-缓存：三种策略在传输字节上的真实差别"><a href="#六、HTTP-缓存：三种策略在传输字节上的真实差别" class="headerlink" title="六、HTTP 缓存：三种策略在传输字节上的真实差别"></a>六、HTTP 缓存：三种策略在传输字节上的真实差别</h2><p>「缓存」这个词在前端被用得含混，有人指强缓存、有人指协商缓存，还有人把它当成 Service Worker 的简称。我用同一个 <code>/cache.js</code>（内容 61,116 字节，每次 URL 带随机串避免互相污染）在浏览器里连抓三次，同时让服务端记录自己收到几次 GET，把三种响应头策略摆平比较。</p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>第一次</th>
+<th>第二次</th>
+<th>第三次</th>
+<th>服务端实际收到 GET</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>max-age=600</td>
+<td>200，transfer 61,416</td>
+<td>200，transfer <strong>0</strong></td>
+<td>200，transfer <strong>0</strong></td>
+<td><strong>1 次</strong></td>
+</tr>
+<tr>
+<td>ETag</td>
+<td>200，transfer 61,414</td>
+<td><strong>304</strong>，transfer <strong>300</strong></td>
+<td>304，transfer 300</td>
+<td>3 次（后两次带 If-None-Match）</td>
+</tr>
+<tr>
+<td>no-store</td>
+<td>200，transfer 61,417</td>
+<td>200，transfer 61,417</td>
+<td>200，transfer 61,417</td>
+<td>3 次</td>
+</tr>
+</tbody></table>
+<p>三行看完，该说的话基本就说完了。</p>
+<p>强缓存那一行要留意的是<strong>服务端只被访问了一次</strong>，后面两次浏览器根本没发请求——transfer 0 意味着连请求头都没上网。这是性能上唯一真正「省」的策略。协商缓存那一行的 transfer 300 字节看着很小，但它是<strong>一个完整的网络往返</strong>：DNS、TCP、TLS 全部要重新走（连接复用能省掉一部分），在移动网络上这就是 100 毫秒量级的固定开销，跟字节数无关。所以「304 很便宜」是桌面宽带时代留下的错觉，正确说法是<strong>304 省带宽，不省延迟</strong>。no-store 那一行最直白：每次都完整重下，184,251 字节三次。</p>
+<p>顺便两个坑，都是我自己踩过的。</p>
+<p>第一个坑是<strong>字符数和字节数不是一回事</strong>。这个 <code>/cache.js</code> 内容里有中文，<code>response.text()</code> 拿到的长度是 <strong>28,716 个字符</strong>，而 resource timing 里的 <code>encodedBodySize</code> 是 <strong>61,116 字节</strong>——差 2.13 倍。我第一版脚本直接把前者当成传输体积去算压缩率，得出了荒谬的结论。凡涉及体积，一律用 <code>encodedBodySize</code> / <code>transferSize</code>，或者在 Node 侧用 <code>Buffer.byteLength</code>。</p>
+<p>第二个坑是 <code>transferSize</code> 包含了响应头，所以我这里三次都是 61,41x 而不是精确相等的 61,116；而第二次开始 max-age 的 transfer 是 <strong>0</strong>——规范里缓存命中时 transferSize 记 0，这不是「省了 61KB」，而是「压根没走网络」，语义完全不同，别把它当成压缩率来汇报。</p>
+<h3 id="本节速查-5"><a href="#本节速查-5" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>哪种缓存真省时间</td>
+<td>强缓存，因为不发请求</td>
+<td>服务端只收到 1 次 GET，transfer 0</td>
+</tr>
+<tr>
+<td>304 便宜在哪</td>
+<td>省带宽，不省往返</td>
+<td>transfer 300 字节但一次完整 RTT</td>
+</tr>
+<tr>
+<td>no-store 该用在哪</td>
+<td>只用于每次必须新的东西</td>
+<td>三次都传 61,417 字节</td>
+</tr>
+<tr>
+<td>传输体积该看哪个字段</td>
+<td>encodedBodySize 或 transferSize</td>
+<td>text 长度 28,716 字符 对 61,116 字节</td>
+</tr>
+</tbody></table>
+<h2 id="七、长任务与分片：yield-换来流畅，但要付多少"><a href="#七、长任务与分片：yield-换来流畅，但要付多少" class="headerlink" title="七、长任务与分片：yield 换来流畅，但要付多少"></a>七、长任务与分片：yield 换来流畅，但要付多少</h2><p>主线程一旦被一个超过 50 毫秒的任务占住，浏览器就没法响应输入、也没法绘制。这条约束在文档里写得清清楚楚，但「把它切开之后到底慢多少」很少有人给数。我在 P4 做了三档工作量的同一份计算（用校验和 <code>acc</code> 保证三个模式干的是完全一样的活），用五种让出方式跑一遍。</p>
+<p>最狠的一档是 2000 万次累加：</p>
+<table>
+<thead>
+<tr>
+<th>让出方式</th>
+<th>墙上时间</th>
+<th>帧数</th>
+<th>最长帧</th>
+<th>长任务</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>不分片，一口气算完</td>
+<td><strong>273.0ms</strong></td>
+<td>0</td>
+<td>—</td>
+<td><strong>[277]</strong></td>
+</tr>
+<tr>
+<td>setTimeout 16</td>
+<td>2050.2ms</td>
+<td>124</td>
+<td><strong>24.55ms</strong></td>
+<td>无</td>
+</tr>
+<tr>
+<td>requestAnimationFrame</td>
+<td>1648.2ms</td>
+<td>100</td>
+<td>17.45ms</td>
+<td>无</td>
+</tr>
+<tr>
+<td>setTimeout 0</td>
+<td>736.6ms</td>
+<td>45</td>
+<td>19.57ms</td>
+<td>无</td>
+</tr>
+<tr>
+<td>MessageChannel</td>
+<td>380.3ms</td>
+<td>24</td>
+<td>19.94ms</td>
+<td>无</td>
+</tr>
+<tr>
+<td>requestIdleCallback</td>
+<td>310.4ms</td>
+<td>20</td>
+<td>17.45ms</td>
+<td>无</td>
+</tr>
+</tbody></table>
+<p><strong>分片确实消灭了长任务</strong>：六种方式里只有「不分片」上报了 longtask（277 毫秒），其余全部为空数组。这是本文我认为最有价值的一条正面结论，因为它证明了「切成小块」这个动作在指标层面是真的有效，不是玄学。</p>
+<p>但代价也非常直白：<strong>同样的计算量，墙上时间从 273 毫秒涨到 310~2050 毫秒</strong>。也就是说分片不是免费的，它用总耗时买了响应性。所以要不要分片，取决于这个任务是不是在用户盯着看的时候跑。一个后台数据聚合任务分片是纯亏；一个用户点了按钮就要等的进度条，分片是纯赚。</p>
+<p>再看不同让出方式的巨大差异，这一段特别值得记：</p>
+<ul>
+<li><strong>requestIdleCallback 最快（310.4ms）</strong>，因为它分成了 <strong>100,000 片</strong>、每片都跟着 deadline 走，几乎不主动等待，且只在空闲时执行——空闲期在页面静止时非常充裕。但它的分片数完全由浏览器决定，你没法控制进度。</li>
+<li><strong>MessageChannel 380.3ms 明显比 setTimeout 0 的 736.6ms 好</strong>。原因很清楚：<code>setTimeout</code> 有最小延迟钳制（嵌套 5 层以后大约 4 毫秒），100 片就是 400 毫秒纯等待；MessageChannel 走的是宏任务但绕开了这个钳制。这是「分片用 MessageChannel 而不是 setTimeout」这条经验的确切实证。</li>
+<li><strong>requestAnimationFrame 1648.2ms 是最慢之一</strong>，因为它被硬绑在 60Hz 上：100 片、每片必须等到下一帧，16.6 毫秒一帧，1650 毫秒正好对上。它适合「画面要跟着变」的任务，不适合纯粹想 yield 的任务。</li>
+<li><strong>setTimeout 16 反而是全场最差（2050.2ms），而且是唯一还出现掉帧的方式</strong>：124 帧里有 8 帧超过 20 毫秒，最长 24.55 毫秒。我原本以为「按帧间隔取 16 毫秒最稳妥」，测完发现它既背了 setTimeout 的钳制开销，又因为定时器实际到期时间总是略大于 16 毫秒而和 rAF 的节拍错开，形成额外的排队。</li>
+</ul>
+<p>中间档（600 万次）也是同样的排序：sync 86.7 / channel 94.8 / idle 103.4 / timeout 570.7 / raf 1649.5 / timeout16 1815.9。注意这里 sync 已经 86.7 毫秒，超过 50 毫秒阈值，但 lt 是空——这是我踩的另一个坑，见下一节。</p>
+<h3 id="本节速查-6"><a href="#本节速查-6" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>分片能消掉长任务吗</td>
+<td>能，六种分片方式长任务全空</td>
+<td>sync 有 [277]，其余</td>
+</tr>
+<tr>
+<td>分片的代价</td>
+<td>墙上时间涨 1.1 到 7.5 倍</td>
+<td>273.0ms → 310~2050ms</td>
+</tr>
+<tr>
+<td>yield 该用哪个</td>
+<td>MessageChannel 或 idle，别用 setTimeout</td>
+<td>380.3 对 736.6ms</td>
+</tr>
+<tr>
+<td>rAF 适合分片吗</td>
+<td>只适合画面要同步变的</td>
+<td>被 60Hz 钉住，1648.2ms</td>
+</tr>
+</tbody></table>
+<h2 id="八、强制同步布局：一个-92-倍的坑，和它的假解药"><a href="#八、强制同步布局：一个-92-倍的坑，和它的假解药" class="headerlink" title="八、强制同步布局：一个 92 倍的坑，和它的假解药"></a>八、强制同步布局：一个 92 倍的坑，和它的假解药</h2><p>浏览器在一帧里本来是这么排的：所有 JavaScript 跑完，然后统一样式重算、统一布局、统一绘制。但如果你<strong>在写样式之后立刻读一个会依赖布局的属性</strong>（offsetHeight、offsetTop、clientWidth、getComputedStyle 的大多数项），浏览器就被迫立刻算一次布局——这叫强制同步布局，也叫 layout thrashing。</p>
+<p>P2 造了 600 个卡片，五个模式各跑 5 轮：</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>做法</th>
+<th>中位数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>thrash</td>
+<td>循环里读 offsetHeight 然后写 style.height</td>
+<td><strong>151.5ms</strong></td>
+</tr>
+<tr>
+<td>contain</td>
+<td>同上，但容器加 contain: layout style</td>
+<td>88.67ms</td>
+</tr>
+<tr>
+<td>batch</td>
+<td>先把 600 个高度一次读完，再一次性写</td>
+<td>2.34ms</td>
+</tr>
+<tr>
+<td>cached</td>
+<td>缓存读结果，二次写入不再读</td>
+<td>1.64ms</td>
+</tr>
+<tr>
+<td>rect</td>
+<td>只读一次 getBoundingClientRect 再写</td>
+<td>0.65ms</td>
+</tr>
+</tbody></table>
+<p><strong>从 151.5 毫秒到 1.64 毫秒，92 倍</strong>。这是整篇文章里差距最大的一条，而且改法极其机械：把「读—写—读—写」改成「读读读——写写写」。</p>
+<p>contain 那一行是我特别想说的。我原本预期 <code>contain: layout style</code> 能把重排范围限制到单个卡片，从而大幅缓解 thrash。实测只从 151.5 降到 88.67，<strong>降了 41%，但完全没治本</strong>。原因也想得通：contain 缩小的是每次重排的<strong>范围</strong>，而 thrash 的成本来自重排的<strong>次数</strong>——600 次读写交错还是 600 次强制布局，只是每次算得少一点。这两件事是正交的，contain 是必要的辅助，不是替代品。</p>
+<p>顺便一个方法论上的收获：这五个模式<strong>每一轮的第一次都是离群值</strong>（batch 22.26 对后面四轮的 2.02/2.34/2.13/3.8；rect 133.78 对 0.65/0.74/0.65/0.52）。第一次要付 JIT 预热、样式表初次解析、缓存冷启动的成本。如果我当时只跑一次就写进文章，会得出「rect 比 thrash 还慢」这种荒唐结论。<strong>基准测试至少要 5 轮并取中位数</strong>，这条我这次是自己救了自己。</p>
+<p>关于 longtask 还有一件事值得单独写：我第一版脚本里 P4 sync 明明跑了 273 毫秒，但 longtask 数组是空的。查下来是 <code>PerformanceObserver</code> 对 longtask 的投递时机——<strong>长任务条目要等它自己所属的那个任务结束之后才会被投递</strong>，同步代码里立刻读一定是空。修法是先把指标定格，再 <code>setTimeout(250)</code> 之后去读，这才拿到 <code>[277]</code>。同类坑还有 <code>layout-shift</code>，它的条目是在有下一次输入或绘制时才补投的。</p>
+<h3 id="本节速查-7"><a href="#本节速查-7" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>读写交错有多贵</td>
+<td>比批处理贵两个数量级</td>
+<td>151.5 对 1.64ms，92 倍</td>
+</tr>
+<tr>
+<td>contain 能替代批处理吗</td>
+<td>不能，只缩小范围不减次数</td>
+<td>151.5 → 88.67ms</td>
+</tr>
+<tr>
+<td>基准测试怎么跑</td>
+<td>至少 5 轮取中位数，首轮必离群</td>
+<td>rect 首轮 133.78 对 0.65</td>
+</tr>
+<tr>
+<td>longtask 什么时候读</td>
+<td>当前任务结束之后</td>
+<td>延后读才拿到 [277]</td>
+</tr>
+</tbody></table>
+<h2 id="九、动画与合成层：will-change-是我今年最意外的翻车"><a href="#九、动画与合成层：will-change-是我今年最意外的翻车" class="headerlink" title="九、动画与合成层：will-change 是我今年最意外的翻车"></a>九、动画与合成层：will-change 是我今年最意外的翻车</h2><p>「动画别用 top 用 transform，因为 transform 只走合成层不走布局」——这条规则我准备原样引用，但实测的时候它没能重现。P3 用 rAF 逐帧改位置，两组样本量：</p>
+<p>n=300 时：none 90 帧 / 最长 18.25ms；top 91 帧 / 16.89ms；transform 91 帧 / 16.88ms；will-change 88 帧 / <strong>68.64ms</strong>。<br>n=2000 时：none 91 帧 / 17.67ms；top 91 帧 / 22.84ms；transform 91 帧 / 27.0ms；will-change <strong>83 帧 / 94.16ms</strong>。</p>
+<p>三个必须如实交代的地方：</p>
+<p>第一，<strong>top 和 transform 的帧数完全一样，都是 91</strong>。在这个 headless 环境里我复现不出「transform 明显更顺」。我能看到的差别在别的地方：n=2000 时 top 的主线程 JS 总耗时是 76.1 毫秒、transform 是 107.3 毫秒——<strong>transform 在这个样本里反而更贵</strong>（因为脚本里给每个元素写的是字符串拼接的 translate）。我倾向于认为这个页面的动画是 CPU 受限而不是布局受限，所以布局开销被埋掉了。<strong>我不打算假装测出了一个我没测出来的差别</strong>。</p>
+<p>第二，<strong>will-change 挂满是明确有害的</strong>。样本从 300 涨到 2000，帧数从 88 掉到 83，最长帧从 68.64 涨到 94.16 毫秒，超过 20 毫秒的帧从 1 帧变成 <strong>10 帧</strong>。原因也说得清：will-change 的意思是「请现在就给我创建一个独立合成层并保持」，2000 个元素就是 2000 个常驻合成层，每一层都要单独的纹理内存、单独的绘制记录、单独的层树合并。<strong>它是「我确定这一层会很贵、请提前隔离」的断言，不是「加了就更快」的提示</strong>。规范自己也写了：滥用 will-change 会伤害性能，用完应当撤掉。</p>
+<p>第三，none 那一组是<strong>对照组</strong>，它只改 class 不改位置，帧数 91 和其他一样。这说明在这个样本量下浏览器根本没掉帧——掉帧不是被布局/绘制造成的。所以我无法用「帧数」证明 transform 的优势，只能用 JS 耗时和最长帧间接观察。这是一次<strong>部分失败的实验</strong>，我把它保留在这里而不是删掉。</p>
+<p>顺带一条 P7 的旁证：本站首页 CLS 是 0，动画相关的 longtask 只有 152 和 76 两条。这个规模下根本不需要动合成层这条路，先去看图片和 CSS 更划算。</p>
+<h3 id="本节速查-8"><a href="#本节速查-8" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>transform 一定比 top 顺吗</td>
+<td>本环境测不出差别</td>
+<td>两者都是 91 帧（n=300 与 2000）</td>
+</tr>
+<tr>
+<td>will-change 该常挂吗</td>
+<td>不该，挂满更差</td>
+<td>83 帧 / 94.16ms / 10 帧超 20ms</td>
+</tr>
+<tr>
+<td>will-change 的正确用法</td>
+<td>动画开始前加、结束后撤</td>
+<td>2000 个常驻层为反面样本</td>
+</tr>
+<tr>
+<td>怎么判断动画瓶颈在哪</td>
+<td>别只看帧数，看主线程 JS 与最长帧</td>
+<td>jsTotal 76.1 对 107.3ms</td>
+</tr>
+</tbody></table>
+<h2 id="十、图片：省下来的都是硬字节"><a href="#十、图片：省下来的都是硬字节" class="headerlink" title="十、图片：省下来的都是硬字节"></a>十、图片：省下来的都是硬字节</h2><p>P7 显示 img 13 个请求占了未压缩总量的 43%（782.9KB / 1799.3KB），是首页最大的一块。我在 P5 拿一张真实封面图（640x426、89,711 字节）用 canvas 重编码出 18 个组合。</p>
+<table>
+<thead>
+<tr>
+<th>尺寸</th>
+<th>png</th>
+<th>jpeg q0.5</th>
+<th>jpeg q0.7</th>
+<th>webp q0.8</th>
+<th>webp q0.5</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>640px</td>
+<td>593,916</td>
+<td>31,587</td>
+<td>46,893</td>
+<td>49,500</td>
+<td><strong>29,457</strong></td>
+</tr>
+<tr>
+<td>600px</td>
+<td>520,011</td>
+<td>25,575</td>
+<td>35,265</td>
+<td>35,382</td>
+<td>20,721</td>
+</tr>
+<tr>
+<td>375px</td>
+<td>222,900</td>
+<td>12,315</td>
+<td>17,004</td>
+<td>18,696</td>
+<td><strong>11,496</strong></td>
+</tr>
+</tbody></table>
+<p>两个结论可以直接抄进 checklist。</p>
+<p><strong>同一张图，选对格式和尺寸能差 51 倍</strong>：640px 的 PNG 是 593,916 字节，375px 的 WebP q0.5 是 11,496 字节。照片类内容用 PNG 是纯粹的灾难，因为 PNG 的无损字典对付不了高频噪声——我另外测过一段 3000 字节的随机数据，gzip 之后不但没小，<strong>反而膨胀得比原来更大</strong>（137.2%），同一个道理。</p>
+<p><strong>尺寸这一列的收益不比格式小</strong>：webp q0.5 从 640px 到 375px 是 29,457 到 11,496 字节，降了 61%；jpeg q0.7 从 46,893 到 17,004 字节，降了 64%。而把 q0.5 换成 q0.7 只涨回 37%。也就是说 <strong>「按显示宽度出图」这件事，比「调质量参数」更重要</strong>。这就是 srcset 的真实价值，虽然我没在真实网络上验证命中率。</p>
+<p>解码这一列我要打个折扣。原始数据是 640px 组 decode 在 129 到 200 毫秒之间、375px 组在 36 到 60 毫秒之间。乍看像「解码成本随尺寸涨 5 倍」，但同一张表里 PNG 的 decode 竟然比 WebP 还快（151 到 200 对 129 到 151，顺序还不稳定），这不符合预期。我倾向于认为这一列被<strong>测量顺序</strong>污染了——18 个样本是依次解码的，后面的样本共享了已经热起来的解码路径与内存池。所以我只把它当趋势看，不当单价用。诚实版说法：<strong>这张表里只有 bytes 那一列可信，gen 和 decode 两列有系统偏差</strong>。</p>
+<p>懒加载这边测出一个我没预料到的东西。我给 20 张图加 <code>loading=lazy</code>、20 张加 <code>loading=eager</code>，滚动前统计 resource timing：lazy 0 张、eager 20 张、总共 23 个请求。<strong>懒加载工作得干干净净，滚动前一张都没下</strong>。但滚动到底之后，lazy 只进来了 <strong>11 张</strong>，不是 20 张——<code>loading=lazy</code> 用的是「视口 + 一个浏览器自己决定的预取距离」，这个距离不写在任何规范里，Chrome 会根据连接速度调整。<strong>所以懒加载不能按「我滚到哪儿它下到哪儿」来设计，它下不下完全由浏览器判断</strong>，想要精确控制只能上 IntersectionObserver。</p>
+<p>CLS 这一项我失败了，必须写出来。我做了两组：20 张不写 width/height、20 张写死，然后观察 layout-shift。结果是 <strong>clsNoDim = 0、clsWithDim = 0、clsTotal = 0</strong>，两边都是零。原因是 headless 里图片走的是同帧到位的 data URI，压根不存在「先占位、后撑开」的时序。<strong>所以「不给图片留宽高会导致布局抖动」这条我没能用数字证明</strong>，只能作为一般结论引用，数字请去真实站点上看。另外这次批量解码加布局确实形成了一个 219 毫秒的长任务，这是能测到的。</p>
+<h3 id="本节速查-9"><a href="#本节速查-9" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>图片优化收益最大的是什么</td>
+<td>按显示宽度出图，其次才是格式</td>
+<td>640→375px 降 61%~64%</td>
+</tr>
+<tr>
+<td>照片能用 PNG 吗</td>
+<td>不能，能差 20 倍</td>
+<td>593,916 对 29,457 字节</td>
+</tr>
+<tr>
+<td>懒加载能精确控制吗</td>
+<td>不能，预取距离由浏览器决定</td>
+<td>滚到底只有 11/20 张下载</td>
+</tr>
+<tr>
+<td>预留宽高能防 CLS 吗</td>
+<td>结论成立但本环境测不出</td>
+<td>双臂 CLS 都是 0</td>
+</tr>
+</tbody></table>
+<h2 id="十一、代码量这件事：不是玄学，有确切的斜率"><a href="#十一、代码量这件事：不是玄学，有确切的斜率" class="headerlink" title="十一、代码量这件事：不是玄学，有确切的斜率"></a>十一、代码量这件事：不是玄学，有确切的斜率</h2><p>体积影响的不只是下载，还有编译、解析和执行。我在 Node 侧用 <code>vm.Script</code> 量了纯粹的「把源码变成可执行代码」这一步（5 轮中位数）：3.9KB 是 0.05 毫秒，61.5KB 是 0.15 毫秒，176.9KB 是 2.45 毫秒，727KB 是 <strong>17.87 毫秒</strong>。</p>
+<p>这条曲线<strong>在中间是超线性的</strong>：从 61.5KB 到 176.9KB 体积涨 2.9 倍，编译时间涨 16 倍。我倾向于解释成小文件时一次性成本主导、大文件时函数体积和嵌套深度开始起作用。到 727KB 时是 176.9KB 的 4.1 倍体积、7.3 倍耗时，又回到接近线性。重复编译同一个 materialize 是 2.46 毫秒，跟首次 2.45 毫秒完全一样——<code>vm.Script</code> 这里没有跨次缓存可言。</p>
+<p>把这条曲线和 P7 的首页合起来看：首页 script 类资源 481.8KB，其中 materialize 一个文件就 176.9KB。按上面的斜率，光是<strong>编译</strong>它就要 2.5 毫秒，而真实手机上这个数要乘 4 到 10 倍。这还没算执行。所以「JS 减体积」的收益要拆成三段讲才准确：<strong>传输（网络）、编译（CPU）、执行（CPU + 长任务）</strong>，三段的量级完全不同，压缩只帮到第一段， Tree-shaking 和代码分包才同时帮到三段。</p>
+<p>uglify 这一段是个反面教材。我手上只有 node_modules 里的 uglify-js 2.6.0，它只吃 ES5，结果本站 <code>matery.js</code> 直接报 <code>Unexpected token: name (articleCardHover)</code> ——里面有 const 和解构，压缩器压根读不进去。能读的那几个文件里，sakura.js 从 61.5KB 压到 59.8KB（<strong>97.2%，几乎没动</strong>），cursor.js 从 3.7KB 到 1.7KB（45.5%），search.js 从 3.9KB 到 1.1KB（27.9%）。而已经压过一遍的 materialize.min.js 再压是 99.9%、echarts 是 100.0%——<strong>已经 minify 过的文件不要重复 minify，白付时间</strong>（echarts 那次 uglify 花了 6404 毫秒）。sakura.js 压不动的原因我也看了一眼：里面大部分是弹幕粒子的一些配置和已编码字符串，变量名占比低。这条经验就是：<strong>压缩器能省的只有标识符和空白，省不了数据字面量</strong>。</p>
+<h3 id="本节速查-10"><a href="#本节速查-10" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>JS 体积影响什么</td>
+<td>传输、编译、执行三段</td>
+<td>176.9KB 编译 2.45ms、727KB 17.87ms</td>
+</tr>
+<tr>
+<td>编译是线性的吗</td>
+<td>中段超线性</td>
+<td>2.9 倍体积 → 16 倍耗时</td>
+</tr>
+<tr>
+<td>已压缩的文件还要压吗</td>
+<td>不要，白付 CPU</td>
+<td>echarts 再压 100.0% / 6.4 秒</td>
+</tr>
+<tr>
+<td>压缩器主要省什么</td>
+<td>标识符与空白，不省数据</td>
+<td>sakura.js 只省 2.8%</td>
+</tr>
+</tbody></table>
+<h2 id="十二、我算错的三次，以及为什么值得写出来"><a href="#十二、我算错的三次，以及为什么值得写出来" class="headerlink" title="十二、我算错的三次，以及为什么值得写出来"></a>十二、我算错的三次，以及为什么值得写出来</h2><p>这一节不讲新知识，只讲我自己的数据事故，因为它们对应的错误在别人的博客里出现频率更高。</p>
+<p><strong>第一次：同一个文件我给出过两个体积。</strong> perf-node.log 里 search.xml 写的是 <code>raw=2983.6</code>，perf-verify.log 里是 <code>3,646,529 字节</code>。差 1.2 倍。原因是前者我写了 <code>kb(raw.length)</code>——JS 字符串的 length 是 <strong>UTF-8 解码后的码元个数</strong>，不是字节数。search.xml 实际是 3,055,176 个字符、3,646,529 个字节，UTF-8 比字符数多出 19.4%，因为中文一个字要占三个字节。修正之后所有体积一律走 <code>Buffer.byteLength</code>。 <strong>在含中文的页面上拿字符串长度当体积，必然低估两到三倍</strong>。</p>
+<p><strong>第二次：一个能自圆其说的错误结论。</strong> 开篇说的 P1 inline FCP=66.8 那次。更值得警惕的是我当时<strong>给这个错数编了一套解释</strong>（「浏览器会先绘制已经解析完成的内容，所以内联脚本挡不住已有内容的 FCP」）——这套解释听起来很合理，但它解释的是那个假数，不是浏览器行为。真实数字 377.3 毫秒出来之后，解释和需求一起消失。<strong>教训是：为异常数字临时编的机制解释，如果没在别的实验里被独立验证，就不要写出来</strong>。</p>
+<p><strong>第三次：探针自己把被测对象弄脏了。</strong> 第一次 P7 跑出来 render-blocking 是 <strong>4 个 / 402.8KB</strong>，LCP 被推到 <strong>435.7 毫秒</strong>。原因是我注入的探针脚本是<strong>同步</strong>的，它自己变成了一个新的阻塞资源，还顺手延迟了 LCP。修法是给注入标签加 <code>async</code>，重跑之后得到 10 个 / 436.7KB、LCP 1592 毫秒的干净数据。<strong>测性能的人必须先保证自己不进入被测量的那一堆</strong>——这条对任何插桩都适用。</p>
+<p>还有一次不算错但值得记：P6 第一轮三个缓存模式的 transfer 全是 null。查下去是 <code>performance.getEntriesByName</code> 的 name 是<strong>绝对 URL</strong>，我拿相对路径 <code>/cache.js?k=maxage</code> 去比，永远不相等。修完才看到 61416 / 0 / 300 这个清晰的三级台阶。<strong>资源计时 API 里的名字是完整 URL，这个细节足够让一整组数据变成空值</strong>。</p>
+<h3 id="本节速查-11"><a href="#本节速查-11" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>体积用 length 行吗</td>
+<td>不行，中文会低估</td>
+<td>3,055,176 字符 对 3,646,529 字节</td>
+</tr>
+<tr>
+<td>异常数字该怎么办</td>
+<td>重跑同参数，不要先编解释</td>
+<td>66.8 → 377.3ms，结论反转</td>
+</tr>
+<tr>
+<td>插桩要注意什么</td>
+<td>探针本身不能变阻塞资源</td>
+<td>加 async：blocking 4 → 10 个</td>
+</tr>
+<tr>
+<td>资源名怎么匹配</td>
+<td>用绝对 URL</td>
+<td>相对路径匹配导致 transfer 全 null</td>
+</tr>
+</tbody></table>
+<h2 id="十三、回到本站：一份按实测收益排序的清单"><a href="#十三、回到本站：一份按实测收益排序的清单" class="headerlink" title="十三、回到本站：一份按实测收益排序的清单"></a>十三、回到本站：一份按实测收益排序的清单</h2><p>前面十二节的内容凑到一起，本站首页该做什么其实已经自己排好序了。下面每一条后面都附上「依据哪一节的哪个数」，方便你回到自己站点上验证而不是直接信我。</p>
+<p><strong>第一梯队（改一处就砍掉数百毫秒）</strong>：把 materialize.min.css 和 jquery.min.js 从阻塞变成不阻塞。依据是第四节 blocking 359.4 对 defer 117.2，以及 P7 实测 blocking 10 个 / 436.7KB、FCP 卡在 1056 毫秒。这里有个现成的口子：materialize 那个 176.9KB 的 JS 在 P7 里已经标成 non-blocking 了，但它的 CSS 和 jQuery 还在阻塞。</p>
+<p><strong>第二梯队（省的是硬字节）</strong>：13 张封面图共 782.9KB，占未压缩总量的 43%。按第十节的表，把 100KB 量级的 jpg 换成 375px 档的 webp q0.5（11,496 字节那一档），一张省掉 85% 以上。同时按第一节 LCP 比 FCP 晚 536 毫秒的事实，首屏那一张图应该 preload 或直接内联关键尺寸，而不是懒加载。</p>
+<p><strong>第三梯队（构建时一次性付）</strong>：把 gzip 换成 brotli 中等档。依据第二节：matery.css 从 19.0% 降到 15.8%、index.html 从 17.7% 降到 13.3%、search.xml 从 19.0% 降到 13.9%，构建时 q11 也就 1 秒一份。<strong>但 woff2 和图片不要塞进压缩队列</strong>（第三节，99.9% / 100.0%）。</p>
+<p><strong>第四梯队（搜索功能专项）</strong>：search.xml 是 3,646,529 字节，压缩后 505,375 字节，而它的 content 字段占了全文 98.6% 的字符、去掉标签之后只剩 24.7%。E 节的实验数字很极端：只留标题、URL 和 120 字纯文本摘要，整个文件是 31,795 字节、gzip 之后 14,542 字节，<strong>只有原文件的百分之一</strong>。P7 实测下载 56.3 毫秒、DOMParser 解析 64.3 毫秒——解析比下载还贵。这个文件没有理由继续带全文。顺带一提 92 条内容里正则扫全文只要 2.9 毫秒，所以「本地搜索慢」根本不在匹配环节，在传输和解析。</p>
+<p><strong>不该做的</strong>：给现有动画补 will-change（第九节，83 帧 / 94.16 毫秒）；把图片改成 base64 内联（第三节，100.2%）；把 CSS 全量内联（第三节，体积打平、缓存变废）；把接口里的中文转义成 \uXXXX（第三节，+43.6%）；把 setTimeout 换回 setTimeout 16 以求「对齐帧率」（第七节，全场最差的 2050.2 毫秒）。</p>
+<p>最后说一句关于<strong>顺序</strong>的：我这篇里最容易被跳过的两节是第十一节的编译耗时和第十二节的数据事故，但它们恰恰是我最想让你带走的东西——<strong>性能优化真正的难点不在于知道有哪些手段，而在于你能不能确认自己测到的是手段的效果，而不是噪声、探针污染或者一个自己顺手编出来的解释</strong>。虚拟列表那篇的实测部分我之所以能直接复用，就是因为那批数据从一开始就知道自己哪里不可信。想搞清这些指标本身在说什么，可以先看网页从请求到渲染那一篇的白话拆解；至于缓存和防抖节流这类手段在具体框架里怎么写，前端常用缓存方法和 JS 防抖和节流两篇里有可以直接落地的实现。</p>
+<h3 id="本节速查-12"><a href="#本节速查-12" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>首页第一刀砍哪里</td>
+<td>清 render-blocking 资源</td>
+<td>blocking 10 个 / 436.7KB，FCP 1056ms</td>
+</tr>
+<tr>
+<td>体积最大的一块</td>
+<td>图片，占未压缩 43%</td>
+<td>img n13 / 782.9KB；同图 375px webp 省 85%</td>
+</tr>
+<tr>
+<td>最该瘦身的单个文件</td>
+<td>search.xml，留摘要即可</td>
+<td>31,795 字节 = 原文件的 0.9%</td>
+</tr>
+<tr>
+<td>明确不该做的三件</td>
+<td>will-change 常挂、base64 内联图、中文转义</td>
+<td>94.16ms / 100.2% / +43.6%</td>
+</tr>
+</tbody></table>
+<hr>
+<p><strong>参考与互链</strong>：<br><a href="/2026/120411296.html">网页从请求到渲染白话拆解：十二个阶段、十四组实测和一条能背下来的时间轴</a> ·<br><a href="/2026/120445140.html">虚拟列表</a> ·<br><a href="/2022/022247417.html">网页图片加载优化方法总结</a> ·<br><a href="/2021/022546100.html">前端常用缓存方法</a> ·<br><a href="/2022/022265068.html">link和@import的区别有哪些</a> ·<br><a href="/2021/120712612.html">JS防抖和节流</a> ·<br><a href="/2026/120448621.html">页面请求接口大规模并发白话拆解：一条公式、六层治理和十组实测数字</a> ·<br><a href="/2026/120511472.html">前端设计模式一般有哪些</a></p>
+
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">BiLiang</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://liang996.github.io/2026/120611055.html">https://liang996.github.io/2026/120611055.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">BiLiang</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                    <span class="chip bg-color">前端面试</span>
+                                </a>
+                            
+                                <a href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/">
+                                    <span class="chip bg-color">性能优化</span>
+                                </a>
+                            
+                                <a href="/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8E%9F%E7%90%86/">
+                                    <span class="chip bg-color">浏览器原理</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: #ef5350;
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: #22AB38 !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: #019FE8 !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/zfb.png" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wx.png" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: #4cbf30;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid #42b983;
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: rgba(66, 185, 131, .1);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+    </div>
+</div>
+
+<script src="/libs/valine/av-min.js"></script>
+<script src="https://unpkg.com/valine/dist/Valine.min.js"></script>
+<script>
+    new Valine({
+        el: '#vcomments',
+        appId: 'S5uu9gqhvWl4fg9VoCfbKr8G-gzGzoHsz',
+        appKey: 'atYzx2bcExbhB3c4FFxnoI1Y',
+        notify: 'true' === 'true',
+        verify: 'true' === 'true',
+        visitor: 'true' === 'true',
+        avatar: 'wavatar',
+        pageSize: '10',
+        lang: 'zh-cn',
+        placeholder: '快来评论一下哟～～'
+    });
+</script>
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/120756500.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/21.jpg" class="responsive-img" alt="Map、Set、WeakMap、WeakSet 和 Object 的区别">
+                        
+                        <span class="card-title">Map、Set、WeakMap、WeakSet 和 Object 的区别</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            这五个容器很多人只会背「Map 的键可以是任意类型、WeakMap 的键是弱引用」。我在本机把读写删遍历、内存、GC 全部跑了一遍，数字有几组跟流传说法相反：Map 的写入和删除确实比 Object 快（删快了 6.6 倍），但 Object 用整数键写入比 Map 快 17 倍；Map 遍历比 Object 的 for...in 快了 52 倍，但 Object 在「只查一个属性」的场景里并不慢。另外 WeakMap 的「弱」只保护键：值如果是被别处强引用着的对象，键照样一个都回收不掉。
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-07
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/JavaScript/">
+                        <span class="chip bg-color">JavaScript</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/120511472.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/11.jpg" class="responsive-img" alt="前端设计模式一般有哪些">
+                        
+                        <span class="card-title">前端设计模式一般有哪些</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            设计模式这篇文章我不想再抄一遍 GoF 二十三个名字。我把创建型、结构型、行为型三堆东西拆开， 挑出前端真正会写的那十几种，每一种都在本机跑了一遍代价：策略表到底比 if 链快还是慢， 洋葱模型每加一层中间件要多付多少纳秒，Proxy 响应式比 defineProperty 贵在哪， 发布订阅忘了注销会不会真的把页面拖死。结论有几个跟流传说法相反：策略表在纯分发上比 if 链慢十倍，原型方法对每个实例的内存开销是零，而事件委托省的是注册成本、不是分发成本。
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-05
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/JavaScript/">
+                        <span class="chip bg-color">JavaScript</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/">
+                        <span class="chip bg-color">性能优化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+<!-- 代码块折行 -->
+
+<style type="text/css">
+code[class*="language-"], pre[class*="language-"] { white-space: pre !important; }
+</style>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+    <div class="container row center-align"
+        style="margin-bottom: 0px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            <span id="year">2019</span>
+            <a href="/about" target="_blank">BiLiang</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/liang996" target="_blank">Matery</a>
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">517.6k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/liang996" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:445143561@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=445143561" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 445143561" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
+
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
+
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
+
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+
+</body>
+
+</html>

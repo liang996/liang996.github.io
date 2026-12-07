@@ -35,10 +35,10 @@
 <link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
 <link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
 
-    
 
-                <body>
-                    <header class="navbar-fixed">
+
+<body>
+    <header class="navbar-fixed">
     <nav id="headNav" class="bg-color nav-transparent">
         <div id="navContainer" class="nav-wrapper container">
             <div class="brand-logo">
@@ -136,6 +136,17 @@
     <a href="/gallery" class="waves-effect waves-light">
       
       <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
     </a>
     
   </li>
@@ -254,6 +265,17 @@
       
         </li>
         
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
         
         <li><div class=" divider">
 </div>
@@ -329,7 +351,7 @@
 
 </header>
 
-                        
+    
     <div class="bg-cover pd-header about-cover">
     <div class="container">
     <div class="row">
@@ -390,33 +412,31 @@
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/030421386.html">
+                    <a href="/2026/120848971.html">
                         <div class="card-image">
                             
+                            <img src="/medias/featureimages/25.jpg" class="responsive-img" alt="小程序登录流程拆解：code 一次性、登录单飞与 401 静默续期的实测">
                             
-                            <img src="/medias/featureimages/6.jpg" class="responsive-img" alt="react的setState到底是同步还是异步?">
-                            
-                            <span class="card-title">react的setState到底是同步还是异步?</span>
+                            <span class="card-title">小程序登录流程拆解：code 一次性、登录单飞与 401 静默续期的实测</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                                这是一道经典 react 面试题，之前还有点疑惑，为了探究真理，特来加以总结。
-答案：react 的 setState 既可能是同步的，也可能是异步的。 准确地说，在 React 内部机制能检测到的地方， setState 就是异步的；在 
+                                小程序登录不是「拿 code 换个 token」这么简单。本文在本地搭了一套登录链路模拟台，把 code 重放、首屏五个模块并发触发登录、 token 过期后 401 的静默续期、checkSession 命中时该不该重新登录这四件事跑出真实计数， 再补齐微信侧无法本地验证的部分：session_key、手机号解密、UnionID 打通和多端登录态。
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2022-03-04
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-08
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fas fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/react/" class="post-category">
-                                    react
+                                <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
                                 </a>
                                 
                                 
@@ -427,8 +447,16 @@
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/react/">
-                            <span class="chip bg-color">react</span>
+                        <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                            <span class="chip bg-color">前端面试</span>
+                        </a>
+                        
+                        <a href="/tags/%E7%99%BB%E5%BD%95%E9%89%B4%E6%9D%83/">
+                            <span class="chip bg-color">登录鉴权</span>
+                        </a>
+                        
+                        <a href="/tags/%E5%B0%8F%E7%A8%8B%E5%BA%8F/">
+                            <span class="chip bg-color">小程序</span>
                         </a>
                         
                     </div>
@@ -438,32 +466,31 @@
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/030419579.html">
+                    <a href="/2026/120828037.html">
                         <div class="card-image">
                             
+                            <img src="/medias/featureimages/24.jpg" class="responsive-img" alt="批量请求失败只弹一个 Toast：聚合、去重与重试的实测拆解">
                             
-                            <img src="/medias/featureimages/7.jpg" class="responsive-img" alt="vue中路由跳转传递参数的五种方式">
-                            
-                            <span class="card-title">vue中路由跳转传递参数的五种方式</span>
+                            <span class="card-title">批量请求失败只弹一个 Toast：聚合、去重与重试的实测拆解</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                                日常业务中，路由跳转的同时传递参数是比较常见的，为此来总结一下vue 的跳转方式
+                                一个页面并发二十个请求，接口全挂，用户看到二十条 Toast 叠在一起——这是拦截器写法的必然结果。 本文用浏览器实测台把「朴素写法弹几条、Promise.all 会不会取消其它请求、in-flight 去重能省几条、退避重试要几轮」 跑成真实数字，然后给出一套按批次收口的错误提示方案。
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2022-03-04
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-08
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fas fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/vue/" class="post-category">
-                                    vue
+                                <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
                                 </a>
                                 
                                 
@@ -474,8 +501,16 @@
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/vue/">
-                            <span class="chip bg-color">vue</span>
+                        <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                            <span class="chip bg-color">前端面试</span>
+                        </a>
+                        
+                        <a href="/tags/%E7%BD%91%E7%BB%9C%E8%AF%B7%E6%B1%82/">
+                            <span class="chip bg-color">网络请求</span>
+                        </a>
+                        
+                        <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                            <span class="chip bg-color">工程实践</span>
                         </a>
                         
                     </div>
@@ -485,32 +520,31 @@
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/02229903.html">
+                    <a href="/2026/120870418.html">
                         <div class="card-image">
                             
+                            <img src="/medias/featureimages/34.jpg" class="responsive-img" alt="覆盖 UI 组件库样式怎么选：权重、层、作用域与验证的方法论">
                             
-                            <img src="/medias/featureimages/6.jpg" class="responsive-img" alt="详解为什么Vue中的v-if和v-for不建议一起用">
-                            
-                            <span class="card-title">详解为什么Vue中的v-if和v-for不建议一起用</span>
+                            <span class="card-title">覆盖 UI 组件库样式怎么选：权重、层、作用域与验证的方法论</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                                详解为什么Vue中的v-if和v-for不建议一起用
+                                覆盖组件库样式难的不是「不会写 !important」，而是「写完不知道到底赢没赢」。这篇不讲六种办法各自的语法， 讲一套能照着走的流程：先判断该改哪一层（token、作用域、权重、层、隔离），再用 getComputedStyle 把实际值取出来验证， 最后用规范和 lint 把「靠加载顺序赢」这种脆弱写法挡在仓库外。附可打印清单与高频追问答法。
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2022-02-22
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-08
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fas fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/vue-%E9%9D%A2%E8%AF%95/" class="post-category">
-                                    vue 面试
+                                <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
                                 </a>
                                 
                                 
@@ -521,8 +555,20 @@
                     
                     <div class="card-action article-tags">
                         
-                        <a href="/tags/vue-%E9%9D%A2%E8%AF%95/">
-                            <span class="chip bg-color">vue 面试</span>
+                        <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                            <span class="chip bg-color">前端面试</span>
+                        </a>
+                        
+                        <a href="/tags/CSS/">
+                            <span class="chip bg-color">CSS</span>
+                        </a>
+                        
+                        <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                            <span class="chip bg-color">工程实践</span>
+                        </a>
+                        
+                        <a href="/tags/%E7%BB%84%E4%BB%B6%E5%BA%93/">
+                            <span class="chip bg-color">组件库</span>
                         </a>
                         
                     </div>
@@ -532,32 +578,31 @@
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/022247417.html">
+                    <a href="/2026/120761834.html">
                         <div class="card-image">
                             
+                            <img src="/medias/featureimages/33.jpg" class="responsive-img" alt="前端本地正常、线上报错怎么查：产物、环境与取证的方法论">
                             
-                            <img src="/medias/featureimages/20.jpg" class="responsive-img" alt="网页图片加载优化方法总结">
-                            
-                            <span class="card-title">网页图片加载优化方法总结</span>
+                            <span class="card-title">前端本地正常、线上报错怎么查：产物、环境与取证的方法论</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                                网页图片加载优化方法总结
+                                「本地正常线上报错」九成不是玄学，而是同一份源码经过压缩、注入、缓存、跨域、时区、大小写处理之后变成了两份不同的程序。 这篇不讲具体结论，讲一套能照着走的流程：先分清代码变了还是环境变了，再按产物、名字、常量、文案、栈、网络六步取证， 最后把它变成 CI 闸门和发布规范里的固定动作。附可打印清单与高频追问答法。
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2022-02-22
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-07
                             </span>
                             <span class="publish-author">
                                 
                                 <i class="fas fa-bookmark fa-fw icon-category"></i>
                                 
-                                <a href="/categories/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/" class="post-category">
-                                    性能优化
+                                <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
                                 </a>
                                 
                                 
@@ -567,6 +612,400 @@
 
                     
                     <div class="card-action article-tags">
+                        
+                        <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                            <span class="chip bg-color">前端面试</span>
+                        </a>
+                        
+                        <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                            <span class="chip bg-color">工程实践</span>
+                        </a>
+                        
+                        <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                            <span class="chip bg-color">工程化</span>
+                        </a>
+                        
+                        <a href="/tags/%E8%B0%83%E8%AF%95%E6%8E%92%E6%9F%A5/">
+                            <span class="chip bg-color">调试排查</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2026/120755190.html">
+                        <div class="card-image">
+                            
+                            <img src="/medias/featureimages/32.jpg" class="responsive-img" alt="TypeScript 泛型怎么写对：约束、推断与工具类型的实战方法论">
+                            
+                            <span class="card-title">TypeScript 泛型怎么写对：约束、推断与工具类型的实战方法论</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                                泛型写错很少表现为编译报错，更多表现为「类型退化成 any 但没人发现」。这篇不讲 extends 和 infer 的语法， 讲一套能照着走的流程：先定约束的边界、再定推断的候选来源、然后用探针把编译器真实推断的类型印出来验证， 最后用 tsc 闸门和 review 清单把它变成团队习惯。附高频追问的答法。
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-07
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fas fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                            <span class="chip bg-color">前端面试</span>
+                        </a>
+                        
+                        <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                            <span class="chip bg-color">工程实践</span>
+                        </a>
+                        
+                        <a href="/tags/TypeScript/">
+                            <span class="chip bg-color">TypeScript</span>
+                        </a>
+                        
+                        <a href="/tags/%E7%B1%BB%E5%9E%8B%E7%B3%BB%E7%BB%9F/">
+                            <span class="chip bg-color">类型系统</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2026/120790246.html">
+                        <div class="card-image">
+                            
+                            <img src="/medias/featureimages/31.jpg" class="responsive-img" alt="前端线上白屏怎么查：分层定位、取证清单与工程兜底">
+                            
+                            <span class="card-title">前端线上白屏怎么查：分层定位、取证清单与工程兜底</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                                白屏不是一个 bug，是一类结果。这篇不讲「看控制台」这种正确的废话，讲一套能照着走的流程：先止血、再定影响面、 再取一份能在没有 F12 的环境里复盘的证据包、然后按五层模型分层定位，最后把它变成监控告警和发布规范里的固定动作。 附一份可打印的排查清单和面试高频追问的答法。
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-07
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fas fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                            <span class="chip bg-color">前端面试</span>
+                        </a>
+                        
+                        <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                            <span class="chip bg-color">工程实践</span>
+                        </a>
+                        
+                        <a href="/tags/%E7%BA%BF%E4%B8%8A%E6%8E%92%E6%9F%A5/">
+                            <span class="chip bg-color">线上排查</span>
+                        </a>
+                        
+                        <a href="/tags/%E5%89%8D%E7%AB%AF%E7%9B%91%E6%8E%A7/">
+                            <span class="chip bg-color">前端监控</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2026/120756965.html">
+                        <div class="card-image">
+                            
+                            <img src="/medias/featureimages/23.jpg" class="responsive-img" alt="前端发布新版本后页面不更新：缓存、发布顺序与刷新兜底的实测拆解">
+                            
+                            <span class="card-title">前端发布新版本后页面不更新：缓存、发布顺序与刷新兜底的实测拆解</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                                「发了新版用户还在看旧页面」「让用户刷新，结果刷出白屏」是同一件事的两面。本文用本机浏览器实测台把 Cache-Control 的三档行为、无缓存头时的启发式缓存、协商缓存 304 的真实开销、以及旧 HTML 引用已删除 chunk 造成的 404 分别跑了一遍，然后给出缓存分层、发布顺序、动态加载兜底、版本探测和 Service Worker 更新这一整套解法。
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-07
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fas fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                            <span class="chip bg-color">前端面试</span>
+                        </a>
+                        
+                        <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                            <span class="chip bg-color">工程化</span>
+                        </a>
+                        
+                        <a href="/tags/%E7%BC%93%E5%AD%98%E7%AD%96%E7%95%A5/">
+                            <span class="chip bg-color">缓存策略</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2026/120732295.html">
+                        <div class="card-image">
+                            
+                            <img src="/medias/featureimages/22.jpg" class="responsive-img" alt="前端线上白屏排查：先分清是哪种白，再决定查什么">
+                            
+                            <span class="card-title">前端线上白屏排查：先分清是哪种白，再决定查什么</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                                白屏不是一个 bug，是一类结果。本文在本机搭了浏览器实测台，用七个页面分别复现启动期异常、chunk 404、CSS 阻塞渲染、可见性白屏和「先渲染后报错」，实测出四种白屏判定方式各自的误报与漏报，以及检测本身的性能成本。 最后给出一套能直接抄进工单的排查顺序和线上兜底代码。
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-07
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fas fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                            <span class="chip bg-color">前端面试</span>
+                        </a>
+                        
+                        <a href="/tags/%E7%BA%BF%E4%B8%8A%E6%8E%92%E6%9F%A5/">
+                            <span class="chip bg-color">线上排查</span>
+                        </a>
+                        
+                        <a href="/tags/%E5%89%8D%E7%AB%AF%E7%9B%91%E6%8E%A7/">
+                            <span class="chip bg-color">前端监控</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2026/120756500.html">
+                        <div class="card-image">
+                            
+                            <img src="/medias/featureimages/21.jpg" class="responsive-img" alt="Map、Set、WeakMap、WeakSet 和 Object 的区别">
+                            
+                            <span class="card-title">Map、Set、WeakMap、WeakSet 和 Object 的区别</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                                这五个容器很多人只会背「Map 的键可以是任意类型、WeakMap 的键是弱引用」。我在本机把读写删遍历、内存、GC 全部跑了一遍，数字有几组跟流传说法相反：Map 的写入和删除确实比 Object 快（删快了 6.6 倍），但 Object 用整数键写入比 Map 快 17 倍；Map 遍历比 Object 的 for...in 快了 52 倍，但 Object 在「只查一个属性」的场景里并不慢。另外 WeakMap 的「弱」只保护键：值如果是被别处强引用着的对象，键照样一个都回收不掉。
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-07
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fas fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                            <span class="chip bg-color">前端面试</span>
+                        </a>
+                        
+                        <a href="/tags/JavaScript/">
+                            <span class="chip bg-color">JavaScript</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2026/120611055.html">
+                        <div class="card-image">
+                            
+                            <img src="/medias/featureimages/20.jpg" class="responsive-img" alt="前端性能优化">
+                            
+                            <span class="card-title">前端性能优化</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                                性能优化这篇文章我不想再列一遍「压缩、合并、懒加载、CDN」的清单。我把每一条都在本机跑出了数： head 里放个同步脚本首屏到底晚多少毫秒，brotli 最高档要给服务端付多少 CPU， will-change 挂满屏幕会不会反而掉帧，base64 内联一张图之后 gzip 的数字很好看但传输量到底省没省。 有几个结论跟流传说法相反：内联同步脚本照样挡首屏，比外链同步还晚； contain 只能把强制重排从 151 毫秒降到 88 毫秒，治不了本； 而 2000 个元素挂 will-change 是四种写法里最差的一种。
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-06
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fas fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                            <span class="chip bg-color">前端面试</span>
+                        </a>
+                        
+                        <a href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/">
+                            <span class="chip bg-color">性能优化</span>
+                        </a>
+                        
+                        <a href="/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8E%9F%E7%90%86/">
+                            <span class="chip bg-color">浏览器原理</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2026/120511472.html">
+                        <div class="card-image">
+                            
+                            <img src="/medias/featureimages/11.jpg" class="responsive-img" alt="前端设计模式一般有哪些">
+                            
+                            <span class="card-title">前端设计模式一般有哪些</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                                设计模式这篇文章我不想再抄一遍 GoF 二十三个名字。我把创建型、结构型、行为型三堆东西拆开， 挑出前端真正会写的那十几种，每一种都在本机跑了一遍代价：策略表到底比 if 链快还是慢， 洋葱模型每加一层中间件要多付多少纳秒，Proxy 响应式比 defineProperty 贵在哪， 发布订阅忘了注销会不会真的把页面拖死。结论有几个跟流传说法相反：策略表在纯分发上比 if 链慢十倍，原型方法对每个实例的内存开销是零，而事件委托省的是注册成本、不是分发成本。
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-05
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fas fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                            <span class="chip bg-color">前端面试</span>
+                        </a>
+                        
+                        <a href="/tags/JavaScript/">
+                            <span class="chip bg-color">JavaScript</span>
+                        </a>
                         
                         <a href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/">
                             <span class="chip bg-color">性能优化</span>
@@ -579,166 +1018,24 @@
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
-                    <a href="/2022/022265068.html">
+                    <a href="/2026/120560471.html">
                         <div class="card-image">
                             
+                            <img src="/medias/featureimages/19.jpg" class="responsive-img" alt="JS 数组常见去重方法">
                             
-                            <img src="/medias/featureimages/16.jpg" class="responsive-img" alt="link和@import的区别有哪些">
-                            
-                            <span class="card-title">link和@import的区别有哪些</span>
+                            <span class="card-title">JS 数组常见去重方法</span>
                         </div>
                     </a>
 
                     <div class="card-content article-content">
                         <div class="summary block-with-text">
                             
-                                页面中使用CSS的方式主要有3种：行内添加定义style属性值，页面头部内嵌调用和外面链接调用，其中外面引用有两种：link和@import。外部引用CSS两种方式link和@import的方式，为此来加以总结。
+                                数组去重大概是前端面试里最像「送分题」的一问：new Set 一行搞定。但我把十种常见写法放在同一台机器上、用同一批边界用例跑了一遍，发现它们给出的答案长度都不一样——NaN、稀疏位、-0、原型链键名，每一个都能让某一种写法静默给出错误结果，而且不报错。至于性能，filter+indexOf 的真实成本不是 O(n²)，而是 n 乘以独立值个数，重复率换一下能差出近千倍。
                             
                         </div>
                         <div class="publish-info">
                             <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2022-02-22
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fas fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/css/" class="post-category">
-                                    css
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/css/">
-                            <span class="chip bg-color">css</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2022/022218233.html">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/2.jpg" class="responsive-img" alt="js继承的几种方式">
-                            
-                            <span class="card-title">js继承的几种方式</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                                JS作为面向对象的弱类型语言，继承也是其非常强大的特性之一。那么如何在JS中实现继承呢？下面就列举几种继承的方式。
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2022-02-22
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fas fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/javaScript/" class="post-category">
-                                    javaScript
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/javaScript/">
-                            <span class="chip bg-color">javaScript</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2022/011725344.html">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/3.jpg" class="responsive-img" alt="js检测数据类型的四种办法">
-                            
-                            <span class="card-title">js检测数据类型的四种办法</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                                最近经常听到前端朋友在面试时，会被问到js检测数据类型的四种办法，为此我来总结一下，温故而知新。
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2022-01-17
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fas fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/javaScript/" class="post-category">
-                                    javaScript
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/javaScript/">
-                            <span class="chip bg-color">javaScript</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2021/121522883.html">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/12.jpg" class="responsive-img" alt="个人面试记录二">
-                            
-                            <span class="card-title">个人面试记录二</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                                这个是之前个人面试被问到的问题，我这边记录下来
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2021-12-15
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-05
                             </span>
                             <span class="publish-author">
                                 
@@ -760,196 +1057,12 @@
                             <span class="chip bg-color">前端面试</span>
                         </a>
                         
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2021/121015458.html">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/8.jpg" class="responsive-img" alt="个人面试记录一">
-                            
-                            <span class="card-title">个人面试记录一</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                                这个是之前个人面试被问到的问题，我这边记录下来（react方向）
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2021-12-10
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fas fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
-                                    前端面试
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
-                            <span class="chip bg-color">前端面试</span>
+                        <a href="/tags/JavaScript/">
+                            <span class="chip bg-color">JavaScript</span>
                         </a>
                         
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2021/12081233.html">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/13.jpg" class="responsive-img" alt="react受控组件和非受控组件">
-                            
-                            <span class="card-title">react受控组件和非受控组件</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                                react受控组件和非受控组件总结
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2021-12-08
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fas fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/react/" class="post-category">
-                                    react
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/react/">
-                            <span class="chip bg-color">react</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2021/120712612.html">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/6.jpg" class="responsive-img" alt="JS防抖和节流">
-                            
-                            <span class="card-title">JS防抖和节流</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                                防抖和节流是一个面试过程中被面频率非常高的，为此来总结一下，加强对防抖和节流的认识。
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2021-12-07
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fas fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/%E5%89%8D%E7%AB%AF/" class="post-category">
-                                    前端
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/%E5%89%8D%E7%AB%AF/">
-                            <span class="chip bg-color">前端</span>
-                        </a>
-                        
-                        <a href="/tags/javaScript/">
-                            <span class="chip bg-color">javaScript</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2021/101215001.html">
-                        <div class="card-image">
-                            
-                            
-                            <img src="/medias/featureimages/14.jpg" class="responsive-img" alt="vue常见面试题">
-                            
-                            <span class="card-title">vue常见面试题</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                                vue常见面试题
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2021-10-12
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fas fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
-                                    前端面试
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
-                            <span class="chip bg-color">前端面试</span>
+                        <a href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/">
+                            <span class="chip bg-color">性能优化</span>
                         </a>
                         
                     </div>
@@ -974,7 +1087,7 @@
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">2 / 7</div>
+            <div class="center-align b-text-gray">2 / 10</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -990,7 +1103,7 @@
 
 
 
-                            <footer class="page-footer bg-color">
+    <footer class="page-footer bg-color">
     
     <div class="container row center-align"
         style="margin-bottom: 0px !important;">
@@ -1003,7 +1116,7 @@
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">153.8k</span>&nbsp;字
+                class="white-color">517.6k</span>&nbsp;字
             
             
             
@@ -1063,7 +1176,7 @@
 
 <div class="progress-bar"></div>
 
-                                <!-- 搜索遮罩框 -->
+    <!-- 搜索遮罩框 -->
 <div id="searchModal" class="modal">
     <div class="modal-content">
         <div class="search-header">
@@ -1082,46 +1195,40 @@ $(function () {
 });
 </script>
 
-                                    <!-- 回到顶部按钮 -->
+    <!-- 回到顶部按钮 -->
 <div id="backTop" class="top-scroll">
     <a class="btn-floating btn-large waves-effect waves-light" href="#!">
         <i class="fas fa-arrow-up"></i>
     </a>
 </div>
 
-                                        <script src="/js/cursor.js"></script>
-                                        <script src="/js/click_show_text.js"></script>
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
 
 
-                                        <script
-                                            src="/libs/materialize/materialize.min.js"></script>
-                                        <script
-                                            src="/libs/masonry/masonry.pkgd.min.js"></script>
-                                        <script
-                                            src="/libs/aos/aos.js"></script>
-                                        <script
-                                            src="/libs/scrollprogress/scrollProgress.min.js"></script>
-                                        <script
-                                            src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
-                                        <script
-                                            src="/js/matery.js"></script>
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
 
-                                        <script type="text/javascript">
-                                            //只在桌面版网页启用特效
-                                            var windowWidth = $(window).width();
-                                            if (windowWidth > 768) {
-                                                document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
-                                            }
-                                        </script>
-                                        <script type="text/javascript">
-                                            var OriginTitile = document.title, st;
-                                            document.addEventListener("visibilitychange", function () {
-                                                document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
-                                            })
-                                        </script>
-                                        <!-- Baidu Analytics -->
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
 
-                                            <!-- Baidu Push -->
+    <!-- Baidu Push -->
 
 <script>
     (function () {
@@ -1137,93 +1244,70 @@ $(function () {
     })();
 </script>
 
-                                                
-                                                    <script
-                                                        src="/libs/others/clicklove.js"
-                                                        async="async"></script>
-                                                    
-                                                        
-                                                            <script async
-                                                                src="/libs/others/busuanzi.pure.mini.js"></script>
-                                                            
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
 
-                                                                
+    
 
-                                                                        
+    
 
-                                                                                
-                                                                                    <script type="text/javascript"
-                                                                                        color="0,0,255"
-                                                                                        pointColor="0,0,255"
-                                                                                        opacity='0.7'
-                                                                                        zIndex="-1"
-                                                                                        count="99"
-                                                                                        src="/libs/background/canvas-nest.js"></script>
-                                                                                    
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
 
-                                                                                        
-                                                                                            
-                                                                                                <script
-                                                                                                    type="text/javascript"
-                                                                                                    size="150"
-                                                                                                    alpha='0.6'
-                                                                                                    zIndex="-1"
-                                                                                                    src="/libs/background/ribbon.min.js"
-                                                                                                    async="async"></script>
-                                                                                                
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
 
-                                                                                                    
-                                                                                                        <script
-                                                                                                            type="text/javascript"
-                                                                                                            src="/libs/background/ribbon-dynamic.js"
-                                                                                                            async="async"></script>
-                                                                                                        
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
 
-                                                                                                            
-                                                                                                                <script
-                                                                                                                    src="/libs/instantpage/instantpage.js"
-                                                                                                                    type="module"></script>
-                                                                                                                
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
 
-                                                                                                                    <div
-                                                                                                                        id="weather-v2-plugin-simple">
-                                                                                                                    </div>
-                                                                                                                    <script>
-                                                                                                                        WIDGET = {
-                                                                                                                            CONFIG: {
-                                                                                                                                "modules": "01234",
-                                                                                                                                "background": 1,
-                                                                                                                                "tmpColor": "FFFFFF",
-                                                                                                                                "tmpSize": 16,
-                                                                                                                                "cityColor": "FFFFFF",
-                                                                                                                                "citySize": 16,
-                                                                                                                                "aqiSize": 16,
-                                                                                                                                "weatherIconSize": 24,
-                                                                                                                                "alertIconSize": 18,
-                                                                                                                                "padding": "10px 10px 10px 10px",
-                                                                                                                                "shadow": "1",
-                                                                                                                                "language": "auto",
-                                                                                                                                "borderRadius": 5,
-                                                                                                                                "fixed": "false",
-                                                                                                                                "vertical": "middle",
-                                                                                                                                "horizontal": "center",
-                                                                                                                                "key": "cT3BGIaCRd"
-                                                                                                                            }
-                                                                                                                        }
-                                                                                                                    </script>
-                                                                                                                    <script
-                                                                                                                        src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
-                                                                                                                    <script
-                                                                                                                        src="https://cdn.jsdelivr.net/gh/stevenjoezhang/live2d-widget/autoload.js"></script>
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
 
-                                                                                                                    <script
-                                                                                                                        type="text/javascript"
-                                                                                                                        color="0,0,255"
-                                                                                                                        opacity='0.7'
-                                                                                                                        zIndex="-2"
-                                                                                                                        count="99"
-                                                                                                                        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
 
-                </body>
+</body>
 
 </html>
