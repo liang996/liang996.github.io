@@ -42,11 +42,24 @@
 <%
 // get all cover posts.
 var coverPosts = [];
-site.posts.forEach(function (post) {
-    if (post.cover) {
-        coverPosts.push(post);
-    }
-});
+var coverWhitelist = (theme.cover && theme.cover.posts) || [];
+if (coverWhitelist.length > 0) {
+    // 白名单模式: 按配置顺序取文章, title 精确匹配
+    coverWhitelist.forEach(function (title) {
+        site.posts.forEach(function (post) {
+            if (post.title === title) {
+                coverPosts.push(post);
+            }
+        });
+    });
+} else {
+    // 回退模式: 使用 frontmatter 中 cover 为真的文章
+    site.posts.forEach(function (post) {
+        if (post.cover) {
+            coverPosts.push(post);
+        }
+    });
+}
 var coverPostsCount = coverPosts.length;
 %>
 

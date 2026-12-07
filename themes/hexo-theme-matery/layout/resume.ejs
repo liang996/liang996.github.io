@@ -1,0 +1,285 @@
+<%
+// 简历页面的数据源：source/resume/index.md 的 front-matter
+var r = page.resume || {};
+var info = [];
+if (r.gender) { info.push(r.gender); }
+if (r.age) { info.push(r.age); }
+if (r.experience) { info.push(r.experience); }
+
+var contacts = [];
+if (r.intention) { contacts.push({ icon: 'fas fa-briefcase', label: '求职意向', value: r.intention }); }
+if (r.salary) { contacts.push({ icon: 'fas fa-coins', label: '期望薪资', value: r.salary }); }
+if (r.city) { contacts.push({ icon: 'fas fa-map-marker-alt', label: '期望城市', value: r.city }); }
+if (r.phone) { contacts.push({ icon: 'fas fa-phone', label: '联系电话', value: r.phone, href: 'tel:' + r.phone }); }
+if (r.email) { contacts.push({ icon: 'fas fa-envelope', label: '电子邮箱', value: r.email, href: 'mailto:' + r.email }); }
+if (r.blog) { contacts.push({ icon: 'fas fa-blog', label: '个人博客', value: String(r.blog).replace(/^https?:\/\//, '').replace(/\/$/, ''), href: r.blog }); }
+%>
+
+<%- partial('_partial/bg-cover') %>
+
+<div class="container resume-page">
+    <div class="row">
+        <div class="col s12">
+
+            <div class="resume-hero img-card">
+                <div class="resume-hero__head">
+                    <% if (theme.profile && theme.profile.avatar) { %>
+                    <img class="resume-avatar" src="<%- theme.jsDelivr.url %><%- url_for(theme.profile.avatar) %>"
+                        alt="<%= r.name || page.title %>">
+                    <% } %>
+                    <div class="resume-identity">
+                        <div class="resume-name"><%= r.name || page.title %></div>
+                        <div class="resume-role"><%= r.role || '' %></div>
+                        <% if (info.length) { %>
+                        <div class="resume-chips">
+                            <% info.forEach(function (item) { %>
+                            <span class="resume-chip"><%= item %></span>
+                            <% }); %>
+                        </div>
+                        <% } %>
+                    </div>
+                </div>
+
+                <% if (r.skills && r.skills.length) { %>
+                <div class="resume-skills">
+                    <% r.skills.forEach(function (skill) { %>
+                    <span class="resume-skill"><%= skill %></span>
+                    <% }); %>
+                </div>
+                <% } %>
+
+                <% if (contacts.length) { %>
+                <ul class="resume-contacts">
+                    <% contacts.forEach(function (item) { %>
+                    <li class="resume-contact">
+                        <i class="<%= item.icon %> fa-fw"></i>
+                        <span class="resume-contact__label"><%= item.label %></span>
+                        <% if (item.href) { %>
+                        <a class="resume-contact__value" href="<%- item.href %>"
+                            <%- item.href === r.blog ? 'target="_blank" rel="noopener"' : '' %>><%= item.value %></a>
+                        <% } else { %>
+                        <span class="resume-contact__value"><%= item.value %></span>
+                        <% } %>
+                    </li>
+                    <% }); %>
+                </ul>
+                <% } %>
+            </div>
+
+            <div class="resume-body img-card">
+                <%- page.content %>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .resume-page .resume-hero,
+    .resume-page .resume-body {
+        border-radius: 8px;
+        box-shadow: 0 2px 12px 0 rgba(0, 0, 0, .08);
+        background-color: #fff;
+        padding: 26px 30px;
+        margin-bottom: 20px;
+    }
+
+    /* 顶部信息卡 */
+    .resume-hero__head {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .resume-avatar {
+        width: 78px;
+        height: 78px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid rgba(15, 157, 88, .15);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+    }
+
+    .resume-name {
+        font-size: 26px;
+        font-weight: 600;
+        color: #3b434f;
+        line-height: 1.3;
+    }
+
+    .resume-role {
+        font-size: 15px;
+        color: #0f9d58;
+        margin-top: 2px;
+    }
+
+    .resume-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    .resume-chip {
+        font-size: 12.5px;
+        color: #6b7480;
+        background-color: #f3f5f7;
+        border-radius: 12px;
+        padding: 3px 11px;
+    }
+
+    .resume-skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 18px;
+    }
+
+    .resume-skill {
+        font-size: 12.5px;
+        color: #0f9d58;
+        background-color: rgba(15, 157, 88, .08);
+        border: 1px solid rgba(15, 157, 88, .18);
+        border-radius: 4px;
+        padding: 3px 9px;
+    }
+
+    .resume-contacts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 10px 24px;
+        margin: 20px 0 0;
+        padding: 18px 0 0;
+        list-style: none;
+        border-top: 1px dashed #e3e6ea;
+    }
+
+    .resume-contact {
+        display: flex;
+        align-items: baseline;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .resume-contact>i {
+        color: #0f9d58;
+        margin-right: 8px;
+        width: 16px;
+    }
+
+    .resume-contact__label {
+        color: #98a1ab;
+        margin-right: 8px;
+        white-space: nowrap;
+    }
+
+    .resume-contact__value {
+        color: #3b434f;
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    a.resume-contact__value:hover {
+        color: #0f9d58;
+    }
+
+    /* 正文排版 */
+    .resume-body {
+        padding: 30px 34px 36px;
+    }
+
+    .resume-body h2 {
+        font-size: 20px;
+        font-weight: 600;
+        color: #3b434f;
+        margin: 36px 0 16px;
+        padding-left: 13px;
+        border-left: 4px solid #0f9d58;
+        line-height: 1.4;
+    }
+
+    .resume-body h2:first-child {
+        margin-top: 0;
+    }
+
+    .resume-body h3 {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #3b434f;
+        margin: 26px 0 12px;
+        padding: 9px 15px;
+        border-left: 3px solid #4cbf30;
+        border-radius: 4px;
+        background-image: linear-gradient(to right, rgba(76, 191, 48, .10), rgba(15, 157, 88, 0));
+        line-height: 1.5;
+    }
+
+    .resume-body h3 em {
+        font-style: normal;
+        font-size: 12.5px;
+        font-weight: 400;
+        color: #0f9d58;
+        background-color: rgba(15, 157, 88, .08);
+        border-radius: 12px;
+        padding: 3px 11px;
+        white-space: nowrap;
+        margin-left: auto;
+    }
+
+    /* Hexo 自动注入的锚点链接在 flex 标题里会变成占位子项，导致标题居中 */
+    .resume-body h2 .headerlink,
+    .resume-body h3 .headerlink {
+        display: none;
+    }
+
+    .resume-body p {
+        font-size: 14.5px;
+        color: #555e68;
+        line-height: 1.9;
+        margin: 8px 0;
+    }
+
+    .resume-body p strong {
+        color: #3b434f;
+    }
+
+    .resume-body ol,
+    .resume-body ul {
+        padding-left: 24px;
+        margin: 8px 0 14px;
+    }
+
+    .resume-body li {
+        font-size: 14.5px;
+        color: #555e68;
+        line-height: 1.9;
+        margin: 4px 0;
+        list-style: revert;
+    }
+
+    @media (max-width: 600px) {
+        .resume-page .resume-hero,
+        .resume-page .resume-body {
+            padding: 20px 16px;
+        }
+
+        .resume-body {
+            padding: 22px 16px 28px;
+        }
+
+        .resume-name {
+            font-size: 22px;
+        }
+
+        .resume-body h3 {
+            align-items: flex-start;
+        }
+    }
+</style>
