@@ -1837,29 +1837,28 @@ dyn/dd2.css = @import base; @import over;   → 实测 rgb(15, 198, 194)，over 
 <article id="prenext-posts" class="prev-next articles">
     <div class="row article-row">
         
-        <div class="article col s12 m6" data-aos="fade-up" data-aos="fade-up">
+        <div class="article col s12 m6" data-aos="fade-up">
             <div class="article-badge left-badge text-color">
-                <i class="far fa-dot-circle"></i>&nbsp;本篇
-            </div>
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
             <div class="card">
-                <a href="/2026/120923932.html">
+                <a href="/2026/120916478.html">
                     <div class="card-image">
                         
-                        <img src="/medias/featureimages/31.jpg" class="responsive-img" alt="覆盖 UI 组件库样式的六种办法：我把权重、layer 和作用域全测了一遍">
+                        <img src="/medias/featureimages/25.jpg" class="responsive-img" alt="浏览器缓存机制白话拆解：强缓存、协商缓存，以及「缓存键」到底是谁">
                         
-                        <span class="card-title">覆盖 UI 组件库样式的六种办法：我把权重、layer 和作用域全测了一遍</span>
+                        <span class="card-title">浏览器缓存机制白话拆解：强缓存、协商缓存，以及「缓存键」到底是谁</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            改不动组件库的样式，多数人只会一味加 !important 或者多写几层选择器。本文在本机搭了一个模拟组件库样式台， 把提高特异性、!important、:where() 降权、@layer 层序、加载顺序、Shadow DOM 的 ::part() 这六种手段逐个跑通， 连同 40 条规则（含库内 29 条选择器）的权重三元组、层叠判定链、CSS 变量的作用域优先级，全部用 getComputedStyle 取成了实际值。
+                            浏览器缓存只有两种：强缓存（不发请求，直接用本地副本）和协商缓存（发一个带条件的请求问服务器「还是那个版本吗」，答 304 就用本地的，答 200 就重新下载）。 走哪条由新鲜度决定（Cache-Control、Expires、启发式），「是不是同一个版本」由验证器决定（ETag、Last-Modified），而缓存是按 URL 存的。 本文用本地服务器加无头浏览器把 11 种头部组合逐条跑出真实请求日志，包括一条反直觉结论——只给 Last-Modified 也能完全不发请求。
                         
                     </div>
                     <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-09
-                            </span>
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-09
+                        </span>
                         <span class="publish-author">
                             
                             <i class="fas fa-bookmark fa-fw icon-category"></i>
@@ -1872,7 +1871,6 @@ dyn/dd2.css = @import base; @import over;   → 实测 rgb(15, 198, 194)，over 
                         </span>
                     </div>
                 </div>
-
                 
                 <div class="card-action article-tags">
                     
@@ -1880,12 +1878,16 @@ dyn/dd2.css = @import base; @import over;   → 实测 rgb(15, 198, 194)，over 
                         <span class="chip bg-color">前端面试</span>
                     </a>
                     
-                    <a href="/tags/CSS/">
-                        <span class="chip bg-color">CSS</span>
+                    <a href="/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8E%9F%E7%90%86/">
+                        <span class="chip bg-color">浏览器原理</span>
                     </a>
                     
-                    <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%8C%96/">
-                        <span class="chip bg-color">工程化</span>
+                    <a href="/tags/%E7%BC%93%E5%AD%98%E7%AD%96%E7%95%A5/">
+                        <span class="chip bg-color">缓存策略</span>
+                    </a>
+                    
+                    <a href="/tags/HTTP/">
+                        <span class="chip bg-color">HTTP</span>
                     </a>
                     
                 </div>
@@ -2095,7 +2097,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">517.6k</span>&nbsp;字
+                class="white-color">535.9k</span>&nbsp;字
             
             
             

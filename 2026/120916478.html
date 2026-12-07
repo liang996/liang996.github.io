@@ -1,0 +1,1798 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="浏览器缓存机制白话拆解：强缓存、协商缓存，以及「缓存键」到底是谁, HTML,CSS,JavaScript,React,node">
+    <meta name="description" content="专注于Web知识积累，热爱于每一份生活耕耘">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>浏览器缓存机制白话拆解：强缓存、协商缓存，以及「缓存键」到底是谁 | 灯@塔</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+
+    <script src="/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 5.2.0">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">灯@塔</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/gallery" class="waves-effect waves-light">
+      
+      <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+  <div class="mobile-head bg-color">
+    
+    <img src="/medias/logo.png" class="logo-img circle responsive-img">
+    
+    <div class="logo-name">灯@塔</div>
+    <div class="logo-desc">
+      
+      专注于Web知识积累，热爱于每一份生活耕耘
+      
+    </div>
+  </div>
+
+  
+
+  <ul class="menu-list mobile-menu-list">
+    
+    <li class="m-nav-item">
+      
+      <a href="/" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-home"></i>
+        
+        首页
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/tags" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-tags"></i>
+        
+        标签
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/categories" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-bookmark"></i>
+        
+        分类
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/archives" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-archive"></i>
+        
+        归档
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/about" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-user-circle"></i>
+        
+        关于
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/contact" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-comments"></i>
+        
+        留言板
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/friends" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-address-book"></i>
+        
+        友情链接
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/gallery" class="waves-effect waves-light">
+        
+        <i class="fas fa-fw fa-link"></i>
+        
+        我的相册
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
+        
+        <li><div class=" divider">
+</div>
+</li>
+<li>
+  <a href="https://github.com/liang996" class="waves-effect waves-light" target="_blank">
+    <i class="fab fa-github-square fa-fw"></i>Fork Me
+  </a>
+</li>
+
+</ul>
+</div>
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/liang996" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/25.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">浏览器缓存机制白话拆解：强缓存、协商缓存，以及「缓存键」到底是谁</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        height: calc(100vh - 250px);
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                <span class="chip bg-color">前端面试</span>
+                            </a>
+                        
+                            <a href="/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8E%9F%E7%90%86/">
+                                <span class="chip bg-color">浏览器原理</span>
+                            </a>
+                        
+                            <a href="/tags/%E7%BC%93%E5%AD%98%E7%AD%96%E7%95%A5/">
+                                <span class="chip bg-color">缓存策略</span>
+                            </a>
+                        
+                            <a href="/tags/HTTP/">
+                                <span class="chip bg-color">HTTP</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                前端面试
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-09
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-09
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    3.5k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    13 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p><strong>一句话结论：浏览器缓存只有两种——强缓存（浏览器自己说了算，一个请求都不发，直接用本地副本）和协商缓存（必须发一个带条件的请求问服务器「还是那个版本吗」，服务器答 304 就用本地的、答 200 就重新下载）。走哪条由「新鲜度」决定（<code>Cache-Control: max-age</code> / <code>Expires</code> / 启发式推算），「是不是同一个版本」由「验证器」决定（<code>ETag</code> / <code>Last-Modified</code>）。另外缓存是按 URL 存的——改内容不改 URL，等于没改。</strong></p>
+<p>先看三个几乎每个项目都遇到过的现场。</p>
+<p><strong>现场一：改了文件，用户刷新还是旧内容</strong></p>
+<p>文件内容明明改了，URL 没变，用户的浏览器直接用本地副本，<strong>一个请求都没发</strong>。你就算把服务器上的文件删了都没用。</p>
+<p><strong>现场二：配了 ETag，为什么还是每次都下载</strong></p>
+<p><code>ETag</code> 只解决「版本对不对」，不解决「要不要问」。如果响应头里写了 <code>Cache-Control: no-store</code>，浏览器连副本都不存，第二轮请求<strong>不带任何条件头</strong>，服务器只能完整重发。</p>
+<p><strong>现场三：什么缓存头都没写，结果浏览器自己缓存了</strong></p>
+<p>只给了 <code>Last-Modified</code>，没有 <code>Cache-Control</code> 也没有 <code>Expires</code>，浏览器按「这个文件有多老」推算了一个新鲜期——结果第二轮<strong>完全没发请求</strong>。这种行为你控制不了。</p>
+<p>为了不把结论写成口号，我起了一台本地 HTTP 服务器（会记录每个请求的 <code>If-None-Match</code> / <code>If-Modified-Since</code> 和返回码），再用无头浏览器对 11 种头部组合各请求两轮。<strong>下面所有数据都来自同一次真实运行，客户端数 <code>transferSize</code>、服务器数请求次数，两边对照</strong>：</p>
+<pre class=" language-bash"><code class="language-bash">ENV <span class="token operator">|</span> Mozilla/5.0 <span class="token punctuation">(</span>Windows NT 10.0<span class="token punctuation">;</span> Win64<span class="token punctuation">;</span> x64<span class="token punctuation">)</span> AppleWebKit/537.36 <span class="token punctuation">(</span>KHTML, like Gecko<span class="token punctuation">)</span> HeadlessChrome/158.0.0.0 Safari/537.36
+/fresh.js        <span class="token operator">|</span> 一轮<span class="token operator">=</span>200 <span class="token operator">|</span> 二轮JS状态<span class="token operator">=</span>200 <span class="token operator">|</span> transferSize<span class="token operator">=</span>0   <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>1次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>-        返回-   <span class="token operator">|</span> 二轮内容<span class="token operator">=</span>fresh-v1-body
+/stale0.js       <span class="token operator">|</span> 一轮<span class="token operator">=</span>200 <span class="token operator">|</span> 二轮JS状态<span class="token operator">=</span>200 <span class="token operator">|</span> transferSize<span class="token operator">=</span>300 <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>2次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>INM      返回304 <span class="token operator">|</span> 二轮内容<span class="token operator">=</span>stale0-v1-body
+/nocache.js      <span class="token operator">|</span> 一轮<span class="token operator">=</span>200 <span class="token operator">|</span> 二轮JS状态<span class="token operator">=</span>200 <span class="token operator">|</span> transferSize<span class="token operator">=</span>300 <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>2次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>INM      返回304 <span class="token operator">|</span> 二轮内容<span class="token operator">=</span>nocache-v1-bod
+/etagonly.js     <span class="token operator">|</span> 一轮<span class="token operator">=</span>200 <span class="token operator">|</span> 二轮JS状态<span class="token operator">=</span>200 <span class="token operator">|</span> transferSize<span class="token operator">=</span>300 <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>2次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>INM      返回304 <span class="token operator">|</span> 二轮内容<span class="token operator">=</span>etagonly-v1-bo
+/lastmod.js      <span class="token operator">|</span> 一轮<span class="token operator">=</span>200 <span class="token operator">|</span> 二轮JS状态<span class="token operator">=</span>200 <span class="token operator">|</span> transferSize<span class="token operator">=</span>0   <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>1次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>-        返回-   <span class="token operator">|</span> 二轮内容<span class="token operator">=</span>lastmod-v1-bod
+/expirespast.js  <span class="token operator">|</span> 一轮<span class="token operator">=</span>200 <span class="token operator">|</span> 二轮JS状态<span class="token operator">=</span>200 <span class="token operator">|</span> transferSize<span class="token operator">=</span>300 <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>2次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>INM      返回304 <span class="token operator">|</span> 二轮内容<span class="token operator">=</span>expires-v1-bod
+/nostore.js      <span class="token operator">|</span> 一轮<span class="token operator">=</span>200 <span class="token operator">|</span> 二轮JS状态<span class="token operator">=</span>200 <span class="token operator">|</span> transferSize<span class="token operator">=</span>315 <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>2次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>无条件头 返回200 <span class="token operator">|</span> 二轮内容<span class="token operator">=</span>nostore-v1-bod
+/immutable.js    <span class="token operator">|</span> 一轮<span class="token operator">=</span>200 <span class="token operator">|</span> 二轮JS状态<span class="token operator">=</span>200 <span class="token operator">|</span> transferSize<span class="token operator">=</span>0   <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>1次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>-        返回-   <span class="token operator">|</span> 二轮内容<span class="token operator">=</span>immutable-v1-b
+/changed.js      <span class="token operator">|</span> 一轮<span class="token operator">=</span>200 <span class="token operator">|</span> 二轮JS状态<span class="token operator">=</span>200 <span class="token operator">|</span> transferSize<span class="token operator">=</span>315 <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>2次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>INM      返回200 <span class="token operator">|</span> 二轮内容<span class="token operator">=</span>changed-v2-bod
+/v1.js?v<span class="token operator">=</span>1       <span class="token operator">|</span> 一轮<span class="token operator">=</span>200 <span class="token operator">|</span> 二轮JS状态<span class="token operator">=</span>200 <span class="token operator">|</span> transferSize<span class="token operator">=</span>0   <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>1次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>-        返回-   <span class="token operator">|</span> 二轮内容<span class="token operator">=</span>v1-body
+/v1.js?v<span class="token operator">=</span>2       <span class="token operator">|</span> 一轮<span class="token operator">=</span>200 <span class="token operator">|</span> 二轮JS状态<span class="token operator">=</span>200 <span class="token operator">|</span> transferSize<span class="token operator">=</span>0   <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>1次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>-        返回-   <span class="token operator">|</span> 二轮内容<span class="token operator">=</span>v1-body</code></pre>
+<p>服务器侧原始日志（能看出第二轮到底带没带条件头）：</p>
+<pre class=" language-bash"><code class="language-bash">/fresh.js -<span class="token operator">></span> 200
+/stale0.js -<span class="token operator">></span> 200
+/nocache.js -<span class="token operator">></span> 200
+/etagonly.js -<span class="token operator">></span> 200
+/lastmod.js -<span class="token operator">></span> 200
+/expirespast.js -<span class="token operator">></span> 200
+/nostore.js -<span class="token operator">></span> 200
+/immutable.js -<span class="token operator">></span> 200
+/changed.js -<span class="token operator">></span> 200
+/v1.js?v<span class="token operator">=</span>1 -<span class="token operator">></span> 200
+/v1.js?v<span class="token operator">=</span>2 -<span class="token operator">></span> 200
+/stale0.js -<span class="token operator">></span> 304 INM<span class="token operator">=</span><span class="token string">"s1"</span>
+/nocache.js -<span class="token operator">></span> 304 INM<span class="token operator">=</span><span class="token string">"n1"</span>
+/etagonly.js -<span class="token operator">></span> 304 INM<span class="token operator">=</span><span class="token string">"e1"</span>
+/expirespast.js -<span class="token operator">></span> 304 INM<span class="token operator">=</span><span class="token string">"x1"</span>
+/nostore.js -<span class="token operator">></span> 200
+/changed.js -<span class="token operator">></span> 200 INM<span class="token operator">=</span><span class="token string">"c1"</span></code></pre>
+<p>第 <code>/lastmod.js</code> 和 <code>/nostore.js</code> 两行是我最想让你记住的：一个什么都没配却完全不发请求，一个配了 ETag 却老老实实重下。</p>
+<blockquote>
+<p>本文只讲 HTTP 缓存机制本身。发版顺序、chunk 404 兜底、Service Worker 更新那一整套实战方案，见文末的<a href="#%E7%9B%B8%E5%85%B3%E9%98%85%E8%AF%BB">相关阅读</a>。</p>
+</blockquote>
+<a id="more"></a>
+
+<h2 id="一、两种缓存，一张表说清"><a href="#一、两种缓存，一张表说清" class="headerlink" title="一、两种缓存，一张表说清"></a>一、两种缓存，一张表说清</h2><table>
+<thead>
+<tr>
+<th></th>
+<th>强缓存</th>
+<th>协商缓存</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>发请求吗</td>
+<td>❌ 一个都不发</td>
+<td>✅ 发一个带条件的请求</td>
+</tr>
+<tr>
+<td>服务器看到</td>
+<td>什么都没有</td>
+<td><code>If-None-Match</code> / <code>If-Modified-Since</code></td>
+</tr>
+<tr>
+<td>服务器返回</td>
+<td>—</td>
+<td><code>304</code>（用本地的）或 <code>200</code>（重发）</td>
+</tr>
+<tr>
+<td>省下什么</td>
+<td>整个请求往返</td>
+<td>响应体（响应头还是传了）</td>
+</tr>
+<tr>
+<td>实测特征</td>
+<td><code>transferSize=0</code>、服务器只收到 1 次</td>
+<td><code>transferSize&gt;0</code>、服务器收到 2 次</td>
+</tr>
+</tbody></table>
+<h3 id="一个必须记住的事实：JS-永远看不到-304"><a href="#一个必须记住的事实：JS-永远看不到-304" class="headerlink" title="一个必须记住的事实：JS 永远看不到 304"></a>一个必须记住的事实：JS 永远看不到 304</h3><p>看输出里的「二轮JS状态」这一列——<strong>11 行全是 200</strong>。</p>
+<p>即使服务器返回的是 304，浏览器也会把 304 和本地副本合并，然后把一个完整的 <code>200</code> 交给 JS。所以：</p>
+<ul>
+<li><strong>想判断有没有命中缓存，别看 <code>response.status</code></strong></li>
+<li>看 <code>performance.getEntriesByType('resource')</code> 里的 <code>transferSize</code>：<ul>
+<li><code>transferSize === 0</code> → 强缓存命中，压根没发请求</li>
+<li><code>transferSize &gt; 0</code> 且服务器日志是 304 → 协商缓存命中（省了 body）</li>
+<li>服务器日志是 200 → 真的重新下载了</li>
+</ul>
+</li>
+</ul>
+<p>实测数字也能佐证：304 的 <code>transferSize</code> 是 <strong>300</strong>，200 的是 <strong>315</strong>，差的 15 字节正好是响应体——<strong>304 省掉的只是 body，响应头照样要传</strong>。</p>
+<h2 id="二、走哪条路：新鲜度"><a href="#二、走哪条路：新鲜度" class="headerlink" title="二、走哪条路：新鲜度"></a>二、走哪条路：新鲜度</h2><p>浏览器决定「要不要问服务器」的顺序是：</p>
+<pre><code>Cache-Control（max-age / s-maxage）  →  Expires  →  启发式推算（靠 Last-Modified）</code></pre>
+<p>实测 8 种头部组合：</p>
+<table>
+<thead>
+<tr>
+<th>响应头</th>
+<th>二轮发请求</th>
+<th>服务器返回</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Cache-Control: max-age=60</code></td>
+<td>❌ 1 次</td>
+<td>—</td>
+<td><strong>强缓存</strong></td>
+</tr>
+<tr>
+<td><code>max-age=60, immutable</code></td>
+<td>❌ 1 次</td>
+<td>—</td>
+<td><strong>强缓存</strong></td>
+</tr>
+<tr>
+<td><code>max-age=0</code> + <code>ETag</code></td>
+<td>✅ 2 次</td>
+<td>304</td>
+<td>协商缓存</td>
+</tr>
+<tr>
+<td><code>no-cache</code> + <code>ETag</code></td>
+<td>✅ 2 次</td>
+<td>304</td>
+<td>协商缓存</td>
+</tr>
+<tr>
+<td><code>Expires: 过去时间</code> + <code>ETag</code></td>
+<td>✅ 2 次</td>
+<td>304</td>
+<td>协商缓存</td>
+</tr>
+<tr>
+<td>只有 <code>ETag</code></td>
+<td>✅ 2 次</td>
+<td>304</td>
+<td>协商缓存（没有新鲜度信息，只能问）</td>
+</tr>
+<tr>
+<td>只有 <code>Last-Modified</code>（30 天前）</td>
+<td>❌ <strong>1 次</strong></td>
+<td>—</td>
+<td><strong>启发式缓存生效</strong></td>
+</tr>
+<tr>
+<td><code>no-store</code> + <code>ETag</code></td>
+<td>✅ 2 次</td>
+<td><strong>200，且不带条件头</strong></td>
+<td><strong>完全不缓存</strong></td>
+</tr>
+</tbody></table>
+<h3 id="1-no-cache-≠-不缓存"><a href="#1-no-cache-≠-不缓存" class="headerlink" title="1. no-cache ≠ 不缓存"></a>1. <code>no-cache</code> ≠ 不缓存</h3><p>这是最常见的误解。实测：</p>
+<ul>
+<li><code>no-cache</code> + <code>ETag</code>：第二轮<strong>带 <code>If-None-Match</code></strong>，服务器回 304 → <strong>副本是存着的</strong>，只是每次必须先问一遍</li>
+<li><code>no-store</code>：第二轮<strong>不带任何条件头</strong>，服务器只能回 200 完整重发 → 副本根本没存</li>
+</ul>
+<p>一句话：<strong><code>no-cache</code> 是「每次都要验证」，<code>no-store</code> 才是「不要缓存」。</strong></p>
+<h3 id="2-max-age-0-和-no-cache-实测行为一致"><a href="#2-max-age-0-和-no-cache-实测行为一致" class="headerlink" title="2. max-age=0 和 no-cache 实测行为一致"></a>2. <code>max-age=0</code> 和 <code>no-cache</code> 实测行为一致</h3><p>两者都让第二轮带上 <code>If-None-Match</code>、服务器回 304。区别在语义：<code>max-age=0</code> 表示「一出生就过期」，<code>no-cache</code> 表示「不许直接用，必须验证」。<strong>实际效果上，它们都强制走协商缓存。</strong></p>
+<h3 id="3-启发式缓存：什么都不配，浏览器自己算"><a href="#3-启发式缓存：什么都不配，浏览器自己算" class="headerlink" title="3. 启发式缓存：什么都不配，浏览器自己算"></a>3. 启发式缓存：什么都不配，浏览器自己算</h3><p><code>/lastmod.js</code> 只给了 <code>Last-Modified</code>（30 天前），没有 <code>Cache-Control</code>、没有 <code>Expires</code>、没有 <code>ETag</code>——结果第二轮<strong>一个请求都没发</strong>（<code>transferSize=0</code>，服务器只收到 1 次）。</p>
+<p>原因：没有显式新鲜度时，浏览器会按「这个资源有多老」推算一个新鲜期（规范建议按 <code>Last-Modified</code> 距今时间的一定比例，常见实现取 10%）。30 天前修改的文件，算出来的新鲜期足够长，第二轮就直接用本地副本了。</p>
+<p><strong>这条最危险的地方在于：它是浏览器自己决定的，你没法控制，也没法预期。</strong> 不同浏览器、不同版本可能算出不同结果。所以工程上的结论很干脆：<strong>永远显式写 <code>Cache-Control</code>，不要依赖启发式缓存。</strong></p>
+<blockquote>
+<p>说明：本次只验证了「第二轮确实没发请求」，<strong>没有测具体比例</strong>，所以这里不给新鲜期的具体数字。</p>
+</blockquote>
+<h3 id="4-immutable"><a href="#4-immutable" class="headerlink" title="4. immutable"></a>4. <code>immutable</code></h3><p><code>max-age=60, immutable</code> 的实测表现和 <code>max-age=60</code> 一样（新鲜期内不发请求）。它的价值在于<strong>告诉浏览器「这个 URL 的内容永远不会变」</strong>，从而在用户手动刷新时也倾向不去验证。</p>
+<blockquote>
+<p>说明：本次<strong>没有测「强制刷新」下的行为</strong>，所以这条只给到「新鲜期内不验证」这个已验证的结论。</p>
+</blockquote>
+<h2 id="三、「是不是同一个版本」：验证器"><a href="#三、「是不是同一个版本」：验证器" class="headerlink" title="三、「是不是同一个版本」：验证器"></a>三、「是不是同一个版本」：验证器</h2><p>新鲜度决定「要不要问」，验证器决定「问了之后能不能继续用本地的」。</p>
+<table>
+<thead>
+<tr>
+<th>响应头</th>
+<th>下次请求带</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ETag: "abc"</code></td>
+<td><code>If-None-Match: "abc"</code></td>
+<td>内容指纹，精确</td>
+</tr>
+<tr>
+<td><code>Last-Modified: &lt;时间&gt;</code></td>
+<td><code>If-Modified-Since: &lt;时间&gt;</code></td>
+<td>修改时间，秒级精度</td>
+</tr>
+</tbody></table>
+<p>实测 <code>/changed.js</code>：</p>
+<ul>
+<li>第一轮：服务器回 200 + <code>ETag: "c1"</code>，内容 <code>changed-v1-body</code></li>
+<li>第二轮：浏览器带 <code>If-None-Match: "c1"</code>，服务器发现<strong>内容已经变了</strong>，于是回 <strong>200 + <code>ETag: "c2"</code> + 新内容</strong></li>
+<li>客户端拿到的第二轮内容变成 <code>changed-v2-bod…</code></li>
+</ul>
+<p>这就是协商缓存的完整闭环：<strong>指纹一样 → 304 用本地；指纹不一样 → 200 换新的。</strong></p>
+<blockquote>
+<p>说明：本次<strong>没有做「<code>ETag</code> 和 <code>Last-Modified</code> 同时存在时谁优先」的对照实验</strong>，所以这条不下结论。</p>
+</blockquote>
+<h2 id="四、缓存键：URL-就是键"><a href="#四、缓存键：URL-就是键" class="headerlink" title="四、缓存键：URL 就是键"></a>四、缓存键：URL 就是键</h2><p>实测 <code>/v1.js?v=1</code> 和 <code>/v1.js?v=2</code>：</p>
+<pre class=" language-bash"><code class="language-bash">/v1.js?v<span class="token operator">=</span>1 <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>1次 <span class="token operator">|</span> transferSize<span class="token operator">=</span>0
+/v1.js?v<span class="token operator">=</span>2 <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>1次 <span class="token operator">|</span> transferSize<span class="token operator">=</span>0</code></pre>
+<p>两个 URL 各自只被请求了 1 次、各自命中强缓存——<strong>它们是两份完全独立的缓存</strong>。</p>
+<p>这条直接决定了发版策略：</p>
+<ul>
+<li><strong>改内容但不改 URL</strong> → 浏览器认为还是那个资源，走强缓存 → 用户永远拿不到新内容（现场一）</li>
+<li><strong>改内容同时改 URL</strong>（文件名加 hash、加版本号 query）→ 浏览器当作新资源 → 必然重新下载</li>
+</ul>
+<p>也就是说：<strong>「让用户拿到新版本」这件事，本质上不是缓存策略问题，而是 URL 设计问题。</strong></p>
+<h2 id="五、JS-视角-vs-服务器视角"><a href="#五、JS-视角-vs-服务器视角" class="headerlink" title="五、JS 视角 vs 服务器视角"></a>五、JS 视角 vs 服务器视角</h2><p>把两边看到的东西并排放，最容易误判的地方就清楚了：</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>JS 看到</th>
+<th>服务器看到</th>
+<th><code>transferSize</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>强缓存命中</td>
+<td>200</td>
+<td>什么都没收到</td>
+<td>0</td>
+</tr>
+<tr>
+<td>协商缓存命中</td>
+<td>200</td>
+<td>请求 + <code>304</code></td>
+<td>300（响应头）</td>
+</tr>
+<tr>
+<td>重新下载</td>
+<td>200</td>
+<td>请求 + <code>200</code></td>
+<td>315（响应头 + body）</td>
+</tr>
+<tr>
+<td><code>no-store</code></td>
+<td>200</td>
+<td>请求 + <code>200</code>，<strong>无条件头</strong></td>
+<td>315</td>
+</tr>
+</tbody></table>
+<p><strong>四个场景 JS 拿到的都是 200。</strong> 所以「接口返回 200」不能证明它真的请求了服务器——你可能在吃本地副本。</p>
+<h2 id="六、实战：发版后用户为什么还是旧页面"><a href="#六、实战：发版后用户为什么还是旧页面" class="headerlink" title="六、实战：发版后用户为什么还是旧页面"></a>六、实战：发版后用户为什么还是旧页面</h2><p>机制层面只有一条规则：</p>
+<ul>
+<li><strong>入口 HTML 不缓存</strong>：<code>Cache-Control: no-cache</code>（或 <code>max-age=0</code>）配 <code>ETag</code>，保证每次都问一次服务器，服务器说变了就换</li>
+<li><strong>带内容指纹的静态资源长期强缓存</strong>：<code>Cache-Control: max-age=31536000, immutable</code></li>
+</ul>
+<p>为什么必须这样分？因为 <strong>HTML 决定了页面去引用哪些带指纹的资源</strong>。HTML 一旦被强缓存，它就永远指向旧的指纹文件；反过来，指纹资源可以放心缓存一年，因为它一变，文件名就变了。</p>
+<p>至于「旧 HTML 引用了已被删除的 chunk 导致 404」「发布顺序怎么排」「动态加载兜底」「Service Worker 怎么更新」——这些属于发版方案，已经在另一篇里完整拆过，见文末相关阅读，本文不重复。</p>
+<h2 id="七、四个最容易搞混的概念"><a href="#七、四个最容易搞混的概念" class="headerlink" title="七、四个最容易搞混的概念"></a>七、四个最容易搞混的概念</h2><ol>
+<li><strong><code>no-cache</code> 不是不缓存</strong>，它是「每次必须验证」；<code>no-store</code> 才是不缓存（实测：二次请求不带条件头）。</li>
+<li><strong>强缓存命中 ≠ 304</strong>：强缓存命中时根本没有请求，304 是协商缓存的结果。</li>
+<li><strong>启发式缓存不是「可靠缓存」</strong>：它是浏览器在缺少显式新鲜度时的兜底推算，行为不可控，别依赖。</li>
+<li><strong>HTTP 缓存和 JS 侧存储是两层</strong>：Cookie / LocalStorage / SessionStorage 属于「应用数据存储」，和本文讲的 HTTP 缓存不是一回事（见相关阅读）。</li>
+</ol>
+<h2 id="八、工程建议"><a href="#八、工程建议" class="headerlink" title="八、工程建议"></a>八、工程建议</h2><ol>
+<li><strong>入口 HTML</strong>：<code>Cache-Control: no-cache</code> + <code>ETag</code>，或 <code>max-age=0</code> + <code>ETag</code>。</li>
+<li><strong>带指纹的 JS / CSS / 图片</strong>：<code>Cache-Control: max-age=31536000, immutable</code>。</li>
+<li><strong>接口</strong>：按业务定；涉及敏感数据的用 <code>Cache-Control: no-store</code>。</li>
+<li><strong>永远显式写 <code>Cache-Control</code></strong>：不要让浏览器用启发式缓存猜。</li>
+<li><strong>改内容就换 URL</strong>：文件名 hash 或版本号 query，别指望浏览器知道你改了文件。</li>
+<li><strong>验证缓存行为时看 <code>transferSize</code> 和服务器日志</strong>，不要看 <code>response.status</code>（永远是 200）。</li>
+<li><strong>别用 <code>no-store</code> 当默认策略</strong>：它会让每次访问都完整重下，等于放弃缓存。</li>
+</ol>
+<h2 id="九、面试怎么答"><a href="#九、面试怎么答" class="headerlink" title="九、面试怎么答"></a>九、面试怎么答</h2><p>分三层：</p>
+<p><strong>第一层：两种缓存。</strong> 强缓存不发请求、直接用本地副本；协商缓存发条件请求，服务器回 304 用本地、回 200 重新下载。走哪条由新鲜度决定，版本对不对由验证器决定。</p>
+<p><strong>第二层：头部对照。</strong></p>
+<ul>
+<li>新鲜度：<code>Cache-Control: max-age</code> / <code>s-maxage</code> → <code>Expires</code> → 启发式（靠 <code>Last-Modified</code>）</li>
+<li>验证器：<code>ETag</code> ↔ <code>If-None-Match</code>；<code>Last-Modified</code> ↔ <code>If-Modified-Since</code></li>
+<li><code>no-cache</code> = 每次验证；<code>no-store</code> = 不缓存；<code>max-age=0</code> ≈ <code>no-cache</code>；<code>immutable</code> = 新鲜期内不验证</li>
+</ul>
+<p><strong>第三层：为什么与怎么用。</strong> 缓存键是 URL，所以「改内容不改 URL」用户就拿不到新版本——这才是发版问题的根因。工程上因此分成两档：入口 HTML 不缓存（<code>no-cache</code> + <code>ETag</code>），带指纹的静态资源长期强缓存（<code>max-age</code> + <code>immutable</code>）。再补一句：JS 层面永远看到 200，判断是否命中缓存要看 <code>transferSize</code> 和服务器日志——这句通常能直接拉开差距。</p>
+<h2 id="相关阅读"><a href="#相关阅读" class="headerlink" title="相关阅读"></a>相关阅读</h2><ul>
+<li><a href="/2026/120756965.html">前端发布新版本后页面不更新：缓存、发布顺序与刷新兜底的实测拆解</a> —— Cache-Control 三档行为、启发式缓存、304 真实开销、旧 HTML 引用已删除 chunk 的 404，以及发布顺序与 Service Worker 更新的完整方案</li>
+<li><a href="/2021/022546100.html">前端常用缓存方法</a> —— Cookie / LocalStorage / SessionStorage 这一层，和本文的 HTTP 缓存不是一回事</li>
+<li><a href="/2026/120611055.html">前端性能优化</a> —— 缓存与加载顺序在性能里的位置</li>
+</ul>
+<blockquote>
+<p>本文所有数据均来自本机一次真实运行：本地 Node HTTP 服务器 + HeadlessChrome/158.0.0.0，探针与服务器脚本未入库。<br>未测项（故不下结论）：memory cache / disk cache 的存放位置、强制刷新下的行为、<code>ETag</code> 与 <code>Last-Modified</code> 同时存在时的优先级、启发式缓存的具体比例、跨浏览器差异。</p>
+</blockquote>
+
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">BiLiang</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://liang996.github.io/2026/120916478.html">https://liang996.github.io/2026/120916478.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">BiLiang</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                    <span class="chip bg-color">前端面试</span>
+                                </a>
+                            
+                                <a href="/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8E%9F%E7%90%86/">
+                                    <span class="chip bg-color">浏览器原理</span>
+                                </a>
+                            
+                                <a href="/tags/%E7%BC%93%E5%AD%98%E7%AD%96%E7%95%A5/">
+                                    <span class="chip bg-color">缓存策略</span>
+                                </a>
+                            
+                                <a href="/tags/HTTP/">
+                                    <span class="chip bg-color">HTTP</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: #ef5350;
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: #22AB38 !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: #019FE8 !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/zfb.png" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wx.png" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: #4cbf30;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid #42b983;
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: rgba(66, 185, 131, .1);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+    </div>
+</div>
+
+<script src="/libs/valine/av-min.js"></script>
+<script src="https://unpkg.com/valine/dist/Valine.min.js"></script>
+<script>
+    new Valine({
+        el: '#vcomments',
+        appId: 'S5uu9gqhvWl4fg9VoCfbKr8G-gzGzoHsz',
+        appKey: 'atYzx2bcExbhB3c4FFxnoI1Y',
+        notify: 'true' === 'true',
+        verify: 'true' === 'true',
+        visitor: 'true' === 'true',
+        avatar: 'wavatar',
+        pageSize: '10',
+        lang: 'zh-cn',
+        placeholder: '快来评论一下哟～～'
+    });
+</script>
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/120960401.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/26.jpg" class="responsive-img" alt="JS 事件循环白话拆解：一条主线程、两条队，和那些「谁先谁后」的排序题">
+                        
+                        <span class="card-title">JS 事件循环白话拆解：一条主线程、两条队，和那些「谁先谁后」的排序题</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            JS 只有一条主线程在干活，它把「现在就能做的」立刻做完，把「等会儿再做的」放进两条队——微任务队（急事，插队优先）和宏任务队（普通排队）。 每做完一个宏任务，就把微任务队彻底清空（包括执行过程中新加进来的），再去取下一个宏任务；浏览器在这中间多一步渲染，Node 则换成自己的几个阶段。 本文在 Node 和无头浏览器里把同一批排序题各跑一遍，用真实输出讲清差异，包括两条反直觉结论：嵌套超过 5 层后 setTimeout(0) 每层要等 4 毫秒以上，而 100 轮 MessageChannel 只要 1 毫秒。
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-09
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/JavaScript/">
+                        <span class="chip bg-color">JavaScript</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8E%9F%E7%90%86/">
+                        <span class="chip bg-color">浏览器原理</span>
+                    </a>
+                    
+                    <a href="/tags/Node-js/">
+                        <span class="chip bg-color">Node.js</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/120923932.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/31.jpg" class="responsive-img" alt="覆盖 UI 组件库样式的六种办法：我把权重、layer 和作用域全测了一遍">
+                        
+                        <span class="card-title">覆盖 UI 组件库样式的六种办法：我把权重、layer 和作用域全测了一遍</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            改不动组件库的样式，多数人只会一味加 !important 或者多写几层选择器。本文在本机搭了一个模拟组件库样式台， 把提高特异性、!important、:where() 降权、@layer 层序、加载顺序、Shadow DOM 的 ::part() 这六种手段逐个跑通， 连同 40 条规则（含库内 29 条选择器）的权重三元组、层叠判定链、CSS 变量的作用域优先级，全部用 getComputedStyle 取成了实际值。
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-09
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/CSS/">
+                        <span class="chip bg-color">CSS</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%8C%96/">
+                        <span class="chip bg-color">工程化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+<!-- 代码块折行 -->
+
+<style type="text/css">
+code[class*="language-"], pre[class*="language-"] { white-space: pre !important; }
+</style>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+    <div class="container row center-align"
+        style="margin-bottom: 0px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            <span id="year">2019</span>
+            <a href="/about" target="_blank">BiLiang</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/liang996" target="_blank">Matery</a>
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">535.9k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/liang996" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:445143561@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=445143561" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 445143561" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
+
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
+
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
+
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+
+</body>
+
+</html>
