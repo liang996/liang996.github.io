@@ -32,8 +32,8 @@
 
 <meta name="generator" content="Hexo 5.2.0">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
-<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"><link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+</head>
 
 
 
@@ -528,14 +528,14 @@
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    3.7k
+                    5.5k
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    15 分
+                    22 分
                 </div>
                 
 
@@ -551,45 +551,34 @@
         <div class="card-content article-card-content">
             <div id="articleContent">
                 <p><strong>一句话结论：盒模型就是「一个盒子占多大地方」的四层账单——content、padding、border、margin；它只有两种算法：标准盒模型（<code>content-box</code>，<code>width</code> 只管内容）和怪异盒模型（<code>border-box</code>，<code>width</code> 含 padding 与 border）。而 <code>box-sizing</code> 决定的不是「要不要 padding」，而是「你写的 <code>width</code> 到底从哪一层开始算」。另外「标准模式 / 怪异模式」由 DOCTYPE 决定，和盒模型种类是两回事。绝大多数「宽度莫名其妙多了 40px」「<code>width: 100%</code> 溢出」「垂直 padding 百分比怎么这么离谱」都是这一条没搞清。</strong></p>
-<p>先看三个几乎每个人都踩过的现场。</p>
-<p><strong>现场一：<code>width: 100%</code> 溢出了</strong></p>
-<pre class=" language-css"><code class="language-css"><span class="token selector"><span class="token class">.parent</span> </span><span class="token punctuation">{</span> <span class="token property">width</span><span class="token punctuation">:</span> <span class="token number">400</span>px<span class="token punctuation">;</span> <span class="token punctuation">}</span>
-<span class="token selector"><span class="token class">.child</span>  </span><span class="token punctuation">{</span> <span class="token property">width</span><span class="token punctuation">:</span> <span class="token number">100%</span><span class="token punctuation">;</span> <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token number">20</span>px<span class="token punctuation">;</span> <span class="token punctuation">}</span></code></pre>
-<p><code>child</code> 明明写的是 100%，结果它比父容器宽了 40px，把布局撑破、出现横向滚动条。</p>
-<p><strong>现场二：垂直方向的百分比 padding 算出来是宽度</strong></p>
-<pre class=" language-css"><code class="language-css"><span class="token selector"><span class="token class">.parent</span> </span><span class="token punctuation">{</span> <span class="token property">width</span><span class="token punctuation">:</span> <span class="token number">400</span>px<span class="token punctuation">;</span> <span class="token punctuation">}</span>
-<span class="token selector"><span class="token class">.child</span>  </span><span class="token punctuation">{</span> <span class="token property">padding-top</span><span class="token punctuation">:</span> <span class="token number">10%</span><span class="token punctuation">;</span> <span class="token punctuation">}</span></code></pre>
-<p><code>padding-top</code> 是垂直方向，但 <code>10%</code> 算出来是 <strong>40px</strong>（父容器的<strong>宽度</strong>的 10%），不是高度。</p>
-<p><strong>现场三：行内元素加 padding 撑不开行高</strong></p>
-<pre class=" language-css"><code class="language-css"><span class="token selector">span </span><span class="token punctuation">{</span> <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token number">20</span>px<span class="token punctuation">;</span> <span class="token property">background</span><span class="token punctuation">:</span> <span class="token hexcode">#ccc</span><span class="token punctuation">;</span> <span class="token punctuation">}</span></code></pre>
-<p>padding 确实画出来了，但<strong>父容器的高度一点没变</strong>，上下 padding 直接压到了相邻行的内容上。</p>
-<p>为了不把结论写成口号，我写了一个探针页面，用无头浏览器把 16 种情形逐条量了一遍。<strong>下面所有数字都来自同一次真实运行，没有一条是凭印象写的</strong>：</p>
-<pre class=" language-bash"><code class="language-bash">ENV <span class="token operator">|</span> Mozilla/5.0 <span class="token punctuation">(</span>Windows NT 10.0<span class="token punctuation">;</span> Win64<span class="token punctuation">;</span> x64<span class="token punctuation">)</span> AppleWebKit/537.36 <span class="token punctuation">(</span>KHTML, like Gecko<span class="token punctuation">)</span> HeadlessChrome/158.0.0.0 Safari/537.36
-ENV <span class="token operator">|</span> 视口宽<span class="token operator">=</span>764
-01 content-box <span class="token operator">|</span> rect宽<span class="token operator">=</span>160 offsetWidth<span class="token operator">=</span>160 clientWidth<span class="token operator">=</span>140 计算width<span class="token operator">=</span>100px
-02 border-box  <span class="token operator">|</span> rect宽<span class="token operator">=</span>100 offsetWidth<span class="token operator">=</span>100 clientWidth<span class="token operator">=</span>80 计算width<span class="token operator">=</span>100px
-03 100%+padding content-box <span class="token operator">|</span> 子宽<span class="token operator">=</span>440 父宽<span class="token operator">=</span>400 溢出<span class="token operator">=</span>40
-04 100%+padding border-box  <span class="token operator">|</span> 子宽<span class="token operator">=</span>400 父宽<span class="token operator">=</span>400 溢出<span class="token operator">=</span>0
+<p>先看三段最直觉的写法，它们几乎每个人都写过：</p>
+<pre class=" language-css"><code class="language-css"><span class="token comment" spellcheck="true">/* 写法一：width: 100% 溢出了 */</span>
+<span class="token selector"><span class="token class">.parent</span> </span><span class="token punctuation">{</span> <span class="token property">width</span><span class="token punctuation">:</span> <span class="token number">400</span>px<span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token selector"><span class="token class">.child</span>  </span><span class="token punctuation">{</span> <span class="token property">width</span><span class="token punctuation">:</span> <span class="token number">100%</span><span class="token punctuation">;</span> <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token number">20</span>px<span class="token punctuation">;</span> <span class="token punctuation">}</span>
+
+<span class="token comment" spellcheck="true">/* 写法二：垂直方向的百分比 padding 算出来是宽度 */</span>
+<span class="token selector"><span class="token class">.parent</span> </span><span class="token punctuation">{</span> <span class="token property">width</span><span class="token punctuation">:</span> <span class="token number">400</span>px<span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token selector"><span class="token class">.child</span>  </span><span class="token punctuation">{</span> <span class="token property">padding-top</span><span class="token punctuation">:</span> <span class="token number">10%</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+
+<span class="token comment" spellcheck="true">/* 写法三：行内元素加 padding 撑不开行高 */</span>
+<span class="token selector">span </span><span class="token punctuation">{</span> <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token number">20</span>px<span class="token punctuation">;</span> <span class="token property">background</span><span class="token punctuation">:</span> <span class="token hexcode">#ccc</span><span class="token punctuation">;</span> <span class="token punctuation">}</span></code></pre>
+<p>结果分别是：<code>child</code> 比父容器宽了 40px，把布局撑破出现横向滚动条；<code>padding-top: 10%</code> 算出来是 40px（父容器<strong>宽度</strong>的 10%，不是高度）；padding 确实画出来了，但父容器高度一点没变，上下 padding 直接压到相邻行的内容上。</p>
+<p>它们错在哪？不是错在「CSS 写错了」，而是错在<strong>把 <code>width</code> 当成了「这个盒子多宽」</strong>。实际上 <code>width</code> 只指其中一层，padding 和 border 会往外加——你写的 100px 和量出来的 160px 都是对的，只是你们说的不是同一件事。</p>
+<p>所以宽度相关的所有事故，本质上都在回答同一个问题：<strong>你写的 <code>width</code> 到底从哪一层算起。</strong></p>
+<p>为了不把结论写成口号，我写了一个探针页面，用无头浏览器把 16 种情形逐条量了一遍；盒模型种类那一节又单独跑了第二次，用两个真实文档（带 / 不带 DOCTYPE）对照。文中所有数字都来自真实运行，没有一条是凭印象写的，包括一条我第一次测错的。跑出来的关键几行先摆在这里：</p>
+<pre class=" language-bash"><code class="language-bash">01 content-box <span class="token operator">|</span> rect宽<span class="token operator">=</span>160 offsetWidth<span class="token operator">=</span>160 clientWidth<span class="token operator">=</span>140 计算width<span class="token operator">=</span>100px
+02 border-box  <span class="token operator">|</span> rect宽<span class="token operator">=</span>100 offsetWidth<span class="token operator">=</span>100 clientWidth<span class="token operator">=</span>80  计算width<span class="token operator">=</span>100px
 05 百分比 padding/margin <span class="token operator">|</span> 父宽<span class="token operator">=</span>400 paddingTop<span class="token operator">=</span>40px paddingLeft<span class="token operator">=</span>40px marginBottom<span class="token operator">=</span>40px
-06 行内元素 <span class="token operator">|</span> span rect宽<span class="token operator">=</span>88 rect高<span class="token operator">=</span>52 计算width<span class="token operator">=</span>200px 计算height<span class="token operator">=</span>100px 父行高<span class="token operator">=</span>20
-06b 对照普通行内 <span class="token operator">|</span> span rect高<span class="token operator">=</span>12 父高<span class="token operator">=</span>20
-07 不占空间 <span class="token operator">|</span> 普通 offsetWidth<span class="token operator">=</span>100 outline<span class="token operator">=</span>100 box-shadow<span class="token operator">=</span>100
-08 margin auto <span class="token operator">|</span> 有宽度 left<span class="token operator">=</span>150 宽<span class="token operator">=</span>100
-08b margin auto <span class="token operator">|</span> 无宽度 left<span class="token operator">=</span>0 宽<span class="token operator">=</span>400
 09 box-sizing 继承 <span class="token operator">|</span> 父计算值<span class="token operator">=</span>border-box 子计算值<span class="token operator">=</span>content-box
-10 滚动条 <span class="token operator">|</span> scroll clientWidth<span class="token operator">=</span>185 offsetWidth<span class="token operator">=</span>200 hidden clientWidth<span class="token operator">=</span>200
-11 inline-block 间隙 <span class="token operator">|</span> 间距<span class="token operator">=</span>6
-11b font-size:0 <span class="token operator">|</span> 间距<span class="token operator">=</span>0
-12 min-width <span class="token operator">|</span> rect宽<span class="token operator">=</span>200 max-width rect宽<span class="token operator">=</span>150
-13 四种量法 <span class="token operator">|</span> rect宽<span class="token operator">=</span>160 offsetWidth<span class="token operator">=</span>160 clientWidth<span class="token operator">=</span>140 scrollWidth<span class="token operator">=</span>140 计算width<span class="token operator">=</span>100px</code></pre>
-<p>第 01、02 行和第 13 行是最该记住的：<strong>同一个 <code>width: 100px</code>，两种模式量出来的盒子宽度差了 60px，而 <code>getComputedStyle().width</code> 两边都告诉你 100px。</strong></p>
+13 四种量法 <span class="token operator">|</span> rect宽<span class="token operator">=</span>160 offsetWidth<span class="token operator">=</span>160 clientWidth<span class="token operator">=</span>140 scrollWidth<span class="token operator">=</span>140 计算width<span class="token operator">=</span>100px
+怪异模式 <span class="token operator">|</span> 不写box-sizing <span class="token operator">|</span> 计算boxSizing<span class="token operator">=</span>content-box rect宽<span class="token operator">=</span>160</code></pre>
+<p>最后三行是我最想让你记住的：<strong>同一个 <code>width: 100px</code>，两种盒模型量出来的盒子宽度差了 60px，而 <code>getComputedStyle().width</code> 两边都告诉你 100px</strong>；<strong><code>box-sizing</code> 不继承</strong>，所以「全局改 border-box」只写 <code>body</code> 是无效的；<strong>进了怪异模式，默认仍然是 <code>content-box</code></strong>——「怪异模式就是 IE 盒模型」这句话今天已经不成立。</p>
 <blockquote>
-<p>本文只讨论盒模型本身的行为，不做浏览器兼容性对比，也不涉及任何 CSS 框架的重置方案。</p>
+<p>本文只讨论盒模型本身的行为边界，不做浏览器兼容性对比，也不涉及任何 CSS 框架的重置方案。</p>
 </blockquote>
 <a id="more"></a>
 
-<h2 id="一、先把「四层账单」说白"><a href="#一、先把「四层账单」说白" class="headerlink" title="一、先把「四层账单」说白"></a>一、先把「四层账单」说白</h2><p>一个块级盒子从里到外四层：</p>
-<table>
+<h2 id="一、先把「四层账单」说白"><a href="#一、先把「四层账单」说白" class="headerlink" title="一、先把「四层账单」说白"></a>一、先把「四层账单」说白</h2><h3 id="1-一个块级盒子从里到外四层"><a href="#1-一个块级盒子从里到外四层" class="headerlink" title="1. 一个块级盒子从里到外四层"></a>1. 一个块级盒子从里到外四层</h3><table>
 <thead>
 <tr>
 <th>层</th>
@@ -625,8 +614,58 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
 </tbody></table>
 <p><strong>记住一句：前两层 + 第三层构成「盒子本身」，第四层 margin 是盒子之外的空地。</strong></p>
 <p>所以「这个盒子多宽」这个问题，必须先问清楚：<strong>你问的是哪一层？</strong></p>
-<h2 id="二、盒模型有哪几种：标准盒模型、怪异盒模型与文档模式"><a href="#二、盒模型有哪几种：标准盒模型、怪异盒模型与文档模式" class="headerlink" title="二、盒模型有哪几种：标准盒模型、怪异盒模型与文档模式"></a>二、盒模型有哪几种：标准盒模型、怪异盒模型与文档模式</h2><p>这一节是学盒模型时最容易缺的一块——<strong>「盒模型有几种」和「文档处于什么模式」是两个不同维度的问题</strong>，混在一起就会得出「怪异模式就是 IE 盒模型」这种今天已经不成立的结论。</p>
-<p>先把三个名词摆清楚：</p>
+<h3 id="2-完整探针输出（16-种情形）"><a href="#2-完整探针输出（16-种情形）" class="headerlink" title="2. 完整探针输出（16 种情形）"></a>2. 完整探针输出（16 种情形）</h3><p>后面每一节都会引用这里的行号：</p>
+<pre class=" language-bash"><code class="language-bash">ENV <span class="token operator">|</span> Mozilla/5.0 <span class="token punctuation">(</span>Windows NT 10.0<span class="token punctuation">;</span> Win64<span class="token punctuation">;</span> x64<span class="token punctuation">)</span> AppleWebKit/537.36 <span class="token punctuation">(</span>KHTML, like Gecko<span class="token punctuation">)</span> HeadlessChrome/158.0.0.0 Safari/537.36
+ENV <span class="token operator">|</span> 视口宽<span class="token operator">=</span>764
+01 content-box <span class="token operator">|</span> rect宽<span class="token operator">=</span>160 offsetWidth<span class="token operator">=</span>160 clientWidth<span class="token operator">=</span>140 计算width<span class="token operator">=</span>100px
+02 border-box  <span class="token operator">|</span> rect宽<span class="token operator">=</span>100 offsetWidth<span class="token operator">=</span>100 clientWidth<span class="token operator">=</span>80 计算width<span class="token operator">=</span>100px
+03 100%+padding content-box <span class="token operator">|</span> 子宽<span class="token operator">=</span>440 父宽<span class="token operator">=</span>400 溢出<span class="token operator">=</span>40
+04 100%+padding border-box  <span class="token operator">|</span> 子宽<span class="token operator">=</span>400 父宽<span class="token operator">=</span>400 溢出<span class="token operator">=</span>0
+05 百分比 padding/margin <span class="token operator">|</span> 父宽<span class="token operator">=</span>400 paddingTop<span class="token operator">=</span>40px paddingLeft<span class="token operator">=</span>40px marginBottom<span class="token operator">=</span>40px
+06 行内元素 <span class="token operator">|</span> span rect宽<span class="token operator">=</span>88 rect高<span class="token operator">=</span>52 计算width<span class="token operator">=</span>200px 计算height<span class="token operator">=</span>100px 父行高<span class="token operator">=</span>20
+06b 对照普通行内 <span class="token operator">|</span> span rect高<span class="token operator">=</span>12 父高<span class="token operator">=</span>20
+07 不占空间 <span class="token operator">|</span> 普通 offsetWidth<span class="token operator">=</span>100 outline<span class="token operator">=</span>100 box-shadow<span class="token operator">=</span>100
+08 margin auto <span class="token operator">|</span> 有宽度 left<span class="token operator">=</span>150 宽<span class="token operator">=</span>100
+08b margin auto <span class="token operator">|</span> 无宽度 left<span class="token operator">=</span>0 宽<span class="token operator">=</span>400
+09 box-sizing 继承 <span class="token operator">|</span> 父计算值<span class="token operator">=</span>border-box 子计算值<span class="token operator">=</span>content-box
+10 滚动条 <span class="token operator">|</span> scroll clientWidth<span class="token operator">=</span>185 offsetWidth<span class="token operator">=</span>200 hidden clientWidth<span class="token operator">=</span>200
+11 inline-block 间隙 <span class="token operator">|</span> 间距<span class="token operator">=</span>6
+11b font-size:0 <span class="token operator">|</span> 间距<span class="token operator">=</span>0
+12 min-width <span class="token operator">|</span> rect宽<span class="token operator">=</span>200 max-width rect宽<span class="token operator">=</span>150
+13 四种量法 <span class="token operator">|</span> rect宽<span class="token operator">=</span>160 offsetWidth<span class="token operator">=</span>160 clientWidth<span class="token operator">=</span>140 scrollWidth<span class="token operator">=</span>140 计算width<span class="token operator">=</span>100px</code></pre>
+<h3 id="3-本节速查"><a href="#3-本节速查" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>盒模型有几层</td>
+<td>四层：content、padding、border、margin</td>
+</tr>
+<tr>
+<td>「盒子本身」指哪几层</td>
+<td>前三层，margin 是盒子之外的空地</td>
+</tr>
+<tr>
+<td>margin 计入盒子宽度吗</td>
+<td>不计入</td>
+</tr>
+<tr>
+<td>背景默认画到哪一层</td>
+<td>padding 层</td>
+</tr>
+<tr>
+<td>问「多宽」前必须先问什么</td>
+<td>你问的是哪一层</td>
+</tr>
+<tr>
+<td>探针环境</td>
+<td>HeadlessChrome 158.0.0.0，视口宽 764</td>
+</tr>
+</tbody></table>
+<h2 id="二、盒模型有哪几种：标准盒模型、怪异盒模型与文档模式"><a href="#二、盒模型有哪几种：标准盒模型、怪异盒模型与文档模式" class="headerlink" title="二、盒模型有哪几种：标准盒模型、怪异盒模型与文档模式"></a>二、盒模型有哪几种：标准盒模型、怪异盒模型与文档模式</h2><h3 id="1-三个名词先摆清楚"><a href="#1-三个名词先摆清楚" class="headerlink" title="1. 三个名词先摆清楚"></a>1. 三个名词先摆清楚</h3><p>这一节是学盒模型时最容易缺的一块——<strong>「盒模型有几种」和「文档处于什么模式」是两个不同维度的问题</strong>，混在一起就会得出「怪异模式就是 IE 盒模型」这种今天已经不成立的结论。</p>
 <table>
 <thead>
 <tr>
@@ -651,7 +690,7 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
 <td>有没有写对 <code>&lt;!DOCTYPE&gt;</code></td>
 </tr>
 </tbody></table>
-<h3 id="1-两种盒模型：差别就在「width-从哪一层算」"><a href="#1-两种盒模型：差别就在「width-从哪一层算」" class="headerlink" title="1. 两种盒模型：差别就在「width 从哪一层算」"></a>1. 两种盒模型：差别就在「<code>width</code> 从哪一层算」</h3><p>同一段声明 <code>width:100px; padding:20px; border:10px solid</code>，实测：</p>
+<h3 id="2-两种盒模型：差别就在「width-从哪一层算」"><a href="#2-两种盒模型：差别就在「width-从哪一层算」" class="headerlink" title="2. 两种盒模型：差别就在「width 从哪一层算」"></a>2. 两种盒模型：差别就在「<code>width</code> 从哪一层算」</h3><p>同一段声明 <code>width:100px; padding:20px; border:10px solid</code>，实测：</p>
 <table>
 <thead>
 <tr>
@@ -677,14 +716,14 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
 <td><strong>40</strong>（100 − 40 − 20）</td>
 </tr>
 </tbody></table>
-<p><code>box-sizing</code> 就这两个有效值。<strong><code>padding-box</code> 已经从规范里移除，浏览器不认</strong>——实测把 <code>box-sizing: padding-box</code> 写上去，计算值直接回落成 <code>content-box</code>，盒子宽度还是 160。</p>
-<h3 id="2-标准模式-vs-怪异模式：由-DOCTYPE-决定"><a href="#2-标准模式-vs-怪异模式：由-DOCTYPE-决定" class="headerlink" title="2. 标准模式 vs 怪异模式：由 DOCTYPE 决定"></a>2. 标准模式 vs 怪异模式：由 DOCTYPE 决定</h3><pre class=" language-bash"><code class="language-bash">标准模式（有 DOCTYPE） <span class="token operator">|</span> compatMode<span class="token operator">=</span>CSS1Compat
+<h3 id="3-padding-box-浏览器不认"><a href="#3-padding-box-浏览器不认" class="headerlink" title="3. padding-box 浏览器不认"></a>3. <code>padding-box</code> 浏览器不认</h3><p><code>box-sizing</code> 就这两个有效值。<strong><code>padding-box</code> 已经从规范里移除，浏览器不认</strong>——实测把 <code>box-sizing: padding-box</code> 写上去，计算值直接回落成 <code>content-box</code>，盒子宽度还是 160。</p>
+<h3 id="4-标准模式-vs-怪异模式：由-DOCTYPE-决定"><a href="#4-标准模式-vs-怪异模式：由-DOCTYPE-决定" class="headerlink" title="4. 标准模式 vs 怪异模式：由 DOCTYPE 决定"></a>4. 标准模式 vs 怪异模式：由 DOCTYPE 决定</h3><pre class=" language-bash"><code class="language-bash">标准模式（有 DOCTYPE） <span class="token operator">|</span> compatMode<span class="token operator">=</span>CSS1Compat
 怪异模式（无 DOCTYPE） <span class="token operator">|</span> compatMode<span class="token operator">=</span>BackCompat</code></pre>
 <ul>
 <li>写了 <code>&lt;!DOCTYPE html&gt;</code> → <strong>标准模式</strong>（<code>document.compatMode === 'CSS1Compat'</code>）</li>
 <li>没写 DOCTYPE，或写了 IE6 时代那种老 DOCTYPE → <strong>怪异模式</strong>（<code>'BackCompat'</code>）</li>
 </ul>
-<h3 id="3-关键结论：怪异模式-≠-怪异盒模型"><a href="#3-关键结论：怪异模式-≠-怪异盒模型" class="headerlink" title="3. 关键结论：怪异模式 ≠ 怪异盒模型"></a>3. 关键结论：怪异模式 ≠ 怪异盒模型</h3><p>这条最容易记错。实测同一个 <code>div</code>（不写 <code>box-sizing</code>）：</p>
+<h3 id="5-关键结论：怪异模式-≠-怪异盒模型"><a href="#5-关键结论：怪异模式-≠-怪异盒模型" class="headerlink" title="5. 关键结论：怪异模式 ≠ 怪异盒模型"></a>5. 关键结论：怪异模式 ≠ 怪异盒模型</h3><p>这条最容易记错。实测同一个 <code>div</code>（不写 <code>box-sizing</code>）：</p>
 <pre class=" language-bash"><code class="language-bash">标准模式 <span class="token operator">|</span> 不写box-sizing <span class="token operator">|</span> 计算boxSizing<span class="token operator">=</span>content-box rect宽<span class="token operator">=</span>160
 怪异模式 <span class="token operator">|</span> 不写box-sizing <span class="token operator">|</span> 计算boxSizing<span class="token operator">=</span>content-box rect宽<span class="token operator">=</span>160</code></pre>
 <p><strong>现代浏览器进了怪异模式，普通元素默认仍然是标准盒模型（<code>content-box</code>），并不会退回 IE 盒模型。</strong>今天想拿到「怪异盒模型」，只能自己显式写 <code>box-sizing: border-box</code>。</p>
@@ -714,38 +753,53 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
 </tr>
 </tbody></table>
 <p>还有一条容易漏掉：怪异模式下 <strong>UA 默认 <code>box-sizing</code> 也变了</strong>——<code>input</code> 和 <code>textarea</code> 从 <code>content-box</code> 变成 <code>border-box</code>。</p>
-<h3 id="4-别忘了-UA-样式表里的例外"><a href="#4-别忘了-UA-样式表里的例外" class="headerlink" title="4. 别忘了 UA 样式表里的例外"></a>4. 别忘了 UA 样式表里的例外</h3><p>就算在标准模式下，也不是所有元素都默认 <code>content-box</code>。实测默认 <code>box-sizing</code>：</p>
+<h3 id="6-别忘了-UA-样式表里的例外"><a href="#6-别忘了-UA-样式表里的例外" class="headerlink" title="6. 别忘了 UA 样式表里的例外"></a>6. 别忘了 UA 样式表里的例外</h3><p>就算在标准模式下，也不是所有元素都默认 <code>content-box</code>。实测默认 <code>box-sizing</code>：</p>
 <pre class=" language-bash"><code class="language-bash">标准模式 <span class="token operator">|</span> div<span class="token operator">=</span>content-box p<span class="token operator">=</span>content-box span<span class="token operator">=</span>content-box a<span class="token operator">=</span>content-box img<span class="token operator">=</span>content-box input<span class="token operator">=</span>content-box textarea<span class="token operator">=</span>content-box fieldset<span class="token operator">=</span>content-box video<span class="token operator">=</span>content-box canvas<span class="token operator">=</span>content-box legend<span class="token operator">=</span>content-box button<span class="token operator">=</span>border-box select<span class="token operator">=</span>border-box table<span class="token operator">=</span>border-box progress<span class="token operator">=</span>border-box meter<span class="token operator">=</span>border-box</code></pre>
 <p>也就是说 <strong><code>button</code>、<code>select</code>、<code>table</code>、<code>progress</code>、<code>meter</code> 天生就是怪异盒模型</strong>，这是浏览器 UA 样式表写死的，不是你配的。所以「全局改成 <code>border-box</code>」这件事，对这几个元素其实没有变化。</p>
-<h3 id="小结：三个名词别再混"><a href="#小结：三个名词别再混" class="headerlink" title="小结：三个名词别再混"></a>小结：三个名词别再混</h3><table>
+<h3 id="7-本节速查"><a href="#7-本节速查" class="headerlink" title="7. 本节速查"></a>7. 本节速查</h3><table>
 <thead>
 <tr>
-<th>你想说的</th>
-<th>准确说法</th>
+<th>问题</th>
+<th>答案</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>标准盒模型</td>
-<td><code>box-sizing: content-box</code></td>
+<td>盒模型有几种</td>
+<td>两种：标准盒模型、怪异盒模型</td>
 </tr>
 <tr>
-<td>怪异盒模型 / IE 盒模型</td>
+<td>标准盒模型对应什么</td>
+<td><code>box-sizing: content-box</code>（默认）</td>
+</tr>
+<tr>
+<td>怪异盒模型对应什么</td>
 <td><code>box-sizing: border-box</code></td>
 </tr>
 <tr>
-<td>标准模式 / 怪异模式</td>
-<td>DOCTYPE 决定的文档解析模式，<strong>和盒模型种类不是一回事</strong></td>
+<td><code>padding-box</code> 能用吗</td>
+<td>不能，实测计算值回落成 <code>content-box</code></td>
 </tr>
 <tr>
-<td>「怪异模式就是 IE 盒模型」</td>
-<td>❌ 今天不成立，实测默认仍是 <code>content-box</code></td>
+<td>标准模式 / 怪异模式由什么决定</td>
+<td>DOCTYPE（<code>compatMode</code> 可读）</td>
+</tr>
+<tr>
+<td>怪异模式会退回 IE 盒模型吗</td>
+<td>不会，实测默认仍是 <code>content-box</code></td>
+</tr>
+<tr>
+<td>怪异模式真正的怪在哪</td>
+<td>无单位长度生效、表格不继承字体、img 无基线间隙、input/textarea 变 border-box</td>
+</tr>
+<tr>
+<td>哪些元素天生 border-box</td>
+<td>button、select、table、progress、meter</td>
 </tr>
 </tbody></table>
-<h2 id="三、box-sizing：决定-width-从哪一层算"><a href="#三、box-sizing：决定-width-从哪一层算" class="headerlink" title="三、box-sizing：决定 width 从哪一层算"></a>三、<code>box-sizing</code>：决定 <code>width</code> 从哪一层算</h2><p>同一段声明：</p>
+<h2 id="三、box-sizing：决定-width-从哪一层算"><a href="#三、box-sizing：决定-width-从哪一层算" class="headerlink" title="三、box-sizing：决定 width 从哪一层算"></a>三、<code>box-sizing</code>：决定 <code>width</code> 从哪一层算</h2><h3 id="1-两种盒模型实测结果"><a href="#1-两种盒模型实测结果" class="headerlink" title="1. 两种盒模型实测结果"></a>1. 两种盒模型实测结果</h3><p>同一段声明：</p>
 <pre class=" language-css"><code class="language-css"><span class="token property">width</span><span class="token punctuation">:</span> <span class="token number">100</span>px<span class="token punctuation">;</span>
 <span class="token property">padding</span><span class="token punctuation">:</span> <span class="token number">20</span>px<span class="token punctuation">;</span>
 <span class="token property">border</span><span class="token punctuation">:</span> <span class="token number">10</span>px solid <span class="token hexcode">#999</span><span class="token punctuation">;</span></code></pre>
-<p>两种盒模型实测结果：</p>
 <table>
 <thead>
 <tr>
@@ -773,17 +827,45 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
 <li><strong><code>content-box</code></strong>：<code>width</code> 只管内容，padding 和 border <strong>往外加</strong>，盒子越加越大</li>
 <li><strong><code>border-box</code></strong>：<code>width</code> 就是盒子（含 padding 和 border），内容区被<strong>往里挤</strong></li>
 </ul>
-<h3 id="现场一的原因"><a href="#现场一的原因" class="headerlink" title="现场一的原因"></a>现场一的原因</h3><pre class=" language-bash"><code class="language-bash">03 100%+padding content-box <span class="token operator">|</span> 子宽<span class="token operator">=</span>440 父宽<span class="token operator">=</span>400 溢出<span class="token operator">=</span>40
+<h3 id="2-现场一的原因"><a href="#2-现场一的原因" class="headerlink" title="2. 现场一的原因"></a>2. 现场一的原因</h3><pre class=" language-bash"><code class="language-bash">03 100%+padding content-box <span class="token operator">|</span> 子宽<span class="token operator">=</span>440 父宽<span class="token operator">=</span>400 溢出<span class="token operator">=</span>40
 04 100%+padding border-box  <span class="token operator">|</span> 子宽<span class="token operator">=</span>400 父宽<span class="token operator">=</span>400 溢出<span class="token operator">=</span>0</code></pre>
-<p><code>width: 100%</code> + <code>padding: 20px</code> 在 <code>content-box</code> 下，子元素宽度 = 400 + 40 = <strong>440</strong>，溢出 40px；<br>换成 <code>border-box</code> 后正好 <strong>400</strong>，溢出 0。</p>
-<h3 id="⚠️-一个必须单独拎出来的坑"><a href="#⚠️-一个必须单独拎出来的坑" class="headerlink" title="⚠️ 一个必须单独拎出来的坑"></a>⚠️ 一个必须单独拎出来的坑</h3><pre class=" language-bash"><code class="language-bash">01 content-box <span class="token operator">|</span> <span class="token punctuation">..</span>. 计算width<span class="token operator">=</span>100px
+<p><code>width: 100%</code> + <code>padding: 20px</code> 在 <code>content-box</code> 下，子元素宽度 = 400 + 40 = <strong>440</strong>，溢出 40px；换成 <code>border-box</code> 后正好 <strong>400</strong>，溢出 0。</p>
+<h3 id="3-⚠️-一个必须单独拎出来的坑"><a href="#3-⚠️-一个必须单独拎出来的坑" class="headerlink" title="3. ⚠️ 一个必须单独拎出来的坑"></a>3. ⚠️ 一个必须单独拎出来的坑</h3><pre class=" language-bash"><code class="language-bash">01 content-box <span class="token operator">|</span> <span class="token punctuation">..</span>. 计算width<span class="token operator">=</span>100px
 02 border-box  <span class="token operator">|</span> <span class="token punctuation">..</span>. 计算width<span class="token operator">=</span>100px</code></pre>
 <p><code>getComputedStyle(el).width</code> 在两种模式下<strong>都返回 <code>100px</code></strong>——它跟着 <code>box-sizing</code> 走，不是「内容区宽度」。</p>
 <ul>
 <li><code>content-box</code> 下：100px 恰好等于内容区宽度</li>
 <li><code>border-box</code> 下：内容区其实只有 <strong>40px</strong>，但它还是告诉你 100px</li>
 </ul>
-<p><strong>所以千万别拿 <code>getComputedStyle().width</code> 当内容宽度用。</strong> 想要内容宽度，用 <code>clientWidth</code> 减去左右 padding，或者用 <code>getBoundingClientRect()</code> 减掉 border 和 padding。</p>
+<p><strong>所以千万别拿 <code>getComputedStyle().width</code> 当内容宽度用。</strong>想要内容宽度，用 <code>clientWidth</code> 减去左右 padding，或者用 <code>getBoundingClientRect()</code> 减掉 border 和 padding。</p>
+<h3 id="4-本节速查"><a href="#4-本节速查" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>content-box</code> 下盒子多宽</td>
+<td>160（100 + 40 + 20）</td>
+</tr>
+<tr>
+<td><code>border-box</code> 下盒子多宽</td>
+<td>100，内容区只剩 40</td>
+</tr>
+<tr>
+<td><code>width: 100%</code> + padding 会怎样</td>
+<td>content-box 溢出 40，border-box 正好 400</td>
+</tr>
+<tr>
+<td><code>getComputedStyle().width</code> 是什么</td>
+<td>跟着 <code>box-sizing</code> 走的声明值，不是内容宽度</td>
+</tr>
+<tr>
+<td>想拿内容宽度怎么办</td>
+<td><code>clientWidth</code> 减左右 padding</td>
+</tr>
+</tbody></table>
 <h2 id="四、八条反直觉规则（全部实测）"><a href="#四、八条反直觉规则（全部实测）" class="headerlink" title="四、八条反直觉规则（全部实测）"></a>四、八条反直觉规则（全部实测）</h2><h3 id="1-百分比-padding-margin-一律相对包含块的宽度"><a href="#1-百分比-padding-margin-一律相对包含块的宽度" class="headerlink" title="1. 百分比 padding / margin 一律相对包含块的宽度"></a>1. 百分比 padding / margin 一律相对包含块的<strong>宽度</strong></h3><pre class=" language-bash"><code class="language-bash">05 百分比 padding/margin <span class="token operator">|</span> 父宽<span class="token operator">=</span>400 paddingTop<span class="token operator">=</span>40px paddingLeft<span class="token operator">=</span>40px marginBottom<span class="token operator">=</span>40px</code></pre>
 <p>父容器宽 400，子元素写 <code>padding-top: 10%</code>、<code>padding-left: 10%</code>、<code>margin-bottom: 10%</code>，三者算出来<strong>全是 40px</strong>。</p>
 <p><strong>垂直方向的百分比也按宽度算</strong>——这是 CSS 里最容易记错的一条。实际后果是：父容器一宽，垂直留白就跟着变大，响应式下会明显变形。</p>
@@ -796,7 +878,7 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
 <li>父容器高度仍是 <strong>20</strong>（第 06 行）——padding 画出来了，却<strong>没有把行盒撑高</strong>，上下 20px 直接压到相邻内容上</li>
 </ul>
 <p>对照第 06b 行：普通行内文字 <code>rect高=12</code>、父高 20，说明行盒高度由 <code>line-height</code> 决定，不由行内盒子的 padding 决定。</p>
-<p><strong>结论：行内元素不要用 padding 做布局。</strong> 需要可控的盒子就改 <code>display: inline-block</code> / <code>flex</code> / <code>grid</code>。</p>
+<p><strong>结论：行内元素不要用 padding 做布局。</strong>需要可控的盒子就改 <code>display: inline-block</code> / <code>flex</code> / <code>grid</code>。</p>
 <h3 id="3-outline-和-box-shadow-不占布局空间"><a href="#3-outline-和-box-shadow-不占布局空间" class="headerlink" title="3. outline 和 box-shadow 不占布局空间"></a>3. <code>outline</code> 和 <code>box-shadow</code> 不占布局空间</h3><pre class=" language-bash"><code class="language-bash">07 不占空间 <span class="token operator">|</span> 普通 offsetWidth<span class="token operator">=</span>100 outline<span class="token operator">=</span>100 box-shadow<span class="token operator">=</span>100</code></pre>
 <p>三个元素 <code>width: 100px</code>，分别加 <code>outline: 10px</code>、<code>box-shadow: 0 0 0 10px</code>：<code>offsetWidth</code> <strong>都是 100</strong>。</p>
 <p>它们只是「画在盒子外面」，不参与布局计算。所以用 <code>outline</code> 做调试描边不会弄乱布局——这也是它比 <code>border</code> 更适合调试的原因。</p>
@@ -825,7 +907,51 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
 <li><code>width: 400px</code> + <code>max-width: 150px</code> → 实际 <strong>150</strong></li>
 </ul>
 <p>它们不是「补充」，是<strong>覆盖</strong>。</p>
-<h2 id="五、怎么量一个盒子（四种方式对照）"><a href="#五、怎么量一个盒子（四种方式对照）" class="headerlink" title="五、怎么量一个盒子（四种方式对照）"></a>五、怎么量一个盒子（四种方式对照）</h2><p>同一个 <code>content-box</code> 元素（<code>width:100; padding:20; border:10; overflow:auto</code>）：</p>
+<h3 id="9-本节速查"><a href="#9-本节速查" class="headerlink" title="9. 本节速查"></a>9. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>垂直百分比 padding 按什么算</td>
+<td>包含块的宽度（实测 40px）</td>
+</tr>
+<tr>
+<td>行内元素的 width 生效吗</td>
+<td>不生效，但 <code>getComputedStyle</code> 会回显</td>
+</tr>
+<tr>
+<td>行内元素 padding 撑行高吗</td>
+<td>不撑，父高仍是 20</td>
+</tr>
+<tr>
+<td><code>outline</code> / <code>box-shadow</code> 占空间吗</td>
+<td>不占，<code>offsetWidth</code> 都是 100</td>
+</tr>
+<tr>
+<td><code>margin: 0 auto</code> 需要什么</td>
+<td>显式宽度，否则 left=0 不居中</td>
+</tr>
+<tr>
+<td><code>box-sizing</code> 继承吗</td>
+<td>不继承，必须用通配符</td>
+</tr>
+<tr>
+<td>滚动条吃多少</td>
+<td>实测 15px（200 → 185）</td>
+</tr>
+<tr>
+<td><code>inline-block</code> 间隙多少</td>
+<td>6px，<code>font-size: 0</code> 可消除</td>
+</tr>
+<tr>
+<td><code>min-width</code> / <code>max-width</code> 与 <code>width</code> 谁赢</td>
+<td>它们赢，是覆盖关系</td>
+</tr>
+</tbody></table>
+<h2 id="五、怎么量一个盒子（四种方式对照）"><a href="#五、怎么量一个盒子（四种方式对照）" class="headerlink" title="五、怎么量一个盒子（四种方式对照）"></a>五、怎么量一个盒子（四种方式对照）</h2><h3 id="1-对照表"><a href="#1-对照表" class="headerlink" title="1. 对照表"></a>1. 对照表</h3><p>同一个 <code>content-box</code> 元素（<code>width:100; padding:20; border:10; overflow:auto</code>）：</p>
 <pre class=" language-bash"><code class="language-bash">13 四种量法 <span class="token operator">|</span> rect宽<span class="token operator">=</span>160 offsetWidth<span class="token operator">=</span>160 clientWidth<span class="token operator">=</span>140 scrollWidth<span class="token operator">=</span>140 计算width<span class="token operator">=</span>100px</code></pre>
 <table>
 <thead>
@@ -868,7 +994,35 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
 </tr>
 </tbody></table>
 <p>一句话记忆：<strong><code>offsetWidth</code> 量的是「盒子本身」，<code>clientWidth</code> 量的是「盒子里面」，margin 永远不在这两个数里。</strong></p>
-<h2 id="六、工程建议"><a href="#六、工程建议" class="headerlink" title="六、工程建议"></a>六、工程建议</h2><ol>
+<h3 id="2-本节速查"><a href="#2-本节速查" class="headerlink" title="2. 本节速查"></a>2. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>想量「盒子本身」用什么</td>
+<td><code>offsetWidth</code>（取整）或 <code>getBoundingClientRect()</code>（支持小数）</td>
+</tr>
+<tr>
+<td>想量「盒子里面」用什么</td>
+<td><code>clientWidth</code></td>
+</tr>
+<tr>
+<td>想量内容实际宽度（含溢出）</td>
+<td><code>scrollWidth</code></td>
+</tr>
+<tr>
+<td>哪个不能当内容宽度</td>
+<td><code>getComputedStyle().width</code></td>
+</tr>
+<tr>
+<td>margin 在哪个数里</td>
+<td>哪个都不在</td>
+</tr>
+</tbody></table>
+<h2 id="六、工程建议"><a href="#六、工程建议" class="headerlink" title="六、工程建议"></a>六、工程建议</h2><h3 id="1-六条规矩"><a href="#1-六条规矩" class="headerlink" title="1. 六条规矩"></a>1. 六条规矩</h3><ol>
 <li><p><strong>全局统一 <code>border-box</code></strong>：</p>
 <pre class=" language-css"><code class="language-css"><span class="token selector">*, *<span class="token pseudo-element">::before</span>, *<span class="token pseudo-element">::after</span> </span><span class="token punctuation">{</span> <span class="token property">box-sizing</span><span class="token punctuation">:</span> border-box<span class="token punctuation">;</span> <span class="token punctuation">}</span></code></pre>
 <p>必须用通配符（因为 <code>box-sizing</code> 不继承）。好处：padding / border 不再把盒子撑大，<code>width: 100%</code> 不再溢出。</p>
@@ -884,10 +1038,115 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
 <li><p><strong><code>min-width</code> / <code>max-width</code> 当兜底用</strong>：它们会覆盖 <code>width</code>（第 12 行），别拿它们做主要尺寸来源。</p>
 </li>
 </ol>
-<h2 id="七、面试怎么答"><a href="#七、面试怎么答" class="headerlink" title="七、面试怎么答"></a>七、面试怎么答</h2><p>分三层说：</p>
-<p><strong>第一层：四层 + 两种盒模型 + 两种文档模式。</strong> 盒模型四层是 content、padding、border、margin；两种盒模型是标准盒模型（<code>content-box</code>，<code>width</code> 只管内容）和怪异盒模型（<code>border-box</code>，<code>width</code> 连 padding/border 一起算）；另外「标准模式 / 怪异模式」由 DOCTYPE 决定，和盒模型种类不是一回事——实测现代浏览器进了怪异模式，默认仍是 <code>content-box</code>。</p>
-<p><strong>第二层：几条反直觉规则。</strong> 百分比 padding/margin 一律按包含块<strong>宽度</strong>算（垂直方向也是）；行内元素的 width/height 布局无效、padding 不撑行高；<code>outline</code> / <code>box-shadow</code> 不占布局空间；<code>box-sizing</code> 不继承；<code>margin: 0 auto</code> 需要显式宽度；滚动条会吃掉内容宽度。</p>
-<p><strong>第三层：为什么。</strong> 默认 <code>content-box</code> 是历史包袱（早期 CSS 只有内容盒概念，<code>box-sizing</code> 是后来补的），而工程上几乎都全局改成 <code>border-box</code>——因为「我写 100px，它就应该是 100px」更符合直觉，<code>width: 100%</code> 也不会因为 padding 溢出。再补一句 <code>getComputedStyle().width</code> 跟着 <code>box-sizing</code> 走，不能当内容宽度，这一句通常能直接拉开差距。</p>
+<h3 id="2-本节速查-1"><a href="#2-本节速查-1" class="headerlink" title="2. 本节速查"></a>2. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>全局 border-box 怎么写</td>
+<td><code>*, *::before, *::after { box-sizing: border-box; }</code></td>
+</tr>
+<tr>
+<td>只写 <code>body</code> 行不行</td>
+<td>不行，<code>box-sizing</code> 不继承</td>
+</tr>
+<tr>
+<td><code>width: 100%</code> + padding 怎么办</td>
+<td>改 border-box 或用 <code>calc</code></td>
+</tr>
+<tr>
+<td>要恒定滚动条占位</td>
+<td><code>overflow: scroll</code></td>
+</tr>
+<tr>
+<td>量内容宽度用什么</td>
+<td><code>clientWidth</code> 减左右 padding</td>
+</tr>
+</tbody></table>
+<h2 id="七、高频追问"><a href="#七、高频追问" class="headerlink" title="七、高频追问"></a>七、高频追问</h2><p><strong>Q1：盒模型到底有几种？</strong></p>
+<p>两种：标准盒模型（W3C，<code>box-sizing: content-box</code>，<code>width</code> 只管内容）和怪异盒模型（IE / 传统，<code>box-sizing: border-box</code>，<code>width</code> 含 padding 与 border）。<code>padding-box</code> 已被规范移除，浏览器不认。</p>
+<p><strong>Q2：怪异模式和怪异盒模型是一回事吗？</strong></p>
+<p>不是。怪异模式是 DOCTYPE 决定的<strong>文档解析模式</strong>（<code>compatMode</code> 可读），怪异盒模型是 <code>box-sizing: border-box</code>。实测：现代浏览器进了怪异模式，普通元素默认<strong>仍然是 <code>content-box</code></strong>，不会退回 IE 盒模型。</p>
+<p><strong>Q3：为什么 <code>padding-box</code> 不能用？</strong></p>
+<p>它曾经是规范里的第三个取值，后来被移除了。实测把 <code>box-sizing: padding-box</code> 写上去，计算值直接回落成 <code>content-box</code>，盒子宽度还是 160。</p>
+<p><strong>Q4：为什么 <code>width: 100%</code> + padding 会溢出？</strong></p>
+<p>因为 <code>content-box</code> 下 <code>width</code> 只管内容区，padding 往外加：400 + 20×2 = 440，比父容器宽 40px。改成 <code>border-box</code> 后 <code>width</code> 就是盒子本身，正好 400。</p>
+<p><strong>Q5：为什么垂直方向的百分比 padding 按宽度算？</strong></p>
+<p>这是 CSS 规范定下的规则：百分比 padding / margin 一律相对<strong>包含块的宽度</strong>，垂直方向也是。实测父宽 400 时，<code>padding-top: 10%</code> 算出来是 40px。工程后果是父容器一宽，垂直留白就跟着变大，响应式下会变形。</p>
+<p><strong>Q6：行内元素加 padding 为什么不撑行高？</strong></p>
+<p>因为行盒高度由 <code>line-height</code> 决定，不由行内盒子的 padding 决定。实测：给 <code>span</code> 加 <code>padding: 20px</code>，它的 <code>rect高</code> 变成 52，但父容器高度仍是 20，上下 padding 直接压到相邻行上。</p>
+<p><strong>Q7：<code>getComputedStyle().width</code> 能不能当内容宽度？</strong></p>
+<p>不能。它跟着 <code>box-sizing</code> 走：<code>border-box</code> 下内容区其实只有 40px，它还是告诉你 100px。要内容宽度用 <code>clientWidth</code> 减左右 padding。</p>
+<p><strong>Q8：<code>box-sizing</code> 继承吗？全局怎么改？</strong></p>
+<p>不继承。实测父元素写 <code>border-box</code>，子元素计算值仍是 <code>content-box</code>。所以必须用通配符 <code>*, *::before, *::after { box-sizing: border-box; }</code>，只写 <code>body</code> 是无效的。</p>
+<p><strong>Q9：为什么 <code>button</code> / <code>select</code> / <code>table</code> 默认是 <code>border-box</code>？</strong></p>
+<p>这是浏览器 UA 样式表写死的，实测这五个元素（还有 <code>progress</code>、<code>meter</code>）天生就是 <code>border-box</code>，不是你配的。所以「全局改 border-box」对它们其实没有变化。</p>
+<p><strong>Q10：滚动条吃掉 15px 怎么处理？</strong></p>
+<p>需要恒定占位时用 <code>overflow: scroll</code>：实测 <code>width: 200px</code> 下 <code>clientWidth</code> 从 200 变成 185，15px 被滚动条吃掉。如果内容忽宽忽窄会抖动，就用 <code>scroll</code> 让滚动条恒定存在。</p>
+<h2 id="八、30-秒速答模板"><a href="#八、30-秒速答模板" class="headerlink" title="八、30 秒速答模板"></a>八、30 秒速答模板</h2><p><strong>「说一下盒模型」按这四层答，每层一句：</strong></p>
+<ol>
+<li><strong>四层</strong>：content、padding、border、margin；前三层构成「盒子本身」，margin 是盒子之外的空地。</li>
+<li><strong>两种盒模型</strong>：标准盒模型（<code>content-box</code>，<code>width</code> 只管内容，实测 100 → 盒子 160）和怪异盒模型（<code>border-box</code>，<code>width</code> 含 padding 与 border，实测 100 → 盒子 100，内容区只剩 40）；<code>padding-box</code> 已被移除。</li>
+<li><strong>文档模式别混</strong>：「标准模式 / 怪异模式」由 DOCTYPE 决定（<code>compatMode</code> 可读），和盒模型种类不是一回事——实测进了怪异模式默认仍是 <code>content-box</code>。</li>
+<li><strong>反直觉规则与实战</strong>：垂直百分比 padding 按包含块宽度算；行内元素 padding 不撑行高；<code>box-sizing</code> 不继承，全局改要用通配符；<code>getComputedStyle().width</code> 跟着 <code>box-sizing</code> 走，不能当内容宽度。</li>
+</ol>
+<p><strong>如果只能说一句话：</strong> 盒模型的所有宽度事故，都是「你写的 <code>width</code> 到底从哪一层算起」这一个问题没搞清。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>我按你现在处在哪个阶段给建议，别一上来就背八条规则。</p>
+<table>
+<thead>
+<tr>
+<th>你的情况</th>
+<th>先做什么</th>
+<th>暂时别管</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>刚遇到宽度溢出</td>
+<td>全局加 <code>*, *::before, *::after { box-sizing: border-box; }</code></td>
+<td>怪异模式、UA 例外</td>
+</tr>
+<tr>
+<td>在改老项目</td>
+<td>先量 <code>getBoundingClientRect()</code> 确认真实宽度，再动 CSS</td>
+<td>八条规则</td>
+</tr>
+<tr>
+<td>在做响应式</td>
+<td>重点看垂直百分比 padding 和滚动条 15px</td>
+<td>盒模型种类</td>
+</tr>
+<tr>
+<td>在排查「改了没生效」</td>
+<td>先确认 <code>box-sizing</code> 有没有继承到（它不继承）</td>
+<td><code>padding-box</code></td>
+</tr>
+<tr>
+<td>在准备面试</td>
+<td>第二节的三名词区分 + 第四节的八条规则 + <code>getComputedStyle</code> 那个坑</td>
+<td>逐条背 16 行输出</td>
+</tr>
+</tbody></table>
+<p>两个我认为最值得带走的东西，不是结论，是习惯：</p>
+<table>
+<thead>
+<tr>
+<th>习惯</th>
+<th>这次救了我几次</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>结论先跑一遍再写</td>
+<td>想错一次：以为进了怪异模式会退回 IE 盒模型，实测默认仍是 <code>content-box</code></td>
+</tr>
+<tr>
+<td>测量方法本身也要验证</td>
+<td>第一次用 <code>srcdoc</code> iframe 造怪异模式，<code>compatMode</code> 仍是 <code>CSS1Compat</code>，整组数据作废</td>
+</tr>
+</tbody></table>
+<p>第二条这次特别明显：我第一次为了省事，用 <code>srcdoc</code> 的 iframe 放了一段没有 DOCTYPE 的 HTML，想当然认为它会进怪异模式——结果 <code>compatMode</code> 返回 <code>CSS1Compat</code>，两组数据完全一样。<strong><code>srcdoc</code> 会继承父文档的解析模式</strong>，必须由服务器提供真实的无 DOCTYPE 文档、用 <code>src</code> 加载，才能拿到 <code>BackCompat</code>。<strong>一个没验证过的测量方法，比没有数据更危险</strong>，因为它会让你对着假数据写结论。</p>
 <h2 id="相关阅读"><a href="#相关阅读" class="headerlink" title="相关阅读"></a>相关阅读</h2><ul>
 <li><a href="/2026/120932911.html">BFC 白话拆解</a> —— 浮动塌陷、margin 穿透与两栏自适应的另一套解法</li>
 <li><a href="/2021/121522883.html">个人面试记录二</a> —— 其中有一节「盒子模型 box-sizing」的面试问答</li>
@@ -1671,7 +1930,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">535.9k</span>&nbsp;字
+                class="white-color">546k</span>&nbsp;字
             
             
             

@@ -32,8 +32,8 @@
 
 <meta name="generator" content="Hexo 5.2.0">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
-<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"><link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+</head>
 
 
 
@@ -528,14 +528,14 @@
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    3.5k
+                    5.3k
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    13 分
+                    19 分
                 </div>
                 
 
@@ -551,51 +551,33 @@
         <div class="card-content article-card-content">
             <div id="articleContent">
                 <p><strong>一句话结论：浏览器缓存只有两种——强缓存（浏览器自己说了算，一个请求都不发，直接用本地副本）和协商缓存（必须发一个带条件的请求问服务器「还是那个版本吗」，服务器答 304 就用本地的、答 200 就重新下载）。走哪条由「新鲜度」决定（<code>Cache-Control: max-age</code> / <code>Expires</code> / 启发式推算），「是不是同一个版本」由「验证器」决定（<code>ETag</code> / <code>Last-Modified</code>）。另外缓存是按 URL 存的——改内容不改 URL，等于没改。</strong></p>
-<p>先看三个几乎每个项目都遇到过的现场。</p>
-<p><strong>现场一：改了文件，用户刷新还是旧内容</strong></p>
-<p>文件内容明明改了，URL 没变，用户的浏览器直接用本地副本，<strong>一个请求都没发</strong>。你就算把服务器上的文件删了都没用。</p>
-<p><strong>现场二：配了 ETag，为什么还是每次都下载</strong></p>
-<p><code>ETag</code> 只解决「版本对不对」，不解决「要不要问」。如果响应头里写了 <code>Cache-Control: no-store</code>，浏览器连副本都不存，第二轮请求<strong>不带任何条件头</strong>，服务器只能完整重发。</p>
-<p><strong>现场三：什么缓存头都没写，结果浏览器自己缓存了</strong></p>
-<p>只给了 <code>Last-Modified</code>，没有 <code>Cache-Control</code> 也没有 <code>Expires</code>，浏览器按「这个文件有多老」推算了一个新鲜期——结果第二轮<strong>完全没发请求</strong>。这种行为你控制不了。</p>
-<p>为了不把结论写成口号，我起了一台本地 HTTP 服务器（会记录每个请求的 <code>If-None-Match</code> / <code>If-Modified-Since</code> 和返回码），再用无头浏览器对 11 种头部组合各请求两轮。<strong>下面所有数据都来自同一次真实运行，客户端数 <code>transferSize</code>、服务器数请求次数，两边对照</strong>：</p>
-<pre class=" language-bash"><code class="language-bash">ENV <span class="token operator">|</span> Mozilla/5.0 <span class="token punctuation">(</span>Windows NT 10.0<span class="token punctuation">;</span> Win64<span class="token punctuation">;</span> x64<span class="token punctuation">)</span> AppleWebKit/537.36 <span class="token punctuation">(</span>KHTML, like Gecko<span class="token punctuation">)</span> HeadlessChrome/158.0.0.0 Safari/537.36
-/fresh.js        <span class="token operator">|</span> 一轮<span class="token operator">=</span>200 <span class="token operator">|</span> 二轮JS状态<span class="token operator">=</span>200 <span class="token operator">|</span> transferSize<span class="token operator">=</span>0   <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>1次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>-        返回-   <span class="token operator">|</span> 二轮内容<span class="token operator">=</span>fresh-v1-body
-/stale0.js       <span class="token operator">|</span> 一轮<span class="token operator">=</span>200 <span class="token operator">|</span> 二轮JS状态<span class="token operator">=</span>200 <span class="token operator">|</span> transferSize<span class="token operator">=</span>300 <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>2次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>INM      返回304 <span class="token operator">|</span> 二轮内容<span class="token operator">=</span>stale0-v1-body
-/nocache.js      <span class="token operator">|</span> 一轮<span class="token operator">=</span>200 <span class="token operator">|</span> 二轮JS状态<span class="token operator">=</span>200 <span class="token operator">|</span> transferSize<span class="token operator">=</span>300 <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>2次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>INM      返回304 <span class="token operator">|</span> 二轮内容<span class="token operator">=</span>nocache-v1-bod
-/etagonly.js     <span class="token operator">|</span> 一轮<span class="token operator">=</span>200 <span class="token operator">|</span> 二轮JS状态<span class="token operator">=</span>200 <span class="token operator">|</span> transferSize<span class="token operator">=</span>300 <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>2次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>INM      返回304 <span class="token operator">|</span> 二轮内容<span class="token operator">=</span>etagonly-v1-bo
-/lastmod.js      <span class="token operator">|</span> 一轮<span class="token operator">=</span>200 <span class="token operator">|</span> 二轮JS状态<span class="token operator">=</span>200 <span class="token operator">|</span> transferSize<span class="token operator">=</span>0   <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>1次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>-        返回-   <span class="token operator">|</span> 二轮内容<span class="token operator">=</span>lastmod-v1-bod
-/expirespast.js  <span class="token operator">|</span> 一轮<span class="token operator">=</span>200 <span class="token operator">|</span> 二轮JS状态<span class="token operator">=</span>200 <span class="token operator">|</span> transferSize<span class="token operator">=</span>300 <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>2次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>INM      返回304 <span class="token operator">|</span> 二轮内容<span class="token operator">=</span>expires-v1-bod
-/nostore.js      <span class="token operator">|</span> 一轮<span class="token operator">=</span>200 <span class="token operator">|</span> 二轮JS状态<span class="token operator">=</span>200 <span class="token operator">|</span> transferSize<span class="token operator">=</span>315 <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>2次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>无条件头 返回200 <span class="token operator">|</span> 二轮内容<span class="token operator">=</span>nostore-v1-bod
-/immutable.js    <span class="token operator">|</span> 一轮<span class="token operator">=</span>200 <span class="token operator">|</span> 二轮JS状态<span class="token operator">=</span>200 <span class="token operator">|</span> transferSize<span class="token operator">=</span>0   <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>1次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>-        返回-   <span class="token operator">|</span> 二轮内容<span class="token operator">=</span>immutable-v1-b
-/changed.js      <span class="token operator">|</span> 一轮<span class="token operator">=</span>200 <span class="token operator">|</span> 二轮JS状态<span class="token operator">=</span>200 <span class="token operator">|</span> transferSize<span class="token operator">=</span>315 <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>2次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>INM      返回200 <span class="token operator">|</span> 二轮内容<span class="token operator">=</span>changed-v2-bod
-/v1.js?v<span class="token operator">=</span>1       <span class="token operator">|</span> 一轮<span class="token operator">=</span>200 <span class="token operator">|</span> 二轮JS状态<span class="token operator">=</span>200 <span class="token operator">|</span> transferSize<span class="token operator">=</span>0   <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>1次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>-        返回-   <span class="token operator">|</span> 二轮内容<span class="token operator">=</span>v1-body
-/v1.js?v<span class="token operator">=</span>2       <span class="token operator">|</span> 一轮<span class="token operator">=</span>200 <span class="token operator">|</span> 二轮JS状态<span class="token operator">=</span>200 <span class="token operator">|</span> transferSize<span class="token operator">=</span>0   <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>1次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>-        返回-   <span class="token operator">|</span> 二轮内容<span class="token operator">=</span>v1-body</code></pre>
-<p>服务器侧原始日志（能看出第二轮到底带没带条件头）：</p>
-<pre class=" language-bash"><code class="language-bash">/fresh.js -<span class="token operator">></span> 200
-/stale0.js -<span class="token operator">></span> 200
-/nocache.js -<span class="token operator">></span> 200
-/etagonly.js -<span class="token operator">></span> 200
-/lastmod.js -<span class="token operator">></span> 200
-/expirespast.js -<span class="token operator">></span> 200
-/nostore.js -<span class="token operator">></span> 200
-/immutable.js -<span class="token operator">></span> 200
-/changed.js -<span class="token operator">></span> 200
-/v1.js?v<span class="token operator">=</span>1 -<span class="token operator">></span> 200
-/v1.js?v<span class="token operator">=</span>2 -<span class="token operator">></span> 200
-/stale0.js -<span class="token operator">></span> 304 INM<span class="token operator">=</span><span class="token string">"s1"</span>
-/nocache.js -<span class="token operator">></span> 304 INM<span class="token operator">=</span><span class="token string">"n1"</span>
-/etagonly.js -<span class="token operator">></span> 304 INM<span class="token operator">=</span><span class="token string">"e1"</span>
-/expirespast.js -<span class="token operator">></span> 304 INM<span class="token operator">=</span><span class="token string">"x1"</span>
-/nostore.js -<span class="token operator">></span> 200
-/changed.js -<span class="token operator">></span> 200 INM<span class="token operator">=</span><span class="token string">"c1"</span></code></pre>
-<p>第 <code>/lastmod.js</code> 和 <code>/nostore.js</code> 两行是我最想让你记住的：一个什么都没配却完全不发请求，一个配了 ETag 却老老实实重下。</p>
+<p>先看三段最直觉的写法，它们几乎每个项目都踩过：</p>
+<pre class=" language-http"><code class="language-http"># 写法一：改了文件，用户刷新还是旧内容
+# 响应头什么都没配，浏览器直接用本地副本，一个请求都没发
+
+# 写法二：配了 ETag，为什么还是每次都下载
+<span class="token header-name keyword">Cache-Control:</span> no-store
+<span class="token header-name keyword">ETag:</span> "z1"
+
+# 写法三：什么缓存头都没写，结果浏览器自己缓存了
+<span class="token header-name keyword">Last-Modified:</span> &lt;30 天前></code></pre>
+<p>结果是：写法一里你就算把服务器上的文件删了都没用；写法二里第二轮请求<strong>不带任何条件头</strong>，服务器只能完整重发；写法三里浏览器按「这个文件有多老」推算了一个新鲜期，第二轮<strong>完全没发请求</strong>。</p>
+<p>它们错在哪？不是错在「没配缓存头」，而是错在<strong>把缓存当成一个开关——要么缓存要么不缓存</strong>。实际上缓存是两个独立的问题：<strong>要不要问服务器</strong>（新鲜度），和<strong>问了之后能不能继续用本地的</strong>（验证器）。</p>
+<p>所以缓存相关的所有事故，本质上都在回答同一个问题：<strong>这个 URL 的这一份副本，现在还算不算新鲜。</strong></p>
+<p>为了不把结论写成口号，我起了一台本地 HTTP 服务器（会记录每个请求的 <code>If-None-Match</code> / <code>If-Modified-Since</code> 和返回码），再用无头浏览器对 11 种头部组合各请求两轮。文中所有数据都来自同一次真实运行——客户端数 <code>transferSize</code>、服务器数请求次数，两边对照——包括两条我事先想错的。跑出来的关键几行先摆在这里：</p>
+<pre class=" language-bash"><code class="language-bash">/fresh.js       <span class="token operator">|</span> 二轮 transferSize<span class="token operator">=</span>0   <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>1次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>-
+/lastmod.js     <span class="token operator">|</span> 二轮 transferSize<span class="token operator">=</span>0   <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>1次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>-
+/nocache.js     <span class="token operator">|</span> 二轮 transferSize<span class="token operator">=</span>300 <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>2次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>INM 返回304
+/nostore.js     <span class="token operator">|</span> 二轮 transferSize<span class="token operator">=</span>315 <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>2次 <span class="token operator">|</span> 二次请求<span class="token operator">=</span>无条件头 返回200
+/v1.js?v<span class="token operator">=</span>1      <span class="token operator">|</span> 二轮 transferSize<span class="token operator">=</span>0   <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>1次
+/v1.js?v<span class="token operator">=</span>2      <span class="token operator">|</span> 二轮 transferSize<span class="token operator">=</span>0   <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>1次</code></pre>
+<p>最后三组是我最想让你记住的：<strong>只给 <code>Last-Modified</code>（30 天前）也能一个请求都不发</strong>——启发式缓存在替你做决定；<strong><code>no-store</code> 的第二轮不带任何条件头</strong>，所以配了 ETag 也白配；<strong><code>/v1.js?v=1</code> 和 <code>?v=2</code> 各自只请求 1 次</strong>，它们是两份完全独立的缓存——缓存键就是 URL。</p>
 <blockquote>
 <p>本文只讲 HTTP 缓存机制本身。发版顺序、chunk 404 兜底、Service Worker 更新那一整套实战方案，见文末的<a href="#%E7%9B%B8%E5%85%B3%E9%98%85%E8%AF%BB">相关阅读</a>。</p>
 </blockquote>
 <a id="more"></a>
 
-<h2 id="一、两种缓存，一张表说清"><a href="#一、两种缓存，一张表说清" class="headerlink" title="一、两种缓存，一张表说清"></a>一、两种缓存，一张表说清</h2><table>
+<h2 id="一、两种缓存，一张表说清"><a href="#一、两种缓存，一张表说清" class="headerlink" title="一、两种缓存，一张表说清"></a>一、两种缓存，一张表说清</h2><h3 id="1-对照表"><a href="#1-对照表" class="headerlink" title="1. 对照表"></a>1. 对照表</h3><table>
 <thead>
 <tr>
 <th></th>
@@ -629,7 +611,7 @@
 <td><code>transferSize&gt;0</code>、服务器收到 2 次</td>
 </tr>
 </tbody></table>
-<h3 id="一个必须记住的事实：JS-永远看不到-304"><a href="#一个必须记住的事实：JS-永远看不到-304" class="headerlink" title="一个必须记住的事实：JS 永远看不到 304"></a>一个必须记住的事实：JS 永远看不到 304</h3><p>看输出里的「二轮JS状态」这一列——<strong>11 行全是 200</strong>。</p>
+<h3 id="2-一个必须记住的事实：JS-永远看不到-304"><a href="#2-一个必须记住的事实：JS-永远看不到-304" class="headerlink" title="2. 一个必须记住的事实：JS 永远看不到 304"></a>2. 一个必须记住的事实：JS 永远看不到 304</h3><p>看输出里的「二轮JS状态」这一列——<strong>11 行全是 200</strong>。</p>
 <p>即使服务器返回的是 304，浏览器也会把 304 和本地副本合并，然后把一个完整的 <code>200</code> 交给 JS。所以：</p>
 <ul>
 <li><strong>想判断有没有命中缓存，别看 <code>response.status</code></strong></li>
@@ -641,10 +623,41 @@
 </li>
 </ul>
 <p>实测数字也能佐证：304 的 <code>transferSize</code> 是 <strong>300</strong>，200 的是 <strong>315</strong>，差的 15 字节正好是响应体——<strong>304 省掉的只是 body，响应头照样要传</strong>。</p>
-<h2 id="二、走哪条路：新鲜度"><a href="#二、走哪条路：新鲜度" class="headerlink" title="二、走哪条路：新鲜度"></a>二、走哪条路：新鲜度</h2><p>浏览器决定「要不要问服务器」的顺序是：</p>
+<h3 id="3-本节速查"><a href="#3-本节速查" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>强缓存发请求吗</td>
+<td>不发，服务器一次都收不到</td>
+</tr>
+<tr>
+<td>协商缓存发请求吗</td>
+<td>发，带 <code>If-None-Match</code> / <code>If-Modified-Since</code></td>
+</tr>
+<tr>
+<td>强缓存实测特征</td>
+<td><code>transferSize=0</code>、服务器 1 次</td>
+</tr>
+<tr>
+<td>JS 能看到 304 吗</td>
+<td>永远看不到，二轮状态全是 200</td>
+</tr>
+<tr>
+<td>怎么判断命中缓存</td>
+<td>看 <code>transferSize</code>，不是 <code>response.status</code></td>
+</tr>
+<tr>
+<td>304 省掉了什么</td>
+<td>只省 body，响应头照样传（300 vs 315）</td>
+</tr>
+</tbody></table>
+<h2 id="二、走哪条路：新鲜度"><a href="#二、走哪条路：新鲜度" class="headerlink" title="二、走哪条路：新鲜度"></a>二、走哪条路：新鲜度</h2><h3 id="1-决策顺序"><a href="#1-决策顺序" class="headerlink" title="1. 决策顺序"></a>1. 决策顺序</h3><p>浏览器决定「要不要问服务器」的顺序是：</p>
 <pre><code>Cache-Control（max-age / s-maxage）  →  Expires  →  启发式推算（靠 Last-Modified）</code></pre>
-<p>实测 8 种头部组合：</p>
-<table>
+<h3 id="2-实测-8-种头部组合"><a href="#2-实测-8-种头部组合" class="headerlink" title="2. 实测 8 种头部组合"></a>2. 实测 8 种头部组合</h3><table>
 <thead>
 <tr>
 <th>响应头</th>
@@ -702,24 +715,64 @@
 <td><strong>完全不缓存</strong></td>
 </tr>
 </tbody></table>
-<h3 id="1-no-cache-≠-不缓存"><a href="#1-no-cache-≠-不缓存" class="headerlink" title="1. no-cache ≠ 不缓存"></a>1. <code>no-cache</code> ≠ 不缓存</h3><p>这是最常见的误解。实测：</p>
+<h3 id="3-no-cache-≠-不缓存"><a href="#3-no-cache-≠-不缓存" class="headerlink" title="3. no-cache ≠ 不缓存"></a>3. <code>no-cache</code> ≠ 不缓存</h3><p>这是最常见的误解。实测：</p>
 <ul>
 <li><code>no-cache</code> + <code>ETag</code>：第二轮<strong>带 <code>If-None-Match</code></strong>，服务器回 304 → <strong>副本是存着的</strong>，只是每次必须先问一遍</li>
 <li><code>no-store</code>：第二轮<strong>不带任何条件头</strong>，服务器只能回 200 完整重发 → 副本根本没存</li>
 </ul>
 <p>一句话：<strong><code>no-cache</code> 是「每次都要验证」，<code>no-store</code> 才是「不要缓存」。</strong></p>
-<h3 id="2-max-age-0-和-no-cache-实测行为一致"><a href="#2-max-age-0-和-no-cache-实测行为一致" class="headerlink" title="2. max-age=0 和 no-cache 实测行为一致"></a>2. <code>max-age=0</code> 和 <code>no-cache</code> 实测行为一致</h3><p>两者都让第二轮带上 <code>If-None-Match</code>、服务器回 304。区别在语义：<code>max-age=0</code> 表示「一出生就过期」，<code>no-cache</code> 表示「不许直接用，必须验证」。<strong>实际效果上，它们都强制走协商缓存。</strong></p>
-<h3 id="3-启发式缓存：什么都不配，浏览器自己算"><a href="#3-启发式缓存：什么都不配，浏览器自己算" class="headerlink" title="3. 启发式缓存：什么都不配，浏览器自己算"></a>3. 启发式缓存：什么都不配，浏览器自己算</h3><p><code>/lastmod.js</code> 只给了 <code>Last-Modified</code>（30 天前），没有 <code>Cache-Control</code>、没有 <code>Expires</code>、没有 <code>ETag</code>——结果第二轮<strong>一个请求都没发</strong>（<code>transferSize=0</code>，服务器只收到 1 次）。</p>
+<h3 id="4-max-age-0-和-no-cache-实测行为一致"><a href="#4-max-age-0-和-no-cache-实测行为一致" class="headerlink" title="4. max-age=0 和 no-cache 实测行为一致"></a>4. <code>max-age=0</code> 和 <code>no-cache</code> 实测行为一致</h3><p>两者都让第二轮带上 <code>If-None-Match</code>、服务器回 304。区别在语义：<code>max-age=0</code> 表示「一出生就过期」，<code>no-cache</code> 表示「不许直接用，必须验证」。<strong>实际效果上，它们都强制走协商缓存。</strong></p>
+<h3 id="5-启发式缓存：什么都不配，浏览器自己算"><a href="#5-启发式缓存：什么都不配，浏览器自己算" class="headerlink" title="5. 启发式缓存：什么都不配，浏览器自己算"></a>5. 启发式缓存：什么都不配，浏览器自己算</h3><p><code>/lastmod.js</code> 只给了 <code>Last-Modified</code>（30 天前），没有 <code>Cache-Control</code>、没有 <code>Expires</code>、没有 <code>ETag</code>——结果第二轮<strong>一个请求都没发</strong>（<code>transferSize=0</code>，服务器只收到 1 次）。</p>
 <p>原因：没有显式新鲜度时，浏览器会按「这个资源有多老」推算一个新鲜期（规范建议按 <code>Last-Modified</code> 距今时间的一定比例，常见实现取 10%）。30 天前修改的文件，算出来的新鲜期足够长，第二轮就直接用本地副本了。</p>
-<p><strong>这条最危险的地方在于：它是浏览器自己决定的，你没法控制，也没法预期。</strong> 不同浏览器、不同版本可能算出不同结果。所以工程上的结论很干脆：<strong>永远显式写 <code>Cache-Control</code>，不要依赖启发式缓存。</strong></p>
+<p><strong>这条最危险的地方在于：它是浏览器自己决定的，你没法控制，也没法预期。</strong>不同浏览器、不同版本可能算出不同结果。所以工程上的结论很干脆：<strong>永远显式写 <code>Cache-Control</code>，不要依赖启发式缓存。</strong></p>
 <blockquote>
 <p>说明：本次只验证了「第二轮确实没发请求」，<strong>没有测具体比例</strong>，所以这里不给新鲜期的具体数字。</p>
 </blockquote>
-<h3 id="4-immutable"><a href="#4-immutable" class="headerlink" title="4. immutable"></a>4. <code>immutable</code></h3><p><code>max-age=60, immutable</code> 的实测表现和 <code>max-age=60</code> 一样（新鲜期内不发请求）。它的价值在于<strong>告诉浏览器「这个 URL 的内容永远不会变」</strong>，从而在用户手动刷新时也倾向不去验证。</p>
+<h3 id="6-immutable"><a href="#6-immutable" class="headerlink" title="6. immutable"></a>6. <code>immutable</code></h3><p><code>max-age=60, immutable</code> 的实测表现和 <code>max-age=60</code> 一样（新鲜期内不发请求）。它的价值在于<strong>告诉浏览器「这个 URL 的内容永远不会变」</strong>，从而在用户手动刷新时也倾向不去验证。</p>
 <blockquote>
 <p>说明：本次<strong>没有测「强制刷新」下的行为</strong>，所以这条只给到「新鲜期内不验证」这个已验证的结论。</p>
 </blockquote>
-<h2 id="三、「是不是同一个版本」：验证器"><a href="#三、「是不是同一个版本」：验证器" class="headerlink" title="三、「是不是同一个版本」：验证器"></a>三、「是不是同一个版本」：验证器</h2><p>新鲜度决定「要不要问」，验证器决定「问了之后能不能继续用本地的」。</p>
+<h3 id="7-本节速查"><a href="#7-本节速查" class="headerlink" title="7. 本节速查"></a>7. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>新鲜度决策顺序</td>
+<td>Cache-Control → Expires → 启发式</td>
+</tr>
+<tr>
+<td><code>max-age=60</code> 会怎样</td>
+<td>强缓存，服务器只收到 1 次</td>
+</tr>
+<tr>
+<td><code>no-cache</code> 存副本吗</td>
+<td>存，只是每次必须验证（带 INM 回 304）</td>
+</tr>
+<tr>
+<td><code>no-store</code> 存副本吗</td>
+<td>不存，二次请求不带条件头，直接 200</td>
+</tr>
+<tr>
+<td><code>max-age=0</code> 和 <code>no-cache</code></td>
+<td>实测行为一致，都强制协商</td>
+</tr>
+<tr>
+<td>只给 Last-Modified 会怎样</td>
+<td>启发式缓存生效，实测一个请求都不发</td>
+</tr>
+<tr>
+<td>启发式缓存能依赖吗</td>
+<td>不能，永远显式写 <code>Cache-Control</code></td>
+</tr>
+<tr>
+<td><code>immutable</code> 实测表现</td>
+<td>与 <code>max-age</code> 相同（强制刷新未测）</td>
+</tr>
+</tbody></table>
+<h2 id="三、「是不是同一个版本」：验证器"><a href="#三、「是不是同一个版本」：验证器" class="headerlink" title="三、「是不是同一个版本」：验证器"></a>三、「是不是同一个版本」：验证器</h2><h3 id="1-两个验证器"><a href="#1-两个验证器" class="headerlink" title="1. 两个验证器"></a>1. 两个验证器</h3><p>新鲜度决定「要不要问」，验证器决定「问了之后能不能继续用本地的」。</p>
 <table>
 <thead>
 <tr>
@@ -739,8 +792,7 @@
 <td>修改时间，秒级精度</td>
 </tr>
 </tbody></table>
-<p>实测 <code>/changed.js</code>：</p>
-<ul>
+<h3 id="2-实测-changed-js：指纹变了就换新"><a href="#2-实测-changed-js：指纹变了就换新" class="headerlink" title="2. 实测 /changed.js：指纹变了就换新"></a>2. 实测 <code>/changed.js</code>：指纹变了就换新</h3><ul>
 <li>第一轮：服务器回 200 + <code>ETag: "c1"</code>，内容 <code>changed-v1-body</code></li>
 <li>第二轮：浏览器带 <code>If-None-Match: "c1"</code>，服务器发现<strong>内容已经变了</strong>，于是回 <strong>200 + <code>ETag: "c2"</code> + 新内容</strong></li>
 <li>客户端拿到的第二轮内容变成 <code>changed-v2-bod…</code></li>
@@ -749,18 +801,71 @@
 <blockquote>
 <p>说明：本次<strong>没有做「<code>ETag</code> 和 <code>Last-Modified</code> 同时存在时谁优先」的对照实验</strong>，所以这条不下结论。</p>
 </blockquote>
-<h2 id="四、缓存键：URL-就是键"><a href="#四、缓存键：URL-就是键" class="headerlink" title="四、缓存键：URL 就是键"></a>四、缓存键：URL 就是键</h2><p>实测 <code>/v1.js?v=1</code> 和 <code>/v1.js?v=2</code>：</p>
-<pre class=" language-bash"><code class="language-bash">/v1.js?v<span class="token operator">=</span>1 <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>1次 <span class="token operator">|</span> transferSize<span class="token operator">=</span>0
+<h3 id="3-本节速查-1"><a href="#3-本节速查-1" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>验证器解决什么问题</td>
+<td>问了之后能不能继续用本地副本</td>
+</tr>
+<tr>
+<td>ETag 对应哪个请求头</td>
+<td><code>If-None-Match</code></td>
+</tr>
+<tr>
+<td>Last-Modified 对应哪个</td>
+<td><code>If-Modified-Since</code></td>
+</tr>
+<tr>
+<td>指纹不一样会怎样</td>
+<td>服务器回 200 + 新内容（实测 changed-v2）</td>
+</tr>
+<tr>
+<td>ETag 和 Last-Modified 谁优先</td>
+<td>本次未测，不下结论</td>
+</tr>
+</tbody></table>
+<h2 id="四、缓存键：URL-就是键"><a href="#四、缓存键：URL-就是键" class="headerlink" title="四、缓存键：URL 就是键"></a>四、缓存键：URL 就是键</h2><h3 id="1-实测：两个-query-是两份缓存"><a href="#1-实测：两个-query-是两份缓存" class="headerlink" title="1. 实测：两个 query 是两份缓存"></a>1. 实测：两个 query 是两份缓存</h3><pre class=" language-bash"><code class="language-bash">/v1.js?v<span class="token operator">=</span>1 <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>1次 <span class="token operator">|</span> transferSize<span class="token operator">=</span>0
 /v1.js?v<span class="token operator">=</span>2 <span class="token operator">|</span> 服务器收到<span class="token operator">=</span>1次 <span class="token operator">|</span> transferSize<span class="token operator">=</span>0</code></pre>
 <p>两个 URL 各自只被请求了 1 次、各自命中强缓存——<strong>它们是两份完全独立的缓存</strong>。</p>
-<p>这条直接决定了发版策略：</p>
-<ul>
+<h3 id="2-这条直接决定了发版策略"><a href="#2-这条直接决定了发版策略" class="headerlink" title="2. 这条直接决定了发版策略"></a>2. 这条直接决定了发版策略</h3><ul>
 <li><strong>改内容但不改 URL</strong> → 浏览器认为还是那个资源，走强缓存 → 用户永远拿不到新内容（现场一）</li>
 <li><strong>改内容同时改 URL</strong>（文件名加 hash、加版本号 query）→ 浏览器当作新资源 → 必然重新下载</li>
 </ul>
 <p>也就是说：<strong>「让用户拿到新版本」这件事，本质上不是缓存策略问题，而是 URL 设计问题。</strong></p>
-<h2 id="五、JS-视角-vs-服务器视角"><a href="#五、JS-视角-vs-服务器视角" class="headerlink" title="五、JS 视角 vs 服务器视角"></a>五、JS 视角 vs 服务器视角</h2><p>把两边看到的东西并排放，最容易误判的地方就清楚了：</p>
-<table>
+<h3 id="3-本节速查-2"><a href="#3-本节速查-2" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>缓存键是什么</td>
+<td>完整 URL（含 query）</td>
+</tr>
+<tr>
+<td><code>?v=1</code> 和 <code>?v=2</code> 是一份缓存吗</td>
+<td>不是，实测各自只请求 1 次</td>
+</tr>
+<tr>
+<td>改内容不改 URL 会怎样</td>
+<td>用户永远拿不到新版本</td>
+</tr>
+<tr>
+<td>怎么让用户拿到新版</td>
+<td>换 URL（文件名 hash / 版本号 query）</td>
+</tr>
+<tr>
+<td>这属于缓存问题还是 URL 问题</td>
+<td>URL 设计问题</td>
+</tr>
+</tbody></table>
+<h2 id="五、JS-视角-vs-服务器视角"><a href="#五、JS-视角-vs-服务器视角" class="headerlink" title="五、JS 视角 vs 服务器视角"></a>五、JS 视角 vs 服务器视角</h2><h3 id="1-两边看到的并排放"><a href="#1-两边看到的并排放" class="headerlink" title="1. 两边看到的并排放"></a>1. 两边看到的并排放</h3><table>
 <thead>
 <tr>
 <th>场景</th>
@@ -794,21 +899,105 @@
 <td>315</td>
 </tr>
 </tbody></table>
-<p><strong>四个场景 JS 拿到的都是 200。</strong> 所以「接口返回 200」不能证明它真的请求了服务器——你可能在吃本地副本。</p>
-<h2 id="六、实战：发版后用户为什么还是旧页面"><a href="#六、实战：发版后用户为什么还是旧页面" class="headerlink" title="六、实战：发版后用户为什么还是旧页面"></a>六、实战：发版后用户为什么还是旧页面</h2><p>机制层面只有一条规则：</p>
-<ul>
+<p><strong>四个场景 JS 拿到的都是 200。</strong>所以「接口返回 200」不能证明它真的请求了服务器——你可能在吃本地副本。</p>
+<h3 id="2-本节速查"><a href="#2-本节速查" class="headerlink" title="2. 本节速查"></a>2. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>JS 看到的 status 有几种</td>
+<td>只有 200</td>
+</tr>
+<tr>
+<td>强缓存命中时服务器收到什么</td>
+<td>什么都没收到</td>
+</tr>
+<tr>
+<td>协商命中时 transferSize</td>
+<td>300（只有响应头）</td>
+</tr>
+<tr>
+<td>重新下载时 transferSize</td>
+<td>315（响应头 + body）</td>
+</tr>
+<tr>
+<td>「返回 200」能证明请求了吗</td>
+<td>不能</td>
+</tr>
+</tbody></table>
+<h2 id="六、实战：发版后用户为什么还是旧页面"><a href="#六、实战：发版后用户为什么还是旧页面" class="headerlink" title="六、实战：发版后用户为什么还是旧页面"></a>六、实战：发版后用户为什么还是旧页面</h2><h3 id="1-机制层面只有一条规则"><a href="#1-机制层面只有一条规则" class="headerlink" title="1. 机制层面只有一条规则"></a>1. 机制层面只有一条规则</h3><ul>
 <li><strong>入口 HTML 不缓存</strong>：<code>Cache-Control: no-cache</code>（或 <code>max-age=0</code>）配 <code>ETag</code>，保证每次都问一次服务器，服务器说变了就换</li>
 <li><strong>带内容指纹的静态资源长期强缓存</strong>：<code>Cache-Control: max-age=31536000, immutable</code></li>
 </ul>
 <p>为什么必须这样分？因为 <strong>HTML 决定了页面去引用哪些带指纹的资源</strong>。HTML 一旦被强缓存，它就永远指向旧的指纹文件；反过来，指纹资源可以放心缓存一年，因为它一变，文件名就变了。</p>
 <p>至于「旧 HTML 引用了已被删除的 chunk 导致 404」「发布顺序怎么排」「动态加载兜底」「Service Worker 怎么更新」——这些属于发版方案，已经在另一篇里完整拆过，见文末相关阅读，本文不重复。</p>
-<h2 id="七、四个最容易搞混的概念"><a href="#七、四个最容易搞混的概念" class="headerlink" title="七、四个最容易搞混的概念"></a>七、四个最容易搞混的概念</h2><ol>
+<h3 id="2-本节速查-1"><a href="#2-本节速查-1" class="headerlink" title="2. 本节速查"></a>2. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>入口 HTML 怎么配</td>
+<td><code>no-cache</code>（或 <code>max-age=0</code>）+ <code>ETag</code></td>
+</tr>
+<tr>
+<td>指纹资源怎么配</td>
+<td><code>max-age=31536000, immutable</code></td>
+</tr>
+<tr>
+<td>为什么 HTML 不能强缓存</td>
+<td>它决定引用哪些指纹资源，一旦缓存就永远指向旧文件</td>
+</tr>
+<tr>
+<td>为什么指纹资源能缓存一年</td>
+<td>内容一变文件名就变，URL 变了就是新缓存</td>
+</tr>
+<tr>
+<td>发版顺序、chunk 404 兜底在哪篇</td>
+<td>见文末相关阅读</td>
+</tr>
+</tbody></table>
+<h2 id="七、四个最容易搞混的概念"><a href="#七、四个最容易搞混的概念" class="headerlink" title="七、四个最容易搞混的概念"></a>七、四个最容易搞混的概念</h2><h3 id="1-四条逐个澄清"><a href="#1-四条逐个澄清" class="headerlink" title="1. 四条逐个澄清"></a>1. 四条逐个澄清</h3><ol>
 <li><strong><code>no-cache</code> 不是不缓存</strong>，它是「每次必须验证」；<code>no-store</code> 才是不缓存（实测：二次请求不带条件头）。</li>
 <li><strong>强缓存命中 ≠ 304</strong>：强缓存命中时根本没有请求，304 是协商缓存的结果。</li>
 <li><strong>启发式缓存不是「可靠缓存」</strong>：它是浏览器在缺少显式新鲜度时的兜底推算，行为不可控，别依赖。</li>
 <li><strong>HTTP 缓存和 JS 侧存储是两层</strong>：Cookie / LocalStorage / SessionStorage 属于「应用数据存储」，和本文讲的 HTTP 缓存不是一回事（见相关阅读）。</li>
 </ol>
-<h2 id="八、工程建议"><a href="#八、工程建议" class="headerlink" title="八、工程建议"></a>八、工程建议</h2><ol>
+<h3 id="2-本节速查-2"><a href="#2-本节速查-2" class="headerlink" title="2. 本节速查"></a>2. 本节速查</h3><table>
+<thead>
+<tr>
+<th>说法</th>
+<th>对不对</th>
+<th>准确说法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>no-cache</code> = 不缓存</td>
+<td>错</td>
+<td>它是每次必须验证，副本照存</td>
+</tr>
+<tr>
+<td>强缓存命中就是 304</td>
+<td>错</td>
+<td>强缓存根本没请求，304 属于协商缓存</td>
+</tr>
+<tr>
+<td>启发式缓存可以用</td>
+<td>错</td>
+<td>行为不可控，永远显式写 <code>Cache-Control</code></td>
+</tr>
+<tr>
+<td>LocalStorage 也算 HTTP 缓存</td>
+<td>错</td>
+<td>那是应用数据存储，另一层</td>
+</tr>
+</tbody></table>
+<h2 id="八、工程建议"><a href="#八、工程建议" class="headerlink" title="八、工程建议"></a>八、工程建议</h2><h3 id="1-七条规矩"><a href="#1-七条规矩" class="headerlink" title="1. 七条规矩"></a>1. 七条规矩</h3><ol>
 <li><strong>入口 HTML</strong>：<code>Cache-Control: no-cache</code> + <code>ETag</code>，或 <code>max-age=0</code> + <code>ETag</code>。</li>
 <li><strong>带指纹的 JS / CSS / 图片</strong>：<code>Cache-Control: max-age=31536000, immutable</code>。</li>
 <li><strong>接口</strong>：按业务定；涉及敏感数据的用 <code>Cache-Control: no-store</code>。</li>
@@ -817,15 +1006,115 @@
 <li><strong>验证缓存行为时看 <code>transferSize</code> 和服务器日志</strong>，不要看 <code>response.status</code>（永远是 200）。</li>
 <li><strong>别用 <code>no-store</code> 当默认策略</strong>：它会让每次访问都完整重下，等于放弃缓存。</li>
 </ol>
-<h2 id="九、面试怎么答"><a href="#九、面试怎么答" class="headerlink" title="九、面试怎么答"></a>九、面试怎么答</h2><p>分三层：</p>
-<p><strong>第一层：两种缓存。</strong> 强缓存不发请求、直接用本地副本；协商缓存发条件请求，服务器回 304 用本地、回 200 重新下载。走哪条由新鲜度决定，版本对不对由验证器决定。</p>
-<p><strong>第二层：头部对照。</strong></p>
-<ul>
-<li>新鲜度：<code>Cache-Control: max-age</code> / <code>s-maxage</code> → <code>Expires</code> → 启发式（靠 <code>Last-Modified</code>）</li>
-<li>验证器：<code>ETag</code> ↔ <code>If-None-Match</code>；<code>Last-Modified</code> ↔ <code>If-Modified-Since</code></li>
-<li><code>no-cache</code> = 每次验证；<code>no-store</code> = 不缓存；<code>max-age=0</code> ≈ <code>no-cache</code>；<code>immutable</code> = 新鲜期内不验证</li>
-</ul>
-<p><strong>第三层：为什么与怎么用。</strong> 缓存键是 URL，所以「改内容不改 URL」用户就拿不到新版本——这才是发版问题的根因。工程上因此分成两档：入口 HTML 不缓存（<code>no-cache</code> + <code>ETag</code>），带指纹的静态资源长期强缓存（<code>max-age</code> + <code>immutable</code>）。再补一句：JS 层面永远看到 200，判断是否命中缓存要看 <code>transferSize</code> 和服务器日志——这句通常能直接拉开差距。</p>
+<h3 id="2-本节速查-3"><a href="#2-本节速查-3" class="headerlink" title="2. 本节速查"></a>2. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HTML 和指纹资源怎么配</td>
+<td>HTML 不缓存，指纹资源长期 immutable</td>
+</tr>
+<tr>
+<td>接口能缓存吗</td>
+<td>按业务定，敏感数据用 <code>no-store</code></td>
+</tr>
+<tr>
+<td>能不能不写缓存头</td>
+<td>不能，会触发启发式缓存</td>
+</tr>
+<tr>
+<td>怎么验证缓存是否生效</td>
+<td>看 <code>transferSize</code> + 服务器日志</td>
+</tr>
+<tr>
+<td><code>no-store</code> 能当默认吗</td>
+<td>不能，等于放弃缓存</td>
+</tr>
+</tbody></table>
+<h2 id="九、高频追问"><a href="#九、高频追问" class="headerlink" title="九、高频追问"></a>九、高频追问</h2><p><strong>Q1：强缓存和协商缓存到底差在哪？</strong></p>
+<p>差在「发不发请求」。强缓存命中时浏览器直接用本地副本，服务器一个请求都收不到；协商缓存必须发一个带 <code>If-None-Match</code> / <code>If-Modified-Since</code> 的请求，服务器回 304 就用本地、回 200 就重新下载。实测特征：强缓存 <code>transferSize=0</code>、服务器 1 次；协商缓存 <code>transferSize&gt;0</code>、服务器 2 次。</p>
+<p><strong>Q2：为什么 JS 永远看不到 304？</strong></p>
+<p>因为浏览器会把 304 和本地副本合并，然后交给 JS 一个完整的 200。实测二轮 JS 状态 11 行全是 200。所以判断有没有命中缓存要看 <code>performance.getEntriesByType('resource')</code> 里的 <code>transferSize</code>，不能看 <code>response.status</code>。</p>
+<p><strong>Q3：<code>no-cache</code> 和 <code>no-store</code> 有什么区别？</strong></p>
+<p><code>no-cache</code> 存副本，但每次必须先问服务器（实测第二轮带 <code>If-None-Match</code>，服务器回 304）；<code>no-store</code> 连副本都不存，第二轮<strong>不带任何条件头</strong>，服务器只能回 200 完整重发。一句话：<code>no-cache</code> 是「每次都要验证」，<code>no-store</code> 才是「不要缓存」。</p>
+<p><strong>Q4：<code>max-age=0</code> 和 <code>no-cache</code> 一样吗？</strong></p>
+<p>实测行为一致——都让第二轮带上 <code>If-None-Match</code>、服务器回 304。区别只在语义：<code>max-age=0</code> 表示「一出生就过期」，<code>no-cache</code> 表示「不许直接用，必须验证」。</p>
+<p><strong>Q5：什么缓存头都不写会怎样？</strong></p>
+<p>触发启发式缓存。实测只给 <code>Last-Modified</code>（30 天前）时，浏览器按「这个文件有多老」推算新鲜期，第二轮<strong>一个请求都没发</strong>。问题是这个行为由浏览器决定，你控制不了，所以工程上永远显式写 <code>Cache-Control</code>。</p>
+<p><strong>Q6：<code>ETag</code> 和 <code>Last-Modified</code> 同时存在时谁优先？</strong></p>
+<p>本次<strong>没有做这个对照实验</strong>，所以不下结论。规范里 <code>ETag</code> 的优先级更高，但浏览器实现和服务器实现都可能有差异，要用就得自己测一遍。</p>
+<p><strong>Q7：为什么改内容不改 URL，用户就拿不到新版？</strong></p>
+<p>因为缓存键就是 URL。实测 <code>/v1.js?v=1</code> 和 <code>/v1.js?v=2</code> 是两份完全独立的缓存（各自只请求 1 次）。所以「让用户拿到新版本」本质上是 URL 设计问题——换文件名 hash 或加版本号 query，比调缓存头更有效。</p>
+<p><strong>Q8：缓存到底存在哪？memory cache 还是 disk cache？</strong></p>
+<p>本次<strong>没有测</strong>，所以不给结论。只说明一点：这两者都影响「第二次打开页面有多快」，但不影响本文讲的强缓存 / 协商缓存判定逻辑。</p>
+<p><strong>Q9：<code>immutable</code> 有什么用？</strong></p>
+<p>它告诉浏览器「这个 URL 的内容永远不会变」。实测在新鲜期内它和普通 <code>max-age</code> 表现一样（不发请求），价值主要体现在用户手动刷新时倾向不去验证。本次没有测强制刷新下的行为，所以只给这条已验证的结论。</p>
+<p><strong>Q10：接口要不要缓存？</strong></p>
+<p>按业务定。纯静态的字典、配置类接口可以给 <code>max-age</code>；涉及用户隐私或实时性要求的用 <code>no-store</code>。关键是<strong>不要什么都不写</strong>——那会交给启发式缓存，行为不可控。</p>
+<h2 id="十、30-秒速答模板"><a href="#十、30-秒速答模板" class="headerlink" title="十、30 秒速答模板"></a>十、30 秒速答模板</h2><p><strong>「说一下浏览器缓存」按这四层答，每层一句：</strong></p>
+<ol>
+<li><strong>两种缓存</strong>：强缓存不发请求、直接用本地副本（实测 <code>transferSize=0</code>）；协商缓存发条件请求，服务器回 304 用本地、回 200 重新下载。</li>
+<li><strong>新鲜度决定走哪条</strong>：顺序是 <code>Cache-Control</code>（max-age / s-maxage）→ <code>Expires</code> → 启发式（靠 <code>Last-Modified</code>）；<code>no-cache</code> 是每次必须验证，<code>no-store</code> 才是不缓存，<code>max-age=0</code> 实测等同于 <code>no-cache</code>。</li>
+<li><strong>验证器决定版本</strong>：<code>ETag</code> ↔ <code>If-None-Match</code>，<code>Last-Modified</code> ↔ <code>If-Modified-Since</code>；指纹一样回 304，不一样回 200 换新内容。</li>
+<li><strong>缓存键是 URL</strong>：改内容不改 URL，用户就永远拿不到新版本；所以入口 HTML 用 <code>no-cache</code> + <code>ETag</code>，带指纹的资源用 <code>max-age</code> + <code>immutable</code>。再补一句：JS 永远看到 200，判断是否命中要看 <code>transferSize</code> 和服务器日志。</li>
+</ol>
+<p><strong>如果只能说一句话：</strong> 缓存不是一个开关，而是两个问题——「要不要问服务器」（新鲜度）和「问了能不能继续用」（验证器），而缓存键是 URL。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>我按你现在处在哪个阶段给建议，别一上来就背八个指令。</p>
+<table>
+<thead>
+<tr>
+<th>你的情况</th>
+<th>先做什么</th>
+<th>暂时别管</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>刚遇到「改了不生效」</td>
+<td>先确认 URL 变没变，再看响应头</td>
+<td>验证器、启发式</td>
+</tr>
+<tr>
+<td>在配生产环境</td>
+<td>HTML <code>no-cache</code> + 指纹资源 <code>immutable</code>，两条就够</td>
+<td><code>s-maxage</code>、<code>stale-while-revalidate</code></td>
+</tr>
+<tr>
+<td>在排查性能</td>
+<td>看 <code>transferSize</code> 判断到底命中了没有</td>
+<td>memory / disk cache</td>
+</tr>
+<tr>
+<td>在做发版方案</td>
+<td>记住「缓存键是 URL」，换 hash 优先</td>
+<td>微调缓存头</td>
+</tr>
+<tr>
+<td>在准备面试</td>
+<td>第二节的新鲜度顺序 + 第三节的验证器 + 第四节缓存键</td>
+<td>逐条背 11 行输出</td>
+</tr>
+</tbody></table>
+<p>两个我认为最值得带走的东西，不是结论，是习惯：</p>
+<table>
+<thead>
+<tr>
+<th>习惯</th>
+<th>这次救了我几次</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>结论先跑一遍再写</td>
+<td>想错两次：以为 <code>no-cache</code> 是不缓存；以为只给 <code>Last-Modified</code> 一定会每次都问</td>
+</tr>
+<tr>
+<td>客户端和服务器两边都看</td>
+<td>只看 JS 的 status 会得出「11 行全是 200，等于没缓存」的荒谬结论</td>
+</tr>
+</tbody></table>
+<p>第一条这次特别明显：我原本写的是「<code>no-cache</code> 就是不缓存」，跑完才发现第二轮它<strong>带着 <code>If-None-Match</code></strong>、服务器回 304——副本明明存着。另一条更意外：只给 <code>Last-Modified</code> 的那个资源，第二轮一个请求都没发。<strong>一个没跑过的缓存结论，比没有结论更危险</strong>，因为它会让你在排查时直接排除正确方向。</p>
 <h2 id="相关阅读"><a href="#相关阅读" class="headerlink" title="相关阅读"></a>相关阅读</h2><ul>
 <li><a href="/2026/120756965.html">前端发布新版本后页面不更新：缓存、发布顺序与刷新兜底的实测拆解</a> —— Cache-Control 三档行为、启发式缓存、304 真实开销、旧 HTML 引用已删除 chunk 的 404，以及发布顺序与 Service Worker 更新的完整方案</li>
 <li><a href="/2021/022546100.html">前端常用缓存方法</a> —— Cookie / LocalStorage / SessionStorage 这一层，和本文的 HTTP 缓存不是一回事</li>
@@ -1356,7 +1645,7 @@
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            JS 只有一条主线程在干活，它把「现在就能做的」立刻做完，把「等会儿再做的」放进两条队——微任务队（急事，插队优先）和宏任务队（普通排队）。 每做完一个宏任务，就把微任务队彻底清空（包括执行过程中新加进来的），再去取下一个宏任务；浏览器在这中间多一步渲染，Node 则换成自己的几个阶段。 本文在 Node 和无头浏览器里把同一批排序题各跑一遍，用真实输出讲清差异，包括两条反直觉结论：嵌套超过 5 层后 setTimeout(0) 每层要等 4 毫秒以上，而 100 轮 MessageChannel 只要 1 毫秒。
+                            JS 只有一条主线程在干活，它把「现在就能做的」立刻做完，把「等会儿再做的」丢进两条队——微任务队（急事，插队优先）和宏任务队（普通排队）。 本文在 Node v18.19.0 和无头 Chrome 158 里把同一批排序题各跑一遍，两边对照，所有顺序都来自真实输出。 包括两条我事先想错的结论：nextTick 不是任何时候都能插队；100 轮嵌套 setTimeout(0) 要 500ms，而 100 轮 MessageChannel 只要 1ms。
                         
                     </div>
                     <div class="publish-info">
@@ -1378,12 +1667,12 @@
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
-                        <span class="chip bg-color">前端面试</span>
-                    </a>
-                    
                     <a href="/tags/JavaScript/">
                         <span class="chip bg-color">JavaScript</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
                     </a>
                     
                     <a href="/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8E%9F%E7%90%86/">
@@ -1601,7 +1890,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">535.9k</span>&nbsp;字
+                class="white-color">546k</span>&nbsp;字
             
             
             

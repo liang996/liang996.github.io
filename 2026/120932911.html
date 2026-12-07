@@ -32,8 +32,8 @@
 
 <meta name="generator" content="Hexo 5.2.0">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
-<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"><link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+</head>
 
 
 
@@ -528,14 +528,14 @@
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    3.7k
+                    5.7k
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    14 分
+                    21 分
                 </div>
                 
 
@@ -551,60 +551,33 @@
         <div class="card-content article-card-content">
             <div id="articleContent">
                 <p><strong>一句话结论：BFC（Block Formatting Context，块级格式化上下文）不是一条 CSS 属性，而是渲染引擎给一块区域画的「独立记账范围」——这块区域内部的布局自己算，外面的浮动和 margin 进不来，里面的东西也漏不出去。你没法直接「设置」它，只能用某些声明去「触发」它。它真正解决三件事：包含浮动、挡住父子 margin 穿透、做两栏自适应；而它拦不住相邻兄弟的 margin 折叠（这条实测过，很多人记反了）。</strong></p>
-<p>先看三个几乎每个人都踩过的现场。</p>
-<p><strong>现场一：父元素高度塌成 0</strong></p>
-<pre class=" language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>parent<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+<p>先看三段最直觉的写法，它们几乎每个人都写过：</p>
+<pre class=" language-html"><code class="language-html"><span class="token comment" spellcheck="true">&lt;!-- 写法一：父元素高度塌成 0 --></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>parent<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>child<span class="token punctuation">"</span></span><span class="token style-attr language-css"><span class="token attr-name"> <span class="token attr-name">style</span></span><span class="token punctuation">="</span><span class="token attr-value"><span class="token property">float</span><span class="token punctuation">:</span>left<span class="token punctuation">;</span><span class="token property">width</span><span class="token punctuation">:</span><span class="token number">100</span>px<span class="token punctuation">;</span><span class="token property">height</span><span class="token punctuation">:</span><span class="token number">60</span>px</span><span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span></code></pre>
-<p><code>parent</code> 里只有一个浮动子元素，于是 <code>parent</code> 的高度变成 0，背景、边框全都不显示。</p>
-<p><strong>现场二：子元素的 margin 顶穿了父元素</strong></p>
-<pre class=" language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>parent<span class="token punctuation">"</span></span><span class="token style-attr language-css"><span class="token attr-name"> <span class="token attr-name">style</span></span><span class="token punctuation">="</span><span class="token attr-value"><span class="token property">background</span><span class="token punctuation">:</span><span class="token hexcode">#f5f5f5</span></span><span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+
+<span class="token comment" spellcheck="true">&lt;!-- 写法二：子元素的 margin 顶穿了父元素 --></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>parent<span class="token punctuation">"</span></span><span class="token style-attr language-css"><span class="token attr-name"> <span class="token attr-name">style</span></span><span class="token punctuation">="</span><span class="token attr-value"><span class="token property">background</span><span class="token punctuation">:</span><span class="token hexcode">#f5f5f5</span></span><span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>child<span class="token punctuation">"</span></span><span class="token style-attr language-css"><span class="token attr-name"> <span class="token attr-name">style</span></span><span class="token punctuation">="</span><span class="token attr-value"><span class="token property">height</span><span class="token punctuation">:</span><span class="token number">20</span>px<span class="token punctuation">;</span><span class="token property">margin-top</span><span class="token punctuation">:</span><span class="token number">30</span>px</span><span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span></code></pre>
-<p><code>child</code> 的 <code>margin-top: 30px</code> 没有把 <code>child</code> 往下推 30px，而是把<strong>整个 <code>parent</code> 一起往下推了 30px</strong>，<code>parent</code> 自己的高度只有 20px。</p>
-<p><strong>现场三：两栏布局被浮动盖住</strong></p>
-<pre class=" language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>wrap<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+
+<span class="token comment" spellcheck="true">&lt;!-- 写法三：两栏布局被浮动盖住 --></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>wrap<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>left<span class="token punctuation">"</span></span><span class="token style-attr language-css"><span class="token attr-name"> <span class="token attr-name">style</span></span><span class="token punctuation">="</span><span class="token attr-value"><span class="token property">float</span><span class="token punctuation">:</span>left<span class="token punctuation">;</span><span class="token property">width</span><span class="token punctuation">:</span><span class="token number">100</span>px<span class="token punctuation">;</span><span class="token property">height</span><span class="token punctuation">:</span><span class="token number">60</span>px</span><span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation">=</span><span class="token punctuation">"</span>right<span class="token punctuation">"</span></span><span class="token style-attr language-css"><span class="token attr-name"> <span class="token attr-name">style</span></span><span class="token punctuation">="</span><span class="token attr-value"><span class="token property">height</span><span class="token punctuation">:</span><span class="token number">60</span>px</span><span class="token punctuation">"</span></span><span class="token punctuation">></span></span>文字文字文字<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span></code></pre>
-<p><code>right</code> 没有被浮动挤开，它从 <code>left: 0</code> 开始、宽度占满 400px，文字直接压在浮动下面。</p>
-<p>这三个现场是同一个原因，也只有一个解法：<strong>让容器（或其中一个盒子）变成 BFC</strong>。</p>
-<p>为了不把结论写成口号，我写了一个探针页面，用无头浏览器把 32 种情形逐条量了一遍。<strong>下面所有数字都来自同一次真实运行的 <code>getBoundingClientRect()</code>，没有一条是凭印象写的</strong>：</p>
-<pre class=" language-bash"><code class="language-bash">ENV <span class="token operator">|</span> Mozilla/5.0 <span class="token punctuation">(</span>Windows NT 10.0<span class="token punctuation">;</span> Win64<span class="token punctuation">;</span> x64<span class="token punctuation">)</span> AppleWebKit/537.36 <span class="token punctuation">(</span>KHTML, like Gecko<span class="token punctuation">)</span> HeadlessChrome/158.0.0.0 Safari/537.36
-ENV <span class="token operator">|</span> 视口宽<span class="token operator">=</span>764
-01 相邻兄弟折叠 <span class="token operator">|</span> 间距<span class="token operator">=</span>20（两个 20px margin）
-02 BFC 阻止折叠 <span class="token operator">|</span> 间距<span class="token operator">=</span>20（第二个加了 overflow:hidden）
-03 父子塌陷 <span class="token operator">|</span> 父 top<span class="token operator">=</span>150 子 top<span class="token operator">=</span>150 父高<span class="token operator">=</span>20
-04 父是 BFC <span class="token operator">|</span> 父 top<span class="token operator">=</span>170 子 top<span class="token operator">=</span>200 父高<span class="token operator">=</span>50
-05 浮动塌陷 <span class="token operator">|</span> 父高<span class="token operator">=</span>0 子高<span class="token operator">=</span>60
-06 overflow:hidden <span class="token operator">|</span> 父高<span class="token operator">=</span>60
+<p>结果分别是：父高变成 0、背景边框全不显示；子元素的 30px margin 把整个父元素一起往下推；右栏从 <code>left: 0</code> 开始、宽度吃满 400px，文字直接压在浮动下面。</p>
+<p>它们错在哪？不是错在「CSS 写错了」，而是错在<strong>把浮动和 margin 当成了普通流里的东西，以为它们会老实待在容器内部</strong>。实际上普通文档流是「大通铺」——所有块级盒子排在一起，谁的 margin、谁的浮动都互相影响。</p>
+<p>所以这一类布局事故，本质上都在回答同一个问题：<strong>这块区域的布局，到底由谁负责记账。</strong></p>
+<p>为了不把结论写成口号，我写了一个探针页面，用无头浏览器把 32 种情形逐条量了一遍。文中所有数字都来自同一次真实运行的 <code>getBoundingClientRect()</code>，没有一条是凭印象写的，包括一条我事先也想错的。跑出来的关键几行先摆在这里：</p>
+<pre class=" language-bash"><code class="language-bash">05 浮动塌陷        <span class="token operator">|</span> 父高<span class="token operator">=</span>0 子高<span class="token operator">=</span>60
 07 display:flow-root <span class="token operator">|</span> 父高<span class="token operator">=</span>60
-07b clearfix::after <span class="token operator">|</span> 父高<span class="token operator">=</span>60
-08 未隔离 <span class="token operator">|</span> 右栏 left<span class="token operator">=</span>0 宽<span class="token operator">=</span>400 左浮动宽<span class="token operator">=</span>100
-09 右栏是 BFC <span class="token operator">|</span> 右栏 left<span class="token operator">=</span>100 宽<span class="token operator">=</span>300
-10 BFC 内部仍折叠 <span class="token operator">|</span> 间距<span class="token operator">=</span>20
-11 flex 容器内 <span class="token operator">|</span> 间距<span class="token operator">=</span>40
-12 overflow:hidden 裁剪 <span class="token operator">|</span> clientHeight<span class="token operator">=</span>40 scrollHeight<span class="token operator">=</span>120 overflow<span class="token operator">=</span>hidden
-13 flow-root 不裁剪 <span class="token operator">|</span> clientHeight<span class="token operator">=</span>40 scrollHeight<span class="token operator">=</span>120 overflow<span class="token operator">=</span>visible
-14 矩阵 overflow:visible     <span class="token operator">|</span> 父高<span class="token operator">=</span>0 <span class="token operator">|</span> 塌陷<span class="token punctuation">(</span>子top-父top<span class="token operator">=</span>0<span class="token punctuation">)</span>
-14 矩阵 overflow:hidden      <span class="token operator">|</span> 包含浮动 <span class="token operator">|</span> 不塌陷
-14 矩阵 overflow:auto        <span class="token operator">|</span> 包含浮动 <span class="token operator">|</span> 不塌陷
-14 矩阵 overflow:scroll      <span class="token operator">|</span> 父高<span class="token operator">=</span>75 <span class="token operator">|</span> 不塌陷
-14 矩阵 display:flow-root    <span class="token operator">|</span> 包含浮动 <span class="token operator">|</span> 不塌陷
-14 矩阵 display:inline-block <span class="token operator">|</span> 包含浮动 <span class="token operator">|</span> 不塌陷
-14 矩阵 float:left           <span class="token operator">|</span> 包含浮动 <span class="token operator">|</span> 不塌陷
-14 矩阵 position:absolute    <span class="token operator">|</span> 包含浮动 <span class="token operator">|</span> 不塌陷
-14 矩阵 display:flex         <span class="token operator">|</span> 包含浮动 <span class="token operator">|</span> 不塌陷
-14 矩阵 display:grid         <span class="token operator">|</span> 包含浮动 <span class="token operator">|</span> 不塌陷
-14 矩阵 contain:layout       <span class="token operator">|</span> 包含浮动 <span class="token operator">|</span> 不塌陷</code></pre>
-<p>第二组补测，专门用来验证「怎么才能真的阻止相邻兄弟折叠」：</p>
-<pre class=" language-bash"><code class="language-bash">15 包进 BFC 容器 <span class="token operator">|</span> 第一段底到容器顶<span class="token operator">=</span>20 容器顶到子顶<span class="token operator">=</span>20 视觉总间距<span class="token operator">=</span>40
-16 父加 border-top <span class="token operator">|</span> 子top-父top<span class="token operator">=</span>31 父高<span class="token operator">=</span>51
-17 父加 padding-top <span class="token operator">|</span> 子top-父top<span class="token operator">=</span>31 父高<span class="token operator">=</span>51
-18 BFC 内部 <span class="token operator">|</span> 子1顶-父顶<span class="token operator">=</span>30 子2顶-子1底<span class="token operator">=</span>30 父高<span class="token operator">=</span>100
-19 两个 BFC 兄弟 <span class="token operator">|</span> 间距<span class="token operator">=</span>20
-20 空 BFC 分隔 <span class="token operator">|</span> 第一段底到分隔顶<span class="token operator">=</span>20 分隔顶到第二段顶<span class="token operator">=</span>20 视觉总间距<span class="token operator">=</span>40</code></pre>
-<p>第 02 行和第 19 行是我最想让你记住的：<strong>它们推翻了一条流传很广的说法</strong>。下面第四节专门讲。</p>
+03 父子塌陷        <span class="token operator">|</span> 父 top<span class="token operator">=</span>150 子 top<span class="token operator">=</span>150 父高<span class="token operator">=</span>20
+04 父是 BFC        <span class="token operator">|</span> 父 top<span class="token operator">=</span>170 子 top<span class="token operator">=</span>200 父高<span class="token operator">=</span>50
+02 BFC 阻止折叠    <span class="token operator">|</span> 间距<span class="token operator">=</span>20（第二个加了 overflow:hidden）
+19 两个 BFC 兄弟   <span class="token operator">|</span> 间距<span class="token operator">=</span>20</code></pre>
+<p>最后两行是我最想让你记住的：<strong>给其中一个兄弟加 <code>overflow: hidden</code> 之后，间距还是 20</strong>；<strong>两个兄弟都是 BFC，间距依然是 20</strong>。也就是说「BFC 能阻止相邻兄弟 margin 折叠」这条流传很广的说法，实测是错的。它管的是父子，不是兄弟。</p>
 <blockquote>
 <p>本文只讨论 BFC 本身的行为边界，不做浏览器兼容性对比，也不涉及任何 CSS 框架的实现细节。</p>
 </blockquote>
@@ -645,7 +618,74 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
 <p><strong>BFC 是渲染结果，不是 CSS 属性。</strong></p>
 </blockquote>
 <p>你写不出 <code>bfc: true</code> 这种东西。你能做的是<strong>用某些声明去触发它</strong>——写完这些声明之后，渲染引擎才会把这个盒子当成一个独立记账范围。</p>
-<h2 id="二、怎么触发（实测矩阵）"><a href="#二、怎么触发（实测矩阵）" class="headerlink" title="二、怎么触发（实测矩阵）"></a>二、怎么触发（实测矩阵）</h2><p>我把 11 种常见声明逐个套到容器上，分别量两件事：<strong>能不能包含浮动</strong>（父高是否等于浮动的 60）、<strong>能不能挡住父子 margin 穿透</strong>（子 top 减父 top 是否等于 30）。</p>
+<h3 id="4-完整探针输出（32-种情形）"><a href="#4-完整探针输出（32-种情形）" class="headerlink" title="4. 完整探针输出（32 种情形）"></a>4. 完整探针输出（32 种情形）</h3><p>后面每一节都会引用这里的行号：</p>
+<pre class=" language-bash"><code class="language-bash">ENV <span class="token operator">|</span> Mozilla/5.0 <span class="token punctuation">(</span>Windows NT 10.0<span class="token punctuation">;</span> Win64<span class="token punctuation">;</span> x64<span class="token punctuation">)</span> AppleWebKit/537.36 <span class="token punctuation">(</span>KHTML, like Gecko<span class="token punctuation">)</span> HeadlessChrome/158.0.0.0 Safari/537.36
+ENV <span class="token operator">|</span> 视口宽<span class="token operator">=</span>764
+01 相邻兄弟折叠 <span class="token operator">|</span> 间距<span class="token operator">=</span>20（两个 20px margin）
+02 BFC 阻止折叠 <span class="token operator">|</span> 间距<span class="token operator">=</span>20（第二个加了 overflow:hidden）
+03 父子塌陷 <span class="token operator">|</span> 父 top<span class="token operator">=</span>150 子 top<span class="token operator">=</span>150 父高<span class="token operator">=</span>20
+04 父是 BFC <span class="token operator">|</span> 父 top<span class="token operator">=</span>170 子 top<span class="token operator">=</span>200 父高<span class="token operator">=</span>50
+05 浮动塌陷 <span class="token operator">|</span> 父高<span class="token operator">=</span>0 子高<span class="token operator">=</span>60
+06 overflow:hidden <span class="token operator">|</span> 父高<span class="token operator">=</span>60
+07 display:flow-root <span class="token operator">|</span> 父高<span class="token operator">=</span>60
+07b clearfix::after <span class="token operator">|</span> 父高<span class="token operator">=</span>60
+08 未隔离 <span class="token operator">|</span> 右栏 left<span class="token operator">=</span>0 宽<span class="token operator">=</span>400 左浮动宽<span class="token operator">=</span>100
+09 右栏是 BFC <span class="token operator">|</span> 右栏 left<span class="token operator">=</span>100 宽<span class="token operator">=</span>300
+10 BFC 内部仍折叠 <span class="token operator">|</span> 间距<span class="token operator">=</span>20
+11 flex 容器内 <span class="token operator">|</span> 间距<span class="token operator">=</span>40
+12 overflow:hidden 裁剪 <span class="token operator">|</span> clientHeight<span class="token operator">=</span>40 scrollHeight<span class="token operator">=</span>120 overflow<span class="token operator">=</span>hidden
+13 flow-root 不裁剪 <span class="token operator">|</span> clientHeight<span class="token operator">=</span>40 scrollHeight<span class="token operator">=</span>120 overflow<span class="token operator">=</span>visible
+14 矩阵 overflow:visible     <span class="token operator">|</span> 父高<span class="token operator">=</span>0 <span class="token operator">|</span> 塌陷<span class="token punctuation">(</span>子top-父top<span class="token operator">=</span>0<span class="token punctuation">)</span>
+14 矩阵 overflow:hidden      <span class="token operator">|</span> 包含浮动 <span class="token operator">|</span> 不塌陷
+14 矩阵 overflow:auto        <span class="token operator">|</span> 包含浮动 <span class="token operator">|</span> 不塌陷
+14 矩阵 overflow:scroll      <span class="token operator">|</span> 父高<span class="token operator">=</span>75 <span class="token operator">|</span> 不塌陷
+14 矩阵 display:flow-root    <span class="token operator">|</span> 包含浮动 <span class="token operator">|</span> 不塌陷
+14 矩阵 display:inline-block <span class="token operator">|</span> 包含浮动 <span class="token operator">|</span> 不塌陷
+14 矩阵 float:left           <span class="token operator">|</span> 包含浮动 <span class="token operator">|</span> 不塌陷
+14 矩阵 position:absolute    <span class="token operator">|</span> 包含浮动 <span class="token operator">|</span> 不塌陷
+14 矩阵 display:flex         <span class="token operator">|</span> 包含浮动 <span class="token operator">|</span> 不塌陷
+14 矩阵 display:grid         <span class="token operator">|</span> 包含浮动 <span class="token operator">|</span> 不塌陷
+14 矩阵 contain:layout       <span class="token operator">|</span> 包含浮动 <span class="token operator">|</span> 不塌陷</code></pre>
+<p>第二组补测，专门用来验证「怎么才能真的阻止相邻兄弟折叠」：</p>
+<pre class=" language-bash"><code class="language-bash">15 包进 BFC 容器 <span class="token operator">|</span> 第一段底到容器顶<span class="token operator">=</span>20 容器顶到子顶<span class="token operator">=</span>20 视觉总间距<span class="token operator">=</span>40
+16 父加 border-top <span class="token operator">|</span> 子top-父top<span class="token operator">=</span>31 父高<span class="token operator">=</span>51
+17 父加 padding-top <span class="token operator">|</span> 子top-父top<span class="token operator">=</span>31 父高<span class="token operator">=</span>51
+18 BFC 内部 <span class="token operator">|</span> 子1顶-父顶<span class="token operator">=</span>30 子2顶-子1底<span class="token operator">=</span>30 父高<span class="token operator">=</span>100
+19 两个 BFC 兄弟 <span class="token operator">|</span> 间距<span class="token operator">=</span>20
+20 空 BFC 分隔 <span class="token operator">|</span> 第一段底到分隔顶<span class="token operator">=</span>20 分隔顶到第二段顶<span class="token operator">=</span>20 视觉总间距<span class="token operator">=</span>40</code></pre>
+<h3 id="5-本节速查"><a href="#5-本节速查" class="headerlink" title="5. 本节速查"></a>5. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BFC 是什么</td>
+<td>渲染引擎给一块区域画的独立记账范围</td>
+</tr>
+<tr>
+<td>BFC 是 CSS 属性吗</td>
+<td>不是，是渲染结果，只能用声明触发</td>
+</tr>
+<tr>
+<td>单间内部怎么排</td>
+<td>自己算：垂直排列 + 相邻 margin 折叠</td>
+</tr>
+<tr>
+<td>边界规则</td>
+<td>外面的进不来，里面的漏不出去</td>
+</tr>
+<tr>
+<td>三条内部规则</td>
+<td>垂直排列折叠、高度含浮动、边界隔离</td>
+</tr>
+<tr>
+<td>探针环境</td>
+<td>HeadlessChrome 158.0.0.0，视口宽 764，32 种情形</td>
+</tr>
+</tbody></table>
+<h2 id="二、怎么触发（实测矩阵）"><a href="#二、怎么触发（实测矩阵）" class="headerlink" title="二、怎么触发（实测矩阵）"></a>二、怎么触发（实测矩阵）</h2><h3 id="1-11-种声明逐个量"><a href="#1-11-种声明逐个量" class="headerlink" title="1. 11 种声明逐个量"></a>1. 11 种声明逐个量</h3><p>我把 11 种常见声明逐个套到容器上，分别量两件事：<strong>能不能包含浮动</strong>（父高是否等于浮动的 60）、<strong>能不能挡住父子 margin 穿透</strong>（子 top 减父 top 是否等于 30）。</p>
 <table>
 <thead>
 <tr>
@@ -722,11 +762,42 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
 <td>现代方案，布局隔离</td>
 </tr>
 </tbody></table>
-<p>两点要读准：</p>
-<ul>
+<h3 id="2-两点要读准"><a href="#2-两点要读准" class="headerlink" title="2. 两点要读准"></a>2. 两点要读准</h3><ul>
 <li><strong><code>overflow: visible</code> 是唯一的反例</strong>——它是默认值，不触发 BFC。所以「什么都不写」就是没有 BFC。</li>
 <li>严格来说 <code>display: flex</code> / <code>grid</code> 建立的是<strong>各自的格式化上下文</strong>（flex formatting context / grid formatting context），不是 BFC；但从「包含浮动 + 边界隔离」这两个效果看，它们和 BFC 一样，所以工程上可以同等对待。面试里把「flex item 才是 BFC、父容器不是」这类说法说死之前，最好先自己量一遍。</li>
 </ul>
+<h3 id="3-本节速查"><a href="#3-本节速查" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>默认值触发 BFC 吗</td>
+<td>不触发，<code>overflow: visible</code> 是唯一反例</td>
+</tr>
+<tr>
+<td>首选哪个声明</td>
+<td><code>display: flow-root</code>（无副作用）</td>
+</tr>
+<tr>
+<td><code>overflow: hidden</code> 有什么代价</td>
+<td>会裁剪溢出内容</td>
+</tr>
+<tr>
+<td><code>overflow: scroll</code> 实测父高</td>
+<td>75（60 + 15 滚动条占位）</td>
+</tr>
+<tr>
+<td>flex / grid 算 BFC 吗</td>
+<td>严格说不是，但效果同样隔离</td>
+</tr>
+<tr>
+<td>一共量了几种声明</td>
+<td>11 种</td>
+</tr>
+</tbody></table>
 <h2 id="三、它解决的三个问题（逐个带实测）"><a href="#三、它解决的三个问题（逐个带实测）" class="headerlink" title="三、它解决的三个问题（逐个带实测）"></a>三、它解决的三个问题（逐个带实测）</h2><h3 id="1-包含浮动，治好高度塌陷"><a href="#1-包含浮动，治好高度塌陷" class="headerlink" title="1. 包含浮动，治好高度塌陷"></a>1. 包含浮动，治好高度塌陷</h3><pre class=" language-bash"><code class="language-bash">05 浮动塌陷       <span class="token operator">|</span> 父高<span class="token operator">=</span>0  子高<span class="token operator">=</span>60
 06 overflow:hidden <span class="token operator">|</span> 父高<span class="token operator">=</span>60
 07 display:flow-root <span class="token operator">|</span> 父高<span class="token operator">=</span>60
@@ -744,8 +815,36 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
 <p>给父加 <code>border-top: 1px</code> 或 <code>padding-top: 1px</code>，子的 margin 同样穿不出去（1 + 30 = 31）。这是最省事的写法，代价是父容器多了 1px。</p>
 <h3 id="3-做两栏自适应"><a href="#3-做两栏自适应" class="headerlink" title="3. 做两栏自适应"></a>3. 做两栏自适应</h3><pre class=" language-bash"><code class="language-bash">08 未隔离      <span class="token operator">|</span> 右栏 left<span class="token operator">=</span>0   宽<span class="token operator">=</span>400  左浮动宽<span class="token operator">=</span>100
 09 右栏是 BFC  <span class="token operator">|</span> 右栏 left<span class="token operator">=</span>100 宽<span class="token operator">=</span>300</code></pre>
-<p>右栏不是 BFC 时，它从 <code>left: 0</code> 开始、宽度吃满 400px，<strong>整块压在浮动下面</strong>（第 08 行）。<br>给右栏加 <code>overflow: hidden</code> 之后，它自动让出浮动占的 100px：<code>left: 100</code>、宽度 <code>300</code>（第 09 行）。</p>
+<p>右栏不是 BFC 时，它从 <code>left: 0</code> 开始、宽度吃满 400px，<strong>整块压在浮动下面</strong>（第 08 行）。给右栏加 <code>overflow: hidden</code> 之后，它自动让出浮动占的 100px：<code>left: 100</code>、宽度 <code>300</code>（第 09 行）。</p>
 <p>这就是「左固定、右自适应」最经典的无 flex 写法。</p>
+<h3 id="4-本节速查"><a href="#4-本节速查" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>高度塌陷怎么治</td>
+<td>触发 BFC，父高从 0 变 60</td>
+</tr>
+<tr>
+<td>父子 margin 穿透怎么治</td>
+<td>父触发 BFC，或父加 1px border/padding</td>
+</tr>
+<tr>
+<td>两栏自适应怎么做</td>
+<td>右栏触发 BFC，自动让出浮动宽度</td>
+</tr>
+<tr>
+<td>右栏是 BFC 后宽多少</td>
+<td>实测 left=100、宽=300</td>
+</tr>
+<tr>
+<td>加 1px border 的实测</td>
+<td>子 top − 父 top = 31，父高 51</td>
+</tr>
+</tbody></table>
 <h2 id="四、它拦不住的事（最容易记错的地方）"><a href="#四、它拦不住的事（最容易记错的地方）" class="headerlink" title="四、它拦不住的事（最容易记错的地方）"></a>四、它拦不住的事（最容易记错的地方）</h2><h3 id="1-❌-BFC-拦不住相邻兄弟的-margin-折叠"><a href="#1-❌-BFC-拦不住相邻兄弟的-margin-折叠" class="headerlink" title="1. ❌ BFC 拦不住相邻兄弟的 margin 折叠"></a>1. ❌ BFC 拦不住相邻兄弟的 margin 折叠</h3><p>流传很广的说法是「给其中一个兄弟加 <code>overflow: hidden</code> 就能阻止折叠」。<strong>实测不行</strong>：</p>
 <pre class=" language-bash"><code class="language-bash">01 相邻兄弟折叠   <span class="token operator">|</span> 间距<span class="token operator">=</span>20（两个 20px margin）
 02 BFC 阻止折叠   <span class="token operator">|</span> 间距<span class="token operator">=</span>20（第二个加了 overflow:hidden）
@@ -758,7 +857,7 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
 <p>原因在规范里写得很清楚：BFC 元素「不与它的<strong>在流子元素</strong>折叠」，管的是<strong>父子</strong>关系；相邻兄弟之间的折叠只有浮动、绝对定位这类<strong>脱离文档流</strong>的盒子才不会发生。<strong>BFC 本身还在文档流里，所以照样折叠。</strong></p>
 <h3 id="2-❌-BFC-内部的相邻-margin-照样折叠"><a href="#2-❌-BFC-内部的相邻-margin-照样折叠" class="headerlink" title="2. ❌ BFC 内部的相邻 margin 照样折叠"></a>2. ❌ BFC 内部的相邻 margin 照样折叠</h3><pre class=" language-bash"><code class="language-bash">10 BFC 内部仍折叠 <span class="token operator">|</span> 间距<span class="token operator">=</span>20
 18 BFC 内部 <span class="token operator">|</span> 子1顶-父顶<span class="token operator">=</span>30 子2顶-子1底<span class="token operator">=</span>30 父高<span class="token operator">=</span>100</code></pre>
-<p>BFC 只隔离内外，<strong>不改变内部规则</strong>（第一节的三条内部规则里，第一条就是「相邻 margin 折叠」）。<br>第 18 行还能看出另一件事：父高 = 30 + 20 + 30 + 20 = <strong>100</strong>，两个 margin 都在容器内部被正确计算了。</p>
+<p>BFC 只隔离内外，<strong>不改变内部规则</strong>（第一节的三条内部规则里，第一条就是「相邻 margin 折叠」）。第 18 行还能看出另一件事：父高 = 30 + 20 + 30 + 20 = <strong>100</strong>，两个 margin 都在容器内部被正确计算了。</p>
 <h3 id="3-✅-真正能阻止相邻兄弟折叠的三种做法"><a href="#3-✅-真正能阻止相邻兄弟折叠的三种做法" class="headerlink" title="3. ✅ 真正能阻止相邻兄弟折叠的三种做法"></a>3. ✅ 真正能阻止相邻兄弟折叠的三种做法</h3><pre class=" language-bash"><code class="language-bash">15 包进 BFC 容器 <span class="token operator">|</span> 第一段底到容器顶<span class="token operator">=</span>20 容器顶到子顶<span class="token operator">=</span>20 视觉总间距<span class="token operator">=</span>40
 20 空 BFC 分隔   <span class="token operator">|</span> 第一段底到分隔顶<span class="token operator">=</span>20 分隔顶到第二段顶<span class="token operator">=</span>20 视觉总间距<span class="token operator">=</span>40
 11 flex 容器内   <span class="token operator">|</span> 间距<span class="token operator">=</span>40</code></pre>
@@ -768,7 +867,39 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
 <li><strong>把父容器改成 flex / grid</strong>（第 11 行）：flex 容器内相邻 margin 不折叠，间距 <strong>40</strong></li>
 </ul>
 <p>三种都能用，工程上我更推荐第三种——用 flex/grid 布局，而不是为了凑 40px 去插一个空 div。</p>
-<h2 id="五、触发方式的副作用对比（该选哪个）"><a href="#五、触发方式的副作用对比（该选哪个）" class="headerlink" title="五、触发方式的副作用对比（该选哪个）"></a>五、触发方式的副作用对比（该选哪个）</h2><table>
+<h3 id="4-本节速查-1"><a href="#4-本节速查-1" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BFC 能阻止兄弟 margin 折叠吗</td>
+<td>不能，实测第 02、19 行都是 20</td>
+</tr>
+<tr>
+<td>它管的是什么关系</td>
+<td>父子（在流子元素），不是兄弟</td>
+</tr>
+<tr>
+<td>BFC 内部还会折叠吗</td>
+<td>会，第 10、18 行</td>
+</tr>
+<tr>
+<td>真正能阻止的三种做法</td>
+<td>包进 BFC 容器 / 插空 BFC 分隔 / 父容器改 flex 或 grid</td>
+</tr>
+<tr>
+<td>三种做法的实测间距</td>
+<td>都是 40</td>
+</tr>
+<tr>
+<td>工程上推荐哪种</td>
+<td>父容器改 flex / grid</td>
+</tr>
+</tbody></table>
+<h2 id="五、触发方式的副作用对比（该选哪个）"><a href="#五、触发方式的副作用对比（该选哪个）" class="headerlink" title="五、触发方式的副作用对比（该选哪个）"></a>五、触发方式的副作用对比（该选哪个）</h2><h3 id="1-对照表"><a href="#1-对照表" class="headerlink" title="1. 对照表"></a>1. 对照表</h3><table>
 <thead>
 <tr>
 <th>写法</th>
@@ -835,8 +966,7 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
 <td>视项目而定</td>
 </tr>
 </tbody></table>
-<p>「裁剪」这一条实测过：</p>
-<pre class=" language-bash"><code class="language-bash">12 overflow:hidden 裁剪 <span class="token operator">|</span> clientHeight<span class="token operator">=</span>40 scrollHeight<span class="token operator">=</span>120 overflow<span class="token operator">=</span>hidden
+<h3 id="2-「裁剪」这一条实测过"><a href="#2-「裁剪」这一条实测过" class="headerlink" title="2. 「裁剪」这一条实测过"></a>2. 「裁剪」这一条实测过</h3><pre class=" language-bash"><code class="language-bash">12 overflow:hidden 裁剪 <span class="token operator">|</span> clientHeight<span class="token operator">=</span>40 scrollHeight<span class="token operator">=</span>120 overflow<span class="token operator">=</span>hidden
 13 flow-root 不裁剪    <span class="token operator">|</span> clientHeight<span class="token operator">=</span>40 scrollHeight<span class="token operator">=</span>120 overflow<span class="token operator">=</span>visible</code></pre>
 <p>同样是「容器高 40、内容高 120」：</p>
 <ul>
@@ -844,8 +974,35 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
 <li><code>display: flow-root</code> 的容器 <code>overflow</code> 计算值是 <code>visible</code>，<strong>超出部分照常显示</strong></li>
 </ul>
 <p>所以用 <code>overflow: hidden</code> 触发 BFC 时一定要想清楚：<strong>你是不是真的想裁掉溢出的内容</strong>（比如下拉菜单、tooltip、绝对定位的角标）。</p>
-<h2 id="六、clearfix-还要不要写"><a href="#六、clearfix-还要不要写" class="headerlink" title="六、clearfix 还要不要写"></a>六、clearfix 还要不要写</h2><p>传统写法：</p>
-<pre class=" language-css"><code class="language-css"><span class="token selector"><span class="token class">.clearfix</span><span class="token pseudo-element">::after</span> </span><span class="token punctuation">{</span>
+<h3 id="3-本节速查-1"><a href="#3-本节速查-1" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>首选写法</td>
+<td><code>display: flow-root</code>，零副作用</td>
+</tr>
+<tr>
+<td><code>overflow: hidden</code> 的副作用</td>
+<td>裁剪溢出内容</td>
+</tr>
+<tr>
+<td><code>overflow: scroll</code> 的副作用</td>
+<td>恒定滚动条，父高 60 → 75</td>
+</tr>
+<tr>
+<td>flow-root 会裁剪吗</td>
+<td>不会，<code>overflow</code> 计算值是 <code>visible</code></td>
+</tr>
+<tr>
+<td>哪些写法不推荐</td>
+<td><code>float</code>、<code>position: absolute</code>、<code>inline-block</code></td>
+</tr>
+</tbody></table>
+<h2 id="六、clearfix-还要不要写"><a href="#六、clearfix-还要不要写" class="headerlink" title="六、clearfix 还要不要写"></a>六、clearfix 还要不要写</h2><h3 id="1-传统写法与实测"><a href="#1-传统写法与实测" class="headerlink" title="1. 传统写法与实测"></a>1. 传统写法与实测</h3><pre class=" language-css"><code class="language-css"><span class="token selector"><span class="token class">.clearfix</span><span class="token pseudo-element">::after</span> </span><span class="token punctuation">{</span>
   <span class="token property">content</span><span class="token punctuation">:</span> <span class="token string">''</span><span class="token punctuation">;</span>
   <span class="token property">display</span><span class="token punctuation">:</span> block<span class="token punctuation">;</span>
   <span class="token property">clear</span><span class="token punctuation">:</span> both<span class="token punctuation">;</span>
@@ -853,13 +1010,36 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
 <p>实测它和 <code>flow-root</code> 效果一样：</p>
 <pre class=" language-bash"><code class="language-bash">07  display:flow-root <span class="token operator">|</span> 父高<span class="token operator">=</span>60
 07b clearfix::after   <span class="token operator">|</span> 父高<span class="token operator">=</span>60</code></pre>
-<p>但两者性质不同：</p>
-<ul>
+<h3 id="2-但两者性质不同"><a href="#2-但两者性质不同" class="headerlink" title="2. 但两者性质不同"></a>2. 但两者性质不同</h3><ul>
 <li><code>clearfix</code> 是<strong>补丁</strong>：在容器末尾插一个看不见的块去「撑住」高度，容器本身还是普通流</li>
 <li><code>flow-root</code> 是<strong>声明</strong>：直接让容器变成独立记账范围</li>
 </ul>
 <p>结论：<strong>新项目用 <code>display: flow-root</code>；老项目为了兼容或已有约定，继续用 clearfix 也没问题</strong>，关键是团队里别混着来。</p>
-<h2 id="七、常见误区清单"><a href="#七、常见误区清单" class="headerlink" title="七、常见误区清单"></a>七、常见误区清单</h2><table>
+<h3 id="3-本节速查-2"><a href="#3-本节速查-2" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>clearfix 实测有效吗</td>
+<td>有效，父高 60，和 flow-root 一样</td>
+</tr>
+<tr>
+<td>两者性质差别</td>
+<td>clearfix 是补丁，flow-root 是声明</td>
+</tr>
+<tr>
+<td>新项目用哪个</td>
+<td><code>display: flow-root</code></td>
+</tr>
+<tr>
+<td>老项目呢</td>
+<td>继续 clearfix 可以，别混用</td>
+</tr>
+</tbody></table>
+<h2 id="七、常见误区清单"><a href="#七、常见误区清单" class="headerlink" title="七、常见误区清单"></a>七、常见误区清单</h2><h3 id="1-六条误区逐条实测"><a href="#1-六条误区逐条实测" class="headerlink" title="1. 六条误区逐条实测"></a>1. 六条误区逐条实测</h3><table>
 <thead>
 <tr>
 <th>误区</th>
@@ -891,22 +1071,146 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
 <td>✅ 这条是对的（第 03 → 04 行）</td>
 </tr>
 </tbody></table>
-<h2 id="八、工程建议"><a href="#八、工程建议" class="headerlink" title="八、工程建议"></a>八、工程建议</h2><ol>
+<h3 id="2-本节速查"><a href="#2-本节速查" class="headerlink" title="2. 本节速查"></a>2. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>最常见的错误说法</td>
+<td>BFC 能阻止兄弟 margin 折叠</td>
+</tr>
+<tr>
+<td>第二常见的</td>
+<td><code>overflow: hidden</code> 就是 BFC</td>
+</tr>
+<tr>
+<td>哪条误区是对的</td>
+<td>父元素加 BFC 能挡住父子穿透</td>
+</tr>
+<tr>
+<td>一共几条误区</td>
+<td>6 条，5 错 1 对</td>
+</tr>
+</tbody></table>
+<h2 id="八、工程建议"><a href="#八、工程建议" class="headerlink" title="八、工程建议"></a>八、工程建议</h2><h3 id="1-五条规矩"><a href="#1-五条规矩" class="headerlink" title="1. 五条规矩"></a>1. 五条规矩</h3><ol>
 <li><strong>默认用 <code>display: flow-root</code></strong>：想清楚意图、零副作用，一行声明搞定。</li>
 <li><strong>需要裁剪时才用 <code>overflow: hidden</code></strong>：先问自己「溢出内容被裁掉可以接受吗」。</li>
 <li><strong>两栏布局优先用 flex / grid</strong>：<code>overflow: hidden</code> 做自适应是兼容写法，不是首选。</li>
 <li><strong>别为了凑间距插空 div</strong>：第 20 行那种「空 BFC 分隔」能跑，但代码会越来越难读；用 flex 的 <code>gap</code> 或容器 padding 更干净。</li>
 <li><strong>团队统一约定</strong>：clearfix 和 flow-root 选一个写进规范，避免同一个仓库里两种都有。</li>
 </ol>
-<h2 id="九、面试怎么答"><a href="#九、面试怎么答" class="headerlink" title="九、面试怎么答"></a>九、面试怎么答</h2><p>分三层说，比背触发条件清单强：</p>
-<p><strong>第一层：它是什么。</strong> BFC 是块级格式化上下文，是渲染引擎给一块区域画的独立记账范围。它不是属性，是渲染结果——你只能用声明去触发它。</p>
-<p><strong>第二层：怎么触发。</strong> 优先答 <code>display: flow-root</code>（无副作用），然后是 <code>overflow</code> 非 <code>visible</code>、<code>float</code>、<code>position: absolute</code>、<code>display: inline-block</code>，以及 flex/grid 容器和 <code>contain: layout</code>。补一句 <code>overflow: visible</code> 是默认值、不触发。</p>
-<p><strong>第三层：解决什么、不解决什么。</strong></p>
-<ul>
-<li>解决三件事：包含浮动（治高度塌陷）、挡住父子 margin 穿透、做两栏自适应</li>
-<li><strong>不解决</strong>：相邻兄弟 margin 折叠——BFC 元素本身还在文档流里，兄弟之间照样折叠；要阻止得包进 BFC 容器、插空 BFC 分隔，或把父容器改成 flex/grid</li>
-</ul>
-<p>第三层那半句是拉开差距的地方，因为绝大多数人只会背「BFC 能解决 margin 折叠」，说不出它管的是父子而不是兄弟。</p>
+<h3 id="2-本节速查-1"><a href="#2-本节速查-1" class="headerlink" title="2. 本节速查"></a>2. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>默认写法</td>
+<td><code>display: flow-root</code></td>
+</tr>
+<tr>
+<td>什么时候用 <code>overflow: hidden</code></td>
+<td>本来就想裁剪溢出内容时</td>
+</tr>
+<tr>
+<td>两栏布局首选</td>
+<td>flex / grid，不是 BFC</td>
+</tr>
+<tr>
+<td>能插空 div 凑间距吗</td>
+<td>能跑但别用，用 <code>gap</code> 或 padding</td>
+</tr>
+<tr>
+<td>团队约定</td>
+<td>clearfix 与 flow-root 选一个</td>
+</tr>
+</tbody></table>
+<h2 id="九、高频追问"><a href="#九、高频追问" class="headerlink" title="九、高频追问"></a>九、高频追问</h2><p><strong>Q1：BFC 到底是什么？为什么不能直接设置？</strong></p>
+<p>它是渲染引擎给一块区域画的「独立记账范围」。你写不出 <code>bfc: true</code>，因为它不是一个属性，而是某些声明生效后的<strong>渲染结果</strong>——你只能触发它。</p>
+<p><strong>Q2：为什么 <code>overflow: visible</code> 是唯一不触发的？</strong></p>
+<p>因为它是默认值。如果默认值也触发 BFC，那「什么都不写」就等于到处是单间，文档流会整体失效。所以规范把默认值排除在外。</p>
+<p><strong>Q3：<code>display: flow-root</code> 和 <code>overflow: hidden</code> 该选哪个？</strong></p>
+<p>优先 <code>flow-root</code>：它零副作用，实测 <code>overflow</code> 计算值仍是 <code>visible</code>，不裁剪内容。<code>overflow: hidden</code> 唯一的优势是兼容老浏览器，代价是会把溢出内容裁掉（下拉菜单、tooltip 会直接消失）。</p>
+<p><strong>Q4：为什么 BFC 拦不住兄弟 margin 折叠？</strong></p>
+<p>因为规范写的是 BFC 元素「不与它的<strong>在流子元素</strong>折叠」，管的是父子关系。相邻兄弟之间的折叠，只有浮动、绝对定位这类<strong>脱离文档流</strong>的盒子才不会发生。BFC 本身还在文档流里，所以照样折叠。</p>
+<p><strong>Q5：那到底怎么才能阻止兄弟折叠？</strong></p>
+<p>实测三种都行：把其中一个兄弟包进 BFC 容器（第 15 行）、在中间插一个空的 BFC 元素（第 20 行）、把父容器改成 flex/grid（第 11 行）。三者实测间距都是 40。工程上推荐第三种。</p>
+<p><strong>Q6：flex / grid 容器算不算 BFC？</strong></p>
+<p>严格说不是——它们建立的是各自的格式化上下文。但从「包含浮动 + 挡住父子穿透」这两个效果看，实测和 BFC 完全一样（第 14 行矩阵），所以工程上可以同等对待。</p>
+<p><strong>Q7：clearfix 和 flow-root 有什么区别？</strong></p>
+<p>效果一样（实测父高都是 60），性质不同：clearfix 是补丁，在容器末尾插一个看不见的块撑住高度，容器本身还是普通流；flow-root 是声明，直接让容器变成独立记账范围。</p>
+<p><strong>Q8：BFC 能解决浮动导致的文字环绕吗？</strong></p>
+<p>不能。BFC 解决的是「盒子被浮动盖住」和「父高塌陷」。文字环绕是浮动本身的特性，BFC 只会让整块内容让开浮动，文字不会贴着浮动排。</p>
+<p><strong>Q9：两栏自适应用 BFC 还是 flex？</strong></p>
+<p>用 flex。BFC 写法（给右栏加 <code>overflow: hidden</code>）是兼容老浏览器的经典做法，实测能拿到 <code>left: 100 / 宽 300</code>，但语义不清、还带裁剪副作用。flex 一行 <code>gap</code> 就完事。</p>
+<p><strong>Q10：<code>contain: layout</code> 和 BFC 是什么关系？</strong></p>
+<p><code>contain: layout</code> 是现代的布局隔离方案，实测同样包含浮动、挡住穿透（第 14 行矩阵）。它比 BFC 更强（还承诺了性能上的隔离），但依赖现代浏览器支持，老项目要谨慎。</p>
+<h2 id="十、30-秒速答模板"><a href="#十、30-秒速答模板" class="headerlink" title="十、30 秒速答模板"></a>十、30 秒速答模板</h2><p><strong>「说一下 BFC」按这四层答，每层一句：</strong></p>
+<ol>
+<li><strong>它是什么</strong>：块级格式化上下文，是渲染引擎给一块区域画的独立记账范围；它不是属性，是渲染结果，只能用声明触发。</li>
+<li><strong>怎么触发</strong>：首选 <code>display: flow-root</code>（零副作用），然后是 <code>overflow</code> 非 <code>visible</code>、<code>float</code>、<code>position: absolute</code>、<code>display: inline-block</code>、flex/grid 容器、<code>contain: layout</code>；补一句 <code>overflow: visible</code> 是默认值、不触发。</li>
+<li><strong>解决什么</strong>：包含浮动（治高度塌陷，实测父高 0 → 60）、挡住父子 margin 穿透（实测子 top − 父 top 从 0 变 30）、做两栏自适应（右栏让出浮动宽度，实测 left=100 宽=300）。</li>
+<li><strong>不解决什么</strong>：相邻兄弟 margin 折叠——BFC 元素本身还在文档流里，兄弟之间照样折叠（实测第 02、19 行都是 20）；要阻止得包进 BFC 容器、插空 BFC 分隔，或把父容器改成 flex/grid。</li>
+</ol>
+<p><strong>如果只能说一句话：</strong> BFC 管的是父子隔离，不是兄弟隔离——记住这一句，80% 的 BFC 题都不会答错。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>我按你现在处在哪个阶段给建议，别一上来就背 11 种触发条件。</p>
+<table>
+<thead>
+<tr>
+<th>你的情况</th>
+<th>先做什么</th>
+<th>暂时别管</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>刚遇到高度塌陷</td>
+<td>直接上 <code>display: flow-root</code>，一行搞定</td>
+<td>11 种触发条件</td>
+</tr>
+<tr>
+<td>在改老项目</td>
+<td>沿用 clearfix，别混用两种写法</td>
+<td><code>contain: layout</code></td>
+</tr>
+<tr>
+<td>在排查 margin 穿透</td>
+<td>先分清是父子还是兄弟，再决定用不用 BFC</td>
+<td>触发矩阵</td>
+</tr>
+<tr>
+<td>在做两栏布局</td>
+<td>用 flex + <code>gap</code></td>
+<td>BFC 写法</td>
+</tr>
+<tr>
+<td>在准备面试</td>
+<td>第四节那条「管父子不管兄弟」+ 第五节的副作用表</td>
+<td>逐条背 32 行输出</td>
+</tr>
+</tbody></table>
+<p>两个我认为最值得带走的东西，不是结论，是习惯：</p>
+<table>
+<thead>
+<tr>
+<th>习惯</th>
+<th>这次救了我几次</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>结论先跑一遍再写</td>
+<td>想错一次：以为 BFC 能阻止兄弟 margin 折叠，实测第 02、19 行都是 20</td>
+</tr>
+<tr>
+<td>把「流传很广的说法」当成待验证项</td>
+<td>「<code>overflow: hidden</code> 就是 BFC」「BFC 能阻止折叠」两条都是错的</td>
+</tr>
+</tbody></table>
+<p>第一条这次特别明显：动笔前我原本打算写「BFC 能解决 margin 折叠问题」，跑完第 02、19 行才发现——给第二个兄弟加 <code>overflow: hidden</code> 之后间距还是 20，两个兄弟都是 BFC 也还是 20。<strong>一个没跑过的结论，比没有结论更危险</strong>，因为它会让你在排查时直接排除正确方向。</p>
 <h2 id="相关阅读"><a href="#相关阅读" class="headerlink" title="相关阅读"></a>相关阅读</h2><ul>
 <li><a href="/2026/120416877.html">2026 年春前端面试（一）</a> —— 其中有一节专门讲 BFC 的面试答法</li>
 <li><a href="/2026/120829517.html">头部固定、中间自适应白话拆解</a> —— 六种布局写法与它们各自的坑</li>
@@ -1498,7 +1802,7 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            这行代码不是「拷贝」，而是「翻译两遍」：先把对象翻译成字符串，再把字符串翻译回对象。 凡是 JSON 表达不了的东西，它只有三种处理方式——静默丢掉、悄悄改写、或者直接抛错。 本文用本地探针把 19 种情形逐条跑出真实输出，再给出「什么时候它其实没问题」的判断清单和替代方案。
+                            这行代码不是「拷贝」，而是「翻译两遍」：先把对象翻译成字符串，再把字符串翻译回对象。 凡是 JSON 表达不了的东西，它只有三种处理方式——静默丢掉、悄悄改写、或者直接抛错。 本文用本地探针把 19 种情形逐条跑出真实输出，包括一条我事先想错的：大整数往返其实不丢精度，精度在建模阶段就丢了。
                         
                     </div>
                     <div class="publish-info">
@@ -1520,12 +1824,12 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
-                        <span class="chip bg-color">前端面试</span>
-                    </a>
-                    
                     <a href="/tags/JavaScript/">
                         <span class="chip bg-color">JavaScript</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
                     </a>
                     
                     <a href="/tags/%E5%9F%BA%E7%A1%80%E5%8E%9F%E7%90%86/">
@@ -1683,7 +1987,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">535.9k</span>&nbsp;字
+                class="white-color">546k</span>&nbsp;字
             
             
             
