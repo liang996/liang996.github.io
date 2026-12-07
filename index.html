@@ -881,6 +881,122 @@
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
+                    <a href="/2026/120960401.html">
+                        <div class="card-image">
+                            
+                            <img src="/medias/featureimages/26.jpg" class="responsive-img" alt="JS 事件循环白话拆解：一条主线程、两条队，和那些「谁先谁后」的排序题">
+                            
+                            <span class="card-title">JS 事件循环白话拆解：一条主线程、两条队，和那些「谁先谁后」的排序题</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                                JS 只有一条主线程在干活，它把「现在就能做的」立刻做完，把「等会儿再做的」放进两条队——微任务队（急事，插队优先）和宏任务队（普通排队）。 每做完一个宏任务，就把微任务队彻底清空（包括执行过程中新加进来的），再去取下一个宏任务；浏览器在这中间多一步渲染，Node 则换成自己的几个阶段。 本文在 Node 和无头浏览器里把同一批排序题各跑一遍，用真实输出讲清差异，包括两条反直觉结论：嵌套超过 5 层后 setTimeout(0) 每层要等 4 毫秒以上，而 100 轮 MessageChannel 只要 1 毫秒。
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-09
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fas fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                            <span class="chip bg-color">前端面试</span>
+                        </a>
+                        
+                        <a href="/tags/JavaScript/">
+                            <span class="chip bg-color">JavaScript</span>
+                        </a>
+                        
+                        <a href="/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8E%9F%E7%90%86/">
+                            <span class="chip bg-color">浏览器原理</span>
+                        </a>
+                        
+                        <a href="/tags/Node-js/">
+                            <span class="chip bg-color">Node.js</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2026/120916478.html">
+                        <div class="card-image">
+                            
+                            <img src="/medias/featureimages/25.jpg" class="responsive-img" alt="浏览器缓存机制白话拆解：强缓存、协商缓存，以及「缓存键」到底是谁">
+                            
+                            <span class="card-title">浏览器缓存机制白话拆解：强缓存、协商缓存，以及「缓存键」到底是谁</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                                浏览器缓存只有两种：强缓存（不发请求，直接用本地副本）和协商缓存（发一个带条件的请求问服务器「还是那个版本吗」，答 304 就用本地的，答 200 就重新下载）。 走哪条由新鲜度决定（Cache-Control、Expires、启发式），「是不是同一个版本」由验证器决定（ETag、Last-Modified），而缓存是按 URL 存的。 本文用本地服务器加无头浏览器把 11 种头部组合逐条跑出真实请求日志，包括一条反直觉结论——只给 Last-Modified 也能完全不发请求。
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-09
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fas fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                            <span class="chip bg-color">前端面试</span>
+                        </a>
+                        
+                        <a href="/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8E%9F%E7%90%86/">
+                            <span class="chip bg-color">浏览器原理</span>
+                        </a>
+                        
+                        <a href="/tags/%E7%BC%93%E5%AD%98%E7%AD%96%E7%95%A5/">
+                            <span class="chip bg-color">缓存策略</span>
+                        </a>
+                        
+                        <a href="/tags/HTTP/">
+                            <span class="chip bg-color">HTTP</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
                     <a href="/2026/120923932.html">
                         <div class="card-image">
                             
@@ -1439,118 +1555,6 @@
                 </div>
             </div>
             
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2026/120819372.html">
-                        <div class="card-image">
-                            
-                            <img src="/medias/featureimages/26.jpg" class="responsive-img" alt="如何实现微信扫码登录：ticket 状态机、state 校验与轮询策略的实测">
-                            
-                            <span class="card-title">如何实现微信扫码登录：ticket 状态机、state 校验与轮询策略的实测</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                                微信扫码登录的难点不在调微信接口，而在「两个设备之间怎么把一次确认传回浏览器」。 本文在本地搭了一套扫码状态机实测台，把 ticket 状态流转、感知延迟、state 校验、code 重放、 轮询频率和长轮询对比全部跑出真实计数，再对照微信开放平台的 qrconnect 官方流程讲清两种实现的边界。
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-08
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fas fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
-                                    前端面试
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
-                            <span class="chip bg-color">前端面试</span>
-                        </a>
-                        
-                        <a href="/tags/%E7%99%BB%E5%BD%95%E9%89%B4%E6%9D%83/">
-                            <span class="chip bg-color">登录鉴权</span>
-                        </a>
-                        
-                        <a href="/tags/%E7%AC%AC%E4%B8%89%E6%96%B9%E7%99%BB%E5%BD%95/">
-                            <span class="chip bg-color">第三方登录</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2026/120884620.html">
-                        <div class="card-image">
-                            
-                            <img src="/medias/featureimages/35.jpg" class="responsive-img" alt="打包优化白话拆解：一个包到底大在哪，怎么一层层把它瘦下来">
-                            
-                            <span class="card-title">打包优化白话拆解：一个包到底大在哪，怎么一层层把它瘦下来</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                                「打包体积大」不是一个问题，而是四个问题的叠加：业务代码、第三方依赖、静态资源、构建产物自己带的东西。 这篇用白话把整条链路拆开：先量出大在哪，再按依赖、tree-shaking、代码分割、压缩传输、图片字体、polyfill、 缓存头、CI 体积预算一层层处理，最后给一份「改了配置但包没变小」的排查清单。
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-08
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fas fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
-                                    前端面试
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
-                            <span class="chip bg-color">前端面试</span>
-                        </a>
-                        
-                        <a href="/tags/Webpack/">
-                            <span class="chip bg-color">Webpack</span>
-                        </a>
-                        
-                        <a href="/tags/%E6%9E%84%E5%BB%BA%E5%B7%A5%E5%85%B7/">
-                            <span class="chip bg-color">构建工具</span>
-                        </a>
-                        
-                        <a href="/tags/%E5%89%8D%E7%AB%AF%E6%80%A7%E8%83%BD/">
-                            <span class="chip bg-color">前端性能</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
         </div>
     </article>
 
@@ -1567,7 +1571,7 @@
             
         </div>
         <div class="page-info col m4 l4 hide-on-small-only">
-            <div class="center-align b-text-gray">1 / 10</div>
+            <div class="center-align b-text-gray">1 / 11</div>
         </div>
         <div class="col s6 m4 l4">
             
@@ -1596,7 +1600,7 @@
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">517.6k</span>&nbsp;字
+                class="white-color">535.9k</span>&nbsp;字
             
             
             
