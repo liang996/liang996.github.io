@@ -30,10 +30,10 @@
 
     <script src="/libs/jquery/jquery.min.js"></script>
 
-<meta name="generator" content="Hexo 5.2.0">
+<meta name="generator" content="Hexo 5.2.0"><link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"><link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
-</head>
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
 
 
 
@@ -1664,29 +1664,28 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
 <article id="prenext-posts" class="prev-next articles">
     <div class="row article-row">
         
-        <div class="article col s12 m6" data-aos="fade-up" data-aos="fade-up">
+        <div class="article col s12 m6" data-aos="fade-up">
             <div class="article-badge left-badge text-color">
-                <i class="far fa-dot-circle"></i>&nbsp;本篇
-            </div>
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
             <div class="card">
-                <a href="/2026/120938995.html">
+                <a href="/2026/120928336.html">
                     <div class="card-image">
                         
-                        <img src="/medias/featureimages/24.jpg" class="responsive-img" alt="CSS 盒模型白话拆解：content-box 与 border-box 差在哪，宽度到底算了谁">
+                        <img src="/medias/featureimages/8.jpg" class="responsive-img" alt="移动端开发常见兼容性问题汇总与解决方案：软键盘遮挡、1 像素、安全区等九个坑">
                         
-                        <span class="card-title">CSS 盒模型白话拆解：content-box 与 border-box 差在哪，宽度到底算了谁</span>
+                        <span class="card-title">移动端开发常见兼容性问题汇总与解决方案：软键盘遮挡、1 像素、安全区等九个坑</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            盒模型就是「一个盒子占多大地方」的四层账单：content、padding、border、margin。盒模型只有两种算法：标准盒模型（content-box，width 只管内容）和怪异盒模型（border-box，width 含 padding 与 border）。 而「标准模式 / 怪异模式」由 DOCTYPE 决定，和盒模型种类不是一回事——实测现代浏览器进了怪异模式，默认仍是 content-box。 本文用无头浏览器把 16 种情形逐条量出真实数值，包括一条最容易踩的坑——getComputedStyle().width 在两种模式下都返回 100px，不能直接当内容宽度用。
+                            移动端的「兼容性问题」绝大多数不是「某个机型不支持某个属性」，而是三件事没对齐：你写的尺寸属于哪个坐标系、这个动作发生在视口变化的哪个时机、以及浏览器替你补了哪些默认值。 本文把软键盘遮挡、1 像素边框、头部底部安全区、点击高亮与穿透、滚动穿透、表单默认样式、字体缩放等九个坑归成四类，给出解决方案和取证清单。 所有数值都来自本机三次真实运行（DPR=1/2/3），包括一条反直觉结论：写 0.5px 边框不是「半像素」，而是「1 个物理像素」——DPR=3 上它会自动变成 0.333px。
                         
                     </div>
                     <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-09
-                            </span>
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-09
+                        </span>
                         <span class="publish-author">
                             
                             <i class="fas fa-bookmark fa-fw icon-category"></i>
@@ -1699,7 +1698,6 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
                         </span>
                     </div>
                 </div>
-
                 
                 <div class="card-action article-tags">
                     
@@ -1711,12 +1709,12 @@ ENV <span class="token operator">|</span> 视口宽<span class="token operator">
                         <span class="chip bg-color">CSS</span>
                     </a>
                     
-                    <a href="/tags/%E5%B8%83%E5%B1%80/">
-                        <span class="chip bg-color">布局</span>
+                    <a href="/tags/%E7%A7%BB%E5%8A%A8%E7%AB%AF/">
+                        <span class="chip bg-color">移动端</span>
                     </a>
                     
-                    <a href="/tags/%E5%9F%BA%E7%A1%80%E5%8E%9F%E7%90%86/">
-                        <span class="chip bg-color">基础原理</span>
+                    <a href="/tags/%E5%85%BC%E5%AE%B9%E6%80%A7/">
+                        <span class="chip bg-color">兼容性</span>
                     </a>
                     
                 </div>
@@ -1930,7 +1928,7 @@ code[class*="language-"], pre[class*="language-"] { white-space: pre !important;
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">546k</span>&nbsp;字
+                class="white-color">551.7k</span>&nbsp;字
             
             
             

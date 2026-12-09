@@ -30,10 +30,10 @@
 
     <script src="/libs/jquery/jquery.min.js"></script>
 
-<meta name="generator" content="Hexo 5.2.0">
+<meta name="generator" content="Hexo 5.2.0"><link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"><link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
-</head>
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
 
 
 
@@ -409,6 +409,68 @@
     <!-- 所有文章卡片 -->
     <article id="articles" class="container articles">
         <div class="row article-row">
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="/2026/120852741.html">
+                        <div class="card-image">
+                            
+                            <img src="/medias/featureimages/38.jpg" class="responsive-img" alt="请求竞态白话拆解：为什么搜索框会显示上一次的结果，Vue 和 React 该怎么治">
+                            
+                            <span class="card-title">请求竞态白话拆解：为什么搜索框会显示上一次的结果，Vue 和 React 该怎么治</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                                请求竞态的根因不是「并发」，而是你默认了「到达顺序等于发出顺序」。这篇用一个可控延迟的本地探针把问题复现出来， 再把四种解法——AbortController 取消、版本号令牌、takeLatest 调度、防抖加取消——逐个跑出真实输出， 并补上 React 卸载后 setState、Vue watch 的 onCleanup、并发去重和 Promise.all 一失败全丢这几个变种。
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-08
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fas fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/%E7%BD%91%E7%BB%9C%E8%AF%B7%E6%B1%82/">
+                            <span class="chip bg-color">网络请求</span>
+                        </a>
+                        
+                        <a href="/tags/JavaScript/">
+                            <span class="chip bg-color">JavaScript</span>
+                        </a>
+                        
+                        <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                            <span class="chip bg-color">前端面试</span>
+                        </a>
+                        
+                        <a href="/tags/Vue/">
+                            <span class="chip bg-color">Vue</span>
+                        </a>
+                        
+                        <a href="/tags/React/">
+                            <span class="chip bg-color">React</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
@@ -1028,60 +1090,6 @@
                 </div>
             </div>
             
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2026/120756965.html">
-                        <div class="card-image">
-                            
-                            <img src="/medias/featureimages/23.jpg" class="responsive-img" alt="前端发布新版本后页面不更新：缓存、发布顺序与刷新兜底的实测拆解">
-                            
-                            <span class="card-title">前端发布新版本后页面不更新：缓存、发布顺序与刷新兜底的实测拆解</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                                「发了新版用户还在看旧页面」「让用户刷新，结果刷出白屏」是同一件事的两面。本文用本机浏览器实测台把 Cache-Control 的三档行为、无缓存头时的启发式缓存、协商缓存 304 的真实开销、以及旧 HTML 引用已删除 chunk 造成的 404 分别跑了一遍，然后给出缓存分层、发布顺序、动态加载兜底、版本探测和 Service Worker 更新这一整套解法。
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-07
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fas fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
-                                    前端面试
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
-                            <span class="chip bg-color">前端面试</span>
-                        </a>
-                        
-                        <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%8C%96/">
-                            <span class="chip bg-color">工程化</span>
-                        </a>
-                        
-                        <a href="/tags/%E7%BC%93%E5%AD%98%E7%AD%96%E7%95%A5/">
-                            <span class="chip bg-color">缓存策略</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
         </div>
     </article>
 
@@ -1128,7 +1136,7 @@
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">546k</span>&nbsp;字
+                class="white-color">551.7k</span>&nbsp;字
             
             
             
