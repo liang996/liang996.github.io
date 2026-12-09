@@ -30,10 +30,10 @@
 
     <script src="/libs/jquery/jquery.min.js"></script>
 
-<meta name="generator" content="Hexo 5.2.0">
+<meta name="generator" content="Hexo 5.2.0"><link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"><link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
-</head>
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
 
 
 
@@ -881,6 +881,64 @@
             
             <div class="article col s12 m6 l4" data-aos="zoom-in">
                 <div class="card">
+                    <a href="/2026/120928336.html">
+                        <div class="card-image">
+                            
+                            <img src="/medias/featureimages/8.jpg" class="responsive-img" alt="移动端开发常见兼容性问题汇总与解决方案：软键盘遮挡、1 像素、安全区等九个坑">
+                            
+                            <span class="card-title">移动端开发常见兼容性问题汇总与解决方案：软键盘遮挡、1 像素、安全区等九个坑</span>
+                        </div>
+                    </a>
+
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            
+                                移动端的「兼容性问题」绝大多数不是「某个机型不支持某个属性」，而是三件事没对齐：你写的尺寸属于哪个坐标系、这个动作发生在视口变化的哪个时机、以及浏览器替你补了哪些默认值。 本文把软键盘遮挡、1 像素边框、头部底部安全区、点击高亮与穿透、滚动穿透、表单默认样式、字体缩放等九个坑归成四类，给出解决方案和取证清单。 所有数值都来自本机三次真实运行（DPR=1/2/3），包括一条反直觉结论：写 0.5px 边框不是「半像素」，而是「1 个物理像素」——DPR=3 上它会自动变成 0.333px。
+                            
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-09
+                            </span>
+                            <span class="publish-author">
+                                
+                                <i class="fas fa-bookmark fa-fw icon-category"></i>
+                                
+                                <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                                
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-action article-tags">
+                        
+                        <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                            <span class="chip bg-color">前端面试</span>
+                        </a>
+                        
+                        <a href="/tags/CSS/">
+                            <span class="chip bg-color">CSS</span>
+                        </a>
+                        
+                        <a href="/tags/%E7%A7%BB%E5%8A%A8%E7%AB%AF/">
+                            <span class="chip bg-color">移动端</span>
+                        </a>
+                        
+                        <a href="/tags/%E5%85%BC%E5%AE%B9%E6%80%A7/">
+                            <span class="chip bg-color">兼容性</span>
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
                     <a href="/2026/120938995.html">
                         <div class="card-image">
                             
@@ -1497,68 +1555,6 @@
                 </div>
             </div>
             
-            <div class="article col s12 m6 l4" data-aos="zoom-in">
-                <div class="card">
-                    <a href="/2026/120852741.html">
-                        <div class="card-image">
-                            
-                            <img src="/medias/featureimages/38.jpg" class="responsive-img" alt="请求竞态白话拆解：为什么搜索框会显示上一次的结果，Vue 和 React 该怎么治">
-                            
-                            <span class="card-title">请求竞态白话拆解：为什么搜索框会显示上一次的结果，Vue 和 React 该怎么治</span>
-                        </div>
-                    </a>
-
-                    <div class="card-content article-content">
-                        <div class="summary block-with-text">
-                            
-                                请求竞态的根因不是「并发」，而是你默认了「到达顺序等于发出顺序」。这篇用一个可控延迟的本地探针把问题复现出来， 再把四种解法——AbortController 取消、版本号令牌、takeLatest 调度、防抖加取消——逐个跑出真实输出， 并补上 React 卸载后 setState、Vue watch 的 onCleanup、并发去重和 Promise.all 一失败全丢这几个变种。
-                            
-                        </div>
-                        <div class="publish-info">
-                            <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-08
-                            </span>
-                            <span class="publish-author">
-                                
-                                <i class="fas fa-bookmark fa-fw icon-category"></i>
-                                
-                                <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
-                                    前端面试
-                                </a>
-                                
-                                
-                            </span>
-                        </div>
-                    </div>
-
-                    
-                    <div class="card-action article-tags">
-                        
-                        <a href="/tags/%E7%BD%91%E7%BB%9C%E8%AF%B7%E6%B1%82/">
-                            <span class="chip bg-color">网络请求</span>
-                        </a>
-                        
-                        <a href="/tags/JavaScript/">
-                            <span class="chip bg-color">JavaScript</span>
-                        </a>
-                        
-                        <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
-                            <span class="chip bg-color">前端面试</span>
-                        </a>
-                        
-                        <a href="/tags/Vue/">
-                            <span class="chip bg-color">Vue</span>
-                        </a>
-                        
-                        <a href="/tags/React/">
-                            <span class="chip bg-color">React</span>
-                        </a>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-            
         </div>
     </article>
 
@@ -1604,7 +1600,7 @@
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">546k</span>&nbsp;字
+                class="white-color">551.7k</span>&nbsp;字
             
             
             
