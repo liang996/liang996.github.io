@@ -1,0 +1,2244 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="组件间通信白话拆解：Vue2、Vue3 与 React 的十几种办法到底差在哪, HTML,CSS,JavaScript,React,node">
+    <meta name="description" content="专注于Web知识积累，热爱于每一份生活耕耘">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>组件间通信白话拆解：Vue2、Vue3 与 React 的十几种办法到底差在哪 | 灯@塔</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+    <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/matery.css">
+    <link rel="stylesheet" type="text/css" href="/css/my.css">
+    <script src="https://sdk.jinrishici.com/v2/browser/jinrishici.js" charset="utf-8"></script>
+
+    <script src="/libs/jquery/jquery.min.js"></script>
+
+<meta name="generator" content="Hexo 5.2.0">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="灯@塔" type="application/atom+xml">
+<link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">灯@塔</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/contact" class="waves-effect waves-light">
+      
+      <i class="fas fa-comments" style="zoom: 0.6;"></i>
+      
+      <span>留言板</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/gallery" class="waves-effect waves-light">
+      
+      <span>我的相册</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/resume" class="waves-effect waves-light">
+      
+      <i class="fas fa-file-signature" style="zoom: 0.6;"></i>
+      
+      <span>我的简历</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+  <div class="mobile-head bg-color">
+    
+    <img src="/medias/logo.png" class="logo-img circle responsive-img">
+    
+    <div class="logo-name">灯@塔</div>
+    <div class="logo-desc">
+      
+      专注于Web知识积累，热爱于每一份生活耕耘
+      
+    </div>
+  </div>
+
+  
+
+  <ul class="menu-list mobile-menu-list">
+    
+    <li class="m-nav-item">
+      
+      <a href="/" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-home"></i>
+        
+        首页
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/tags" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-tags"></i>
+        
+        标签
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/categories" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-bookmark"></i>
+        
+        分类
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/archives" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-archive"></i>
+        
+        归档
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/about" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-user-circle"></i>
+        
+        关于
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/contact" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-comments"></i>
+        
+        留言板
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/friends" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-address-book"></i>
+        
+        友情链接
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/gallery" class="waves-effect waves-light">
+        
+        <i class="fas fa-fw fa-link"></i>
+        
+        我的相册
+      </a>
+      
+        </li>
+        
+    <li class="m-nav-item">
+      
+      <a href="/resume" class="waves-effect waves-light">
+        
+        <i class="fa-fw fas fa-file-signature"></i>
+        
+        我的简历
+      </a>
+      
+        </li>
+        
+        
+        <li><div class=" divider">
+</div>
+</li>
+<li>
+  <a href="https://github.com/liang996" class="waves-effect waves-light" target="_blank">
+    <i class="fab fa-github-square fa-fw"></i>Fork Me
+  </a>
+</li>
+
+</ul>
+</div>
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/liang996" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/9.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">组件间通信白话拆解：Vue2、Vue3 与 React 的十几种办法到底差在哪</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+<style>
+    #articleContent h1::before,
+    #articleContent h2::before,
+    #articleContent h3::before,
+    #articleContent h4::before,
+    #articleContent h5::before,
+    #articleContent h6::before {
+        display: block;
+        content: " ";
+        height: 100px;
+        margin-top: -100px;
+        visibility: hidden;
+    }
+
+    #articleContent :focus {
+        outline: none;
+    }
+
+    .toc-fixed {
+        position: fixed;
+        top: 64px;
+    }
+
+    .toc-widget {
+        width: 345px;
+        padding-left: 20px;
+    }
+
+    .toc-widget .toc-title {
+        margin: 35px 0 15px 0;
+        padding-left: 17px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    .toc-widget ol {
+        padding: 0;
+        list-style: none;
+    }
+
+    #toc-content {
+        height: calc(100vh - 250px);
+        overflow: auto;
+    }
+
+    #toc-content ol {
+        padding-left: 10px;
+    }
+
+    #toc-content ol li {
+        padding-left: 10px;
+    }
+
+    #toc-content .toc-link:hover {
+        color: #42b983;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    #toc-content .toc-link::before {
+        background-color: transparent;
+        max-height: 25px;
+
+        position: absolute;
+        right: 23.5vw;
+        display: block;
+    }
+
+    #toc-content .is-active-link {
+        color: #42b983;
+    }
+
+    #floating-toc-btn {
+        position: fixed;
+        right: 15px;
+        bottom: 76px;
+        padding-top: 15px;
+        margin-bottom: 0;
+        z-index: 998;
+    }
+
+    #floating-toc-btn .btn-floating {
+        width: 48px;
+        height: 48px;
+    }
+
+    #floating-toc-btn .btn-floating i {
+        line-height: 48px;
+        font-size: 1.4rem;
+    }
+</style>
+<div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                <span class="chip bg-color">前端面试</span>
+                            </a>
+                        
+                            <a href="/tags/Vue/">
+                                <span class="chip bg-color">Vue</span>
+                            </a>
+                        
+                            <a href="/tags/React/">
+                                <span class="chip bg-color">React</span>
+                            </a>
+                        
+                            <a href="/tags/%E7%BB%84%E4%BB%B6%E9%80%9A%E4%BF%A1/">
+                                <span class="chip bg-color">组件通信</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                前端面试
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-09
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-09
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    7k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    27 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p><strong>一句话结论：组件间通信只有一个问题——「谁改数据、谁被通知」。往下的所有办法，都是在回答三件事：数据从哪来（props / Context / inject）、改动怎么传回去（事件 / 回调 / 直接改引用）、以及这条链路能不能被追踪（单向数据流）。选错办法的代价不是报错，而是数据从两个方向同时被改，最后谁也说不清界面为什么变了。</strong></p>
+<p>你写了两个组件，一个输入框、一个列表，输入框改了值想让列表跟着刷新。最直觉的写法是——直接拿到对方改：</p>
+<pre class=" language-js"><code class="language-js"><span class="token comment" spellcheck="true">// 子组件里</span>
+<span class="token keyword">this</span><span class="token punctuation">.</span>$parent<span class="token punctuation">.</span>list<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>value<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// Vue</span>
+<span class="token comment" spellcheck="true">// 或者 React 里</span>
+props<span class="token punctuation">.</span>list<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span>value<span class="token punctuation">)</span><span class="token punctuation">;</span>               <span class="token comment" spellcheck="true">// 直接改父组件传下来的数组</span></code></pre>
+<p>它错在哪？不是错在「写法不优雅」，而是错在<strong>把数据的归属权弄丢了</strong>。列表现在同时被父组件和子组件持有，谁都能改，父组件自己再改一次，界面可能就跟着抖。更麻烦的是：这段代码在 Vue2 里能跑通（只弹一条警告），在 Vue3 和 React 里会直接失败——同一个「直觉写法」，三边结局完全不同。</p>
+<p>组件间通信的所有设计，本质上都在回答同一个问题：<strong>这条数据链路是单向的还是双向的，出问题时能不能顺着链路找到是谁改的。</strong></p>
+<p>为了不把结论写成口号，我在本地装了三套真实框架——Vue 2.7.16、Vue 3、React 18——写了三份探针把每种办法都跑了一遍：Vue3 用 <code>createRenderer</code> 自建渲染器（不需要 DOM 也能数渲染次数），Vue2 用 <code>vue-server-renderer</code> 走真实模板编译，React 用 <code>react-test-renderer</code> 数渲染次数。文中每一个结论都能在输出里找到，包括几个我自己事先想错的。跑出来的关键几行先摆在这里：</p>
+<pre class=" language-bash"><code class="language-bash">V1 Vue3  <span class="token operator">|</span> 子改 props → 被只读代理拦住，props.count 仍是 1
+W1 Vue2  <span class="token operator">|</span> 子改 props → 真的改成功了（渲染出 99），只弹一条警告
+R1 React <span class="token operator">|</span> 子改 props → TypeError: Cannot assign to <span class="token function">read</span> only property <span class="token string">'n'</span>
+V3/W4/R2 <span class="token operator">|</span> emit / <span class="token variable">$emit</span> / onChange 全是同步调用父 handler
+W9 Vue2  <span class="token operator">|</span> provide/inject 父改 theme 后，后代拿到的还是旧值 dark
+V7 Vue3  <span class="token operator">|</span> provide 一个 ref，父改 theme 后后代 <span class="token function">watch</span> 记录 <span class="token punctuation">[</span><span class="token string">"dark"</span>,<span class="token string">"light"</span><span class="token punctuation">]</span>
+R4 React <span class="token operator">|</span> Context value 每次新建 → 无关按钮点一次，消费者多渲染 1 次
+R5 React <span class="token operator">|</span> Context value 用 useMemo → 无关按钮点一次，消费者渲染次数不变</code></pre>
+<p>最后三行是我最想让你记住的：Vue2 的 props 改得动、Vue3 和 React 的 props 改不动；Vue2 的 provide/inject 不响应、Vue3 传 ref 就响应；React 的 Context 消费者会不会白渲染，取决于你给的 <code>value</code> 是不是同一个对象。这三条都不会报错，只会让你在「数据为什么没更新」和「为什么一直在重渲染」里耗掉半天。</p>
+<blockquote>
+<p>本文不讨论状态管理库的具体 API（Pinia / Redux / Zustand 的用法差异不值钱），只讲它们底下共同的那套通信模型。理解了这套模型，换任何库都是看十分钟文档的事。</p>
+</blockquote>
+<a id="more"></a>
+
+<h2 id="一、先把「通信」这件事说白"><a href="#一、先把「通信」这件事说白" class="headerlink" title="一、先把「通信」这件事说白"></a>一、先把「通信」这件事说白</h2><h3 id="1-先分清四种关系，再谈办法"><a href="#1-先分清四种关系，再谈办法" class="headerlink" title="1. 先分清四种关系，再谈办法"></a>1. 先分清四种关系，再谈办法</h3><p>所有通信办法都是为某一种「组件关系」准备的。先把关系分清，选型就少一半纠结：</p>
+<table>
+<thead>
+<tr>
+<th>关系</th>
+<th>典型场景</th>
+<th>主流办法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>父 → 子</td>
+<td>父把数据传给子</td>
+<td>props / Context / 插槽</td>
+</tr>
+<tr>
+<td>子 → 父</td>
+<td>子把用户操作告诉父</td>
+<td>事件（<code>emit</code>）/ 回调函数</td>
+</tr>
+<tr>
+<td>兄弟</td>
+<td>两个同级组件要同步</td>
+<td>状态提升到共同父级 / 事件总线 / 状态管理</td>
+</tr>
+<tr>
+<td>跨多层</td>
+<td>主题、语言、权限</td>
+<td>provide/inject / Context / 状态管理</td>
+</tr>
+</tbody></table>
+<p>注意「兄弟」那一行：<strong>兄弟之间本来没有直接通道</strong>。所以它的办法要么是「往上提一层」，要么是「找一个中间人」。这两种思路的差别，就是后面所有坑的来源。</p>
+<h3 id="2-数据流方向：单向是默认，双向是语法糖"><a href="#2-数据流方向：单向是默认，双向是语法糖" class="headerlink" title="2. 数据流方向：单向是默认，双向是语法糖"></a>2. 数据流方向：单向是默认，双向是语法糖</h3><p>三边框架的共同约定是<strong>数据向下流、事件向上流</strong>。双向绑定（<code>v-model</code>）不是另一套机制，而是「一个 prop + 一个事件」的语法糖——这一点我在第二节用真实编译结果验证了。</p>
+<table>
+<thead>
+<tr>
+<th>框架</th>
+<th>数据向下</th>
+<th>事件向上</th>
+<th>双向语法糖</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Vue2</td>
+<td><code>props</code></td>
+<td><code>$emit</code></td>
+<td><code>v-model</code>（<code>value</code> + <code>input</code>）、<code>.sync</code>（<code>prop</code> + <code>update:prop</code>）</td>
+</tr>
+<tr>
+<td>Vue3</td>
+<td><code>props</code>（只读代理）</td>
+<td><code>emit</code></td>
+<td><code>v-model</code>（<code>modelValue</code> + <code>update:modelValue</code>）、<code>v-model:xxx</code></td>
+</tr>
+<tr>
+<td>React</td>
+<td><code>props</code>（开发模式冻结）</td>
+<td>回调函数</td>
+<td>没有内置语法糖，自己写 <code>value</code> + <code>onChange</code></td>
+</tr>
+</tbody></table>
+<h3 id="3-本节速查"><a href="#3-本节速查" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>组件通信到底在解决什么</td>
+<td>谁改数据、谁被通知</td>
+</tr>
+<tr>
+<td>通信办法按什么分类</td>
+<td>按组件关系（父子 / 兄弟 / 跨层）分</td>
+</tr>
+<tr>
+<td>为什么默认是单向数据流</td>
+<td>为了能顺着链路定位是谁改的</td>
+</tr>
+<tr>
+<td>双向绑定是另一套机制吗</td>
+<td>不是，是「一个 prop + 一个事件」的语法糖</td>
+</tr>
+</tbody></table>
+<h2 id="二、父子通信：props-向下，事件向上"><a href="#二、父子通信：props-向下，事件向上" class="headerlink" title="二、父子通信：props 向下，事件向上"></a>二、父子通信：props 向下，事件向上</h2><h3 id="1-props-能不能改？三边答案完全不同"><a href="#1-props-能不能改？三边答案完全不同" class="headerlink" title="1. props 能不能改？三边答案完全不同"></a>1. props 能不能改？三边答案完全不同</h3><p>这是本次实测里最反直觉的一条。同一个「子组件直接改 props」的写法：</p>
+<table>
+<thead>
+<tr>
+<th>框架</th>
+<th>实际结果</th>
+<th>有没有警告</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Vue 2.7</td>
+<td><strong>改成功了</strong>，<code>this.count</code> 变成 99，渲染出 99</td>
+<td>有：<code>Avoid mutating a prop directly…</code></td>
+</tr>
+<tr>
+<td>Vue 3</td>
+<td>被只读代理拦住，<code>props.count</code> 仍是 1</td>
+<td>有：<code>Set operation on key "count" failed: target is readonly</code></td>
+</tr>
+<tr>
+<td>React 18（开发模式）</td>
+<td>直接抛错</td>
+<td>抛 <code>TypeError: Cannot assign to read only property 'n'</code></td>
+</tr>
+</tbody></table>
+<p>也就是说，Vue2 里「改 props 会报错」这个说法是不准确的——<strong>它只是警告，数据真的被改了</strong>。真正拦住你的是 Vue3 和 React。</p>
+<pre class=" language-bash"><code class="language-bash">V1 子组件读到 props.count <span class="token operator">=</span> 1
+V1 isReadonly<span class="token punctuation">(</span>props<span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token boolean">true</span>
+V1 赋值后 props.count <span class="token operator">=</span> 1
+W1 赋值后 this.count <span class="token operator">=</span> 99
+W1 渲染结果 <span class="token operator">=</span> <span class="token operator">&lt;</span>div data-server-rendered<span class="token operator">=</span><span class="token string">"true"</span><span class="token operator">></span><span class="token operator">&lt;</span>span<span class="token operator">></span>99<span class="token operator">&lt;</span>/span<span class="token operator">></span><span class="token operator">&lt;</span>/div<span class="token operator">></span>
+R1 Object.isFrozen<span class="token punctuation">(</span>props<span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token boolean">true</span>
+R1 子组件改 props 的结果 <span class="token operator">=</span> TypeError: Cannot assign to <span class="token function">read</span> only property <span class="token string">'n'</span></code></pre>
+<h3 id="2-但「只读」是浅的：改嵌套属性照样能污染父组件"><a href="#2-但「只读」是浅的：改嵌套属性照样能污染父组件" class="headerlink" title="2. 但「只读」是浅的：改嵌套属性照样能污染父组件"></a>2. 但「只读」是浅的：改嵌套属性照样能污染父组件</h3><p>Vue3 的 props 是 <code>readonly</code> 代理，但只拦第一层。子组件改 <code>props.cfg.x</code> 实测结果：</p>
+<pre class=" language-bash"><code class="language-bash">V12 isReadonly<span class="token punctuation">(</span>props<span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token boolean">true</span>
+V12 isReadonly<span class="token punctuation">(</span>props.cfg<span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token boolean">false</span>
+V12 警告条数 <span class="token operator">=</span> 0
+V12 父组件里的 cfg.x <span class="token operator">=</span> 999</code></pre>
+<p><strong>没有任何警告，父组件的数据也被改了。</strong>所以「props 是只读的」这句话只对第一层成立，传递对象时千万别以为安全。</p>
+<h3 id="3-emit-是同步的，不是异步派发"><a href="#3-emit-是同步的，不是异步派发" class="headerlink" title="3. emit 是同步的，不是异步派发"></a>3. emit 是同步的，不是异步派发</h3><p>三个框架的「子通知父」都是同步调用：</p>
+<pre class=" language-bash"><code class="language-bash">V3 执行顺序 <span class="token operator">=</span> 子:emit 前 -<span class="token operator">></span> 父:handler 收到 42 -<span class="token operator">></span> 子:emit 后
+W4 执行顺序 <span class="token operator">=</span> 子:emit 前 -<span class="token operator">></span> 父:handler 收到 42 -<span class="token operator">></span> 子:emit 后
+R2 执行顺序 <span class="token operator">=</span> 子 render -<span class="token operator">></span> 子:调用 onChange 前 -<span class="token operator">></span> 父:setState 新值 -<span class="token operator">></span> 子:调用 onChange 后 -<span class="token operator">></span> 子 render</code></pre>
+<p>差别只在 React：父的 <code>setState</code> 之后子组件会重新 render（因为父状态变了），而 Vue 的父 handler 里改状态不会打断子组件当前这次调用。</p>
+<h3 id="4-v-model-的两种形态（真实模板编译结果）"><a href="#4-v-model-的两种形态（真实模板编译结果）" class="headerlink" title="4. v-model 的两种形态（真实模板编译结果）"></a>4. v-model 的两种形态（真实模板编译结果）</h3><p>用 Vue2 的真实模板编译器跑 <code>&lt;child v-model="t"/&gt;</code> 和 <code>&lt;child :title.sync="t"/&gt;</code>：</p>
+<pre class=" language-bash"><code class="language-bash">W5 子组件声明的 props <span class="token operator">=</span> value
+W5 子组件收到的 value <span class="token operator">=</span> 初值
+W5 子组件 <span class="token variable">$listeners</span> <span class="token operator">=</span> input
+W6 子组件声明的 props <span class="token operator">=</span> title
+W6 子组件 <span class="token variable">$listeners</span> <span class="token operator">=</span> update:title</code></pre>
+<p>对照 Vue3 的写法（我手工按 Vue3 约定传参验证）：</p>
+<pre class=" language-bash"><code class="language-bash">V4 子组件声明的 props <span class="token operator">=</span> modelValue
+V4 子组件收到的 modelValue <span class="token operator">=</span> 初值</code></pre>
+<p>所以迁移时的对应关系是：<code>value</code> → <code>modelValue</code>，<code>input</code> → <code>update:modelValue</code>，<code>.sync</code> → <code>v-model:xxx</code>。这三处改名是 Vue2 升 Vue3 最容易漏的地方。</p>
+<h3 id="5-本节速查"><a href="#5-本节速查" class="headerlink" title="5. 本节速查"></a>5. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>子组件能改 props 吗</td>
+<td>Vue2 能（只警告），Vue3 和 React 不能</td>
+</tr>
+<tr>
+<td>props 只读是深还是浅</td>
+<td>浅的，改嵌套属性不报错且会污染父数据</td>
+</tr>
+<tr>
+<td>emit 是同步还是异步</td>
+<td>同步，父 handler 在子组件当前调用里立刻执行</td>
+</tr>
+<tr>
+<td>Vue2 的 v-model 等价于什么</td>
+<td><code>value</code> prop + <code>input</code> 事件</td>
+</tr>
+<tr>
+<td>Vue3 的 v-model 等价于什么</td>
+<td><code>modelValue</code> prop + <code>update:modelValue</code> 事件</td>
+</tr>
+<tr>
+<td><code>.sync</code> 迁移到 Vue3 写成什么</td>
+<td><code>v-model:xxx</code></td>
+</tr>
+</tbody></table>
+<h2 id="三、插槽：父传的是「结构」，不是「数据」"><a href="#三、插槽：父传的是「结构」，不是「数据」" class="headerlink" title="三、插槽：父传的是「结构」，不是「数据」"></a>三、插槽：父传的是「结构」，不是「数据」</h2><h3 id="1-插槽解决的是另一种需求"><a href="#1-插槽解决的是另一种需求" class="headerlink" title="1. 插槽解决的是另一种需求"></a>1. 插槽解决的是另一种需求</h3><p>props 传的是值，插槽传的是<strong>一段由父组件决定的结构</strong>。三边实测渲染结果一致：</p>
+<pre class=" language-bash"><code class="language-bash">V6 插槽渲染 <span class="token operator">=</span> <span class="token operator">&lt;</span>div<span class="token operator">></span><span class="token operator">&lt;</span>header<span class="token operator">></span><span class="token operator">&lt;</span>b<span class="token operator">></span>头<span class="token operator">&lt;</span>/b<span class="token operator">></span><span class="token operator">&lt;</span>/header<span class="token operator">></span><span class="token operator">&lt;</span>main<span class="token operator">></span><span class="token operator">&lt;</span>span<span class="token operator">></span>默认7<span class="token operator">&lt;</span>/span<span class="token operator">></span><span class="token operator">&lt;</span>/main<span class="token operator">></span><span class="token operator">&lt;</span>footer<span class="token operator">></span><span class="token operator">&lt;</span>em<span class="token operator">></span>尾7<span class="token operator">&lt;</span>/em<span class="token operator">></span><span class="token operator">&lt;</span>/footer<span class="token operator">></span><span class="token operator">&lt;</span>/div<span class="token operator">></span>
+W8 插槽渲染 <span class="token operator">=</span> <span class="token operator">&lt;</span>div data-server-rendered<span class="token operator">=</span><span class="token string">"true"</span><span class="token operator">></span><span class="token operator">&lt;</span>header<span class="token operator">></span><span class="token operator">&lt;</span>b<span class="token operator">></span>头<span class="token operator">&lt;</span>/b<span class="token operator">></span><span class="token operator">&lt;</span>/header<span class="token operator">></span><span class="token operator">&lt;</span>main<span class="token operator">></span><span class="token operator">&lt;</span>span<span class="token operator">></span>默认7<span class="token operator">&lt;</span>/span<span class="token operator">></span><span class="token operator">&lt;</span>/main<span class="token operator">></span><span class="token operator">&lt;</span>footer<span class="token operator">></span><span class="token operator">&lt;</span>em<span class="token operator">></span>尾7<span class="token operator">&lt;</span>/em<span class="token operator">></span><span class="token operator">&lt;</span>/footer<span class="token operator">></span><span class="token operator">&lt;</span>/div<span class="token operator">></span>
+R6 children as <span class="token keyword">function</span> <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"type"</span><span class="token keyword">:</span><span class="token string">"div"</span>,<span class="token string">"children"</span>:<span class="token punctuation">[</span><span class="token punctuation">{</span><span class="token string">"type"</span><span class="token keyword">:</span><span class="token string">"span"</span>,<span class="token string">"children"</span>:<span class="token punctuation">[</span><span class="token string">"值7"</span><span class="token punctuation">]</span><span class="token punctuation">}</span><span class="token punctuation">]</span><span class="token punctuation">}</span></code></pre>
+<p>React 没有「插槽」这个词，但 <code>children</code> 是函数（render props）就是同一件事：父组件把「怎么渲染」交给子组件调用。</p>
+<h3 id="2-作用域插槽-子把数据回传给父的渲染函数"><a href="#2-作用域插槽-子把数据回传给父的渲染函数" class="headerlink" title="2. 作用域插槽 = 子把数据回传给父的渲染函数"></a>2. 作用域插槽 = 子把数据回传给父的渲染函数</h3><p><code>default: ({ n }) =&gt; h('span', '默认' + n)</code> 里的 <code>n</code> 是子组件给的。也就是说插槽是<strong>唯一一种天然双向的通信</strong>：父给结构，子给数据。</p>
+<h3 id="3-本节速查-1"><a href="#3-本节速查-1" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>插槽和 props 的区别</td>
+<td>props 传值，插槽传结构</td>
+</tr>
+<tr>
+<td>作用域插槽的数据从哪来</td>
+<td>子组件调用父给的渲染函数时传进去</td>
+</tr>
+<tr>
+<td>React 里对应什么</td>
+<td><code>children</code> 是函数（render props）</td>
+</tr>
+<tr>
+<td>插槽算单向还是双向</td>
+<td>天然双向：父给结构，子给数据</td>
+</tr>
+</tbody></table>
+<h2 id="四、跨层通信：provide-inject"><a href="#四、跨层通信：provide-inject" class="headerlink" title="四、跨层通信：provide / inject"></a>四、跨层通信：provide / inject</h2><h3 id="1-Vue2-和-Vue3-在这里差别最大"><a href="#1-Vue2-和-Vue3-在这里差别最大" class="headerlink" title="1. Vue2 和 Vue3 在这里差别最大"></a>1. Vue2 和 Vue3 在这里差别最大</h3><p>同一个需求——父组件提供主题，跨两层的后代读取，父组件改了主题后代要跟着变：</p>
+<pre class=" language-bash"><code class="language-bash">W9 初始渲染 <span class="token operator">=</span> <span class="token operator">&lt;</span>span data-server-rendered<span class="token operator">=</span><span class="token string">"true"</span><span class="token operator">></span>dark<span class="token operator">&lt;</span>/span<span class="token operator">></span>
+W9 inject 记录 <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">"created 时拿到: dark"</span><span class="token punctuation">]</span>
+W9 父改 theme 后 inject 记录 <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">"created 时拿到: dark"</span><span class="token punctuation">]</span>
+V7 初始渲染 <span class="token operator">=</span> <span class="token operator">&lt;</span>div<span class="token operator">></span><span class="token operator">&lt;</span>span<span class="token operator">></span>dark<span class="token operator">&lt;</span>/span<span class="token operator">></span><span class="token operator">&lt;</span>/div<span class="token operator">></span>
+V7 <span class="token function">watch</span> 记录 <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">"dark"</span><span class="token punctuation">]</span>
+V7 父改 theme 后渲染 <span class="token operator">=</span> <span class="token operator">&lt;</span>div<span class="token operator">></span><span class="token operator">&lt;</span>span<span class="token operator">></span>light<span class="token operator">&lt;</span>/span<span class="token operator">></span><span class="token operator">&lt;</span>/div<span class="token operator">></span>
+V7 <span class="token function">watch</span> 记录 <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">"dark"</span>,<span class="token string">"light"</span><span class="token punctuation">]</span></code></pre>
+<p><strong>Vue2 的 provide/inject 不是响应式的</strong>：<code>provide()</code> 里写 <code>this.theme</code> 只是在那一刻取了一次值，父组件后来改了，后代拿到的还是旧值。Vue3 里 <code>provide('theme', theme)</code> 传的是 ref 本身（引用），后代 <code>inject</code> 到的就是那个 ref，所以能响应。</p>
+<p>这个差别在迁移时非常隐蔽：Vue2 项目里「主题切换不生效」很多时候不是 bug，而是本来就该再 provide 一个响应式对象或用 Vuex。</p>
+<h3 id="2-该-provide-什么"><a href="#2-该-provide-什么" class="headerlink" title="2. 该 provide 什么"></a>2. 该 provide 什么</h3><table>
+<thead>
+<tr>
+<th>provide 的内容</th>
+<th>后代能否响应（Vue3）</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ref</code> / <code>reactive</code> 对象</td>
+<td>能</td>
+<td>推荐，传的是引用</td>
+</tr>
+<tr>
+<td>普通值 / 字面量</td>
+<td>不能</td>
+<td>值被复制一份</td>
+</tr>
+<tr>
+<td>函数</td>
+<td>能调用，但不响应</td>
+<td>适合「只传动作」</td>
+</tr>
+</tbody></table>
+<p>Vue2 想做到响应式，得 provide 一个 Vue 实例或者一个本身可响应的对象，再让后代通过 <code>this.xxx</code> 访问——这是常见写法，但已经属于「绕路」了。</p>
+<h3 id="3-本节速查-2"><a href="#3-本节速查-2" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Vue2 的 provide/inject 响应吗</td>
+<td>不响应，provide 时取一次值</td>
+</tr>
+<tr>
+<td>Vue3 怎样才能响应</td>
+<td>provide 一个 <code>ref</code> / <code>reactive</code>，传引用</td>
+</tr>
+<tr>
+<td>provide/inject 适合什么场景</td>
+<td>跨多层、且不适合一层层传 props 的数据（主题、语言、权限）</td>
+</tr>
+<tr>
+<td>缺点是什么</td>
+<td>数据来源不显式，排查时看不出数据从哪来</td>
+</tr>
+</tbody></table>
+<h2 id="五、属性与监听器的透传"><a href="#五、属性与监听器的透传" class="headerlink" title="五、属性与监听器的透传"></a>五、属性与监听器的透传</h2><h3 id="1-Vue2：属性自动落到根元素，监听器不会"><a href="#1-Vue2：属性自动落到根元素，监听器不会" class="headerlink" title="1. Vue2：属性自动落到根元素，监听器不会"></a>1. Vue2：属性自动落到根元素，监听器不会</h3><pre class=" language-bash"><code class="language-bash">W7 子组件 <span class="token variable">$attrs</span> <span class="token operator">=</span> id,data-k
+W7 子组件 <span class="token variable">$listeners</span> <span class="token operator">=</span> click
+W7 渲染（默认不绑 <span class="token variable">$listeners</span>）<span class="token operator">=</span> <span class="token operator">&lt;</span>div<span class="token operator">></span><span class="token operator">&lt;</span>section id<span class="token operator">=</span><span class="token string">"x1"</span> data-k<span class="token operator">=</span><span class="token string">"v"</span><span class="token operator">></span>T<span class="token operator">&lt;</span>/section<span class="token operator">></span><span class="token operator">&lt;</span>section<span class="token operator">></span>T2<span class="token operator">&lt;</span>/section<span class="token operator">></span><span class="token operator">&lt;</span>/div<span class="token operator">></span></code></pre>
+<p>第一个 <code>section</code> 拿到了 <code>id</code> / <code>data-k</code>（自动透传），但两个 <code>section</code> 都<strong>没有</strong>拿到 <code>click</code>——因为 Vue2 的 <code>$listeners</code> 必须手动 <code>v-on="$listeners"</code> 才会落到根元素。这正是 Vue2 写「透传组件」时容易漏的一步。</p>
+<h3 id="2-Vue3：监听器会透传，而且未声明-emits-时会「漏」到根元素"><a href="#2-Vue3：监听器会透传，而且未声明-emits-时会「漏」到根元素" class="headerlink" title="2. Vue3：监听器会透传，而且未声明 emits 时会「漏」到根元素"></a>2. Vue3：监听器会透传，而且未声明 emits 时会「漏」到根元素</h3><pre class=" language-bash"><code class="language-bash">V5 默认透传：根元素 props <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"id"</span><span class="token keyword">:</span><span class="token string">"x1"</span>,<span class="token string">"class"</span><span class="token keyword">:</span><span class="token string">"c1"</span>,<span class="token string">"data-k"</span><span class="token keyword">:</span><span class="token string">"v"</span><span class="token punctuation">}</span>
+V5 inheritAttrs:false 根元素 props <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span> 文本<span class="token operator">=</span><span class="token operator">&lt;</span>section<span class="token operator">></span>T2<span class="token operator">|</span>attrs<span class="token operator">=</span>id,class<span class="token operator">&lt;</span>/section<span class="token operator">></span>
+V14 未声明 emits 时 attrs 的键 <span class="token operator">=</span> onChange
+V14 已声明 emits 时 attrs 的键 <span class="token operator">=</span>
+V14 未声明 emits 的根元素 props <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">"onClick"</span>,<span class="token string">"onChange"</span><span class="token punctuation">]</span>
+V14 已声明 emits 的根元素 props <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">"onClick"</span><span class="token punctuation">]</span></code></pre>
+<p>这条值得单独说：<strong>不声明 <code>emits</code>，父组件传的 <code>onChange</code> 会被当成普通属性透传到子组件的根元素上</strong>。功能上 <code>emit</code> 仍然能触发父 handler（实测两个都收到了），但根元素上也挂了一个同名的原生监听器——在真实 DOM 上就可能出现「点一次触发两次」。所以 <code>emits</code> 不是可选的装饰，是必须写的声明。</p>
+<p>Vue3 也没有 <code>$listeners</code> 了，它被合并进了 <code>$attrs</code>；<code>inheritAttrs: false</code> 是控制「要不要自动落到根元素」的开关。</p>
+<h3 id="3-本节速查-3"><a href="#3-本节速查-3" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Vue2 的 <code>$listeners</code> 会自动落到根元素吗</td>
+<td>不会，必须手动 <code>v-on="$listeners"</code></td>
+</tr>
+<tr>
+<td>Vue3 还有 <code>$listeners</code> 吗</td>
+<td>没有，合并进 <code>$attrs</code></td>
+</tr>
+<tr>
+<td>不声明 <code>emits</code> 会怎样</td>
+<td>监听器被当成属性透传到根元素，可能重复触发</td>
+</tr>
+<tr>
+<td><code>inheritAttrs: false</code> 的作用</td>
+<td>关掉「属性自动落到根元素」</td>
+</tr>
+</tbody></table>
+<h2 id="六、ref-与-expose：父组件直接调用子组件"><a href="#六、ref-与-expose：父组件直接调用子组件" class="headerlink" title="六、ref 与 expose：父组件直接调用子组件"></a>六、ref 与 expose：父组件直接调用子组件</h2><h3 id="1-三边的「拿到子组件实例」"><a href="#1-三边的「拿到子组件实例」" class="headerlink" title="1. 三边的「拿到子组件实例」"></a>1. 三边的「拿到子组件实例」</h3><table>
+<thead>
+<tr>
+<th>框架</th>
+<th>办法</th>
+<th>能拿到什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Vue2</td>
+<td><code>$refs</code> / <code>$children</code></td>
+<td>整个子实例</td>
+</tr>
+<tr>
+<td>Vue3</td>
+<td><code>ref</code> + <code>expose</code></td>
+<td>只有你显式暴露的那几项</td>
+</tr>
+<tr>
+<td>React</td>
+<td><code>forwardRef</code> + <code>useImperativeHandle</code></td>
+<td>只有你 return 的那几项</td>
+</tr>
+</tbody></table>
+<p>实测：</p>
+<pre class=" language-bash"><code class="language-bash">V8 父拿到的 ref 上的键 <span class="token operator">=</span> reset
+V8 能直接读到未暴露的内部状态吗 <span class="token operator">=</span> <span class="token boolean">false</span>
+R7 父拿到的 ref 上的键 <span class="token operator">=</span> reset
+R7 能直接读到未暴露的内部 ref 吗 <span class="token operator">=</span> <span class="token boolean">false</span>
+W12 SSR 后 <span class="token variable">$children</span> 长度 <span class="token operator">=</span> 1
+W12 SSR 后 <span class="token variable">$refs</span>.c <span class="token operator">=</span> 无</code></pre>
+<p>Vue3 和 React 的方向一致：<strong>默认什么都拿不到，想要什么自己暴露</strong>。这比 Vue2 的「整个实例随便拿」安全得多——后者也是为什么 Vue2 项目里 <code>$parent</code> / <code>$children</code> 满天飞、最后没人敢改。</p>
+<p>说明一下最后两行：我在 SSR 环境下测的，<code>$children</code> 有值（长度 1），<code>$refs</code> 拿不到。浏览器里挂载后 <code>$refs</code> 是可用的，这一点我<strong>没有在浏览器里实测</strong>，只按框架行为说明。</p>
+<h3 id="2-什么时候才该用它"><a href="#2-什么时候才该用它" class="headerlink" title="2. 什么时候才该用它"></a>2. 什么时候才该用它</h3><p>只有一种场景值得：<strong>命令式操作</strong>——聚焦输入框、滚动到某处、播放动画。这些不是「数据」，用 props 传反而别扭。除此之外的数据交互，都应该走 props / 事件。</p>
+<h3 id="3-本节速查-4"><a href="#3-本节速查-4" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Vue3 的 ref 能拿到子组件全部状态吗</td>
+<td>不能，只有 <code>expose</code> 出来的</td>
+</tr>
+<tr>
+<td>React 对应的是什么</td>
+<td><code>forwardRef</code> + <code>useImperativeHandle</code></td>
+</tr>
+<tr>
+<td>什么时候该用</td>
+<td>命令式操作（聚焦、滚动、动画）</td>
+</tr>
+<tr>
+<td>为什么 Vue2 的 <code>$children</code> 危险</td>
+<td>整个实例随便拿，耦合无法收敛</td>
+</tr>
+</tbody></table>
+<h2 id="七、事件总线：Vue2-有，Vue3-被移除了"><a href="#七、事件总线：Vue2-有，Vue3-被移除了" class="headerlink" title="七、事件总线：Vue2 有，Vue3 被移除了"></a>七、事件总线：Vue2 有，Vue3 被移除了</h2><h3 id="1-实测：Vue3-实例上-on-off-不存在"><a href="#1-实测：Vue3-实例上-on-off-不存在" class="headerlink" title="1. 实测：Vue3 实例上 $on / $off 不存在"></a>1. 实测：Vue3 实例上 <code>$on</code> / <code>$off</code> 不存在</h3><pre class=" language-bash"><code class="language-bash">W3 Vue2 实例 <span class="token variable">$on</span> 类型 <span class="token operator">=</span> <span class="token keyword">function</span>
+W3 Vue2 实例 <span class="token variable">$off</span> 类型 <span class="token operator">=</span> <span class="token keyword">function</span>
+W3 Vue2 实例 <span class="token variable">$once</span> 类型 <span class="token operator">=</span> <span class="token keyword">function</span>
+V9 Vue3 实例 <span class="token variable">$on</span> 是否存在 <span class="token operator">=</span> undefined
+V9 Vue3 实例 <span class="token variable">$off</span> 是否存在 <span class="token operator">=</span> undefined
+V9 Vue3 实例 <span class="token variable">$children</span> 是否存在 <span class="token operator">=</span> undefined</code></pre>
+<p>所以「Vue3 里用 <code>new Vue()</code> 当事件总线」这种写法是直接失效的。官方给的方向是：<strong>用外部的 emitter 库，或者自己写一个</strong>。</p>
+<h3 id="2-自己写一个只有十几行"><a href="#2-自己写一个只有十几行" class="headerlink" title="2. 自己写一个只有十几行"></a>2. 自己写一个只有十几行</h3><p>我按同样的语义写了一个，并且验证了退订：</p>
+<pre class=" language-js"><code class="language-js"><span class="token keyword">function</span> <span class="token function">createBus</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> map <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Map</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">return</span> <span class="token punctuation">{</span>
+    <span class="token function">on</span><span class="token punctuation">(</span>type<span class="token punctuation">,</span> fn<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>map<span class="token punctuation">.</span><span class="token function">has</span><span class="token punctuation">(</span>type<span class="token punctuation">)</span><span class="token punctuation">)</span> map<span class="token punctuation">.</span><span class="token keyword">set</span><span class="token punctuation">(</span>type<span class="token punctuation">,</span> <span class="token keyword">new</span> <span class="token class-name">Set</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+      map<span class="token punctuation">.</span><span class="token keyword">get</span><span class="token punctuation">(</span>type<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">add</span><span class="token punctuation">(</span>fn<span class="token punctuation">)</span><span class="token punctuation">;</span>
+      <span class="token keyword">return</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span><span class="token operator">></span> map<span class="token punctuation">.</span><span class="token keyword">get</span><span class="token punctuation">(</span>type<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token keyword">delete</span><span class="token punctuation">(</span>fn<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment" spellcheck="true">// 返回退订函数</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token function">emit</span><span class="token punctuation">(</span>type<span class="token punctuation">,</span> payload<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      <span class="token keyword">const</span> <span class="token keyword">set</span> <span class="token operator">=</span> map<span class="token punctuation">.</span><span class="token keyword">get</span><span class="token punctuation">(</span>type<span class="token punctuation">)</span><span class="token punctuation">;</span>
+      <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token keyword">set</span><span class="token punctuation">)</span> <span class="token keyword">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+      <span class="token keyword">let</span> n <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+      <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">const</span> fn <span class="token keyword">of</span> <span class="token punctuation">[</span><span class="token operator">...</span><span class="token keyword">set</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token function">fn</span><span class="token punctuation">(</span>payload<span class="token punctuation">)</span><span class="token punctuation">;</span> n<span class="token operator">++</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+      <span class="token keyword">return</span> n<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<pre class=" language-bash"><code class="language-bash">V10 订阅数 <span class="token operator">=</span> 2
+V10 emit 通知人数 <span class="token operator">=</span> 2
+V10 退订一个后订阅数 <span class="token operator">=</span> 1
+V10 再 emit 通知人数 <span class="token operator">=</span> 1
+V10 收到记录 <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">"A:1"</span>,<span class="token string">"B:1"</span>,<span class="token string">"B:2"</span><span class="token punctuation">]</span></code></pre>
+<h3 id="3-事件总线真正的坑是「忘了退订」"><a href="#3-事件总线真正的坑是「忘了退订」" class="headerlink" title="3. 事件总线真正的坑是「忘了退订」"></a>3. 事件总线真正的坑是「忘了退订」</h3><p>组件卸载时必须退订，否则下次再挂载会多一个监听器。这跟 Vue2 的 <code>$on</code> 一样，Vue2 也必须 <code>$off</code>——我实测了 <code>$off</code> 能把订阅数从 3 降到 1：</p>
+<pre class=" language-bash"><code class="language-bash">W3 订阅数 <span class="token operator">=</span> 3
+W3 第一次 emit 后收到 <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">"A:1"</span>,<span class="token string">"B:1"</span>,<span class="token string">"once:1"</span><span class="token punctuation">]</span>
+W3 第二次 emit 后收到 <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">"A:1"</span>,<span class="token string">"B:1"</span>,<span class="token string">"once:1"</span>,<span class="token string">"A:2"</span>,<span class="token string">"B:2"</span><span class="token punctuation">]</span>
+W3 <span class="token variable">$off</span> 一个后订阅数 <span class="token operator">=</span> 1</code></pre>
+<h3 id="4-本节速查"><a href="#4-本节速查" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Vue3 还能用 <code>$on</code> 当事件总线吗</td>
+<td>不能，<code>$on</code> / <code>$off</code> 已被移除</td>
+</tr>
+<tr>
+<td>那用什么</td>
+<td>外部 emitter 库或自己写一个</td>
+</tr>
+<tr>
+<td>事件总线最大的坑</td>
+<td>组件卸载时忘了退订，监听器越积越多</td>
+</tr>
+<tr>
+<td><code>$once</code> 是什么</td>
+<td>只触发一次，触发后自动移除</td>
+</tr>
+</tbody></table>
+<h2 id="八、React-篇：props、回调与-Context"><a href="#八、React-篇：props、回调与-Context" class="headerlink" title="八、React 篇：props、回调与 Context"></a>八、React 篇：props、回调与 Context</h2><h3 id="1-props-是冻结的，回调就是「事件」"><a href="#1-props-是冻结的，回调就是「事件」" class="headerlink" title="1. props 是冻结的，回调就是「事件」"></a>1. props 是冻结的，回调就是「事件」</h3><p>React 没有 <code>emit</code>，子传父靠父传下来的函数。开发模式下 props 对象是冻结的：</p>
+<pre class=" language-bash"><code class="language-bash">R1 Object.isFrozen<span class="token punctuation">(</span>props<span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token boolean">true</span>
+R1 子组件改 props 的结果 <span class="token operator">=</span> TypeError: Cannot assign to <span class="token function">read</span> only property <span class="token string">'n'</span></code></pre>
+<p>注意这是<strong>开发模式</strong>的行为（我用的是 React 的 development 构建）。生产构建不冻结，所以「能改」不代表「可以改」。</p>
+<h3 id="2-Context：默认值只在没有-Provider-时生效"><a href="#2-Context：默认值只在没有-Provider-时生效" class="headerlink" title="2. Context：默认值只在没有 Provider 时生效"></a>2. Context：默认值只在没有 Provider 时生效</h3><pre class=" language-bash"><code class="language-bash">R3 无 Provider <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"type"</span><span class="token keyword">:</span><span class="token string">"span"</span>,<span class="token string">"children"</span>:<span class="token punctuation">[</span><span class="token string">"默认值"</span><span class="token punctuation">]</span><span class="token punctuation">}</span>
+R3 有 Provider <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"type"</span><span class="token keyword">:</span><span class="token string">"span"</span>,<span class="token string">"children"</span>:<span class="token punctuation">[</span><span class="token string">"提供值"</span><span class="token punctuation">]</span><span class="token punctuation">}</span>
+R3 Provider 改值后 <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"type"</span><span class="token keyword">:</span><span class="token string">"span"</span>,<span class="token string">"children"</span>:<span class="token punctuation">[</span><span class="token string">"新值"</span><span class="token punctuation">]</span><span class="token punctuation">}</span></code></pre>
+<p>这条很多人记错：<strong><code>createContext(默认值)</code> 的默认值只在整棵树上都没有 Provider 时才用</strong>，一旦有 Provider，哪怕它传的是 <code>undefined</code>，默认值也不会生效。</p>
+<h3 id="3-Context-消费者会不会白渲染，取决于-value-稳不稳定"><a href="#3-Context-消费者会不会白渲染，取决于-value-稳不稳定" class="headerlink" title="3. Context 消费者会不会白渲染，取决于 value 稳不稳定"></a>3. Context 消费者会不会白渲染，取决于 value 稳不稳定</h3><p>这是本次实测里对 React 最有价值的一条。我放了一个 <code>memo</code> 的消费者，再点一个跟它完全无关的按钮：</p>
+<pre class=" language-bash"><code class="language-bash">R4 value 每次新建：挂载后消费者渲染<span class="token operator">=</span>1，点一次无关按钮后<span class="token operator">=</span>2
+R5 value 用 useMemo：挂载后消费者渲染<span class="token operator">=</span>1，点一次无关按钮后<span class="token operator">=</span>1</code></pre>
+<p><strong><code>memo</code> 挡不住 Context。</strong>只要 Provider 的 <code>value</code> 是一个新对象，所有消费者都会重渲染——哪怕内容完全一样。把 <code>value</code> 用 <code>useMemo</code> 稳住之后，消费者就不动了。这就是「Context 用多了页面变卡」的直接原因。</p>
+<h3 id="4-本节速查-1"><a href="#4-本节速查-1" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>React 里子传父靠什么</td>
+<td>父传下来的回调函数</td>
+</tr>
+<tr>
+<td>props 能改吗</td>
+<td>开发模式冻结，直接抛错</td>
+</tr>
+<tr>
+<td>Context 默认值什么时候生效</td>
+<td>整棵树没有 Provider 时</td>
+</tr>
+<tr>
+<td><code>memo</code> 能挡住 Context 吗</td>
+<td>不能，Provider value 变了消费者就重渲染</td>
+</tr>
+<tr>
+<td>怎么避免 Context 消费者白渲染</td>
+<td>用 <code>useMemo</code> 稳住 <code>value</code>，或拆成多个 Context</td>
+</tr>
+</tbody></table>
+<h2 id="九、React-的其他办法：render-props、状态提升、外部-store"><a href="#九、React-的其他办法：render-props、状态提升、外部-store" class="headerlink" title="九、React 的其他办法：render props、状态提升、外部 store"></a>九、React 的其他办法：render props、状态提升、外部 store</h2><h3 id="1-状态提升：兄弟通信最朴素也最稳的做法"><a href="#1-状态提升：兄弟通信最朴素也最稳的做法" class="headerlink" title="1. 状态提升：兄弟通信最朴素也最稳的做法"></a>1. 状态提升：兄弟通信最朴素也最稳的做法</h3><pre class=" language-bash"><code class="language-bash">R8 初始 <span class="token operator">=</span> <span class="token punctuation">[</span>A:0, B:0<span class="token punctuation">]</span>
+R8 A 点击后 <span class="token operator">=</span> <span class="token punctuation">[</span>A:1, B:1<span class="token punctuation">]</span></code></pre>
+<p>把状态放到最近的共同父组件，兄弟之间就只剩 props + 回调。<strong>能提升就不要用总线</strong>——链路是显式的，排查时一眼能看出来。</p>
+<h3 id="2-订阅外部数据：useSyncExternalStore"><a href="#2-订阅外部数据：useSyncExternalStore" class="headerlink" title="2. 订阅外部数据：useSyncExternalStore"></a>2. 订阅外部数据：useSyncExternalStore</h3><p>事件总线、外部 store 这类「数据不在 React 里」的来源，React 18 给了官方入口：</p>
+<pre class=" language-bash"><code class="language-bash">R9 初始 <span class="token operator">=</span> 初值 订阅数<span class="token operator">=</span>1
+R9 外部 <span class="token keyword">set</span> 后 <span class="token operator">=</span> 外部改的
+R9 卸载后订阅数 <span class="token operator">=</span> 0</code></pre>
+<p>订阅在卸载时自动清理（订阅数回到 0），这比手写 <code>useEffect</code> + <code>addEventListener</code> 稳得多。</p>
+<h3 id="3-key-变化-卸载重建"><a href="#3-key-变化-卸载重建" class="headerlink" title="3. key 变化 = 卸载重建"></a>3. key 变化 = 卸载重建</h3><pre class=" language-bash"><code class="language-bash">R12 初始：mount<span class="token operator">=</span>1 unmount<span class="token operator">=</span>0 render<span class="token operator">=</span>1
+R12 key 不变只改 label：mount<span class="token operator">=</span>1 unmount<span class="token operator">=</span>0 render<span class="token operator">=</span>2
+R12 key 变化：mount<span class="token operator">=</span>2 unmount<span class="token operator">=</span>1 render<span class="token operator">=</span>3</code></pre>
+<p>改 <code>key</code> 会让组件<strong>卸载再挂载</strong>（mount 变 2、unmount 变 1），这既是「重置组件状态」的技巧，也是「列表顺序错乱」的常见原因。</p>
+<h3 id="4-本节速查-2"><a href="#4-本节速查-2" class="headerlink" title="4. 本节速查"></a>4. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>兄弟组件通信最稳的办法</td>
+<td>状态提升到共同父组件</td>
+</tr>
+<tr>
+<td>外部数据源怎么接进 React</td>
+<td><code>useSyncExternalStore</code>，卸载自动退订</td>
+</tr>
+<tr>
+<td>改 key 会发生什么</td>
+<td>组件卸载重建，状态被清空</td>
+</tr>
+<tr>
+<td>render props 是什么</td>
+<td>把 <code>children</code> 当函数传，子组件调用它并传数据</td>
+</tr>
+</tbody></table>
+<h2 id="十、状态管理库属于哪一层"><a href="#十、状态管理库属于哪一层" class="headerlink" title="十、状态管理库属于哪一层"></a>十、状态管理库属于哪一层</h2><p>Pinia、Vuex、Redux、Zustand 这一类，<strong>本质上是「跨层 + 任意组件」通信的集中式方案</strong>。它们解决的问题是：</p>
+<ul>
+<li>数据来源显式（有 store、有 action，谁改的一目了然）</li>
+<li>跨任意组件都能读，不用一层层传</li>
+<li>便于调试（时间旅行、devtools）</li>
+</ul>
+<p>代价是引入了一层间接：简单的父子传值也走 store，代码会变绕。所以我的建议一直是：<strong>能用 props / 事件解决的，就不要上状态管理</strong>；等真的出现「三层以上传递」或「多个互不相干的组件要共享」再引入。</p>
+<p>这一节我没有实测——状态管理库的 API 差异属于「看文档十分钟」的那类，不值得占用实测篇幅。</p>
+<h3 id="本节速查"><a href="#本节速查" class="headerlink" title="本节速查"></a>本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>状态管理库解决什么问题</td>
+<td>任意组件间的共享状态，且来源可追踪</td>
+</tr>
+<tr>
+<td>什么时候不该上</td>
+<td>能用 props / 事件解决时</td>
+</tr>
+<tr>
+<td>什么时候该上</td>
+<td>三层以上传递，或多个不相干组件共享</td>
+</tr>
+</tbody></table>
+<h2 id="十一、选型：一张决策表"><a href="#十一、选型：一张决策表" class="headerlink" title="十一、选型：一张决策表"></a>十一、选型：一张决策表</h2><h3 id="1-按关系选办法"><a href="#1-按关系选办法" class="headerlink" title="1. 按关系选办法"></a>1. 按关系选办法</h3><table>
+<thead>
+<tr>
+<th>关系</th>
+<th>首选</th>
+<th>次选</th>
+<th>尽量别用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>父 → 子（值）</td>
+<td>props</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>父 → 子（结构）</td>
+<td>插槽 / children</td>
+<td>—</td>
+<td>传一坨 HTML 字符串</td>
+</tr>
+<tr>
+<td>子 → 父</td>
+<td>事件 / 回调</td>
+<td>expose（仅命令式操作）</td>
+<td><code>$parent</code>、直接改 props</td>
+</tr>
+<tr>
+<td>兄弟</td>
+<td>状态提升</td>
+<td>事件总线 / store</td>
+<td><code>$children</code></td>
+</tr>
+<tr>
+<td>跨多层</td>
+<td>provide/inject、Context</td>
+<td>store</td>
+<td>一层层传 props</td>
+</tr>
+</tbody></table>
+<h3 id="2-六个高频误区"><a href="#2-六个高频误区" class="headerlink" title="2. 六个高频误区"></a>2. 六个高频误区</h3><table>
+<thead>
+<tr>
+<th>误区</th>
+<th>实际</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>「props 是只读的」</td>
+<td>只对第一层成立，改嵌套属性照样污染父数据</td>
+</tr>
+<tr>
+<td>「Vue2 改 props 会报错」</td>
+<td>只是警告，数据真的被改了</td>
+</tr>
+<tr>
+<td>「Vue3 可以用 <code>$on</code> 做事件总线」</td>
+<td><code>$on</code> / <code>$off</code> 已被移除</td>
+</tr>
+<tr>
+<td>「provide/inject 是响应式的」</td>
+<td>Vue2 不是；Vue3 要传 ref / reactive</td>
+</tr>
+<tr>
+<td>「<code>memo</code> 能优化 Context 消费者」</td>
+<td>不能，要稳住 Provider 的 <code>value</code></td>
+</tr>
+<tr>
+<td>「<code>emits</code> 可以不写」</td>
+<td>不写会把监听器透传到根元素，可能重复触发</td>
+</tr>
+</tbody></table>
+<h3 id="3-本节速查-5"><a href="#3-本节速查-5" class="headerlink" title="3. 本节速查"></a>3. 本节速查</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>兄弟通信首选什么</td>
+<td>状态提升</td>
+</tr>
+<tr>
+<td>跨多层首选什么</td>
+<td>provide/inject（Vue）、Context（React）</td>
+</tr>
+<tr>
+<td>命令式操作用什么</td>
+<td>ref + expose / useImperativeHandle</td>
+</tr>
+<tr>
+<td>什么情况上状态管理</td>
+<td>三层以上传递或跨不相干组件共享</td>
+</tr>
+</tbody></table>
+<h2 id="十二、高频追问"><a href="#十二、高频追问" class="headerlink" title="十二、高频追问"></a>十二、高频追问</h2><p><strong>Q1：为什么组件通信要强调单向数据流？</strong></p>
+<p>因为排查成本。双向绑定时一个值可能从两个方向被改，界面和预期不一致时你得同时查两边。单向数据流保证「改数据只有一个入口」，顺着链路一定能找到是谁改的。</p>
+<p><strong>Q2：Vue2 和 Vue3 的 props 有什么本质区别？</strong></p>
+<p>Vue2 的 props 是普通对象，改了只警告、数据真的会变（实测渲染出 99）；Vue3 的 props 是 <code>readonly</code> 代理，赋值被拦住（实测仍是 1）。但两者都是<strong>浅</strong>的——改嵌套属性都不报错，都会污染父组件数据。</p>
+<p><strong>Q3：<code>v-model</code> 到底做了什么？</strong></p>
+<p>Vue2 是 <code>value</code> prop + <code>input</code> 事件（实测子组件 <code>$listeners</code> 就是 <code>input</code>）；Vue3 是 <code>modelValue</code> prop + <code>update:modelValue</code> 事件。<code>.sync</code> 在 Vue2 是 <code>prop</code> + <code>update:prop</code>（实测 <code>$listeners</code> 是 <code>update:title</code>），Vue3 里统一成 <code>v-model:xxx</code>。</p>
+<p><strong>Q4：provide/inject 和 props 怎么选？</strong></p>
+<p>props 是显式链路，适合一两层；provide/inject 适合跨多层的主题、语言这类「到处都要用」的数据。代价是数据来源不显式——用的时候看不出它从哪来，所以建议配合类型约束或统一命名。</p>
+<p><strong>Q5：Vue2 的 provide/inject 为什么改父组件数据后代不变？</strong></p>
+<p>因为 <code>provide()</code> 里写 <code>this.theme</code> 只是在那一刻取了一次值，之后父组件改了，后代注入到的还是那个旧值（实测后代始终是 <code>dark</code>）。Vue3 传 <code>ref</code> 本身是传引用，所以后代能响应（实测 watch 记录从 <code>["dark"]</code> 变成 <code>["dark","light"]</code>）。</p>
+<p><strong>Q6：React 的 Context 为什么会拖慢页面？</strong></p>
+<p>因为只要 Provider 的 <code>value</code> 引用变了，所有消费者都会重渲染，<code>memo</code> 挡不住（实测无关按钮点一次，消费者渲染次数从 1 变 2）。把 <code>value</code> 用 <code>useMemo</code> 稳住后就不动了（实测仍是 1）。另外 Context 拆得越粗，牵连的组件越多。</p>
+<p><strong>Q7：事件总线有什么问题，Vue3 为什么把它移除？</strong></p>
+<p>主要问题是「忘了退订」——组件卸载不 <code>$off</code>，监听器会越积越多，同一个事件被触发多次，排查时很难发现。Vue3 直接移除了实例上的 <code>$on</code> / <code>$off</code> / <code>$children</code>（实测都是 <code>undefined</code>），官方建议用外部 emitter 或状态管理。</p>
+<p><strong>Q8：<code>$attrs</code> 和 <code>$listeners</code> 在两代里有什么不同？</strong></p>
+<p>Vue2：非 prop 属性自动落到根元素，<code>$listeners</code> <strong>不会</strong>自动落，必须手动 <code>v-on="$listeners"</code>（实测根元素上没有 <code>click</code>）。Vue3：<code>$listeners</code> 被合并进 <code>$attrs</code>，监听器也会透传；而且不声明 <code>emits</code> 时，监听器会被当成属性落到根元素上（实测根元素 props 里出现了 <code>onChange</code>）。</p>
+<p><strong>Q9：什么情况下才该用 ref / expose 拿子组件？</strong></p>
+<p>命令式操作：聚焦输入框、滚动到指定位置、播放动画。这些不是「数据」，用 props 传反而别扭。除此之外的数据交互都该走 props + 事件。</p>
+<p><strong>Q10：为什么「改 key」能重置组件状态？</strong></p>
+<p>因为 key 变化会让 React 认为这是另一个元素，于是卸载旧组件、挂载新组件（实测 mount 从 1 变 2、unmount 从 0 变 1），状态自然被清空。这也是列表里用 index 当 key 会出问题的原因。</p>
+<h2 id="十三、30-秒速答模板"><a href="#十三、30-秒速答模板" class="headerlink" title="十三、30 秒速答模板"></a>十三、30 秒速答模板</h2><p><strong>第一层（一句话）</strong><br>组件间通信就是在回答「谁改数据、谁被通知」，默认是数据向下、事件向上。</p>
+<p><strong>第二层（分类）</strong><br>按关系分四类：父传子用 props，子传父用事件或回调，兄弟靠状态提升，跨多层用 provide/inject 或 Context；任意组件共享再上状态管理。</p>
+<p><strong>第三层（差异）</strong><br>Vue2 的 props 能改（只警告）、<code>$on</code> 能做总线、provide/inject 不响应；Vue3 的 props 被只读代理拦住、<code>$on</code> 移除、provide 一个 ref 就能响应；React 的 props 开发模式冻结、Context 的 <code>value</code> 不稳定会让所有消费者白渲染。</p>
+<p><strong>第四层（选型）</strong><br>能用 props 和事件解决就别上总线和 store；命令式操作用 ref + expose；跨多层才考虑 provide/inject 或 Context，并注意稳定 <code>value</code>。</p>
+<p><strong>如果只能说一句话</strong><br>先看组件关系，再选办法；所有「双向」都是「一个 prop + 一个事件」的语法糖。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><h3 id="1-按阶段给建议"><a href="#1-按阶段给建议" class="headerlink" title="1. 按阶段给建议"></a>1. 按阶段给建议</h3><table>
+<thead>
+<tr>
+<th>你现在处于</th>
+<th>先做什么</th>
+<th>先别管什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>刚学框架</td>
+<td>把 props + 事件 + 插槽练熟</td>
+<td>provide/inject、Context、总线</td>
+</tr>
+<tr>
+<td>能写完整页面</td>
+<td>用状态提升解决兄弟通信</td>
+<td>状态管理库</td>
+</tr>
+<tr>
+<td>项目变复杂</td>
+<td>跨多层用 provide/inject 或 Context，注意稳定 value</td>
+<td>手写事件总线</td>
+</tr>
+<tr>
+<td>项目很大</td>
+<td>上状态管理，保证数据来源可追踪</td>
+<td>继续用 <code>$parent</code> / <code>$children</code></td>
+</tr>
+</tbody></table>
+<h3 id="2-两个值得养成的习惯"><a href="#2-两个值得养成的习惯" class="headerlink" title="2. 两个值得养成的习惯"></a>2. 两个值得养成的习惯</h3><table>
+<thead>
+<tr>
+<th>习惯</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Vue3 里每个组件都写 <code>emits</code></td>
+<td>不写会把监听器透传到根元素，可能重复触发</td>
+</tr>
+<tr>
+<td>React 里给 Provider 的 <code>value</code> 加 <code>useMemo</code></td>
+<td>否则任何一次父级重渲染都会让所有消费者白渲染</td>
+</tr>
+</tbody></table>
+<h3 id="3-一次自我纠错"><a href="#3-一次自我纠错" class="headerlink" title="3. 一次自我纠错"></a>3. 一次自我纠错</h3><p>我原本在草稿里写的是「Vue3 父组件重渲染会带动子组件重新执行 render，没有自动 memo」。跑完探针发现不对：</p>
+<pre class=" language-bash"><code class="language-bash">V11 首次挂载后：子 setup 次数<span class="token operator">=</span>1 子 render 次数<span class="token operator">=</span>1
+V11 父改无关状态后：子 setup 次数<span class="token operator">=</span>1 子 render 次数<span class="token operator">=</span>1
+V11 父改 n 后：子 setup 次数<span class="token operator">=</span>1 子 render 次数<span class="token operator">=</span>2</code></pre>
+<p>父组件改了跟子组件无关的状态，子组件的 render 次数<strong>没有变</strong>；只有当传给它的 prop 真的变了才重渲染。所以更准确的说法是：Vue3 会先比较 props，浅比较没变就不重新执行子组件的 render（<code>setup</code> 无论如何只跑一次）。这条我在正文里按实测结果写了，没按预设写。</p>
+<h3 id="4-没测的东西"><a href="#4-没测的东西" class="headerlink" title="4. 没测的东西"></a>4. 没测的东西</h3><ul>
+<li><strong>Vue2 的 <code>$refs</code> 在浏览器挂载后的行为</strong>：我在 SSR 环境下测的，<code>$refs</code> 拿不到实例（<code>$children</code> 长度是 1），浏览器里的表现没有实测。</li>
+<li><strong>React StrictMode 的双渲染</strong>：我用 <code>react-test-renderer</code> 测了三种配置，render 和 effect 都只执行 1 次，<strong>没有复现</strong>双调用，所以本文不对它下结论。</li>
+<li><strong>Vue3 <code>&lt;script setup&gt;</code> 的 <code>defineModel</code> / <code>defineExpose</code> / <code>defineProps</code></strong>：需要 SFC 编译，本次用的是运行时写法，没有实测。</li>
+<li><strong>状态管理库</strong>：Pinia / Vuex / Redux / Zustand 一律没有实测，只按它们解决的问题定位。</li>
+<li><strong>性能数字</strong>：本文只给了渲染次数，没有测耗时和内存。</li>
+</ul>
+<h2 id="相关阅读"><a href="#相关阅读" class="headerlink" title="相关阅读"></a>相关阅读</h2><ul>
+<li><a href="/2022/052661760.html">vue2 学习总结</a></li>
+<li><a href="/2022/112328738.html">vue3 学习总结</a></li>
+<li><a href="/2021/040661994.html">react 扩展</a></li>
+<li><a href="/2021/121522883.html">个人面试记录二</a></li>
+<li><a href="/2026/120416877.html">2026 年春前端面试（一）</a></li>
+</ul>
+
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">BiLiang</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://liang996.github.io/2026/120962966.html">https://liang996.github.io/2026/120962966.html</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">BiLiang</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                                    <span class="chip bg-color">前端面试</span>
+                                </a>
+                            
+                                <a href="/tags/Vue/">
+                                    <span class="chip bg-color">Vue</span>
+                                </a>
+                            
+                                <a href="/tags/React/">
+                                    <span class="chip bg-color">React</span>
+                                </a>
+                            
+                                <a href="/tags/%E7%BB%84%E4%BB%B6%E9%80%9A%E4%BF%A1/">
+                                    <span class="chip bg-color">组件通信</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <style>
+    #reward {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    #reward .reward-link {
+        font-size: 1.4rem;
+        line-height: 38px;
+    }
+
+    #reward .btn-floating:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #rewardModal {
+        width: 320px;
+        height: 350px;
+    }
+
+    #rewardModal .reward-title {
+        margin: 15px auto;
+        padding-bottom: 5px;
+    }
+
+    #rewardModal .modal-content {
+        padding: 10px;
+    }
+
+    #rewardModal .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: rgba(0, 0, 0, 0.5);
+        font-size: 1.3rem;
+        line-height: 20px;
+        cursor: pointer;
+    }
+
+    #rewardModal .close:hover {
+        color: #ef5350;
+        transform: scale(1.3);
+        -moz-transform:scale(1.3);
+        -webkit-transform:scale(1.3);
+        -o-transform:scale(1.3);
+    }
+
+    #rewardModal .reward-tabs {
+        margin: 0 auto;
+        width: 210px;
+    }
+
+    .reward-tabs .tabs {
+        height: 38px;
+        margin: 10px auto;
+        padding-left: 0;
+    }
+
+    .reward-content ul {
+        padding-left: 0 !important;
+    }
+
+    .reward-tabs .tabs .tab {
+        height: 38px;
+        line-height: 38px;
+    }
+
+    .reward-tabs .tab a {
+        color: #fff;
+        background-color: #ccc;
+    }
+
+    .reward-tabs .tab a:hover {
+        background-color: #ccc;
+        color: #fff;
+    }
+
+    .reward-tabs .wechat-tab .active {
+        color: #fff !important;
+        background-color: #22AB38 !important;
+    }
+
+    .reward-tabs .alipay-tab .active {
+        color: #fff !important;
+        background-color: #019FE8 !important;
+    }
+
+    .reward-tabs .reward-img {
+        width: 210px;
+        height: 210px;
+    }
+</style>
+
+<div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/zfb.png" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wx.png" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+        <style>
+    .valine-card {
+        margin: 1.5rem auto;
+    }
+
+    .valine-card .card-content {
+        padding: 20px 20px 5px 20px;
+    }
+
+    #vcomments textarea {
+        box-sizing: border-box;
+        background: url("/medias/comment_bg.png") 100% 100% no-repeat;
+    }
+
+    #vcomments p {
+        margin: 2px 2px 10px;
+        font-size: 1.05rem;
+        line-height: 1.78rem;
+    }
+
+    #vcomments blockquote p {
+        text-indent: 0.2rem;
+    }
+
+    #vcomments a {
+        padding: 0 2px;
+        color: #4cbf30;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    #vcomments img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    #vcomments ol li {
+        list-style-type: decimal;
+    }
+
+    #vcomments ol,
+    ul {
+        display: block;
+        padding-left: 2em;
+        word-spacing: 0.05rem;
+    }
+
+    #vcomments ul li,
+    ol li {
+        display: list-item;
+        line-height: 1.8rem;
+        font-size: 1rem;
+    }
+
+    #vcomments ul li {
+        list-style-type: disc;
+    }
+
+    #vcomments ul ul li {
+        list-style-type: circle;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    #vcomments table, th, td {
+        border: 0;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments h1 {
+        font-size: 1.85rem;
+        font-weight: bold;
+        line-height: 2.2rem;
+    }
+
+    #vcomments h2 {
+        font-size: 1.65rem;
+        font-weight: bold;
+        line-height: 1.9rem;
+    }
+
+    #vcomments h3 {
+        font-size: 1.45rem;
+        font-weight: bold;
+        line-height: 1.7rem;
+    }
+
+    #vcomments h4 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.5rem;
+    }
+
+    #vcomments h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        line-height: 1.4rem;
+    }
+
+    #vcomments h6 {
+        font-size: 1rem;
+        line-height: 1.3rem;
+    }
+
+    #vcomments p {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    #vcomments hr {
+        margin: 12px 0;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    #vcomments blockquote {
+        margin: 15px 0;
+        border-left: 5px solid #42b983;
+        padding: 1rem 0.8rem 0.3rem 0.8rem;
+        color: #666;
+        background-color: rgba(66, 185, 131, .1);
+    }
+
+    #vcomments pre {
+        font-family: monospace, monospace;
+        padding: 1.2em;
+        margin: .5em 0;
+        background: #272822;
+        overflow: auto;
+        border-radius: 0.3em;
+        tab-size: 4;
+    }
+
+    #vcomments code {
+        font-family: monospace, monospace;
+        padding: 1px 3px;
+        font-size: 0.92rem;
+        color: #e96900;
+        background-color: #f8f8f8;
+        border-radius: 2px;
+    }
+
+    #vcomments pre code {
+        font-family: monospace, monospace;
+        padding: 0;
+        color: #e8eaf6;
+        background-color: #272822;
+    }
+
+    #vcomments pre[class*="language-"] {
+        padding: 1.2em;
+        margin: .5em 0;
+    }
+
+    #vcomments code[class*="language-"],
+    pre[class*="language-"] {
+        color: #e8eaf6;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+
+    #vcomments b,
+    strong {
+        font-weight: bold;
+    }
+
+    #vcomments dfn {
+        font-style: italic;
+    }
+
+    #vcomments small {
+        font-size: 85%;
+    }
+
+    #vcomments cite {
+        font-style: normal;
+    }
+
+    #vcomments mark {
+        background-color: #fcf8e3;
+        padding: .2em;
+    }
+
+    #vcomments table, th, td {
+        padding: 12px 13px;
+        border: 1px solid #dfe2e5;
+    }
+
+    table tr:nth-child(2n), thead {
+        background-color: #fafafa;
+    }
+
+    #vcomments table th {
+        background-color: #f2f2f2;
+        min-width: 80px;
+    }
+
+    #vcomments table td {
+        min-width: 80px;
+    }
+
+    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+        position: inherit;
+        margin-left: -1.3rem;
+        margin-right: 0.4rem;
+        margin-top: -1px;
+        vertical-align: middle;
+        left: unset;
+        visibility: visible;
+    }
+</style>
+
+<div class="card valine-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div id="vcomments" class="card-content" style="display: grid">
+    </div>
+</div>
+
+<script src="/libs/valine/av-min.js"></script>
+<script src="https://unpkg.com/valine/dist/Valine.min.js"></script>
+<script>
+    new Valine({
+        el: '#vcomments',
+        appId: 'S5uu9gqhvWl4fg9VoCfbKr8G-gzGzoHsz',
+        appKey: 'atYzx2bcExbhB3c4FFxnoI1Y',
+        notify: 'true' === 'true',
+        verify: 'true' === 'true',
+        visitor: 'true' === 'true',
+        avatar: 'wavatar',
+        pageSize: '10',
+        lang: 'zh-cn',
+        placeholder: '快来评论一下哟～～'
+    });
+</script>
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="far fa-dot-circle"></i>&nbsp;本篇
+            </div>
+            <div class="card">
+                <a href="/2026/120962966.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/9.jpg" class="responsive-img" alt="组件间通信白话拆解：Vue2、Vue3 与 React 的十几种办法到底差在哪">
+                        
+                        <span class="card-title">组件间通信白话拆解：Vue2、Vue3 与 React 的十几种办法到底差在哪</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            组件间通信不是「背 API」，而是「数据该走哪条路」。 本文把 Vue2、Vue3、React 三边常见的十几种通信办法放在同一张地图上， 并且把 props 能不能改、emit 是不是同步、provide/inject 响不响应、 $listeners 会不会自动落到根元素、Context 的 value 稳不稳定这些「说法很多」的点， 全部在本地装上真实框架跑了一遍——包括几个我事先想错的。
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-09
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/Vue/">
+                        <span class="chip bg-color">Vue</span>
+                    </a>
+                    
+                    <a href="/tags/React/">
+                        <span class="chip bg-color">React</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%BB%84%E4%BB%B6%E9%80%9A%E4%BF%A1/">
+                        <span class="chip bg-color">组件通信</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/120928336.html">
+                    <div class="card-image">
+                        
+                        <img src="/medias/featureimages/8.jpg" class="responsive-img" alt="移动端开发常见兼容性问题汇总与解决方案：软键盘遮挡、1 像素、安全区等九个坑">
+                        
+                        <span class="card-title">移动端开发常见兼容性问题汇总与解决方案：软键盘遮挡、1 像素、安全区等九个坑</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            移动端的「兼容性问题」绝大多数不是「某个机型不支持某个属性」，而是三件事没对齐：你写的尺寸属于哪个坐标系、这个动作发生在视口变化的哪个时机、以及浏览器替你补了哪些默认值。 本文把软键盘遮挡、1 像素边框、头部底部安全区、点击高亮与穿透、滚动穿透、表单默认样式、字体缩放等九个坑归成四类，给出解决方案和取证清单。 所有数值都来自本机三次真实运行（DPR=1/2/3），包括一条反直觉结论：写 0.5px 边框不是「半像素」，而是「1 个物理像素」——DPR=3 上它会自动变成 0.333px。
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-09
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/" class="post-category">
+                                    前端面试
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">前端面试</span>
+                    </a>
+                    
+                    <a href="/tags/CSS/">
+                        <span class="chip bg-color">CSS</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%A7%BB%E5%8A%A8%E7%AB%AF/">
+                        <span class="chip bg-color">移动端</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%85%BC%E5%AE%B9%E6%80%A7/">
+                        <span class="chip bg-color">兼容性</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+<!-- 代码块折行 -->
+
+<style type="text/css">
+code[class*="language-"], pre[class*="language-"] { white-space: pre !important; }
+</style>
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // modify the toc link href to support Chinese.
+        let i = 0;
+        let tocHeading = 'toc-heading-';
+        $('#toc-content a').each(function () {
+            $(this).attr('href', '#' + tocHeading + (++i));
+        });
+
+        // modify the heading title id to support Chinese.
+        i = 0;
+        $('#articleContent').children('h2, h3, h4').each(function () {
+            $(this).attr('id', tocHeading + (++i));
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+    <div class="container row center-align"
+        style="margin-bottom: 0px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            <span id="year">2019</span>
+            <a href="/about" target="_blank">BiLiang</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/liang996" target="_blank">Matery</a>
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">558.8k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/liang996" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:445143561@qq.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=445143561" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 445143561" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script src="/js/search.js"></script>
+<script type="text/javascript">
+$(function () {
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+    <script src="/js/cursor.js"></script>
+    <script src="/js/click_show_text.js"></script>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    <script type="text/javascript">
+        //只在桌面版网页启用特效
+        var windowWidth = $(window).width();
+        if (windowWidth > 768) {
+            document.write('<script type="text/javascript" src="/js/sakura.js"><\/script>');
+        }
+    </script>
+    <script type="text/javascript">
+        var OriginTitile = document.title, st;
+        document.addEventListener("visibilitychange", function () {
+            document.hidden ? (document.title = "喔呦，网页崩溃啦", clearTimeout(st)) : (document.title = "小主人回来拉！", st = setTimeout(function () { document.title = OriginTitile }, 3e3))
+        })
+    </script>
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    <script src="/libs/others/clicklove.js" async="async"></script>
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    
+    <script type="text/javascript" color="0,0,255"
+        pointColor="0,0,255" opacity='0.7'
+        zIndex="-1" count="99"
+        src="/libs/background/canvas-nest.js"></script>
+    
+
+    
+    
+    <script type="text/javascript" size="150" alpha='0.6'
+        zIndex="-1" src="/libs/background/ribbon.min.js"
+        async="async"></script>
+    
+
+    
+    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js"
+        async="async"></script>
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+    <div id="weather-v2-plugin-simple"></div>
+    <script>
+        WIDGET = {
+            CONFIG: {
+                "modules": "01234",
+                "background": 1,
+                "tmpColor": "FFFFFF",
+                "tmpSize": 16,
+                "cityColor": "FFFFFF",
+                "citySize": 16,
+                "aqiSize": 16,
+                "weatherIconSize": 24,
+                "alertIconSize": 18,
+                "padding": "10px 10px 10px 10px",
+                "shadow": "1",
+                "language": "auto",
+                "borderRadius": 5,
+                "fixed": "false",
+                "vertical": "middle",
+                "horizontal": "center",
+                "key": "cT3BGIaCRd"
+            }
+        }
+    </script>
+    <script src="https://apip.weatherdt.com/simple/static/js/weather-simple-common.js?v=2.0"></script>
+    <script src="https://cdn.jsdelivr.net/gh/liang996/live2d-widget/autoload.js"></script>
+
+    <script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="99"
+        src="//cdn.bootcss.com/canvas-nest.js/1.0.1/canvas-nest.min.js"></script>
+
+</body>
+
+</html>
